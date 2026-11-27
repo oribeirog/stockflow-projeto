@@ -13,6 +13,7 @@ import { CANAIS_CORRECOES_COMPRAS } from '../../shared/correcoes-compras-ipc';
 import { CANAIS_ESTORNOS_ESTOQUE } from '../../shared/estornos-estoque-ipc';
 import { CANAIS_BACKUP } from '../../shared/backup';
 import { CANAIS_BACKUP_RECORRENTE } from '../../shared/backup-policy';
+import { CANAIS_PLANILHAS_CATALOGO } from '../../shared/planilhas-catalogo';
 function cadastro<T, E>(channels: {
   listar: string;
   obter: string;
@@ -25,6 +26,13 @@ function cadastro<T, E>(channels: {
   };
 }
 const api: DesktopApi = {
+  planilhasCatalogo: {
+    modelo: () => ipcRenderer.invoke(CANAIS_PLANILHAS_CATALOGO.modelo),
+    exportar: (i) => ipcRenderer.invoke(CANAIS_PLANILHAS_CATALOGO.exportar, i),
+    selecionar: () => ipcRenderer.invoke(CANAIS_PLANILHAS_CATALOGO.selecionar),
+    confirmar: (i) => ipcRenderer.invoke(CANAIS_PLANILHAS_CATALOGO.confirmar, i),
+    descartar: (i) => ipcRenderer.invoke(CANAIS_PLANILHAS_CATALOGO.descartar, i),
+  },
   backupRecorrente: {
     estado: () => ipcRenderer.invoke(CANAIS_BACKUP_RECORRENTE.estado),
     utilizar: () => ipcRenderer.invoke(CANAIS_BACKUP_RECORRENTE.utilizar),

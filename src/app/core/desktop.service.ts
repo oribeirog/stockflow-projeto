@@ -13,6 +13,9 @@ declare global {
 }
 @Injectable({ providedIn: 'root' })
 export class DesktopService {
+  catalogSheetsApi() {
+    return this.getApi()?.planilhasCatalogo;
+  }
   recurringBackupApi() {
     return this.getApi()?.backupRecorrente;
   }

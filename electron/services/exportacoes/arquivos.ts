@@ -9,7 +9,7 @@ const inside = (root: string, target: string) => {
 };
 export async function salvarArquivo(
   destination: string,
-  format: 'xlsx' | 'pdf',
+  format: 'xlsx' | 'pdf' | 'csv',
   bytes: Uint8Array,
   protectedRoots: string[],
 ) {

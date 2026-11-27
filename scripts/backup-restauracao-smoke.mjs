@@ -19,6 +19,7 @@ import { connect, pause } from './exportacoes-cdp.mjs';
 import { catalogScenario } from './catalogo-generalista-scenario.mjs';
 import { fotosScenario } from './fotos-scenario.mjs';
 import { recurringScenario } from './backup-automatico-scenario.mjs';
+import { planilhasScenario } from './planilhas-catalogo-scenario.mjs';
 import { auditCheckpoint } from './consolidacao-gerencial-scenario.mjs';
 const require = createRequire(import.meta.url),
   { backupFixture } = require('../tests/helpers/backup-fixture.cjs'),
@@ -34,6 +35,7 @@ const require = createRequire(import.meta.url),
   Database = require('better-sqlite3');
 const catalogo = process.argv.includes('--catalogo-generalista');
 const recurringMode = process.argv.includes('--backup-automatico');
+const planilhasMode = process.argv.includes('--planilhas-catalogo');
 const legacyMode = process.argv.includes('--legacy-schema5');
 const internetMode = process.argv.includes('--fotos-internet');
 const photosMode = internetMode || process.argv.includes('--fotos');
@@ -87,6 +89,7 @@ let before = initialSnapshot,
   catalogAudit,
   photoAudit;
 let recurringAudit;
+let planilhasAudit;
 let server,
   child,
   main,
@@ -446,6 +449,21 @@ try {
     before = stateSnapshot(db);
     sequencesA = db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all();
   }
+  if (planilhasMode) {
+    planilhasAudit = await planilhasScenario({
+      e,
+      m,
+      until,
+      click,
+      key,
+      call,
+      db,
+      outputs: f.outputs,
+      mode,
+    });
+    before = stateSnapshot(db);
+    sequencesA = db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all();
+  }
   await navBackup();
   console.log('BACKUP_STEP', mode, 'route');
   await key('Tab');
@@ -771,10 +789,17 @@ try {
       startupErrors: 0,
     },
   };
-  writeFileSync(
-    `.cache/${recurringMode ? 'backup-auto' : internetMode ? 'pre52b-internet' : photosMode ? 'pre52b-fotos' : legacy6Mode ? 'pre52b-legacy6' : legacyMode ? 'pre52a-legacy' : catalogo ? 'pre52a-catalogo' : '5-1'}-${mode}-smoke.json`,
-    JSON.stringify(report, null, 2),
-  );
+  const reportPath = `.cache/${planilhasMode ? 'planilhas-catalogo' : recurringMode ? 'backup-auto' : internetMode ? 'pre52b-internet' : photosMode ? 'pre52b-fotos' : legacy6Mode ? 'pre52b-legacy6' : legacyMode ? 'pre52a-legacy' : catalogo ? 'pre52a-catalogo' : '5-1'}-${mode}-smoke.json`;
+  writeFileSync(reportPath, JSON.stringify({ ...report, planilhasAudit }, null, 2));
+  if (planilhasMode) {
+    const catalogCheck = spawnSync(python, ['scripts/verify-planilhas-catalogo.py', reportPath], {
+      encoding: 'utf8',
+      timeout: 120000,
+    });
+    process.stdout.write(catalogCheck.stdout ?? '');
+    process.stderr.write(catalogCheck.stderr ?? '');
+    assert.equal(catalogCheck.status, 0, 'Independent catalog readers failed');
+  }
   assert(existsSync(join(recoveryPaths(root).protection, report.protection)));
   console.log('BACKUP_RESTORE_RELAUNCH_AND_SECOND_REOPEN_OK', mode, report.exports, root);
 } finally {

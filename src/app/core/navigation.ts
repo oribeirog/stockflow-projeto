@@ -208,6 +208,9 @@ export const routes: Routes = [
     .filter((item) => !['financeiro', 'relatorios'].includes(item.path))
     .map((item) => ({
       path: item.path,
+      ...(item.path === 'produtos'
+        ? { canDeactivate: [(c: { canLeave(): boolean }) => c.canLeave()] }
+        : {}),
       title: `${item.title} • MNR Gestão`,
       data: { ...item, pessoa: item.path === 'fornecedores' ? 'fornecedor' : 'cliente' },
       loadComponent:

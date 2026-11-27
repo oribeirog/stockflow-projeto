@@ -57,6 +57,55 @@ function base(value: Record<string, unknown>, nameMax: number) {
   };
 }
 
+export function normalizeReference(input: unknown) {
+  return base(record(input, baseKeys), 120);
+}
+export function normalizeProduct(input: unknown, allowLegacy = false) {
+  const value = record(input, [
+    ...baseKeys,
+    'sku',
+    'codigoBarras',
+    'marcaId',
+    'categoriaId',
+    'volumeMicrolitros',
+    'concentracao',
+    'unidadeComercial',
+    'descricao',
+    'precoVendaCentavos',
+    'estoqueMinimo',
+  ]);
+  const legacy = Object.hasOwn(value, 'volumeMicrolitros') || Object.hasOwn(value, 'concentracao');
+  if (legacy && (!allowLegacy || Object.hasOwn(value, 'unidadeComercial')))
+    invalid('atributo legado: volume/concentracao');
+  const unit = value['unidadeComercial'] === undefined ? 'UN' : value['unidadeComercial'];
+  if (!UNIDADES_COMERCIAIS.includes(unit as (typeof UNIDADES_COMERCIAIS)[number]))
+    invalid('unidadeComercial');
+  const normalized = {
+    ...base(value, 200),
+    sku: text(value['sku'], 'sku', 64).toUpperCase(),
+    codigoBarras: optionalText(value['codigoBarras'], 'codigoBarras', 128),
+    marcaId: identifier(value['marcaId']),
+    categoriaId: identifier(value['categoriaId']),
+    descricao: optionalText(value['descricao'], 'descricao', 4000),
+    precoVendaCentavos: integer(value['precoVendaCentavos'], 'precoVendaCentavos', 0, MAX_MONEY),
+    estoqueMinimo: integer(value['estoqueMinimo'], 'estoqueMinimo', 0, MAX_QUANTITY),
+  };
+  // Keep the released normalizer exactly for an already persisted UUID.
+  // No new command can populate or edit the legacy perfume columns.
+  return legacy
+    ? {
+        ...normalized,
+        volumeMicrolitros: integer(
+          value['volumeMicrolitros'],
+          'volumeMicrolitros',
+          1,
+          MAX_QUANTITY,
+        ),
+        concentracao: optionalText(value['concentracao'], 'concentracao', 120),
+      }
+    : { ...normalized, unidadeComercial: unit };
+}
+
 export function createCatalogService(db: Database.Database, appVersion: string) {
   function get<T extends Referencia>(table: string, fields: string, id: unknown): T {
     const row = db.prepare(`SELECT ${fields} FROM ${table} WHERE id = ?`).get(identifier(id));
@@ -181,34 +230,29 @@ export function createCatalogService(db: Database.Database, appVersion: string) 
 
   function saveReference(kind: TipoReferencia, command: unknown): Referencia {
     const table = choose(referenceTables, kind);
-    return write(
-      kind,
-      command,
-      (input) => base(record(input, baseKeys), 120),
-      (data, _operationId, _reason, now) => {
-        const before =
-          data['id'] === undefined ? null : get<Referencia>(table, commonFields, data['id']);
-        const values = [
-          data['nome'],
-          nameKey(data['nome'] as string),
-          Number(data['ativo'] ?? before?.ativo ?? true),
-        ];
-        let id = before?.id;
-        if (before)
-          db.prepare(
-            `UPDATE ${table} SET nome = ?, nome_chave = ?, ativo = ?, atualizado_em = ? WHERE id = ?`,
-          ).run(...values, now, before.id);
-        else
-          id = Number(
-            db
-              .prepare(
-                `INSERT INTO ${table} (nome, nome_chave, ativo, criado_em, atualizado_em) VALUES (?, ?, ?, ?, ?)`,
-              )
-              .run(...values, now, now).lastInsertRowid,
-          );
-        return { before, after: get<Referencia>(table, commonFields, id) };
-      },
-    );
+    return write(kind, command, normalizeReference, (data, _operationId, _reason, now) => {
+      const before =
+        data['id'] === undefined ? null : get<Referencia>(table, commonFields, data['id']);
+      const values = [
+        data['nome'],
+        nameKey(data['nome'] as string),
+        Number(data['ativo'] ?? before?.ativo ?? true),
+      ];
+      let id = before?.id;
+      if (before)
+        db.prepare(
+          `UPDATE ${table} SET nome = ?, nome_chave = ?, ativo = ?, atualizado_em = ? WHERE id = ?`,
+        ).run(...values, now, before.id);
+      else
+        id = Number(
+          db
+            .prepare(
+              `INSERT INTO ${table} (nome, nome_chave, ativo, criado_em, atualizado_em) VALUES (?, ?, ?, ?, ?)`,
+            )
+            .run(...values, now, now).lastInsertRowid,
+        );
+      return { before, after: get<Referencia>(table, commonFields, id) };
+    });
   }
   function savePerson(kind: TipoPessoaCadastro, command: unknown): Pessoa {
     const table = choose(personTables, kind);
@@ -281,57 +325,7 @@ export function createCatalogService(db: Database.Database, appVersion: string) 
     return write(
       'PRODUTO',
       command,
-      (input) => {
-        const value = record(input, [
-          ...baseKeys,
-          'sku',
-          'codigoBarras',
-          'marcaId',
-          'categoriaId',
-          'volumeMicrolitros',
-          'concentracao',
-          'unidadeComercial',
-          'descricao',
-          'precoVendaCentavos',
-          'estoqueMinimo',
-        ]);
-        const legacy =
-          Object.hasOwn(value, 'volumeMicrolitros') || Object.hasOwn(value, 'concentracao');
-        if (legacy && (replay?.tipo !== 'PRODUTO' || Object.hasOwn(value, 'unidadeComercial')))
-          invalid('atributo legado: volume/concentracao');
-        const unit = value['unidadeComercial'] === undefined ? 'UN' : value['unidadeComercial'];
-        if (!UNIDADES_COMERCIAIS.includes(unit as (typeof UNIDADES_COMERCIAIS)[number]))
-          invalid('unidadeComercial');
-        const normalized = {
-          ...base(value, 200),
-          sku: text(value['sku'], 'sku', 64).toUpperCase(),
-          codigoBarras: optionalText(value['codigoBarras'], 'codigoBarras', 128),
-          marcaId: identifier(value['marcaId']),
-          categoriaId: identifier(value['categoriaId']),
-          descricao: optionalText(value['descricao'], 'descricao', 4000),
-          precoVendaCentavos: integer(
-            value['precoVendaCentavos'],
-            'precoVendaCentavos',
-            0,
-            MAX_MONEY,
-          ),
-          estoqueMinimo: integer(value['estoqueMinimo'], 'estoqueMinimo', 0, MAX_QUANTITY),
-        };
-        // Keep the released normalizer exactly for an already persisted UUID.
-        // No new command can populate or edit the legacy perfume columns.
-        return legacy
-          ? {
-              ...normalized,
-              volumeMicrolitros: integer(
-                value['volumeMicrolitros'],
-                'volumeMicrolitros',
-                1,
-                MAX_QUANTITY,
-              ),
-              concentracao: optionalText(value['concentracao'], 'concentracao', 120),
-            }
-          : { ...normalized, unidadeComercial: unit };
-      },
+      (input) => normalizeProduct(input, replay?.tipo === 'PRODUTO'),
       (data, operationId, reason, now) => {
         const before =
           data['id'] === undefined ? null : get<Produto>('produtos', productFields, data['id']);

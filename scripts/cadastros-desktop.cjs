@@ -9,6 +9,7 @@ const { setTimeout: pause } = require('node:timers/promises');
 const { openDatabase } = require('../dist/electron/infrastructure/database/index.js');
 const { registerIpc } = require('../dist/electron/ipc/index.js');
 const { CANAIS_CADASTROS } = require('../dist/shared/cadastros-ipc.js');
+const { CANAIS_PLANILHAS_CATALOGO } = require('../dist/shared/planilhas-catalogo.js');
 const { CANAIS_ESTOQUE } = require('../dist/shared/estoque-ipc.js');
 const { CANAIS_COMPRAS } = require('../dist/shared/compras-ipc.js');
 const { CANAIS_VENDAS } = require('../dist/shared/vendas-ipc.js');
@@ -154,6 +155,8 @@ app
       for (const channels of Object.values(CANAIS_CADASTROS))
         for (const channel of Object.values(channels)) ipcMain.removeHandler(channel);
       ipcMain.removeHandler('system:get-status');
+      for (const channel of Object.values(CANAIS_PLANILHAS_CATALOGO))
+        ipcMain.removeHandler(channel);
       for (const channel of Object.values(CANAIS_ESTOQUE)) ipcMain.removeHandler(channel);
       for (const channel of Object.values(CANAIS_COMPRAS)) ipcMain.removeHandler(channel);
       for (const channel of Object.values(CANAIS_VENDAS)) ipcMain.removeHandler(channel);

@@ -1,5 +1,35 @@
 # MNR Gestão
 
+## Catálogo por Excel/CSV
+
+Em **Produtos**, use **Baixar modelo XLSX**, **Importar planilha** ou **Exportar
+catálogo completo**. O modelo possui Produtos, Instruções e Valores permitidos;
+preencha somente Produtos a partir da linha 3. Exemplos não são linhas importáveis.
+O contrato é `MNR-CATALOGO-V1`, com limites de 5000 produtos e 8 MiB por arquivo.
+No modelo e na exportação XLSX, Categoria e Marca possuem listas dos cadastros
+ativos no momento da geração, até a linha 5002. Você também pode digitar nomes
+novos: a criação será apresentada para confirmação na importação. Sem opções
+cadastradas, as células ficam livres. As listas não alteram classificações
+inativas já vinculadas e não existem no CSV.
+
+A importação sempre mostra uma prévia com novos, atualizações, inalterados e erros.
+Confirme explicitamente as categorias/marcas novas e o lote revisado. Um erro
+bloqueia todo o lote. Nada é criado durante a leitura. SKU e unidade existentes
+são imutáveis; preserve Origem/ID ao editar a exportação. Campos opcionais vazios
+removem descrição/código de barras ao atualizar. Estoque, custo médio, documentos
+e fotografias não são editados pela planilha.
+
+A exportação inclui inativos e todos os produtos dentro do limite, em formato
+reimportável. Reimportar sem mudanças não grava novamente produtos ou preços.
+CSV aceita UTF-8/BOM, ponto e vírgula ou vírgula com cabeçalhos inequívocos. O CSV
+exportado possui marcador textual e apóstrofo protetor reversível para preservar
+zeros e impedir fórmulas; alguns editores exibem esse apóstrofo. Prefira XLSX para
+edição. Não insira fórmulas, macros ou links no arquivo.
+
+Consulte o [contrato e checklist manual](docs/pre-instalador-planilhas-catalogo.md).
+Teste isolado: `npm.cmd run test:planilhas-catalogo`. Backup e restauração continuam
+usando o formato anterior; não há migração nova por causa das planilhas.
+
 ## Backup recorrente por dias de uso
 
 Em **Configurações → Backup e Restauração**, selecione uma pasta para as cópias

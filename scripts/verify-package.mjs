@@ -44,6 +44,24 @@ assert(files.includes('/dist/electron/services/exportacoes/worker.js'), 'Export 
 assert(files.includes('/node_modules/exceljs/excel.js'), 'XLSX library missing');
 assert(files.includes('/dist/electron/services/backup/worker.js'), 'Backup worker missing');
 for (const file of [
+  'dist/shared/planilhas-catalogo.js',
+  'dist/electron/services/catalogos.js',
+  'dist/electron/ipc/index.js',
+  'dist/electron/ipc/planilhas-catalogo.js',
+  'dist/electron/services/planilhas-catalogo/controller.js',
+  'dist/electron/services/planilhas-catalogo/dominio.js',
+  'dist/electron/services/planilhas-catalogo/formato.js',
+  'dist/electron/services/planilhas-catalogo/jobs.js',
+  'dist/electron/services/planilhas-catalogo/worker.js',
+]) {
+  assert(files.includes('/' + file), 'Catalog spreadsheet module missing: ' + file);
+  assert.deepEqual(
+    extractFile(archive, normalize(file)),
+    readFileSync(file),
+    'Stale catalog spreadsheet module: ' + file,
+  );
+}
+for (const file of [
   '/dist/shared/backup-policy.js',
   '/dist/electron/ipc/backup-recorrente.js',
   '/dist/electron/services/backup/policy-store.js',

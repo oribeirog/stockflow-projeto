@@ -1,5 +1,6 @@
 import { criarHandlersVendas } from './vendas';
 import { registerExportacoes } from './exportacoes';
+import { registerPlanilhasCatalogo } from './planilhas-catalogo';
 import { criarHandlersRelatorios } from './relatorios';
 import { criarHandlersConsultasFinanceiras } from './financeiro';
 import { isTrustedRequest, isTrustedSender } from './trust';
@@ -31,6 +32,7 @@ export function registerIpc(
       }),
   };
   registerExportacoes(window, db, allowedUrl, registrar);
+  registerPlanilhasCatalogo(window, db, allowedUrl, registrar, app.getVersion());
   if (photos) registerFotos(window, allowedUrl, photos, registrar);
   if (backup) registerBackup(window, allowedUrl, backup);
   for (const [channel, handler] of [

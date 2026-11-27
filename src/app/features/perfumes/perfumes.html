@@ -6,6 +6,7 @@
     </div>
     <a class="action-link" routerLink="/produtos/novo">Cadastrar produto</a>
   </div>
+  <mnr-planilhas-catalogo (changed)="load(0)" />
   <form class="filters" (submit)="$event.preventDefault(); filter()">
     <div>
       <label for="produto-search">Nome, SKU ou código de barras</label

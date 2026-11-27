@@ -213,7 +213,7 @@ test('registered handlers reject untrusted events before touching SQLite; unknow
   const frame = { url: 'mnr://app/index.html#/clientes' };
   const window = { webContents: { mainFrame: frame } };
   sandbox.exports.registerIpc(window, db, 'mnr://app/index.html');
-  assert.equal(registered.size, 87);
+  assert.equal(registered.size, 92);
   assert.equal(registered.has('financeiro:registrar-recebimento'), true);
   assert.equal(registered.has('correcoes:devolver-venda'), true);
   assert.equal(registered.has('cadastros:sql'), false);
@@ -225,7 +225,7 @@ test('registered handlers reject untrusted events before touching SQLite; unknow
     ]) {
       assert.throws(() => handler(event, cmd({ nome: 'Não autorizado' })), /não autorizada/);
     }
-    if (channel.startsWith('exportacoes:')) {
+    if (channel.startsWith('exportacoes:') || channel.startsWith('catalogo-planilha:')) {
       const response = await handler(
         { sender: window.webContents, senderFrame: frame },
         {},
@@ -294,11 +294,24 @@ test('bundled preload exposes only the approved fixed namespaces and cadastral A
     'exportacoes',
     'financeiro',
     'fotos',
+    'planilhasCatalogo',
     'relatorios',
     'system',
     'vendas',
   ]);
   const { CANAIS_BACKUP } = require('../dist/shared/backup');
+  const { CANAIS_PLANILHAS_CATALOGO } = require('../dist/shared/planilhas-catalogo');
+  assert.deepEqual(
+    Object.keys(exposed.planilhasCatalogo).sort(),
+    Object.keys(CANAIS_PLANILHAS_CATALOGO).sort(),
+  );
+  for (const [method, channel] of Object.entries(CANAIS_PLANILHAS_CATALOGO)) {
+    const hasInput = !['modelo', 'selecionar'].includes(method);
+    if (hasInput) await exposed.planilhasCatalogo[method]({});
+    else await exposed.planilhasCatalogo[method]();
+    assert.equal(calls.at(-1).channel, channel);
+    assert.equal(calls.at(-1).args.length, hasInput ? 1 : 0);
+  }
   const { CANAIS_BACKUP_RECORRENTE } = require('../dist/shared/backup-policy');
   assert.deepEqual(
     Object.keys(exposed.backupRecorrente).sort(),

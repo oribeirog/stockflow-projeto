@@ -1,4 +1,5 @@
-import { Component, OnDestroy, inject, signal } from '@angular/core';
+import { Component, OnDestroy, inject, signal, ViewChild } from '@angular/core';
+import { PlanilhasCatalogo } from './planilhas';
 import { RouterLink } from '@angular/router';
 import type { Produto } from '../../../../shared/catalogos';
 import { ProdutosService } from '../../core/cadastros/produtos.service';
@@ -11,11 +12,15 @@ import { Photo } from './photo';
 
 @Component({
   selector: 'mnr-perfumes',
-  imports: [RouterLink, Badge, Button, ContentState, Photo],
+  imports: [RouterLink, Badge, Button, ContentState, Photo, PlanilhasCatalogo],
   templateUrl: './perfumes.html',
   styleUrl: './perfumes.scss',
 })
 export class Perfumes implements OnDestroy {
+  @ViewChild(PlanilhasCatalogo) planilhas?: PlanilhasCatalogo;
+  canLeave() {
+    return this.planilhas?.canLeave() ?? true;
+  }
   readonly produtos = inject(ProdutosService);
   private readonly marcas = inject(MarcasService);
   private readonly categorias = inject(CategoriasService);

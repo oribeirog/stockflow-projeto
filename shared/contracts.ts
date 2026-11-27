@@ -1,5 +1,6 @@
 import type { VendasApi } from './vendas-ipc';
 import type { RecurringBackupApi } from './backup-policy';
+import type { PlanilhasCatalogoApi } from './planilhas-catalogo';
 import type { ExportacoesApi } from './exportacoes';
 import type { RelatoriosApi } from './relatorios-ipc';
 import type { FinanceiroApi } from './financeiro-ipc';
@@ -20,6 +21,7 @@ export type Result<T> =
   | { ok: true; data: T }
   | { ok: false; error: { code: string; message: string } };
 export interface DesktopApi {
+  planilhasCatalogo: PlanilhasCatalogoApi;
   backupRecorrente: RecurringBackupApi;
   backup: BackupApi;
   estornosEstoque: EstornosEstoqueApi;
