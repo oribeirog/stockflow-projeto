@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import { normalize, dirname, join } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
 import { listPackage, extractFile } from '@electron/asar';
+import { auditLicensePackage } from './license-package-audit.mjs';
 const archive = process.argv[2] ?? 'release/win-unpacked/resources/app.asar';
 const files = listPackage(archive).map((file) => file.replaceAll('\\', '/'));
+auditLicensePackage(archive, files, extractFile);
 assert(
   !files.some((file) => /^\/(tests|scripts|\.cache)(\/|$)/.test(file)),
   'Test entry/scripts/cache included',
@@ -21,6 +23,15 @@ for (const file of renderer) {
   assert(!text.includes('MNR Gestão'), 'Previous public brand in current renderer');
 }
 assert(files.includes('/dist/electron/preload/index.cjs'), 'Production preload missing');
+for (const file of ['core', 'device-code', 'device', 'issuers', 'storage', 'index']) {
+  const module = `dist/electron/services/licensing/${file}.js`;
+  assert(files.includes('/' + module), 'Licensing module missing: ' + module);
+  assert.deepEqual(
+    extractFile(archive, normalize(module)),
+    readFileSync(module),
+    'Stale licensing module: ' + module,
+  );
+}
 assert(
   files.includes('/dist/renderer/browser/assets/brand/menarss-logo.png'),
   'MENARSS logo missing',

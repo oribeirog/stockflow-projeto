@@ -7,6 +7,19 @@ e os backups existentes permanecem compatíveis.
 Consulte [Produtos e identidade MENARSS](docs/menarss-produtos-identidade.md) para
 centralização, ativos de marca, ícones, testes e checklist de validação.
 
+## Licenciamento offline — núcleo D.1
+
+O núcleo interno verifica licenças Ed25519 permanentes e identifica o computador
+por um código público derivado do UUID SMBIOS. A licença fica separada do SQLite,
+das fotografias e dos backups comerciais. **Ainda não há tela de ativação nem
+bloqueio de operações.** A lista de emissores de produção permanece vazia até
+o provisionamento seguro da chave pública na D.3; nenhuma chave privada foi
+incluída no aplicativo. Schema 6, caminhos e formato de backup permanecem iguais.
+
+Teste específico: `npm.cmd run test:licenciamento`. Consulte o
+[relatório D.1 e contrato criptográfico](docs/pre-5.2-d1-licenciamento-offline.md).
+Interface/política de acesso D.2, emissor D.3 e instalador não foram implementados.
+
 ## Identidade comercial — Pré-5.2 C
 
 A interface usa sidebar azul-marinho nos dois temas, cabeçalhos com ícones,

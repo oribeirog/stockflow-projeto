@@ -21,6 +21,11 @@ import { fotosScenario } from './fotos-scenario.mjs';
 import { recurringScenario } from './backup-automatico-scenario.mjs';
 import { planilhasScenario } from './planilhas-catalogo-scenario.mjs';
 import { menarssScenario } from './menarss-scenario.mjs';
+import {
+  licensingRuntimeStart,
+  licensingRuntimeCheckpoint,
+  licensingRuntimeFinish,
+} from './licensing-scenario.mjs';
 import { visualScenario, visualDialog } from './visual-scenario.mjs';
 import { themeScenario, selectTheme } from './theme-scenario.mjs';
 import { auditCheckpoint } from './consolidacao-gerencial-scenario.mjs';
@@ -37,6 +42,7 @@ const require = createRequire(import.meta.url),
   { readArchive, inspectArchive } = require('../dist/electron/services/backup/format'),
   Database = require('better-sqlite3');
 const catalogo = process.argv.includes('--catalogo-generalista');
+let licensingAudit;
 const recurringMode = process.argv.includes('--backup-automatico');
 const planilhasMode = process.argv.includes('--planilhas-catalogo');
 const legacyMode = process.argv.includes('--legacy-schema5');
@@ -470,6 +476,8 @@ try {
   child = spawnApp();
   await attach(child);
   let oldPid = await m('process.pid');
+  if (process.argv.includes('--licenciamento'))
+    licensingAudit = await licensingRuntimeStart({ e, m, root });
   if (process.argv.includes('--menarss'))
     await menarssScenario({ e, m, until, mode, root, launchRoot });
   if (recurringMode)
@@ -715,6 +723,7 @@ try {
   await until('document.getElementById("backup-last-result")?.innerText.includes("concluída")');
   const reopenMs = performance.now() - restartAt;
   console.log('BACKUP_STEP', mode, 'actual-relaunch', oldPid, newPid);
+  if (licensingAudit) await licensingRuntimeCheckpoint({ m, root, state: licensingAudit });
   if (themeMode) assert.equal(await e('document.documentElement.dataset.theme'), 'dark');
   if (recurringMode) {
     await until(
@@ -888,6 +897,14 @@ try {
   await generate('ESTOQUE', 'xlsx', 'terceira-abertura', {});
   await generate('ESTOQUE', 'pdf', 'terceira-abertura', {});
   assert.equal(stateSnapshot(db), restoredSnapshot);
+  if (licensingAudit)
+    await licensingRuntimeFinish({
+      m,
+      root,
+      state: licensingAudit,
+      manifest: await readArchive(archive),
+      mode,
+    });
   db.close();
   await stopApp();
   const manifestPath = join(f.outputs, 'exports.json');

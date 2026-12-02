@@ -13,6 +13,7 @@ import { RecurringBackupService } from '../services/backup/recurring';
 import { registerRecurringBackup } from '../ipc/backup-recorrente';
 import { backupMessage } from '../services/backup/io';
 import { relaunchApplication, recordStartupError, type StartupPhase } from './lifecycle';
+import { createOfflineLicensing } from '../services/licensing';
 protocol.registerSchemesAsPrivileged([
   { scheme: 'mnr', privileges: { standard: true, secure: true, supportFetchAPI: true } },
 ]);
@@ -22,6 +23,9 @@ if (process.platform === 'win32') app.setAppUserModelId('br.com.mnrsoftware.mnrp
 // reaches the custom-protocol Headers bridge as U+FFFD on Windows/Electron 43.
 app.userAgentFallback = app.userAgentFallback.replaceAll('Gestão', 'Gestao');
 const paths = preparePaths();
+// D.1: lazy infrastructure only. No license I/O, identity query, IPC or access gate
+// during startup; commercial operation remains completely unchanged.
+export const offlineLicensing = createOfflineLicensing(paths.root);
 let db: Awaited<ReturnType<typeof openDatabase>> | undefined;
 let maintenance: BackupController | undefined;
 let recurring: RecurringBackupService | undefined;

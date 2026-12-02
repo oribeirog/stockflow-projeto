@@ -12,3 +12,8 @@ coverage/
 .env
 .env.*
 !.env.example
+
+# Future owner-side issuing secrets must never enter this repository.
+*.menarss-private.pem
+*.menarss-private.key
+issuer-secrets/
