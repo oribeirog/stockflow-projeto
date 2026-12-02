@@ -120,6 +120,16 @@ module.exports = async function run({
           false,
         );
         await fill('#venda-modalidade', 'A_VISTA');
+        await until(`!!document.querySelector('mnr-confirm dialog[open]')`);
+        assert.equal(
+          await evaluate(`document.querySelector('#venda-modalidade').value`),
+          'A_PRAZO',
+        );
+        await button('Voltar');
+        assert.equal(await evaluate(`!!document.querySelector('#parcela-valor-0')`), true);
+        await fill('#venda-modalidade', 'A_VISTA');
+        await until(`!!document.querySelector('mnr-confirm dialog[open]')`);
+        await button('Confirmar');
         assert.equal(await evaluate(`!!document.querySelector('#parcela-valor-0')`), false);
       }
     }
@@ -167,6 +177,22 @@ module.exports = async function run({
       await button('Adicionar pagamento');
       await fill('#pagamento-forma-0', String(pix.id));
       await fill('#pagamento-valor-0', mode === 'cash' ? '1,99' : '1,00');
+      if (mode === 'entry') {
+        await evaluate(`document.querySelector('#venda-entrada').click()`);
+        await until(`!!document.querySelector('mnr-confirm dialog[open]')`);
+        assert.equal(await evaluate(`document.querySelector('#pagamento-valor-0').value`), '1,00');
+        await button('Voltar');
+        assert.equal(await evaluate(`document.querySelector('#venda-entrada').checked`), true);
+        await evaluate(`document.querySelector('#venda-entrada').click()`);
+        await until(`!!document.querySelector('mnr-confirm dialog[open]')`);
+        await button('Confirmar');
+        assert.equal(await evaluate(`!!document.querySelector('#pagamento-valor-0')`), false);
+        assert.equal(await evaluate(`!!document.querySelector('#parcela-valor-0')`), true);
+        await evaluate(`document.querySelector('#venda-entrada').click()`);
+        await button('Adicionar pagamento');
+        await fill('#pagamento-forma-0', String(pix.id));
+        await fill('#pagamento-valor-0', '1,00');
+      }
       if (mode === 'cash') {
         await button('Adicionar pagamento');
         await fill('#pagamento-forma-1', String(cash.id));
@@ -336,8 +362,14 @@ module.exports = async function run({
   await fill('#pagamento-valor-0', '0,50');
   await button('Salvar e revisar venda');
   await until(`document.querySelector('main').innerText.includes('Preço abaixo do custo')`);
-  await fill('#item-m-0', 'Promocao autorizada');
+  await until(`!!document.querySelector('dialog[open] #item-m-0')`);
+  assert.equal(await evaluate(`!!document.querySelector('.sale-item-card #item-m-0')`), false);
+  await button('Voltar');
+  assert.equal(await evaluate(`!!document.querySelector('#item-m-0')`), false);
   await button('Salvar e revisar venda');
+  await until(`!!document.querySelector('dialog[open] #item-m-0')`);
+  await fill('#item-m-0', 'Promocao autorizada');
+  await button('Confirmar');
   await until(`!!document.querySelector('[aria-label="Revisão pronta"]')`);
   await button('Confirmar venda revisada');
   await button('Confirmar');
@@ -345,6 +377,11 @@ module.exports = async function run({
   const rows = await api('window.mnrApi.vendas.listar({})');
   assert.equal(rows.itens.length, 4);
   const id = rows.itens[0].id;
+  assert.equal(
+    (await api(`window.mnrApi.vendas.obter(${id})`)).itens[0].motivo,
+    'Promocao autorizada',
+    'The operator reason must remain stored on the confirmed item',
+  );
   await navigate('vendas/' + id);
   await until(`document.querySelector('main').innerText.includes('Saldo exigível atual')`);
   if (reopen) await reopen(id);

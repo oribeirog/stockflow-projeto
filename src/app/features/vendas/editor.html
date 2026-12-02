@@ -1,8 +1,11 @@
 <section class="stack" aria-label="Venda de cliente">
-  <div class="row">
+  <div class="document-toolbar">
     <mnr-button variant="secondary" (pressed)="back()">Voltar às vendas</mnr-button>@if (doc(); as
     d) {
-    <h2>{{d.numero}} · {{d.estado}} · versão {{d.versao}}</h2>
+    <div class="document-heading">
+      <h2>{{d.numero}}</h2>
+      <mnr-status-badge [status]="d.estado" /><small>Versão {{d.versao}}</small>
+    </div>
     } @else {
     <h2>Nova venda</h2>
     }
@@ -26,7 +29,7 @@
   <p>Valores de preenchimento. Os totais oficiais serão apresentados após salvar e revisar.</p>
   <fieldset [disabled]="locked || !!readError()" class="stack">
     <legend>Rascunho de venda</legend>
-    <div class="row">
+    <div class="entry-grid">
       <mnr-field
         controlId="venda-cliente-busca"
         label="Pesquisar cliente ativo"
@@ -63,7 +66,7 @@
         (valueChanged)="data=$event; touch()"
       />
     </div>
-    <div class="row">
+    <div class="entry-grid">
       <mnr-field
         controlId="venda-produto-busca"
         label="Pesquisar produto ativo por nome, SKU ou código de barras"
@@ -84,15 +87,22 @@
       }
     </div>
     @for (i of items(); track i.produtoId; let n=$index) {
-    <fieldset class="stack">
-      <legend>{{i.nome}}</legend>
-      @if (saldos()[i.produtoId] !== undefined) {
-      <p>
-        Disponível na última consulta: {{saldos()[i.produtoId]}}. A revisão e a confirmação
-        revalidam o estoque.
-      </p>
-      }
-      <div class="row">
+    <section
+      class="sale-item-card sale-item-content"
+      role="group"
+      [attr.aria-labelledby]="'item-title-'+n"
+    >
+      <mnr-photo [produtoId]="i.produtoId" [name]="i.nome" />
+      <header class="sale-item-heading">
+        <h3 [id]="'item-title-'+n">{{i.nome}}</h3>
+        @if (saldos()[i.produtoId] !== undefined) {
+        <p class="sale-item-availability">
+          Disponível na última consulta: {{saldos()[i.produtoId]}}. A revisão e a confirmação
+          revalidam o estoque.
+        </p>
+        }
+      </header>
+      <div class="entry-grid sale-item-fields">
         <mnr-field
           [controlId]="'item-q-'+n"
           label="Quantidade"
@@ -121,16 +131,11 @@
           [value]="i.desconto"
           (valueChanged)="itemChange(n,'desconto',$event)"
         />
-        <mnr-field
-          [controlId]="'item-m-'+n"
-          label="Motivo do item / venda abaixo do custo"
-          [maxLength]="4000"
-          [value]="i.motivo"
-          (valueChanged)="itemChange(n,'motivo',$event)"
-        />
-        <mnr-button variant="secondary" (pressed)="remove(n)">Remover produto {{n+1}}</mnr-button>
+        <mnr-button class="sale-item-remove" variant="danger" (pressed)="remove(n)"
+          >Remover produto {{n+1}}</mnr-button
+        >
       </div>
-    </fieldset>
+    </section>
     }
     <div class="row">
       <label
@@ -175,68 +180,13 @@
   <fieldset [disabled]="locked || !!readError()" class="stack">
     <legend>Pagamentos na confirmação e parcelas</legend>
     <p>Os pagamentos são preparados nesta sessão e só são gravados ao confirmar a venda.</p>
-    <div class="row">
-      <mnr-field
-        controlId="venda-forma-busca"
-        label="Pesquisar forma ativa"
-        [value]="formSearch()"
-        (valueChanged)="formSearch.set($event); options('form')"
-      />@if (formMore()) {
-      <mnr-button variant="secondary" (pressed)="options('form',true)">Mais formas</mnr-button>
-      }<mnr-button id="gerenciar-formas" variant="secondary" (pressed)="openForms()"
-        >Gerenciar formas de pagamento</mnr-button
-      >
-    </div>
-    @if (!formOptions().length) {
-    <p>
-      Nenhuma forma ativa encontrada. Cadastre sua primeira forma em “Gerenciar formas de
-      pagamento”. Recebimentos na confirmação exigem uma forma ativa; a prazo sem entrada não exige
-      pagamento inicial.
-    </p>
-    } @for (p of payments(); track $index; let n=$index) {
-    <div class="row">
-      <label
-        >Forma {{n+1}}<select
-          [id]="'pagamento-forma-'+n"
-          [value]="p.id"
-          [attr.aria-invalid]="financialErrors()['pagamento-forma-'+n] ? 'true' : null"
-          [attr.aria-describedby]="financialErrors()['pagamento-forma-'+n] ? 'pagamento-forma-error-'+n : null"
-          (change)="paymentChange(n,'id',$any($event.target).value)"
-        >
-          <option value="0" [selected]="!p.id">Selecione uma forma ativa</option>
-          @if (p.id) {
-          <option [value]="p.id" [selected]="true">
-            Selecionada: {{p.id}} — revalidada na revisão
-          </option>
-          }@for (f of formOptions(); track f.id) {
-          <option [value]="f.id" [selected]="p.id === f.id">{{f.nome}}</option>
-          }
-        </select></label
-      ><mnr-field
-        [controlId]="'pagamento-valor-'+n"
-        label="Valor pago (R$)"
-        [value]="p.valor"
-        [error]="financialErrors()['pagamento-valor-'+n] || ''"
-        (valueChanged)="paymentChange(n,'valor',$event)"
-      /><mnr-button variant="secondary" (pressed)="removePayment(n)"
-        >Remover pagamento {{n+1}}</mnr-button
-      >
-    </div>
-    @if (financialErrors()['pagamento-forma-'+n]; as error) {
-    <p [id]="'pagamento-forma-error-'+n" role="alert">{{error}}</p>
-    } }
-    <mnr-button variant="secondary" (pressed)="addPayment()">Adicionar pagamento</mnr-button>
-    <p>
-      Pagamentos e vencimentos só serão persistidos na confirmação. Ao sair, precisarão ser
-      preenchidos novamente.
-    </p>
     <label
       >Modalidade<select
         id="venda-modalidade"
         [value]="modalidade"
         [attr.aria-invalid]="financialErrors()['venda-modalidade'] ? 'true' : null"
         [attr.aria-describedby]="financialErrors()['venda-modalidade'] ? 'venda-modalidade-error' : null"
-        (change)="changeMode($any($event.target).value)"
+        (change)="changeMode($any($event.target).value); $any($event.target).value=modalidade"
       >
         <option value="A_VISTA" [selected]="modalidade === 'A_VISTA'">À vista</option>
         <option value="A_PRAZO" [selected]="modalidade === 'A_PRAZO'">A prazo</option>
@@ -245,16 +195,74 @@
     @if (financialErrors()['venda-modalidade']; as error) {
     <p id="venda-modalidade-error" role="alert">{{error}}</p>
     } @if (modalidade === 'A_PRAZO') {
-    <label
+    <label class="inline-check"
       ><input
         id="venda-entrada"
         type="checkbox"
         [checked]="entrada"
-        (change)="changeEntry($any($event.target).checked)"
-      />Com entrada inicial</label
+        (change)="changeEntry($any($event.target).checked); $any($event.target).checked=entrada"
+      />Registrar entrada inicial</label
     >
-    @for (p of parcelas(); track $index; let n=$index) {
-    <div class="row">
+    } @if (modalidade === 'A_VISTA' || entrada) {
+    <section
+      class="stack payment-group"
+      [attr.aria-label]="modalidade === 'A_PRAZO' ? 'Pagamento da entrada inicial' : 'Pagamento à vista'"
+    >
+      <h3>{{modalidade === 'A_PRAZO' ? 'Pagamento da entrada inicial' : 'Pagamento à vista'}}</h3>
+
+      @if (!formOptions().length) {
+      <p>
+        Nenhuma forma ativa encontrada. Cadastre sua primeira forma em “Gerenciar formas de
+        pagamento”. Recebimentos na confirmação exigem uma forma ativa; a prazo sem entrada não
+        exige pagamento inicial.
+      </p>
+      } @for (p of payments(); track $index; let n=$index) {
+      <div class="row">
+        <label
+          >Forma {{n+1}}<select
+            [id]="'pagamento-forma-'+n"
+            [value]="p.id"
+            [attr.aria-invalid]="financialErrors()['pagamento-forma-'+n] ? 'true' : null"
+            [attr.aria-describedby]="financialErrors()['pagamento-forma-'+n] ? 'pagamento-forma-error-'+n : null"
+            (change)="paymentChange(n,'id',$any($event.target).value)"
+          >
+            <option value="0" [selected]="!p.id">Selecione uma forma ativa</option>
+            @if (p.id) {
+            <option [value]="p.id" [selected]="true">
+              Selecionada: {{p.id}} — revalidada na revisão
+            </option>
+            }@for (f of formOptions(); track f.id) {
+            <option [value]="f.id" [selected]="p.id === f.id">{{f.nome}}</option>
+            }
+          </select></label
+        ><mnr-field
+          [controlId]="'pagamento-valor-'+n"
+          label="Valor pago (R$)"
+          [value]="p.valor"
+          [error]="financialErrors()['pagamento-valor-'+n] || ''"
+          (valueChanged)="paymentChange(n,'valor',$event)"
+        /><mnr-button variant="secondary" (pressed)="removePayment(n)"
+          >Remover pagamento {{n+1}}</mnr-button
+        >
+      </div>
+      @if (financialErrors()['pagamento-forma-'+n]; as error) {
+      <p [id]="'pagamento-forma-error-'+n" role="alert">{{error}}</p>
+      } }
+      <div class="payment-tools">
+        <mnr-button (pressed)="addPayment()">Adicionar pagamento</mnr-button>
+        @if (formMore()) {
+        <mnr-button variant="secondary" (pressed)="options('form',true)">Mais formas</mnr-button>
+        }<mnr-button id="gerenciar-formas" variant="secondary" (pressed)="openForms()"
+          >Gerenciar formas de pagamento</mnr-button
+        >
+      </div>
+      <p>
+        Pagamentos e vencimentos só serão persistidos na confirmação. Ao sair, precisarão ser
+        preenchidos novamente.
+      </p>
+    </section>
+    } @if (modalidade === 'A_PRAZO') { @for (p of parcelas(); track $index; let n=$index) {
+    <div class="entry-grid">
       <mnr-field
         [controlId]="'parcela-valor-'+n"
         label="Valor da parcela (R$)"
@@ -297,11 +305,17 @@
     <h3 id="oficial-title">
       {{editable ? 'Valores oficiais do último rascunho salvo' : 'Histórico da venda'}}
     </h3>
-    @if (!editable && d.estado !== 'DESCARTADO') { @if(correctionContext(); as c) {
-    @if(c.vendaEstado === 'CONFIRMADO') { @if(podeDevolver) {
-    <a [routerLink]="['/vendas',d.id,'devolver']">Devolver mercadorias</a> } @if(c.cancelavel) {
-    <a [routerLink]="['/vendas',d.id,'cancelar']">Cancelar integralmente a venda</a> } } }
-    <a [routerLink]="['/financeiro/vendas',d.id]">Consultar financeiro e documentos vinculados</a>
+    @if (!editable && d.estado !== 'DESCARTADO') {
+    <div class="document-actions">
+      @if(correctionContext(); as c) { @if(c.vendaEstado === 'CONFIRMADO') { @if(podeDevolver) {
+      <a class="nav-action" [routerLink]="['/vendas',d.id,'devolver']">Devolver mercadorias</a> }
+      @if(c.cancelavel) {
+      <a class="nav-action danger-link" [routerLink]="['/vendas',d.id,'cancelar']"
+        >Cancelar integralmente a venda</a
+      >
+      } } }
+      <a [routerLink]="['/financeiro/vendas',d.id]">Consultar financeiro e documentos vinculados</a>
+    </div>
     }
     <p>
       Cliente: {{d.contraparteNome || 'Não informado'}} · {{d.contraparteDocumento || 'Sem
@@ -312,44 +326,46 @@
       {{reais(d.descontoItensCentavos)}} · Desconto global: {{reais(d.descontoGlobalCentavos)}}
     </p>
     <strong>Total oficial: {{reais(d.totalCentavos)}}</strong>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Produto / SKU</th>
-            <th>Quantidade</th>
-            <th>Unitário</th>
-            <th>Bruto</th>
-            <th>Desconto item</th>
-            <th>Global rateado</th>
-            <th>Líquido</th>
-            <th>Custo histórico do estoque</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (i of d.itens; track i.id) {
-          <tr>
-            <td>
-              {{i.descricaoHistorica || i.produtoId}} / {{i.skuHistorico}} · {{i.unidadeHistorica ??
-              'UN'}} @if(i.motivo) {
-              <p>{{i.motivo}}</p>
-              }
-            </td>
-            <td>{{i.quantidade}}</td>
-            <td>{{reais(i.valorUnitarioCentavos)}}</td>
-            <td>{{reais(i.valorBrutoCentavos)}}</td>
-            <td>{{reais(i.descontoItemCentavos)}}</td>
-            <td>{{reais(i.descontoGlobalRateadoCentavos)}}</td>
-            <td>{{reais(i.valorLiquidoCentavos)}}</td>
-            <td>
-              {{d.estado === 'RASCUNHO' ? 'Definido na confirmação' :
-              reais(i.valorCustoEstoqueCentavos)}}
-            </td>
-          </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+    <mnr-panel title="Itens e valores do documento" icon="reports" kind="results"
+      ><div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" class="col-text">Produto / SKU</th>
+              <th scope="col" class="col-count">Quantidade</th>
+              <th scope="col" class="col-money">Unitário</th>
+              <th scope="col" class="col-money">Bruto</th>
+              <th scope="col" class="col-money">Desconto item</th>
+              <th scope="col" class="col-money">Global rateado</th>
+              <th scope="col" class="col-money">Líquido</th>
+              <th scope="col" class="col-money">Custo histórico do estoque</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (i of d.itens; track i.id) {
+            <tr>
+              <td class="col-text">
+                {{i.descricaoHistorica || i.produtoId}} / {{i.skuHistorico}} · {{i.unidadeHistorica
+                ?? 'UN'}} @if(i.motivo) {
+                <p>{{i.motivo}}</p>
+                }
+              </td>
+              <td class="numeric col-count">{{i.quantidade}}</td>
+              <td class="numeric col-money">{{reais(i.valorUnitarioCentavos)}}</td>
+              <td class="numeric col-money">{{reais(i.valorBrutoCentavos)}}</td>
+              <td class="numeric col-money">{{reais(i.descontoItemCentavos)}}</td>
+              <td class="numeric col-money">{{reais(i.descontoGlobalRateadoCentavos)}}</td>
+              <td class="numeric col-money">{{reais(i.valorLiquidoCentavos)}}</td>
+              <td class="numeric col-money">
+                {{d.estado === 'RASCUNHO' ? 'Definido na confirmação' :
+                reais(i.valorCustoEstoqueCentavos)}}
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div></mnr-panel
+    >
     @if (d.observacoes) {
     <p>Observações: {{d.observacoes}}</p>
     } @if (!editable) {
@@ -374,7 +390,7 @@
     <p>
       Parcela {{p.numero}} · {{p.tipo === 'ENTRADA' ? 'Entrada quitada na confirmação (já incluída
       no recebido)' : 'Regular'}} · {{p.vencimento}} · Original: {{reais(p.valorOriginalCentavos)}}
-      · Saldo: {{reais(p.saldoCentavos)}} · {{p.status}}
+      · Saldo: {{reais(p.saldoCentavos)}} · <mnr-status-badge [status]="p.status" />
     </p>
     } @for (p of historicPayments; track p.id) {
     <p>
@@ -405,6 +421,7 @@
 </section>
 @if (confirmation()) {
 <mnr-confirm
+  [danger]="confirmation() !== 'confirm'"
   [title]="confirmation() === 'leave' ? 'Sair da venda' : confirmation() === 'discard' ? 'Descartar rascunho' : 'Confirmar venda'"
   [description]="description()"
   [focusReview]="true"
@@ -426,4 +443,28 @@
     >
   </div>
 </dialog>
+} @if (paymentTransition()) {
+<mnr-confirm
+  title="Alterar configuração de pagamento?"
+  description="Esta alteração remove os pagamentos preparados e, ao trocar a modalidade, as parcelas deste formulário. Nada foi confirmado. Cancele para manter o preenchimento ou confirme para configurar novamente."
+  (confirmed)="confirmPaymentTransition()"
+  (cancelled)="paymentTransition.set(null)"
+/>
+} @if (costReasonRequired()) {
+<mnr-confirm
+  title="Revisão de venda abaixo do custo"
+  description="A revisão identificou venda abaixo do custo. Informe a justificativa nos itens envolvidos para continuar. Nada foi confirmado; os demais itens podem ficar em branco."
+  (confirmed)="resumeReviewAfterReason()"
+  (cancelled)="costReasonRequired.set(false)"
+>
+  @for (i of items(); track i.produtoId; let n=$index) {
+  <mnr-field
+    [controlId]="'item-m-'+n"
+    [label]="'Justificativa — '+i.nome"
+    [maxLength]="4000"
+    [value]="i.motivo"
+    (valueChanged)="itemChange(n,'motivo',$event)"
+  />
+  }
+</mnr-confirm>
 }

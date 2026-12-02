@@ -12,14 +12,17 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { navigation } from '../navigation';
 import { Icon } from '../../shared/ui/icon';
 import { BackupNotice } from '../../shared/ui/backup-notice';
+import { NgTemplateOutlet } from '@angular/common';
+import { PageActionSlot } from '../../shared/ui/page-actions';
 
 @Component({
   selector: 'mnr-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, BackupNotice],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, BackupNotice, NgTemplateOutlet],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })
 export class Shell {
+  readonly pageActions = inject(PageActionSlot);
   private readonly injector = inject(Injector);
   readonly navigation = navigation;
   readonly expanded = signal(false);

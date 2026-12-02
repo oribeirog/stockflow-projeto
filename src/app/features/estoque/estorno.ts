@@ -1,3 +1,4 @@
+import { Panel } from '../../shared/ui/panel';
 import { Component, HostListener, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EstornosEstoqueService } from '../../core/estornos-estoque.service';
@@ -9,7 +10,7 @@ import { Confirm } from '../../shared/ui/confirm';
 import { reais, hojeLocal } from './format';
 @Component({
   selector: 'mnr-estorno-estoque',
-  imports: [RouterLink, Button, Field, Confirm],
+  imports: [Panel, RouterLink, Button, Field, Confirm],
   templateUrl: './estorno.html',
   styleUrl: '../compras/correcao.scss',
 })

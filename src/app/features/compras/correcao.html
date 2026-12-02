@@ -1,7 +1,7 @@
 <section class="stack" aria-label="Correção de compra">
-  <div class="row">
+  <div class="document-toolbar">
     <h2>{{cancelamento ? 'Cancelar compra integralmente' : 'Devolver ao fornecedor'}}</h2>
-    <a [routerLink]="['/compras',id,'correcoes']">Compra e histórico</a>
+    <a class="back-action" [routerLink]="['/compras',id,'correcoes']">Compra e histórico</a>
   </div>
   @if(loading()) {
   <p role="status">Consultando compra…</p>
@@ -28,7 +28,7 @@
   @if(!result()) {
   <fieldset class="stack" [disabled]="locked || !eligible || stale() || !!readError()">
     <legend>Preenchimento da correção</legend>
-    <div class="row">
+    <div class="entry-grid">
       <mnr-field
         controlId="correcao-data"
         label="Data efetiva (AAAA-MM-DD)"
@@ -46,64 +46,67 @@
     @if(!cancelamento) {<mnr-button variant="secondary" (pressed)="integral()"
       >Preencher todas as quantidades disponíveis</mnr-button
     >}
-    <div class="table-wrap" role="region" aria-label="Itens históricos" tabindex="0">
-      <table>
-        <thead>
-          <tr>
-            @if(!cancelamento){
-            <th>Devolver</th>
+    <mnr-panel title="Documentos e valores vinculados" icon="reports" kind="results"
+      ><div class="table-wrap" role="region" aria-label="Itens históricos" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              @if(!cancelamento){
+              <th scope="col" class="col-count">Devolver</th>
+              }
+              <th scope="col" class="col-text">Produto histórico / SKU</th>
+              <th scope="col" class="col-count">Adquirido</th>
+              <th scope="col" class="col-count">Já corrigido</th>
+              <th scope="col" class="col-count">Restante</th>
+              <th scope="col" class="col-count">Estoque físico</th>
+              <th scope="col" class="col-count">Disponível para revisão</th>
+              <th scope="col" class="col-money">Mercadoria original</th>
+              <th scope="col" class="col-money">Custo original total</th>
+              @if(!cancelamento){
+              <th scope="col" class="col-count">Quantidade</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for(i of c.itens;track i.id){
+            <tr>
+              @if(!cancelamento){
+              <td class="col-count">
+                <input
+                  type="checkbox"
+                  [attr.aria-label]="'Devolver '+i.descricao"
+                  [checked]="selecao()[i.id]?.selected || false"
+                  [disabled]="!i.quantidadeDisponivel && !selecao()[i.id]?.selected"
+                  (change)="item(i.id,'selected',$any($event.target).checked)"
+                />
+              </td>
+              }
+              <td class="col-text">{{i.descricao}} / {{i.sku}}</td>
+              <td class="col-count">{{i.quantidadeOriginal}}</td>
+              <td class="col-count">{{i.quantidadeDevolvida}}</td>
+              <td class="col-count">{{i.quantidadeRestante}}</td>
+              <td class="col-count">{{i.quantidadeEstoque}}</td>
+              <td class="numeric col-count">{{i.quantidadeDisponivel}}</td>
+              <td class="numeric col-money">{{reais(i.valorMercadoriaCentavos)}}</td>
+              <td class="numeric col-money">{{reais(i.custoHistoricoCentavos)}}</td>
+              @if(!cancelamento){
+              <td class="numeric col-count">
+                <mnr-field
+                  [controlId]="'correcao-q-'+i.id"
+                  label="Quantidade devolvida"
+                  [hideLabel]="true"
+                  [value]="selecao()[i.id]?.quantidade || ''"
+                  [error]="errors()['correcao-q-'+i.id] || ''"
+                  (valueChanged)="item(i.id,'quantidade',$event)"
+                />
+              </td>
+              }
+            </tr>
             }
-            <th>Produto histórico / SKU</th>
-            <th>Adquirido</th>
-            <th>Já corrigido</th>
-            <th>Restante</th>
-            <th>Estoque físico</th>
-            <th>Disponível para revisão</th>
-            <th>Mercadoria original</th>
-            <th>Custo original total</th>
-            @if(!cancelamento){
-            <th>Quantidade</th>
-            }
-          </tr>
-        </thead>
-        <tbody>
-          @for(i of c.itens;track i.id){
-          <tr>
-            @if(!cancelamento){
-            <td>
-              <input
-                type="checkbox"
-                [attr.aria-label]="'Devolver '+i.descricao"
-                [checked]="selecao()[i.id]?.selected || false"
-                [disabled]="!i.quantidadeDisponivel && !selecao()[i.id]?.selected"
-                (change)="item(i.id,'selected',$any($event.target).checked)"
-              />
-            </td>
-            }
-            <td>{{i.descricao}} / {{i.sku}}</td>
-            <td>{{i.quantidadeOriginal}}</td>
-            <td>{{i.quantidadeDevolvida}}</td>
-            <td>{{i.quantidadeRestante}}</td>
-            <td>{{i.quantidadeEstoque}}</td>
-            <td>{{i.quantidadeDisponivel}}</td>
-            <td>{{reais(i.valorMercadoriaCentavos)}}</td>
-            <td>{{reais(i.custoHistoricoCentavos)}}</td>
-            @if(!cancelamento){
-            <td>
-              <mnr-field
-                [controlId]="'correcao-q-'+i.id"
-                label="Quantidade devolvida"
-                [value]="selecao()[i.id]?.quantidade || ''"
-                [error]="errors()['correcao-q-'+i.id] || ''"
-                (valueChanged)="item(i.id,'quantidade',$event)"
-              />
-            </td>
-            }
-          </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+          </tbody>
+        </table>
+      </div></mnr-panel
+    >
     <p id="correcao-selecao" tabindex="-1" [attr.aria-invalid]="!!errors()['correcao-selecao']">
       {{errors()['correcao-selecao']}}
     </p>
@@ -198,6 +201,7 @@
   }
 </section>
 @if(dialog()){<mnr-confirm
+  [danger]="dialog()!=='leave'"
   [title]="dialog()==='leave'?'Sair da correção':'Confirmar correção de compra'"
   [description]="description()"
   [focusReview]="true"

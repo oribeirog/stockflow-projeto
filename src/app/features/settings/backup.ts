@@ -1,3 +1,4 @@
+import { Panel } from '../../shared/ui/panel';
 import { Component, HostListener, OnDestroy, inject, signal } from '@angular/core';
 import { DesktopService } from '../../core/desktop.service';
 import { Button } from '../../shared/ui/button';
@@ -8,7 +9,7 @@ import type { BackupReview, BackupStatus } from '../../../../shared/backup';
 import type { Result } from '../../../../shared/contracts';
 @Component({
   selector: 'mnr-backup',
-  imports: [Button, Card, Confirm, RecurringBackupSettings],
+  imports: [Panel, Button, Card, Confirm, RecurringBackupSettings],
   templateUrl: './backup.html',
   styleUrl: './backup.scss',
 })

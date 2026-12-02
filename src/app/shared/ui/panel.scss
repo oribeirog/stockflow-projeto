@@ -1,0 +1,99 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.panel {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.panel-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 10px;
+  color: var(--focus);
+  background: var(--info-soft);
+}
+.panel-icon mnr-icon {
+  width: 22px;
+  height: 22px;
+}
+.panel-copy {
+  min-width: 0;
+  flex: 1;
+}
+h2 {
+  font-size: var(--text-subtitle);
+  font-weight: var(--font-bold);
+  line-height: var(--line-heading);
+}
+p {
+  margin-top: 4px;
+  font-size: 14px;
+}
+.panel-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.panel-actions:empty {
+  display: none;
+}
+:host([data-panel-kind='filters']) .panel-heading {
+  padding: 12px 22px;
+  border-bottom: 0;
+}
+:host([data-panel-kind='filters']) .panel-icon {
+  width: 28px;
+  height: 28px;
+  flex-basis: 28px;
+  border-radius: 8px;
+}
+:host([data-panel-kind='filters']) .panel-copy h2 {
+  font-size: 18px;
+}
+:host([data-panel-kind='filters']) .panel-body {
+  padding: 0 22px 18px;
+}
+.panel-body {
+  display: grid;
+  gap: 18px;
+  padding: 20px 22px;
+  min-width: 0;
+}
+.results .panel-body {
+  padding: 0;
+  gap: 0;
+}
+.panel-footer {
+  padding: 14px 22px;
+  border-top: 1px solid var(--border);
+  background: var(--panel-footer);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+.panel-footer:empty {
+  display: none;
+}
+@media (max-width: 700px) {
+  .panel-heading,
+  .panel-body,
+  .panel-footer {
+    padding: 16px;
+  }
+  .results .panel-body {
+    padding: 0;
+  }
+}

@@ -71,7 +71,7 @@ async function verify(window) {
     await until(
       `document.querySelector('h1').textContent === ${JSON.stringify(title)} && document.activeElement === document.querySelector('h1')`,
     );
-    assert.equal(await evaluate('document.title'), `${title} • MNR Gestão`);
+    assert.equal(await evaluate('document.title'), `${title} • MENARSS`);
     assert.equal(
       await evaluate('document.querySelectorAll("#main-navigation [aria-current=page]").length'),
       1,
@@ -580,7 +580,7 @@ async function verify(window) {
   await evaluate(`document.querySelector('#dashboard-start').focus()`);
   assert.equal(
     await evaluate('document.querySelector("#dashboard-start").labels[0].textContent'),
-    'De',
+    'Data inicial',
   );
   assert.equal(await evaluate('document.querySelector("#dashboard-start").readOnly'), true);
   await key('Tab');

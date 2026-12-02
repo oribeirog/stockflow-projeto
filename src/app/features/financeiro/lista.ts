@@ -1,3 +1,6 @@
+import { DateField } from '../../shared/ui/date-field';
+import { receiptPresentation } from '../../shared/ui/receipt-presentation';
+import { Panel } from '../../shared/ui/panel';
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FinanceiroService } from '../../core/financeiro.service';
@@ -12,10 +15,14 @@ import type {
 import { Button } from '../../shared/ui/button';
 import { Field } from '../../shared/ui/field';
 import { reais } from '../estoque/format';
+import { Icon } from '../../shared/ui/icon';
+import { StatusBadge } from '../../shared/ui/status-badge';
+import { Badge } from '../../shared/ui/badge';
+import { commercialDate } from '../../shared/ui/commercial-presentation';
 
 @Component({
   selector: 'mnr-financeiro-lista',
-  imports: [RouterLink, Button, Field],
+  imports: [DateField, Panel, RouterLink, Button, Field, Icon, StatusBadge, Badge],
   templateUrl: './lista.html',
   styleUrl: './financeiro.scss',
 })
@@ -41,6 +48,8 @@ export class FinanceiroLista implements OnInit, OnDestroy {
   readonly de = signal('');
   readonly ate = signal('');
   readonly reais = reais;
+  readonly receipt = receiptPresentation;
+  readonly date = commercialDate;
   page = 0;
   private sequence = 0;
   private clientSequence = 0;

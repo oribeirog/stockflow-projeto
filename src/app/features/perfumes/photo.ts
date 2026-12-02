@@ -47,6 +47,7 @@ export function fotoUrl(image: ImagemFoto): string {
         max-width: 100%;
       }
       .thumbnail {
+        overflow: hidden;
         padding: 0;
         border: 1px solid var(--border);
         background: var(--background);
@@ -58,12 +59,16 @@ export function fotoUrl(image: ImagemFoto): string {
         object-fit: contain;
         background: var(--background);
       }
+      .thumbnail img {
+        width: var(--photo-size, 64px);
+        height: var(--photo-size, 64px);
+      }
       .placeholder {
         display: grid;
         place-items: center;
-        width: 64px;
-        height: 64px;
-        font-size: 11px;
+        width: var(--photo-size, 64px);
+        height: var(--photo-size, 64px);
+        font-size: 13px;
         color: var(--text-secondary);
         border: 1px solid var(--border);
         border-radius: 6px;
@@ -78,8 +83,20 @@ export function fotoUrl(image: ImagemFoto): string {
         border-radius: 10px;
         padding: 16px;
       }
+      dialog > button {
+        display: block;
+        min-height: 44px;
+        padding: 8px 16px;
+        margin-bottom: 16px;
+        border: 1px solid var(--control-border);
+        border-radius: var(--radius-control);
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        cursor: pointer;
+      }
       dialog::backdrop {
-        background: #000b;
+        background: var(--backdrop);
       }
       dialog button {
         min-height: 40px;

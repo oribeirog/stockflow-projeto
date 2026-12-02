@@ -1,3 +1,5 @@
+import { PageActions } from '../../shared/ui/page-actions';
+import { Panel } from '../../shared/ui/panel';
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { VendasService } from '../../core/vendas.service';
@@ -8,9 +10,12 @@ import type { Pessoa } from '../../../../shared/catalogos';
 import { Button } from '../../shared/ui/button';
 import { Field } from '../../shared/ui/field';
 import { reais } from '../estoque/format';
+import { Icon } from '../../shared/ui/icon';
+import { StatusBadge } from '../../shared/ui/status-badge';
+import { commercialDate } from '../../shared/ui/commercial-presentation';
 @Component({
   selector: 'mnr-vendas',
-  imports: [RouterLink, Button, Field],
+  imports: [PageActions, Panel, RouterLink, Button, Field, Icon, StatusBadge],
   templateUrl: './lista.html',
   styleUrl: './vendas.scss',
 })
@@ -18,6 +23,7 @@ export class Vendas implements OnInit, OnDestroy {
   private readonly service = inject(VendasService);
   private readonly clients = inject(ClientesService);
   readonly result = signal<PaginaVendas | null>(null);
+  readonly date = commercialDate;
   readonly loading = signal(false);
   readonly message = signal('');
   readonly state = signal('');

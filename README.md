@@ -1,4 +1,104 @@
-# MNR Gestão
+# MENARSS
+
+**Gestão Comercial.** Novo nome comercial do aplicativo anteriormente chamado
+MNR Gestão/MNR Perfumes. A identidade técnica, a raiz de dados legada, o schema 6
+e os backups existentes permanecem compatíveis.
+
+Consulte [Produtos e identidade MENARSS](docs/menarss-produtos-identidade.md) para
+centralização, ativos de marca, ícones, testes e checklist de validação.
+
+## Identidade comercial — Pré-5.2 C
+
+A interface usa sidebar azul-marinho nos dois temas, cabeçalhos com ícones,
+painéis titulados de filtros e resultados, indicadores oficiais em cartões e
+situações com badges legíveis. O tema Claro continua padrão; a preferência
+salva permanece a mesma. Datas das listas comerciais são exibidas em DD/MM/AAAA;
+os filtros e contratos internos preservam seus formatos existentes.
+
+Os tokens atuais usam corpo de 15px, seções de 19px, títulos de 28px,
+controles de 44px e raios de 8/12px. A seção da Etapa 2 ao final é um registro
+histórico da fundação inicial; a referência vigente está neste refinamento.
+
+Consulte o [relatório do refinamento comercial](docs/refinamento-visual-comercial.md).
+As comparações antes/depois ficam em `.cache/commercial/index.html` após executar
+os smokes e `node scripts/commercial-visual-index.mjs`.
+
+### Redesign completo com referência visual
+
+A composição foi reconstruída com painéis compartilhados de filtros/resultados,
+paginação integrada, ações principais no cabeçalho, formulários em grupos e
+indicadores oficiais com ícones e valores destacados. Financeiro, Produtos,
+Estoque e os demais módulos compartilham essa estrutura nos dois temas.
+Os filtros de vencimento do Financeiro aceitam DD/MM/AAAA e possuem calendário;
+a adaptação é somente de apresentação e preserva a validação oficial.
+
+Consulte o [relatório do redesign completo](docs/redesign-completo-interface.md).
+`node scripts/redesign-visual-index.mjs` gera `.cache/redesign/index.html`, com
+a referência fornecida e comparações antes/depois. Os smokes de temas incluem
+auditoria geométrica dos painéis, controles e ações em oito resoluções e quatro
+níveis de zoom. A avaliação estética final continua sendo do proprietário.
+
+## Aparência — Claro e Escuro
+
+A hierarquia tipográfica usa Segoe UI local, pesos regulares para leitura comum,
+semibold para nomes/valores e cabeçalhos de tabela de 14px. As decisões ficam nos
+tokens e mixins do Design System, sem fontes remotas ou efeitos de falso negrito.
+Consulte o [complemento de tipografia e legibilidade](docs/complemento-tipografia-legibilidade.md).
+
+O MENARSS inicia em **tema Claro** quando não há preferência salva.
+Em **Configurações → Aparência**, escolha Claro ou Escuro: a troca é imediata
+e fica salva no perfil local do aplicativo para as próximas aberturas.
+As seções do Financeiro usam navegação segmentada e os atalhos contextuais
+têm aparência de ações secundárias, preservando os fluxos existentes.
+
+Consulte o [relatório de temas e checklist](docs/polimento-visual-temas.md).
+Teste em perfil isolado: `npm.cmd run test:temas`.
+
+## Interface e usabilidade — Pré-5.2 C
+
+A interface usa o Design System MNR centralizado: controles e tabelas consistentes,
+ações secundárias/discretas/de perigo, foco visível e navegação por teclado.
+Tabelas largas possuem rolagem própria; em janelas curtas o aviso de backup tem
+altura limitada e continua acessível sem ocupar toda a área de trabalho.
+As regras comerciais, os arquivos de planilhas e os mecanismos de backup não mudam.
+
+Consulte o [relatório e checklist visual](docs/pre-5.2-c-revisao-visual.md).
+`npm.cmd run test:visual` executa o recorte visual real em perfil isolado.
+As evidências ficam em `.cache/visual`; `node scripts/visual-index.mjs` gera o
+índice HTML de comparação quando as capturas antes/depois estiverem disponíveis.
+
+## Correções finais de tabelas e fluxos
+
+Marca e Categoria aparecem em colunas separadas. Tabelas compartilham alinhamento
+de cabeçalhos/células, valores à direita e controles centralizados. No Financeiro,
+Situação e Recebimento são informações separadas; abatimentos não são confundidos
+com dinheiro recebido. A modalidade vem antes dos pagamentos na venda, a entrada
+é condicional e descartar pagamentos preparados exige confirmação. Os itens usam
+a fotografia oficial ou o placeholder; a justificativa abaixo do custo permanece
+exigida pela regra comercial existente.
+
+Consulte o [relatório das 12 correções e checklist](docs/pre-5.2-c-correcoes-finais-tabelas-fluxos.md).
+Execute `npm.cmd run test:correcoes-operacionais` para o recorte isolado e
+`node scripts/operational-visual-index.mjs` para gerar
+`.cache/correcoes-operacionais/index.html`. O índice compara as capturas marcadas
+com os dois temas e reúne as medições por coluna. Nenhum teste deve usar os dados
+habituais para simular devolução, inativação ou restauração.
+
+Os ajustes finais de 02/12/2026 definem colunas proporcionais em Produtos,
+Compras e Vendas. O card do produto na venda apresenta somente os quatro
+controles comerciais, foto/placeholder e remoção. A justificativa abaixo do
+custo sai do card e é solicitada em diálogo somente quando a revisão oficial
+exigir, sem dispensar a regra de auditoria.
+Consulte o [relatório curto desta rodada](docs/pre-5.2-c-ajustes-finais-2026-12-02.md).
+
+O [cartão definitivo do produto na venda](docs/pre-5.2-c-cartao-produto-venda.md)
+segue a referência 13: foto à esquerda, nome e disponibilidade acima, quatro
+campos e remoção na linha inferior. A adaptação para janelas menores preserva
+todos os controles; a justificativa abaixo do custo continua somente na revisão.
+
+A tabela de Estoque tem [centralização específica de custos e saldos](docs/pre-5.2-c-estoque-centralizado.md),
+conforme a referência 14. Produto permanece à esquerda; quantidade, custo médio,
+saldo e ação ficam centralizados, sem mudar o alinhamento das demais tabelas.
 
 ## Catálogo por Excel/CSV
 
@@ -68,7 +168,7 @@ Não há serviço Windows, Agendador de Tarefas, sincronização ou nuvem.
 
 ## Pré-5.2 B — Fotografias e nome comercial
 
-MNR Gestão é o novo nome comercial do aplicativo anteriormente denominado MNR
+MENARSS é o novo nome comercial do aplicativo anteriormente denominado MNR
 Perfumes. AppId, protocolo, banco, formato de backup e caminhos anteriores foram
 mantidos para preservar seus dados. A pasta de dados continua sendo
 `%LOCALAPPDATA%/MNR Software/MNR Perfumes`: não mova nem renomeie essa pasta.
@@ -780,6 +880,9 @@ tsconfig.json
 ```
 
 ## Etapa 2 — Design system e estrutura visual
+
+Registro histórico da Etapa 2. Os temas, componentes e módulos atuais evoluíram;
+consulte a identidade comercial e os relatórios da Pré-5.2 C no início deste README.
 
 Tema escuro único, sem fontes externas. Nove destinos com hash: Dashboard, Perfumes, Estoque, Vendas, Compras, Clientes, Fornecedores, Relatórios e Configurações. Os sete módulos comerciais apresentam “Disponível em uma próxima etapa”. Não há indicadores fictícios, operações comerciais, persistência nova ou migrações.
 

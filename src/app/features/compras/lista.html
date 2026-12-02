@@ -1,82 +1,116 @@
+<ng-template mnrPageActions
+  ><a class="action-link" routerLink="/compras/nova"
+    ><mnr-icon name="add" />Nova compra</a
+  ></ng-template
+>
 <section class="stack" aria-label="Compras de fornecedores">
-  <div class="row">
-    <a routerLink="/compras/nova">Nova compra</a
-    ><a routerLink="/configuracoes/formas-pagamento">Gerenciar formas de pagamento</a>
-  </div>
-  <div class="row">
-    <label
-      >Estado<select
-        id="compras-estado"
-        [value]="state()"
-        (change)="state.set($any($event.target).value); load()"
+  <header class="page-toolbar">
+    <div class="row">
+      <a class="nav-action" routerLink="/configuracoes/formas-pagamento"
+        >Gerenciar formas de pagamento</a
       >
-        <option value="">Todos</option>
-        <option>RASCUNHO</option>
-        <option>CONFIRMADO</option>
-        <option>DESCARTADO</option>
-        <option>ESTORNADO</option>
-      </select></label
+    </div>
+  </header>
+  <div class="filter-form" role="group" aria-label="Filtros de compras">
+    <mnr-panel title="Filtros de compras" icon="filter" kind="filters"
+      ><div class="filter-grid document-filter-grid">
+        <label
+          >Situação<select
+            id="compras-estado"
+            [value]="state()"
+            (change)="state.set($any($event.target).value); load()"
+          >
+            <option value="">Todos</option>
+            <option value="RASCUNHO">Rascunho</option>
+            <option value="CONFIRMADO">Confirmado</option>
+            <option value="DESCARTADO">Descartado</option>
+            <option value="ESTORNADO">Estornado</option>
+          </select></label
+        >
+        <mnr-field
+          controlId="compras-fornecedor-busca"
+          label="Pesquisar fornecedor"
+          [value]="search()"
+          (valueChanged)="search.set($event); findSuppliers()"
+        />
+        <label
+          >Fornecedor<select
+            id="compras-fornecedor"
+            [value]="supplier()"
+            (change)="supplier.set($any($event.target).value); load()"
+          >
+            <option value="">Todos</option>
+            @for (p of options(); track p.id) {
+            <option [value]="p.id">{{p.nome}}{{p.ativo ? '' : ' (inativo)'}}</option>
+            }
+          </select></label
+        >
+        @if (supplierMore()) {
+        <mnr-button variant="secondary" (pressed)="findSuppliers(true)"
+          >Mais fornecedores</mnr-button
+        >
+        }
+        <mnr-button icon="search" [disabled]="loading()" (pressed)="load()"
+          >Atualizar compras</mnr-button
+        >
+      </div></mnr-panel
     >
-    <mnr-field
-      controlId="compras-fornecedor-busca"
-      label="Pesquisar fornecedor"
-      [value]="search()"
-      (valueChanged)="search.set($event); findSuppliers()"
-    />
-    <label
-      >Fornecedor<select
-        id="compras-fornecedor"
-        [value]="supplier()"
-        (change)="supplier.set($any($event.target).value); load()"
+  </div>
+  <mnr-panel
+    title="Compras registradas"
+    description="Documentos da página atual. Selecione um número para consultar."
+    icon="purchases"
+    kind="results"
+  >
+    @if (message()) {
+    <p role="alert">{{message()}}</p>
+    } @if (loading()) {
+    <p role="status">Carregando compras…</p>
+    } @else if (result(); as r) { @if (!r.itens.length) {
+    <div class="empty-state">
+      <strong>Nenhuma compra encontrada</strong>
+      <p>Ajuste os filtros ou registre um novo documento.</p>
+    </div>
+    }
+    <div class="table-wrap">
+      <table class="defined-columns document-list-table">
+        <colgroup>
+          <col class="column-number" />
+          <col class="column-date" />
+          <col class="column-person" />
+          <col class="column-status" />
+          <col class="column-total" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col" class="col-text">Compra</th>
+            <th scope="col" class="col-center">Data</th>
+            <th scope="col" class="col-center">Fornecedor</th>
+            <th scope="col" class="col-center">Estado</th>
+            <th scope="col" class="col-money">Total oficial</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of r.itens; track c.id) {
+          <tr>
+            <td class="col-text"><a [routerLink]="['/compras',c.id]">{{c.numero}}</a></td>
+            <td class="col-center">{{date(c.dataComercial)}}</td>
+            <td class="entity col-center">{{c.contraparteNome || 'Não informado'}}</td>
+            <td class="col-center"><mnr-status-badge [status]="c.estado" /></td>
+            <td class="numeric col-money">{{reais(c.totalCentavos)}}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="page-navigation">
+      <mnr-button variant="secondary" [disabled]="page === 0" (pressed)="load(page-1)"
+        >Anterior</mnr-button
+      ><span>Página {{page+1}}</span
+      ><mnr-button variant="secondary" [disabled]="!r.temMais" (pressed)="load(page+1)"
+        >Próxima</mnr-button
       >
-        <option value="">Todos</option>
-        @for (p of options(); track p.id) {
-        <option [value]="p.id">{{p.nome}}{{p.ativo ? '' : ' (inativo)'}}</option>
-        }
-      </select></label
-    >
-    @if (supplierMore()) {
-    <mnr-button variant="secondary" (pressed)="findSuppliers(true)">Mais fornecedores</mnr-button> }
-    <mnr-button [disabled]="loading()" (pressed)="load()">Atualizar compras</mnr-button>
-  </div>
-  @if (message()) {
-  <p role="alert">{{message()}}</p>
-  } @if (loading()) {
-  <p role="status">Carregando compras…</p>
-  } @else if (result(); as r) { @if (!r.itens.length) {
-  <p>Nenhuma compra encontrada.</p>
-  }
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Compra</th>
-          <th>Data</th>
-          <th>Fornecedor</th>
-          <th>Estado</th>
-          <th>Total oficial</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (c of r.itens; track c.id) {
-        <tr>
-          <td><a [routerLink]="['/compras',c.id]">{{c.numero}}</a></td>
-          <td>{{c.dataComercial}}</td>
-          <td>{{c.contraparteNome || 'Não informado'}}</td>
-          <td>{{c.estado}}</td>
-          <td>{{reais(c.totalCentavos)}}</td>
-        </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-  <div class="row">
-    <mnr-button variant="secondary" [disabled]="page === 0" (pressed)="load(page-1)"
-      >Anterior</mnr-button
-    ><span>Página {{page+1}}</span
-    ><mnr-button variant="secondary" [disabled]="!r.temMais" (pressed)="load(page+1)"
-      >Próxima</mnr-button
-    >
-  </div>
-  }
+    </div>
+    }
+  </mnr-panel>
 </section>

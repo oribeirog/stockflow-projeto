@@ -136,7 +136,7 @@ export async function fotosScenario({
       );
       await select(null); // Native cancellation must preserve the linked object.
       await until(
-        `document.querySelector('mnr-photo-editor > .stack > p[role="status"]')?.textContent.includes('Seleção cancelada')`,
+        `Array.from(document.querySelectorAll('mnr-photo-editor [role="status"]')).some(p=>p.textContent.includes('Seleção cancelada'))`,
       );
       assert.equal((await image(p.id)).hash, previous.hash);
       await m(
@@ -200,9 +200,10 @@ export async function fotosScenario({
       openUiMs: await openPhoto(),
     });
   }
-  assert((await e('document.title')).includes('MNR Gestão'));
-  assert((await e('document.querySelector(".brand").innerText')).includes('MNR Gestão'));
-  assert.equal(await m('__e.app.getName()'), 'MNR Gestão');
+  assert((await e('document.title')).includes('MENARSS'));
+  assert.equal(await e('document.querySelector(".brand-logo").alt'), 'MENARSS');
+  assert(await e('document.querySelector(".brand-logo").naturalWidth > 0'));
+  assert.equal(await m('__e.app.getName()'), 'MENARSS');
   // Non-tiny inputs through the actual application's decoder, including ASAR.
   // Avoid sending multi-megabyte originals through the inspector just to time them.
   const command = {

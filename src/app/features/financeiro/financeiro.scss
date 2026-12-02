@@ -1,30 +1,81 @@
 @use '../vendas/vendas.scss';
+.financial-filters {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+}
+.financial-filters > .filter-submit {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: start;
+}
+.filter-submit::before {
+  display: none;
+}
+.document-chips {
+  display: inline-grid;
+  gap: 4px;
+  min-width: 116px;
+}
+.document-chips a {
+  width: 100%;
+  justify-content: center;
+  box-sizing: border-box;
+}
+// Long monetary headings may wrap; their values remain unbroken and right aligned.
+th.col-money {
+  white-space: normal;
+}
+:is(th, td).col-actions {
+  min-width: 180px;
+}
 caption {
   text-align: left;
-  padding-block: var(--space-3);
-  font-weight: 600;
+  padding: 10px 22px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  background: var(--panel-footer);
 }
 dl {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: var(--space-3);
+  gap: 16px;
   margin: 0;
 }
 dl div {
-  padding: var(--space-3);
+  padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
+  background: var(--surface);
 }
 dt {
   color: var(--text-secondary);
+  font-size: 14px;
 }
 dd {
-  margin: var(--space-2) 0 0;
-  font-weight: 600;
+  margin: 8px 0 0;
+  font-weight: var(--font-bold);
   overflow-wrap: anywhere;
 }
 h2,
 h3,
 p {
   overflow-wrap: anywhere;
+}
+@media (max-width: 1200px) {
+  .financial-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .financial-filters {
+    grid-template-columns: 1fr;
+  }
+  .financial-filters > .filter-submit {
+    grid-column: auto;
+    grid-template-rows: auto;
+    justify-content: start;
+  }
+  .filter-submit::before {
+    display: none;
+  }
 }

@@ -1,3 +1,4 @@
+import { Panel } from '../../shared/ui/panel';
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CorrecoesComprasService } from '../../core/correcoes-compras.service';
@@ -10,7 +11,7 @@ import { Button } from '../../shared/ui/button';
 import { reais } from '../estoque/format';
 @Component({
   selector: 'mnr-compra-correcoes',
-  imports: [RouterLink, Button],
+  imports: [Panel, RouterLink, Button],
   templateUrl: './correcoes.html',
   styleUrl: './correcao.scss',
 })

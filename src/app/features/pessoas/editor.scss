@@ -2,7 +2,7 @@
 
 label {
   display: block;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   margin-bottom: var(--space-2);
 }
 select {

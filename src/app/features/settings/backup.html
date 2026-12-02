@@ -40,37 +40,39 @@
   </p>
   }
   <mnr-recurring-backup />
-  <mnr-card
-    ><h3>Criar backup completo</h3>
-    <p>
-      Inclui o SQLite consistente e cada fotografia e miniatura vinculada. Não inclui caches,
-      instalação, outros backups ou relatórios exportados.
-    </p>
-    <p>
-      Escolha um nome novo: arquivos existentes não serão sobrescritos. Use uma pasta segura,
-      pendrive ou disco externo com espaço suficiente.
-    </p>
-    <mnr-button
-      id="backup-create"
-      [disabled]="!available || busy() || restarting() || !!status()?.ocupado"
-      (pressed)="create()"
-      >Criar backup</mnr-button
-    ></mnr-card
-  >
-  <mnr-card
-    ><h3>Restaurar um backup</h3>
-    <p>
-      Primeiro selecione e confira o arquivo. A seleção e a revisão não substituem os dados atuais.
-      Aceita formato 1, schema 5 ou 6. Schema 5 é validado e migrado em uma cópia isolada.
-    </p>
-    <mnr-button
-      id="backup-select"
-      variant="secondary"
-      [disabled]="!available || busy() || restarting() || !!status()?.ocupado"
-      (pressed)="inspect()"
-      >Selecionar backup para revisão</mnr-button
-    ></mnr-card
-  >
+  <div class="backup-methods">
+    <mnr-panel title="Criar backup completo" icon="download">
+      <p>
+        Inclui o SQLite consistente e cada fotografia e miniatura vinculada. Não inclui caches,
+        instalação, outros backups ou relatórios exportados.
+      </p>
+      <p>
+        Escolha um nome novo: arquivos existentes não serão sobrescritos. Use uma pasta segura,
+        pendrive ou disco externo com espaço suficiente.
+      </p>
+      <mnr-button
+        icon="download"
+        id="backup-create"
+        [disabled]="!available || busy() || restarting() || !!status()?.ocupado"
+        (pressed)="create()"
+        >Criar backup</mnr-button
+      ></mnr-panel
+    >
+    <mnr-panel title="Restaurar um backup" icon="restore" class="sensitive-panel">
+      <p>
+        Primeiro selecione e confira o arquivo. A seleção e a revisão não substituem os dados
+        atuais. Aceita formato 1, schema 5 ou 6. Schema 5 é validado e migrado em uma cópia isolada.
+      </p>
+      <mnr-button
+        icon="restore"
+        id="backup-select"
+        variant="secondary"
+        [disabled]="!available || busy() || restarting() || !!status()?.ocupado"
+        (pressed)="inspect()"
+        >Selecionar backup para revisão</mnr-button
+      ></mnr-panel
+    >
+  </div>
   @if (review(); as r) {
   <mnr-card
     ><h3 id="backup-review-title" tabindex="-1">Revisar restauração</h3>
@@ -120,7 +122,11 @@
       >
       <div class="row">
         <mnr-button variant="secondary" (pressed)="discard()">Descartar revisão</mnr-button
-        ><mnr-button id="backup-restore" [disabled]="!acknowledged()" (pressed)="ask()"
+        ><mnr-button
+          id="backup-restore"
+          variant="danger"
+          [disabled]="!acknowledged()"
+          (pressed)="ask()"
           >Restaurar este backup</mnr-button
         >
       </div>
@@ -141,9 +147,10 @@
       >Abrir pasta de proteção</mnr-button
     ></mnr-card
   >
-  <a href="#/configuracoes">Voltar às configurações</a>
+  <a href="#/configuracoes" class="back-action">Voltar às configurações</a>
 </section>
 @if(confirming()){<mnr-confirm
+  [danger]="true"
   title="Confirmar substituição e reiniciar"
   [focusReview]="true"
   [description]="warning + '\n\nO estado atual será protegido antes da troca. Aguarde a reabertura validada; não desligue o computador durante a operação.'"

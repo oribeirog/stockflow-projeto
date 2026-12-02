@@ -16,7 +16,8 @@ import { relaunchApplication, recordStartupError, type StartupPhase } from './li
 protocol.registerSchemesAsPrivileged([
   { scheme: 'mnr', privileges: { standard: true, secure: true, supportFetchAPI: true } },
 ]);
-app.setName('MNR Gestão');
+app.setName('MENARSS');
+if (process.platform === 'win32') app.setAppUserModelId('br.com.mnrsoftware.mnrperfumes');
 // Chromium request headers must remain ASCII. The public accented brand otherwise
 // reaches the custom-protocol Headers bridge as U+FFFD on Windows/Electron 43.
 app.userAgentFallback = app.userAgentFallback.replaceAll('Gestão', 'Gestao');
@@ -76,7 +77,10 @@ else
         });
       });
       const window = new BrowserWindow({
-        title: 'MNR Gestão',
+        title: 'MENARSS',
+        icon: app.isPackaged
+          ? join(process.resourcesPath, 'branding/menarss-window.png')
+          : join(__dirname, '../../../build/menarss-window.png'),
         width: 1000,
         height: 700,
         minWidth: 640,
@@ -118,9 +122,9 @@ else
         ],
         chooseBackup: async (name) => {
           const r = await dialog.showSaveDialog(window, {
-            title: 'Criar backup completo MNR Gestão',
+            title: 'Criar backup completo MENARSS',
             defaultPath: name,
-            filters: [{ name: 'Backup MNR Gestão', extensions: ['mnrbackup'] }],
+            filters: [{ name: 'Backup MENARSS', extensions: ['mnrbackup'] }],
             properties: ['showOverwriteConfirmation', 'dontAddToRecent'],
           });
           return r.canceled ? undefined : r.filePath;
@@ -128,7 +132,7 @@ else
         chooseRestore: async () => {
           const r = await dialog.showOpenDialog(window, {
             title: 'Selecionar backup para revisar',
-            filters: [{ name: 'Backup MNR Gestão', extensions: ['mnrbackup'] }],
+            filters: [{ name: 'Backup MENARSS', extensions: ['mnrbackup'] }],
             properties: ['openFile', 'dontAddToRecent'],
           });
           return r.canceled ? undefined : r.filePaths[0];
@@ -301,8 +305,8 @@ else
       console.error('Inicialização bloqueada:', message.code);
       dialog.showErrorBox(
         startupPhase === 'interface'
-          ? 'MNR Gestão — interface indisponível'
-          : 'MNR Gestão — abertura segura',
+          ? 'MENARSS — interface indisponível'
+          : 'MENARSS — abertura segura',
         startupPhase === 'interface'
           ? 'O banco foi aberto, mas a interface não pôde ser carregada. ' +
               (!app.isPackaged && process.env['MNR_DEV'] === '1'

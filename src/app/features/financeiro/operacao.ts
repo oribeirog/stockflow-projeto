@@ -1,4 +1,5 @@
-﻿import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Panel } from '../../shared/ui/panel';
+import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ReembolsosEstornosService } from '../../core/reembolsos-estornos.service';
 import { FormasPagamentoService } from '../../core/cadastros/formas-pagamento.service';
@@ -21,7 +22,7 @@ import { decimalInteger } from '../../../../shared/perfume-values';
 import { reais, hojeLocal } from '../estoque/format';
 @Component({
   selector: 'mnr-operacao-financeira',
-  imports: [RouterLink, Button, Field, Confirm, EstornoElegibilidade],
+  imports: [Panel, RouterLink, Button, Field, Confirm, EstornoElegibilidade],
   templateUrl: './operacao.html',
   styleUrl: './financeiro.scss',
 })

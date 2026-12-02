@@ -6,7 +6,10 @@ import { dateLabel, instantLabel } from './presentation';
   template: `
     <h3>{{ title() }}</h3>
     <p>{{ description() }}</p>
-    <figure>
+    <figure
+      tabindex="0"
+      aria-label="Gráfico; role horizontalmente se necessário. Dados completos na tabela abaixo."
+    >
       <svg
         viewBox="0 0 600 240"
         role="img"
@@ -55,15 +58,15 @@ import { dateLabel, instantLabel } from './presentation';
           </caption>
           <thead>
             <tr>
-              <th scope="col">Competência</th>
-              <th scope="col">Valor (R$)</th>
+              <th scope="col" class="col-text">Competência</th>
+              <th scope="col" class="col-money">Valor (R$)</th>
             </tr>
           </thead>
           <tbody>
             @for (p of points(); track p.label) {
               <tr>
-                <th scope="row">{{ date(p.label) }}</th>
-                <td>{{ money(p.value) }}</td>
+                <th scope="row" class="col-text">{{ date(p.label) }}</th>
+                <td class="col-money">{{ money(p.value) }}</td>
               </tr>
             }
           </tbody>

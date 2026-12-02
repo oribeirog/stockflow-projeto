@@ -1,0 +1,41 @@
+// Shared hierarchy. No synthetic bold, bitmap effects or platform smoothing hacks.
+@mixin controls {
+  label {
+    font-size: var(--text-label);
+    font-weight: var(--font-semibold);
+    line-height: var(--line-body);
+  }
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: var(--text-body);
+    font-weight: var(--font-data);
+    line-height: var(--line-body);
+  }
+}
+
+@mixin tables {
+  table {
+    font-size: var(--text-table);
+    line-height: var(--line-table);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  tbody td {
+    font-weight: var(--font-regular);
+    color: var(--text);
+  }
+  tbody th,
+  tbody td:first-child,
+  td strong,
+  td b,
+  td.entity,
+  td.numeric {
+    font-weight: var(--font-semibold);
+  }
+  thead th {
+    font-size: var(--text-table-heading);
+    font-weight: var(--font-semibold);
+    color: var(--text);
+    line-height: var(--line-table);
+  }
+}

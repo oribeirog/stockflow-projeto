@@ -89,7 +89,7 @@ module.exports = async ({ evaluate, ids, advance, reopen, capture, key, faults }
         'listarProdutos',
         { ordem: 'UNIDADES_DESC' },
         (x) => [
-          `${x.nomeHistorico}${x.skuHistorico}`,
+          `${x.nomeHistorico}SKU ${x.skuHistorico}`,
           x.unidadesLiquidas.toLocaleString('pt-BR'),
           money(x.comercialLiquidoCentavos),
         ],
@@ -115,6 +115,14 @@ module.exports = async ({ evaluate, ids, advance, reopen, capture, key, faults }
         ),
         ranking.data.itens.map(cells),
       );
+      if (method === 'listarProdutos') {
+        assert.equal(
+          await evaluate(
+            `Array.from(document.querySelectorAll('.historical-sku')).every(el=>getComputedStyle(el).display==='block')`,
+          ),
+          true,
+        );
+      }
     }
     for (const [index, method, field] of [
       [0, 'obterSeriesVendas', 'faturamentoLiquidoCentavos'],

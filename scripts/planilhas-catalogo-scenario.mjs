@@ -1,6 +1,6 @@
 // External harness only. Native dialogs are controlled after verifying the isolated root.
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url),
@@ -153,6 +153,20 @@ export async function planilhasScenario({ e, m, until, click, key, call, db, out
   );
   const reviewShot = await call('Page.captureScreenshot', { format: 'png' });
   writeFileSync(`.cache/ui/planilhas-${mode}-previa.png`, Buffer.from(reviewShot.data, 'base64'));
+  if (process.argv.includes('--themes')) {
+    const originalTheme = await e('document.documentElement.dataset.theme');
+    for (const theme of ['light', 'dark']) {
+      await e(`document.documentElement.dataset.theme='${theme}'`);
+      const shot = await call('Page.captureScreenshot', { format: 'png' });
+      const folder = `.cache/themes/${theme}/after/${mode}`;
+      mkdirSync(folder, { recursive: true });
+      writeFileSync(
+        join(folder, 'planilhas-previa-1366x768-z1.png'),
+        Buffer.from(shot.data, 'base64'),
+      );
+    }
+    await e(`document.documentElement.dataset.theme=${JSON.stringify(originalTheme)}`);
+  }
   await confirm('3 atualizados', true);
   assert.deepEqual(db.prepare('SELECT * FROM saldos_estoque ORDER BY produto_id').all(), balances);
   assert.deepEqual(db.prepare('SELECT * FROM itens_documento ORDER BY id').all(), history);

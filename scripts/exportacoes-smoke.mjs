@@ -91,7 +91,7 @@ try {
   }
   for (const reopen of [false, true]) {
     const child = spawn(
-      packaged ? resolve('release/win-unpacked/MNR Gestao.exe') : electron,
+      packaged ? resolve('release/win-unpacked/MENARSS.exe') : electron,
       [...(packaged ? [] : ['.']), '--inspect=19238', '--remote-debugging-port=19239'],
       {
         cwd: packaged ? root : process.cwd(),
@@ -152,10 +152,12 @@ try {
         await renderer.call('Emulation.setFocusEmulationEnabled', { enabled: true });
         await renderer.call('Page.bringToFront');
         await e('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
-        const shot = await renderer.call('Page.captureScreenshot', {
-          captureBeyondViewport: false,
-          fromSurface: false,
-        });
+        // Keep real viewport evidence without the Windows native PrintWindow
+        // path or the intermittent CDP screenshot timeout. The desktop UI
+        // harness already uses this Electron API; no assertion is skipped.
+        const shot = await m(
+          `(async()=>{const w=__mnrElectron.BrowserWindow.getAllWindows().find(w=>w.webContents.getURL().startsWith(${JSON.stringify(development ? 'http://127.0.0.1:4200' : 'mnr://app')}));const image=await w.webContents.capturePage();if(image.isEmpty())throw Error('Empty viewport capture');return {data:image.toPNG().toString('base64')};})()`,
+        );
         console.log('EXPORT_SCREENSHOT_OK', label);
         return shot;
       };

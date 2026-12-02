@@ -1,9 +1,42 @@
 <section class="stack" aria-labelledby="diagnostic-title">
-  <div>
-    <h2 id="diagnostic-title">Diagnóstico do ambiente</h2>
-    <p>Informações reais fornecidas pelo aplicativo neste computador.</p>
-  </div>
-  <mnr-card>
+  <mnr-panel title="Aparência" headingId="appearance-title" icon="settings">
+    <p>Escolha o tema mais confortável para trabalhar. O padrão do aplicativo é Claro.</p>
+    <fieldset class="theme-options" aria-labelledby="appearance-title">
+      <legend>Tema do aplicativo</legend>
+      <label [class.selected]="appearance.theme() === 'light'">
+        <input
+          id="theme-light"
+          type="radio"
+          name="theme"
+          value="light"
+          [checked]="appearance.theme() === 'light'"
+          (change)="appearance.select('light')"
+        />
+        <span><strong>Claro</strong><small>Padrão · superfícies claras</small></span>
+      </label>
+      <label [class.selected]="appearance.theme() === 'dark'">
+        <input
+          id="theme-dark"
+          type="radio"
+          name="theme"
+          value="dark"
+          [checked]="appearance.theme() === 'dark'"
+          (change)="appearance.select('dark')"
+        />
+        <span><strong>Escuro</strong><small>Superfícies escuras</small></span>
+      </label>
+    </fieldset>
+    @if (!appearance.persistenceError()) {
+    <p role="status">A alteração é imediata e fica salva neste perfil do aplicativo.</p>
+    } @if (appearance.persistenceError()) {
+    <p role="alert">{{ appearance.persistenceError() }}</p>
+    } </mnr-panel
+  ><mnr-panel
+    title="Diagnóstico do ambiente"
+    headingId="diagnostic-title"
+    icon="info"
+    description="Informações reais fornecidas pelo aplicativo neste computador."
+  >
     @let result = diagnostic(); @if (result.state === 'loading') {
     <mnr-content-state
       kind="loading"
@@ -45,7 +78,7 @@
         >Atualizar diagnóstico</mnr-button
       >
     </div>
-  </mnr-card>
-  <a href="#/configuracoes/formas-pagamento">Gerenciar formas de pagamento</a>
-  <a href="#/configuracoes/backup">Backup e Restauração</a>
+  </mnr-panel>
+  <a class="nav-action" href="#/configuracoes/formas-pagamento">Gerenciar formas de pagamento</a>
+  <a class="nav-action" href="#/configuracoes/backup">Backup e Restauração</a>
 </section>

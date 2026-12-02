@@ -65,7 +65,7 @@ export const navigation: readonly {
     path: 'configuracoes',
     title: 'Configurações',
     icon: 'settings',
-    description: 'Diagnóstico do ambiente desktop local.',
+    description: 'Proteção dos dados, preferências de backup e diagnóstico do ambiente.',
   },
 ];
 export const routes: Routes = [
@@ -75,33 +75,33 @@ export const routes: Routes = [
 
   {
     path: 'configuracoes/backup',
-    title: 'Backup e Restauração • MNR Gestão',
+    title: 'Backup e Restauração • MENARSS',
     loadComponent: () => import('../features/settings/backup').then((m) => m.BackupPage),
     canDeactivate: [(c: { canLeave(): boolean }) => c.canLeave()],
   },
   {
     path: 'estoque/:id/ajustes/:movimentoId',
-    title: 'Estorno de Ajuste • MNR Gestão',
+    title: 'Estorno de Ajuste • MENARSS',
     data: { estoqueEditor: true },
     loadComponent: () => import('../features/estoque/estorno').then((m) => m.EstornoEstoque),
     canDeactivate: [(c: { canLeave(): boolean | Promise<boolean> }) => c.canLeave()],
   },
   ...['devolver', 'cancelar'].map((action) => ({
     path: `compras/:id/${action}`,
-    title: 'Correções de Compras • MNR Gestão',
+    title: 'Correções de Compras • MENARSS',
     data: { compraEditor: true, cancelamento: action === 'cancelar' },
     loadComponent: () => import('../features/compras/correcao').then((m) => m.CorrecaoCompra),
     canDeactivate: [(c: { canLeave(): boolean | Promise<boolean> }) => c.canLeave()],
   })),
   {
     path: 'compras/:id/correcoes',
-    title: 'Histórico de Compras • MNR Gestão',
+    title: 'Histórico de Compras • MENARSS',
     data: { compraEditor: true },
     loadComponent: () => import('../features/compras/correcoes').then((m) => m.CompraCorrecoes),
   },
   {
     path: 'relatorios',
-    title: 'Relatórios • MNR Gestão',
+    title: 'Relatórios • MENARSS',
     loadComponent: () => import('../features/relatorios/relatorios').then((m) => m.Relatorios),
     canDeactivate: [(c: { canLeave(): boolean }) => c.canLeave()],
   },
@@ -111,7 +111,7 @@ export const routes: Routes = [
     ['vendas/correcoes/:id/estornar', 'devolucao'],
   ].map(([path, operacaoFinanceira]) => ({
     path,
-    title: 'Reembolsos e Estornos • MNR Gestão',
+    title: 'Reembolsos e Estornos • MENARSS',
     data: { financeiroConsulta: true, operacaoFinanceira },
     loadComponent: () =>
       import('../features/financeiro/operacao').then((m) => m.OperacaoFinanceira),
@@ -119,14 +119,14 @@ export const routes: Routes = [
   })),
   ...['devolver', 'cancelar'].map((action) => ({
     path: `vendas/:id/${action}`,
-    title: 'Correções de Vendas • MNR Gestão',
+    title: 'Correções de Vendas • MENARSS',
     data: { vendaEditor: true, cancelamento: action === 'cancelar' },
     loadComponent: () => import('../features/vendas/correcao').then((m) => m.CorrecaoVenda),
     canDeactivate: [(c: { canLeave(): boolean | Promise<boolean> }) => c.canLeave()],
   })),
   {
     path: 'financeiro/vendas/:id/receber',
-    title: 'Recebimentos • MNR Gestão',
+    title: 'Recebimentos • MENARSS',
     data: { financeiroConsulta: true },
     loadComponent: () => import('../features/financeiro/receber').then((m) => m.Receber),
     canDeactivate: [(c: { canLeave(): boolean | Promise<boolean> }) => c.canLeave()],
@@ -134,7 +134,7 @@ export const routes: Routes = [
   { path: 'financeiro', pathMatch: 'full', redirectTo: 'financeiro/parcelas' },
   ...['parcelas', 'reembolsos'].map((kind) => ({
     path: `financeiro/${kind}`,
-    title: 'Financeiro • MNR Gestão',
+    title: 'Financeiro • MENARSS',
     data: { financeiroTipo: kind, financeiroConsulta: true },
     loadComponent: () => import('../features/financeiro/lista').then((m) => m.FinanceiroLista),
   })),
@@ -146,13 +146,13 @@ export const routes: Routes = [
     ['vendas/correcoes/:id', 'correcao'],
   ].map(([path, kind]) => ({
     path,
-    title: 'Financeiro • MNR Gestão',
+    title: 'Financeiro • MENARSS',
     data: { financeiroTipo: kind, financeiroConsulta: true },
     loadComponent: () => import('../features/financeiro/detalhe').then((m) => m.FinanceiroDetalhe),
   })),
   ...['vendas/nova', 'vendas/:id'].map((path) => ({
     path,
-    title: 'Vendas ? MNR Gestão',
+    title: 'Vendas • MENARSS',
     data: { vendaEditor: true },
     loadComponent: () => import('../features/vendas/editor').then((m) => m.VendaEditor),
     canDeactivate: [
@@ -161,14 +161,14 @@ export const routes: Routes = [
   })),
   {
     path: 'configuracoes/formas-pagamento',
-    title: 'Configurações • MNR Gestão',
+    title: 'Configurações • MENARSS',
     data: { formasEditor: true },
     loadComponent: () => import('../features/compras/formas').then((m) => m.FormasPagamento),
     canDeactivate: [(component: { canLeave(): boolean }) => component.canLeave()],
   },
   ...['compras/nova', 'compras/:id'].map((path) => ({
     path,
-    title: 'Compras • MNR Gestão',
+    title: 'Compras • MENARSS',
     data: { compraEditor: true },
     loadComponent: () => import('../features/compras/editor').then((m) => m.CompraEditor),
     canDeactivate: [
@@ -177,7 +177,7 @@ export const routes: Routes = [
   })),
   {
     path: 'estoque/:id',
-    title: 'Estoque • MNR Gestão',
+    title: 'Estoque • MENARSS',
     data: { estoqueEditor: true },
     loadComponent: () => import('../features/estoque/detalhe').then((m) => m.EstoqueDetalhe),
     canDeactivate: [
@@ -187,7 +187,7 @@ export const routes: Routes = [
   ...(['clientes', 'fornecedores'] as const).flatMap((path) =>
     ['novo', ':id/editar'].map((suffix) => ({
       path: `${path}/${suffix}`,
-      title: `${path === 'clientes' ? 'Clientes' : 'Fornecedores'} • MNR Gestão`,
+      title: `${path === 'clientes' ? 'Clientes' : 'Fornecedores'} • MENARSS`,
       data: { pessoaEditor: true, pessoa: path === 'clientes' ? 'cliente' : 'fornecedor' },
       loadComponent: () => import('../features/pessoas/editor').then((m) => m.PessoaEditor),
       canDeactivate: [
@@ -197,7 +197,7 @@ export const routes: Routes = [
   ),
   ...['produtos/novo', 'produtos/:id/editar'].map((path) => ({
     path,
-    title: 'Produtos • MNR Gestão',
+    title: 'Produtos • MENARSS',
     data: { perfumeEditor: true },
     loadComponent: () => import('../features/perfumes/editor').then((m) => m.PerfumeEditor),
     canDeactivate: [
@@ -211,7 +211,7 @@ export const routes: Routes = [
       ...(item.path === 'produtos'
         ? { canDeactivate: [(c: { canLeave(): boolean }) => c.canLeave()] }
         : {}),
-      title: `${item.title} • MNR Gestão`,
+      title: `${item.title} • MENARSS`,
       data: { ...item, pessoa: item.path === 'fornecedores' ? 'fornecedor' : 'cliente' },
       loadComponent:
         item.path === 'dashboard'

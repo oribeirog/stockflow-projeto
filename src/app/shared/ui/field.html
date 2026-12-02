@@ -1,4 +1,6 @@
-<label [for]="controlId()">{{ label() }}{{required() ? ' *' : ''}}</label>
+<label [for]="controlId()" [class.sr-only]="hideLabel()"
+  >{{ label() }}{{required() ? ' *' : ''}}</label
+>
 @if (multiline()) {
 <textarea
   [id]="controlId()"

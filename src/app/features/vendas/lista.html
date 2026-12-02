@@ -1,87 +1,119 @@
+<ng-template mnrPageActions
+  ><a class="action-link" routerLink="/vendas/nova"
+    ><mnr-icon name="add" />Nova venda</a
+  ></ng-template
+>
 <section class="stack" aria-label="Vendas de clientes">
-  <div class="row">
-    <a routerLink="/vendas/nova">Nova venda</a
-    ><a routerLink="/configuracoes/formas-pagamento">Gerenciar formas de pagamento</a>
-  </div>
-  <div class="row">
-    <label
-      >Estado<select
-        id="vendas-estado"
-        [value]="state()"
-        (change)="state.set($any($event.target).value); load()"
+  <header class="page-toolbar">
+    <div class="row">
+      <a class="nav-action" routerLink="/configuracoes/formas-pagamento"
+        >Gerenciar formas de pagamento</a
       >
-        <option value="">Todos</option>
-        <option>RASCUNHO</option>
-        <option>CONFIRMADO</option>
-        <option>DESCARTADO</option>
-        <option>ESTORNADO</option>
-      </select></label
+    </div>
+  </header>
+  <div class="filter-form" role="group" aria-label="Filtros de vendas">
+    <mnr-panel title="Filtros de vendas" icon="filter" kind="filters"
+      ><div class="filter-grid document-filter-grid">
+        <label
+          >Situação<select
+            id="vendas-estado"
+            [value]="state()"
+            (change)="state.set($any($event.target).value); load()"
+          >
+            <option value="">Todos</option>
+            <option value="RASCUNHO">Rascunho</option>
+            <option value="CONFIRMADO">Confirmado</option>
+            <option value="DESCARTADO">Descartado</option>
+            <option value="ESTORNADO">Estornado</option>
+          </select></label
+        >
+        <mnr-field
+          controlId="vendas-cliente-busca"
+          label="Pesquisar cliente"
+          [value]="search()"
+          (valueChanged)="search.set($event); findClients()"
+        />
+        <label
+          >Cliente<select
+            id="vendas-cliente"
+            [value]="client()"
+            (change)="client.set($any($event.target).value); load()"
+          >
+            <option value="">Todos</option>
+            @for (p of options(); track p.id) {
+            <option [value]="p.id">{{p.nome}}{{p.ativo ? '' : ' (inativo)'}}</option>
+            }
+          </select></label
+        >
+        @if (clientMore()) {
+        <mnr-button variant="secondary" (pressed)="findClients(true)">Mais clientes</mnr-button> }
+        <mnr-button icon="search" [disabled]="loading()" (pressed)="load()"
+          >Atualizar vendas</mnr-button
+        >
+      </div></mnr-panel
     >
-    <mnr-field
-      controlId="vendas-cliente-busca"
-      label="Pesquisar cliente"
-      [value]="search()"
-      (valueChanged)="search.set($event); findClients()"
-    />
-    <label
-      >Cliente<select
-        id="vendas-cliente"
-        [value]="client()"
-        (change)="client.set($any($event.target).value); load()"
+  </div>
+  <mnr-panel
+    title="Vendas registradas"
+    description="Documentos da página atual. Selecione um número para consultar."
+    icon="sales"
+    kind="results"
+  >
+    @if (message()) {
+    <p role="alert">{{message()}}</p>
+    } @if (loading()) {
+    <p role="status">Carregando vendas…</p>
+    } @else if (result(); as r) { @if (!r.itens.length) {
+    <div class="empty-state">
+      <strong>Nenhuma venda encontrada</strong>
+      <p>Ajuste os filtros ou registre um novo documento.</p>
+    </div>
+    }
+    <div class="table-wrap">
+      <table class="defined-columns document-list-table">
+        <colgroup>
+          <col class="column-number" />
+          <col class="column-date" />
+          <col class="column-person" />
+          <col class="column-status" />
+          <col class="column-mode" />
+          <col class="column-total" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col" class="col-text">Venda</th>
+            <th scope="col" class="col-center">Data</th>
+            <th scope="col" class="col-center">Cliente</th>
+            <th scope="col" class="col-center">Estado</th>
+            <th scope="col" class="col-center">Modalidade</th>
+            <th scope="col" class="col-money">Total oficial</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of r.itens; track c.id) {
+          <tr>
+            <td class="col-text"><a [routerLink]="['/vendas',c.id]">{{c.numero}}</a></td>
+            <td class="col-center">{{date(c.dataComercial)}}</td>
+            <td class="entity col-center">{{c.contraparteNome || 'Não informado'}}</td>
+            <td class="col-center"><mnr-status-badge [status]="c.estado" /></td>
+            <td class="col-center">
+              {{c.modalidadeVenda === 'A_PRAZO' ? 'A prazo' : c.modalidadeVenda === 'A_VISTA' ? 'À
+              vista' : 'Não definida'}}
+            </td>
+            <td class="numeric col-money">{{reais(c.totalCentavos)}}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="page-navigation">
+      <mnr-button variant="secondary" [disabled]="page === 0" (pressed)="load(page-1)"
+        >Anterior</mnr-button
+      ><span>Página {{page+1}}</span
+      ><mnr-button variant="secondary" [disabled]="!r.temMais" (pressed)="load(page+1)"
+        >Próxima</mnr-button
       >
-        <option value="">Todos</option>
-        @for (p of options(); track p.id) {
-        <option [value]="p.id">{{p.nome}}{{p.ativo ? '' : ' (inativo)'}}</option>
-        }
-      </select></label
-    >
-    @if (clientMore()) {
-    <mnr-button variant="secondary" (pressed)="findClients(true)">Mais clientes</mnr-button> }
-    <mnr-button [disabled]="loading()" (pressed)="load()">Atualizar vendas</mnr-button>
-  </div>
-  @if (message()) {
-  <p role="alert">{{message()}}</p>
-  } @if (loading()) {
-  <p role="status">Carregando vendas…</p>
-  } @else if (result(); as r) { @if (!r.itens.length) {
-  <p>Nenhuma venda encontrada.</p>
-  }
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Venda</th>
-          <th>Data</th>
-          <th>Cliente</th>
-          <th>Estado</th>
-          <th>Modalidade</th>
-          <th>Total oficial</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (c of r.itens; track c.id) {
-        <tr>
-          <td><a [routerLink]="['/vendas',c.id]">{{c.numero}}</a></td>
-          <td>{{c.dataComercial}}</td>
-          <td>{{c.contraparteNome || 'Não informado'}}</td>
-          <td>{{c.estado}}</td>
-          <td>
-            {{c.modalidadeVenda === 'A_PRAZO' ? 'A prazo' : c.modalidadeVenda === 'A_VISTA' ? 'À
-            vista' : 'Não definida'}}
-          </td>
-          <td>{{reais(c.totalCentavos)}}</td>
-        </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-  <div class="row">
-    <mnr-button variant="secondary" [disabled]="page === 0" (pressed)="load(page-1)"
-      >Anterior</mnr-button
-    ><span>Página {{page+1}}</span
-    ><mnr-button variant="secondary" [disabled]="!r.temMais" (pressed)="load(page+1)"
-      >Próxima</mnr-button
-    >
-  </div>
-  }
+    </div>
+    }
+  </mnr-panel>
 </section>

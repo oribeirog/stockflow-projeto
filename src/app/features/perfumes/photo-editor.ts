@@ -1,3 +1,4 @@
+import { Panel } from '../../shared/ui/panel';
 import { Component, OnDestroy, inject, input, output, signal } from '@angular/core';
 import type { EntradaFoto, PreparacaoFoto, VinculoFoto } from '../../../../shared/fotos';
 import { FotosService } from '../../core/cadastros/fotos.service';
@@ -6,40 +7,43 @@ import { Button } from '../../shared/ui/button';
 import { Photo, fotoUrl } from './photo';
 @Component({
   selector: 'mnr-photo-editor',
-  imports: [Button, Photo],
-  template: `<div class="stack">
-    <h3>Fotografia do produto</h3>
+  imports: [Panel, Button, Photo],
+  template: `<mnr-panel title="Fotografia do produto" icon="perfumes">
     <p>
       Opcional. JPG, JPEG, JFIF, PNG ou WebP estático, até 10 MiB e 24 milhões de pixels. A cópia
       local é preservada nas atualizações.
     </p>
-    <div class="row">
-      @if (preview()) {
-        <img [src]="preview()" alt="Prévia da fotografia selecionada" width="160" height="160" />
-      } @else if (produtoId() && !removing()) {
-        <mnr-photo [produtoId]="produtoId()!" name="produto" [revision]="revision()" />
-      } @else {
-        <p>Sem fotografia{{ removing() ? ' após salvar' : '' }}.</p>
-      }
-      <mnr-button
-        variant="secondary"
-        [disabled]="disabled() || busy() || uncertain()"
-        (pressed)="select()"
-        >Selecionar fotografia</mnr-button
-      >
-      @if (preparation() || produtoId()) {
+    <div class="photo-layout">
+      <div class="photo-preview">
+        @if (preview()) {
+          <img [src]="preview()" alt="Prévia da fotografia selecionada" width="160" height="160" />
+        } @else if (produtoId() && !removing()) {
+          <mnr-photo [produtoId]="produtoId()!" name="produto" [revision]="revision()" />
+        } @else {
+          <p>Sem fotografia{{ removing() ? ' após salvar' : '' }}.</p>
+        }
+      </div>
+      <div class="photo-actions">
         <mnr-button
           variant="secondary"
           [disabled]="disabled() || busy() || uncertain()"
-          (pressed)="remove()"
-          >Remover fotografia ao salvar</mnr-button
+          (pressed)="select()"
+          >Selecionar fotografia</mnr-button
         >
-      }
-      @if (dirty() && !uncertain()) {
-        <mnr-button variant="secondary" [disabled]="disabled() || busy()" (pressed)="undo()"
-          >Desfazer alteração da foto</mnr-button
-        >
-      }
+        @if (preparation() || produtoId()) {
+          <mnr-button
+            variant="secondary"
+            [disabled]="disabled() || busy() || uncertain()"
+            (pressed)="remove()"
+            >Remover fotografia ao salvar</mnr-button
+          >
+        }
+        @if (dirty() && !uncertain()) {
+          <mnr-button variant="secondary" [disabled]="disabled() || busy()" (pressed)="undo()"
+            >Desfazer alteração da foto</mnr-button
+          >
+        }
+      </div>
     </div>
     @if (busy()) {
       <p role="status">Processando fotografia. Aguarde…</p>
@@ -52,16 +56,38 @@ import { Photo, fotoUrl } from './photo';
         >Tentar confirmar fotografia novamente</mnr-button
       >
     }
-  </div>`,
+  </mnr-panel>`,
+  styleUrl: '../../../styles/_inline-controls.scss',
   styles: [
     `
       :host {
         display: block;
         min-width: 0;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        background: var(--surface);
-        padding: 20px;
+      }
+      .photo-layout {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 22px;
+        align-items: center;
+      }
+      .photo-preview {
+        display: grid;
+        place-items: center;
+        min-height: 180px;
+        background: var(--panel-footer);
+        border: 1px dashed var(--control-border);
+        border-radius: 12px;
+        padding: 10px;
+      }
+      .photo-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      @media (max-width: 700px) {
+        .photo-layout {
+          grid-template-columns: 1fr;
+        }
       }
       img {
         object-fit: contain;

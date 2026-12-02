@@ -214,7 +214,7 @@ export async function auditCheckpoint({
     products.itens
       .slice(0, 5)
       .map((v) => [
-        v.nomeHistorico + v.skuHistorico,
+        v.nomeHistorico + 'SKU ' + v.skuHistorico,
         quantity(v.unidadesLiquidas),
         money(v.comercialLiquidoCentavos),
       ]),

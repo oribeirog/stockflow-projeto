@@ -9,10 +9,16 @@ fieldset {
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
+  container-type: inline-size;
 }
 legend {
-  padding: 0 8px;
-  font-weight: 600;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-footer);
+  font-size: 16px;
+  font-weight: var(--font-bold);
 }
 .form-grid {
   display: grid;
@@ -33,6 +39,11 @@ legend {
   color: var(--success);
 }
 @media (max-width: 760px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@container (max-width: 560px) {
   .form-grid {
     grid-template-columns: 1fr;
   }

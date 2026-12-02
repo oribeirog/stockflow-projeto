@@ -45,7 +45,7 @@ export function createPlanilhasController(
   async function output(format: FormatoCatalogo, model: boolean): Promise<ArquivoCatalogo> {
     return exclusive(async () => {
       const path = await deps.chooseSave(
-        model ? 'modelo-catalogo-mnr-gestao.xlsx' : `catalogo-mnr-gestao.${format}`,
+        model ? 'modelo-catalogo-menarss.xlsx' : `catalogo-menarss.${format}`,
         format,
       );
       if (!path) return { cancelado: true };

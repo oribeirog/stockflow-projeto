@@ -1,6 +1,6 @@
 // Read-only inspection of the final ASAR; test artifacts must never ship.
 import assert from 'node:assert/strict';
-import { normalize } from 'node:path';
+import { normalize, dirname, join } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
 import { listPackage, extractFile } from '@electron/asar';
 const archive = process.argv[2] ?? 'release/win-unpacked/resources/app.asar';
@@ -18,8 +18,18 @@ for (const file of renderer) {
     'Integration fixture shipped',
   );
   assert(!text.includes('MNR Perfumes'), 'Old public brand in current renderer');
+  assert(!text.includes('MNR Gestão'), 'Previous public brand in current renderer');
 }
 assert(files.includes('/dist/electron/preload/index.cjs'), 'Production preload missing');
+assert(
+  files.includes('/dist/renderer/browser/assets/brand/menarss-logo.png'),
+  'MENARSS logo missing',
+);
+for (const asset of ['menarss-window.png', 'menarss.ico'])
+  assert(
+    existsSync(join(dirname(archive), 'branding', asset)),
+    'MENARSS native icon missing: ' + asset,
+  );
 assert(files.includes('/dist/electron/ipc/cadastros.js'), 'Production handlers missing');
 assert(files.includes('/dist/electron/services/foto-orientation.js'), 'Photo orientation missing');
 assert(files.includes('/dist/electron/services/foto-diagnostics.js'), 'Photo diagnostics missing');
@@ -37,7 +47,7 @@ for (const file of ['sharp-win32-x64-0.35.5.node', 'libvips-42.dll', 'libvips-cp
   );
 }
 assert(
-  extractFile(archive, 'package.json').toString().includes('MNR Gestão'),
+  extractFile(archive, 'package.json').toString().includes('MENARSS'),
   'Public package description missing',
 );
 assert(files.includes('/dist/electron/services/exportacoes/worker.js'), 'Export worker missing');

@@ -1,119 +1,127 @@
 <div class="dashboard stack">
-  <header class="intro">
-    <div>
-      <span class="eyebrow">Visão gerencial</span>
-      <h2>Seu negócio em perspectiva</h2>
-      <p>Desempenho comercial, recebimentos e posições atuais, com indicadores oficiais.</p>
-    </div>
+  <header class="page-toolbar intro">
+    <h2>Visão geral do negócio</h2>
     <mnr-button (pressed)="load()" [disabled]="loading()">Atualizar</mnr-button>
     <a
+      class="nav-action"
       routerLink="/relatorios"
       [queryParams]="data() ? {de: data()!.period.dataInicio, ate: data()!.period.dataFim, cliente: client() || null} : {}"
       >Relatórios e exportações</a
     >
   </header>
-  <form class="filters" (submit)="$event.preventDefault(); load()" novalidate>
-    <div>
-      <label for="dashboard-preset">Período comercial</label>
-      <select
-        id="dashboard-preset"
-        [value]="preset()"
-        (change)="selectPreset($any($event.target).value)"
-      >
-        <option value="month">Mês atual</option>
-        <option value="30">Últimos 30 dias</option>
-        <option value="90">Últimos 90 dias</option>
-        <option value="custom">Período personalizado</option>
-      </select>
-    </div>
-    <div>
-      <label for="dashboard-start">De</label
-      ><input
-        id="dashboard-start"
-        type="date"
-        [value]="start()"
-        [readOnly]="preset() !== 'custom'"
-        [attr.aria-invalid]="filterError() ? 'true' : null"
-        aria-describedby="dashboard-period-help dashboard-filter-error"
-        (input)="start.set($any($event.target).value); invalidate()"
-      />
-    </div>
-    <div>
-      <label for="dashboard-end">Até</label
-      ><input
-        id="dashboard-end"
-        type="date"
-        [value]="end()"
-        [readOnly]="preset() !== 'custom'"
-        [attr.aria-invalid]="filterError() ? 'true' : null"
-        aria-describedby="dashboard-period-help dashboard-filter-error"
-        (input)="end.set($any($event.target).value); invalidate()"
-      />
-    </div>
-    <div>
-      <label for="dashboard-grouping">Séries por</label
-      ><select
-        id="dashboard-grouping"
-        [value]="grouping()"
-        (change)="grouping.set($any($event.target).value); load()"
-      >
-        <option value="DIARIO">Dia</option>
-        <option value="MENSAL">Mês</option>
-      </select>
-    </div>
-    <div>
-      <label for="dashboard-search">Pesquisar cliente (inclui inativos)</label
-      ><input
-        id="dashboard-search"
-        type="search"
-        maxlength="200"
-        [value]="search()"
-        (input)="search.set($any($event.target).value); findClients()"
-      />
-    </div>
-    <div>
-      <label for="dashboard-client">Cliente · comercial e financeiro</label>
-      <select
-        id="dashboard-client"
-        [value]="client()"
-        aria-describedby="dashboard-client-help"
-        (change)="client.set($any($event.target).value); load()"
-      >
-        <option value="">Todos</option>
-        @if (selectedClientMissing()) {
-        <option [value]="client()" [selected]="true">Cliente selecionado: {{client()}}</option>
-        } @for (c of options(); track c.id) {
-        <option [value]="c.id" [selected]="client() === c.id.toString()">
-          {{c.nome}}{{c.ativo ? '' : ' (inativo)'}}
-        </option>
+  <form class="dashboard-filter-form" (submit)="$event.preventDefault(); load()" novalidate>
+    <mnr-panel title="Filtros do Dashboard" icon="filter" kind="filters"
+      ><div class="dashboard-filter-grid">
+        <div>
+          <label for="dashboard-preset">Período comercial</label>
+          <select
+            id="dashboard-preset"
+            [value]="preset()"
+            (change)="selectPreset($any($event.target).value)"
+          >
+            <option value="month">Mês atual</option>
+            <option value="30">Últimos 30 dias</option>
+            <option value="90">Últimos 90 dias</option>
+            <option value="custom">Período personalizado</option>
+          </select>
+        </div>
+        <div>
+          <label for="dashboard-start">Data inicial</label
+          ><input
+            id="dashboard-start"
+            type="date"
+            [value]="start()"
+            [readOnly]="preset() !== 'custom'"
+            [attr.aria-invalid]="filterError() ? 'true' : null"
+            aria-describedby="dashboard-period-help dashboard-filter-error"
+            (input)="start.set($any($event.target).value); invalidate()"
+          />
+        </div>
+        <div>
+          <label for="dashboard-end">Data final</label
+          ><input
+            id="dashboard-end"
+            type="date"
+            [value]="end()"
+            [readOnly]="preset() !== 'custom'"
+            [attr.aria-invalid]="filterError() ? 'true' : null"
+            aria-describedby="dashboard-period-help dashboard-filter-error"
+            (input)="end.set($any($event.target).value); invalidate()"
+          />
+        </div>
+        <div>
+          <label for="dashboard-grouping">Séries por</label
+          ><select
+            id="dashboard-grouping"
+            [value]="grouping()"
+            (change)="grouping.set($any($event.target).value); load()"
+          >
+            <option value="DIARIO">Dia</option>
+            <option value="MENSAL">Mês</option>
+          </select>
+        </div>
+        <div>
+          <label for="dashboard-search">Pesquisar cliente (inclui inativos)</label
+          ><input
+            id="dashboard-search"
+            type="search"
+            maxlength="200"
+            [value]="search()"
+            (input)="search.set($any($event.target).value); findClients()"
+          />
+        </div>
+        <div>
+          <label for="dashboard-client">Cliente · comercial e financeiro</label>
+          <select
+            id="dashboard-client"
+            [value]="client()"
+            aria-describedby="dashboard-client-help"
+            (change)="client.set($any($event.target).value); load()"
+          >
+            <option value="">Todos</option>
+            @if (selectedClientMissing()) {
+            <option [value]="client()" [selected]="true">Cliente selecionado: {{client()}}</option>
+            } @for (c of options(); track c.id) {
+            <option [value]="c.id" [selected]="client() === c.id.toString()">
+              {{c.nome}}{{c.ativo ? '' : ' (inativo)'}}
+            </option>
+            }
+          </select>
+        </div>
+        <mnr-button type="submit" icon="filter" [disabled]="loading()">Aplicar filtros</mnr-button>
+        @if (clientMore()) {
+        <mnr-button variant="secondary" [disabled]="clientLoading()" (pressed)="findClients(true)"
+          >Mais clientes</mnr-button
+        >
         }
-      </select>
-    </div>
-    <mnr-button type="submit" variant="secondary" [disabled]="loading()"
-      >Aplicar filtros</mnr-button
+        <details class="full filter-help">
+          <summary>Entenda o período e os filtros</summary>
+          <p id="dashboard-period-help" class="full">
+            Intervalos inclusivos: hoje e os 29 ou 89 dias anteriores. Máximo de 366 dias. Mês
+            atual: dia 1 até hoje, no calendário local.
+          </p>
+          <p id="dashboard-client-help" class="full">
+            O cliente filtra os dados comerciais, a coorte e o Financeiro. Estoque sempre considera
+            todos os produtos, inclusive inativos.
+          </p>
+        </details>
+        <p
+          id="dashboard-filter-error"
+          class="full error"
+          [attr.role]="filterError() ? 'alert' : null"
+        >
+          {{filterError()}}
+        </p>
+        @if (clientLoading()) {
+        <p role="status">Consultando clientes…</p>
+        } @if (clientError()) {
+        <p role="alert" class="error">{{clientError()}}</p>
+        <mnr-button variant="secondary" (pressed)="findClients()"
+          >Tentar clientes novamente</mnr-button
+        >
+        }
+      </div></mnr-panel
     >
-    @if (clientMore()) {
-    <mnr-button variant="secondary" [disabled]="clientLoading()" (pressed)="findClients(true)"
-      >Mais clientes</mnr-button
-    >
-    }
-    <p id="dashboard-period-help" class="full">
-      Intervalos inclusivos: hoje e os 29 ou 89 dias anteriores. Máximo de 366 dias. Mês atual: dia
-      1 até hoje, no calendário local.
-    </p>
-    <p id="dashboard-client-help" class="full">
-      O cliente filtra os dados comerciais, a coorte e o Financeiro. Estoque sempre considera todos
-      os produtos, inclusive inativos.
-    </p>
-    <p id="dashboard-filter-error" class="full error" [attr.role]="filterError() ? 'alert' : null">
-      {{filterError()}}
-    </p>
-    @if (clientLoading()) {
-    <p role="status">Consultando clientes…</p>
-    } @if (clientError()) {
-    <p role="alert" class="error">{{clientError()}}</p>
-    <mnr-button variant="secondary" (pressed)="findClients()">Tentar clientes novamente</mnr-button>
-    }
   </form>
   @if (loading()) {
   <mnr-content-state
@@ -135,10 +143,13 @@
       Posições financeiras em {{date(d.summary.dataReferencia)}} · resumo atualizado em
       {{instant(d.summary.consultadoEm)}}.
     </p>
-    <p>
-      Consultas independentes, cada uma com seu instante de leitura. Atualize após movimentações em
-      outras telas.
-    </p>
+    <details class="snapshot-help">
+      <summary>Sobre a atualização dos indicadores</summary>
+      <p>
+        Consultas independentes, cada uma com seu instante de leitura. Atualize após movimentações
+        em outras telas.
+      </p>
+    </details>
   </div>
   @if (!d.products.itens.length && !d.clients.itens.length &&
   d.summary.fluxoFinanceiro.recebimentosBrutosCentavos === 0 &&
@@ -162,10 +173,13 @@
     </div>
     <div class="metrics commercial">
       @for (c of commercialCards(); track c.id) {
-      <mnr-card
-        ><p>{{c.label}}</p>
-        <strong class="metric" [attr.data-metric]="c.id">{{c.value}}</strong
-        ><small>{{c.hint}}</small><a [routerLink]="c.link">Consultar vendas</a></mnr-card
+      <mnr-metric-card
+        [label]="c.label"
+        [value]="c.value"
+        [hint]="c.hint"
+        [metricId]="c.id"
+        [icon]="c.id === 'margin' ? 'reports' : c.id === 'sales' ? 'sales' : 'finance'"
+        ><a [routerLink]="c.link">Consultar vendas</a></mnr-metric-card
       >
       }
     </div>
@@ -186,13 +200,16 @@
     </div>
     <div class="metrics">
       @for (c of financialCards(); track c.id) {
-      <mnr-card
-        ><p>{{c.label}}</p>
-        <strong class="metric" [attr.data-metric]="c.id">{{c.value}}</strong
-        ><small>{{c.hint}}</small
+      <mnr-metric-card
+        [label]="c.label"
+        [value]="c.value"
+        [hint]="c.hint"
+        [metricId]="c.id"
+        [icon]="c.id === 'receipts' ? 'check' : c.id === 'overdue' ? 'warning' : 'finance'"
+        [tone]="c.id === 'overdue' && d.summary.posicaoAtual.contas.vencidoCentavos > 0 ? 'error' : c.id === 'refund' && d.summary.posicaoAtual.reembolsos.pendenteCentavos > 0 ? 'warning' : c.id === 'receipts' ? 'success' : 'info'"
         ><a [routerLink]="c.link"
           >{{c.id === 'refund' ? 'Consultar reembolsos' : 'Consultar contas a receber'}}</a
-        ></mnr-card
+        ></mnr-metric-card
       >
       }
     </div>
@@ -236,29 +253,33 @@
         @if (!d.products.itens.length) {
         <p>Nenhum produto com movimento neste filtro.</p>
         } @else {
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Ranking de produtos">
-          <table>
-            <caption>
-              Produtos · fluxo comercial líquido
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Produto / SKU histórico</th>
-                <th scope="col">Unidades líquidas</th>
-                <th scope="col">Valor líquido</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (p of d.products.itens; track p.produtoId) {
-              <tr>
-                <th scope="row">{{p.nomeHistorico}}<small>{{p.skuHistorico}}</small></th>
-                <td>{{quantity(p.unidadesLiquidas)}}</td>
-                <td>{{reais(p.comercialLiquidoCentavos)}}</td>
-              </tr>
-              }
-            </tbody>
-          </table>
-        </div>
+        <mnr-panel title="Produtos · fluxo comercial líquido" icon="reports" kind="results"
+          ><div class="table-wrap" tabindex="0" role="region" aria-label="Ranking de produtos">
+            <table>
+              <caption class="sr-only">
+                Produtos · fluxo comercial líquido
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="col-text">Produto / SKU histórico</th>
+                  <th scope="col" class="col-count">Unidades líquidas</th>
+                  <th scope="col" class="col-money">Valor líquido</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (p of d.products.itens; track p.produtoId) {
+                <tr>
+                  <th scope="row" class="col-text">
+                    {{p.nomeHistorico}}<small class="historical-sku">SKU {{p.skuHistorico}}</small>
+                  </th>
+                  <td class="col-count">{{quantity(p.unidadesLiquidas)}}</td>
+                  <td class="numeric col-money">{{reais(p.comercialLiquidoCentavos)}}</td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div></mnr-panel
+        >
         }
         <small
           >Consulta: {{instant(d.products.consultadoEm)}}{{d.products.temMais ? ' · Existem outros
@@ -278,29 +299,31 @@
         @if (!d.clients.itens.length) {
         <p>Nenhum cliente identificado na coorte. Vendas anônimas não entram neste ranking.</p>
         } @else {
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Ranking de clientes">
-          <table>
-            <caption>
-              Clientes · valor líquido atual da coorte
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Nome histórico</th>
-                <th scope="col">Vendas</th>
-                <th scope="col">Valor atual</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (c of d.clients.itens; track c.clienteId) {
-              <tr>
-                <th scope="row">{{c.nomeHistorico}}</th>
-                <td>{{quantity(c.vendas)}}</td>
-                <td>{{reais(c.comercialLiquidoAtualCentavos)}}</td>
-              </tr>
-              }
-            </tbody>
-          </table>
-        </div>
+        <mnr-panel title="Clientes · valor líquido atual da coorte" icon="reports" kind="results"
+          ><div class="table-wrap" tabindex="0" role="region" aria-label="Ranking de clientes">
+            <table>
+              <caption class="sr-only">
+                Clientes · valor líquido atual da coorte
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="col-text">Nome histórico</th>
+                  <th scope="col" class="col-count">Vendas</th>
+                  <th scope="col" class="col-money">Valor atual</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (c of d.clients.itens; track c.clienteId) {
+                <tr>
+                  <th scope="row" class="col-text">{{c.nomeHistorico}}</th>
+                  <td class="col-count">{{quantity(c.vendas)}}</td>
+                  <td class="numeric col-money">{{reais(c.comercialLiquidoAtualCentavos)}}</td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div></mnr-panel
+        >
         }
         <small
           >Consulta: {{instant(d.clients.consultadoEm)}}{{d.clients.temMais ? ' · Existem outros
@@ -320,11 +343,14 @@
     </div>
     <div class="metrics">
       @for (c of stockCards(); track c.id) {
-      <mnr-card
-        ><p>{{c.label}}</p>
-        <strong class="metric" [attr.data-metric]="c.id">{{c.value}}</strong
-        ><small>Posição atual · inclui inativos</small
-        ><a routerLink="/estoque">Consultar estoque</a></mnr-card
+      <mnr-metric-card
+        [label]="c.label"
+        [value]="c.value"
+        hint="Posição atual · inclui inativos"
+        [metricId]="c.id"
+        icon="stock"
+        [tone]="(c.id === 'stock-low' && d.stock.posicaoAtual.abaixoMinimo > 0) || (c.id === 'stock-empty' && d.stock.posicaoAtual.semEstoque > 0) ? 'warning' : 'info'"
+        ><a routerLink="/estoque">Consultar estoque</a></mnr-metric-card
       >
       }
     </div>

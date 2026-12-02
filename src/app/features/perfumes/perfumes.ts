@@ -1,3 +1,5 @@
+import { PageActions } from '../../shared/ui/page-actions';
+import { Panel } from '../../shared/ui/panel';
 import { Component, OnDestroy, inject, signal, ViewChild } from '@angular/core';
 import { PlanilhasCatalogo } from './planilhas';
 import { RouterLink } from '@angular/router';
@@ -9,10 +11,21 @@ import { Badge } from '../../shared/ui/badge';
 import { Button } from '../../shared/ui/button';
 import { ContentState } from '../../shared/ui/content-state';
 import { Photo } from './photo';
+import { Icon } from '../../shared/ui/icon';
 
 @Component({
   selector: 'mnr-perfumes',
-  imports: [RouterLink, Badge, Button, ContentState, Photo, PlanilhasCatalogo],
+  imports: [
+    PageActions,
+    Panel,
+    RouterLink,
+    Badge,
+    Button,
+    ContentState,
+    Photo,
+    PlanilhasCatalogo,
+    Icon,
+  ],
   templateUrl: './perfumes.html',
   styleUrl: './perfumes.scss',
 })

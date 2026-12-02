@@ -20,3 +20,42 @@ dd {
 .refresh {
   margin-top: var(--space-6);
 }
+.theme-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  min-width: 0;
+}
+.theme-options legend {
+  padding-inline: var(--space-2);
+  font-weight: var(--font-semibold);
+}
+.theme-options label {
+  display: flex;
+  flex: 1 1 200px;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  background: var(--background);
+}
+.theme-options label.selected {
+  border-color: var(--focus);
+  background: var(--selection);
+}
+.theme-options input {
+  accent-color: var(--action);
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+.theme-options small {
+  display: block;
+  color: var(--text-secondary);
+}

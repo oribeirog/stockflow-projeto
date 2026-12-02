@@ -348,7 +348,9 @@ async function verify(win) {
   await until(`document.querySelector('mnr-compra-editor').innerText.includes('Rascunho salvo')`);
   await button('Descartar rascunho');
   await button('Confirmar');
-  await until(`document.querySelector('mnr-compra-editor').innerText.includes('DESCARTADO')`);
+  await until(
+    `document.querySelector('mnr-compra-editor mnr-status-badge[data-status="DESCARTADO"]')?.textContent.trim()==='Descartado'`,
+  );
   const after = await api('window.mnrApi.compras.listar({})');
   assert.equal(after.itens.length, 2);
   assert.equal(after.itens[0].estado, 'DESCARTADO');

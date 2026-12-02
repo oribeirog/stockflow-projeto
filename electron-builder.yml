@@ -1,6 +1,6 @@
 appId: br.com.mnrsoftware.mnrperfumes
-productName: MNR Gestão
-executableName: MNR Gestao
+productName: MENARSS
+executableName: MENARSS
 asar: true
 # better-sqlite3 13 ships Node-API binaries; do not force a node-gyp rebuild.
 npmRebuild: false
@@ -16,7 +16,13 @@ files:
   - dist/shared/**
   - dist/renderer/browser/**
   - package.json
+extraResources:
+  - from: build/menarss-window.png
+    to: branding/menarss-window.png
+  - from: build/menarss.ico
+    to: branding/menarss.ico
 win:
+  icon: build/menarss.ico
   target:
     - target: nsis
       arch: [x64]

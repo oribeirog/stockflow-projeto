@@ -1,0 +1,250 @@
+// Opt-in styles shared by operational pages, not a reset of arbitrary elements.
+@use 'typography';
+@mixin controls {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--control-height);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-control);
+    background: var(--control-background);
+    box-shadow: var(--shadow-control);
+    color: var(--text);
+    padding: var(--space-2) var(--space-3);
+    font: inherit;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: var(--action);
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+  }
+  textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+  :is(input, select, textarea):hover:not(:disabled):not([readonly]) {
+    border-color: var(--focus);
+  }
+  :is(input, select, textarea):disabled {
+    cursor: not-allowed;
+    background: var(--surface-raised);
+    color: var(--text-secondary);
+  }
+  [aria-invalid='true'] {
+    border-color: var(--error);
+  }
+  label {
+    color: var(--text);
+  }
+  @include typography.controls;
+}
+@mixin tables {
+  .table-wrap,
+  .table-scroll {
+    min-width: 0;
+    max-width: 100%;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    overscroll-behavior-inline: contain;
+    box-shadow: var(--shadow-card);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+  }
+  table.defined-columns {
+    table-layout: fixed;
+    min-width: var(--columns-min-width);
+    :is(th, td) {
+      min-width: 0;
+      width: auto;
+    }
+  }
+  th,
+  td {
+    min-width: 100px;
+    padding: var(--table-cell-space);
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: break-word;
+  }
+  thead th {
+    overflow-wrap: normal;
+    color: var(--text);
+    font-size: var(--text-table-heading);
+    font-weight: var(--font-semibold);
+    background: var(--surface-raised);
+  }
+  td:first-child,
+  th:first-child {
+    padding-left: 22px;
+  }
+  td:last-child,
+  th:last-child {
+    padding-right: 22px;
+  }
+  td a {
+    white-space: nowrap;
+  }
+  tbody tr:hover {
+    background: var(--row-hover);
+  }
+  tbody tr:nth-child(even) {
+    background: var(--row-stripe);
+  }
+  tbody tr:nth-child(even):hover {
+    background: var(--row-hover);
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .numeric,
+  [data-label='Preço'],
+  [data-label='Quantidade'],
+  [data-label='Saldo'],
+  [data-label='Valor'],
+  [data-label='Estoque mínimo'] {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  // A column has one presentation contract, shared by its th and td.
+  :is(th, td).col-text {
+    text-align: left;
+    min-width: 160px;
+    overflow-wrap: anywhere;
+  }
+  :is(th, td).col-money {
+    width: 1%;
+    min-width: 132px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  :is(th, td).col-count,
+  :is(th, td).col-center {
+    width: 1%;
+    min-width: 116px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--font-semibold);
+    white-space: normal;
+  }
+  :is(th, td).col-actions {
+    width: 1%;
+    min-width: 220px;
+    text-align: center;
+  }
+  td.col-actions .row {
+    align-items: center;
+    justify-content: center;
+  }
+  td.col-count mnr-badge {
+    display: flex;
+    width: fit-content;
+    margin: 6px auto 0;
+    white-space: nowrap;
+  }
+  td :is(mnr-badge, mnr-status-badge) {
+    vertical-align: middle;
+  }
+}
+@mixin feedback {
+  .feedback:not(:empty),
+  .notice,
+  .official {
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--focus);
+    border-radius: var(--radius-control);
+    background: var(--surface-raised);
+    overflow-wrap: anywhere;
+  }
+  .feedback {
+    color: var(--warning);
+    white-space: pre-line;
+  }
+  .error,
+  .field-error {
+    color: var(--error);
+  }
+  .feedback.success {
+    border-left-color: var(--success);
+    color: var(--success);
+  }
+}
+@mixin operational {
+  @include controls;
+  @include tables;
+  @include feedback;
+  :host {
+    display: block;
+    min-width: 0;
+  }
+  .stack {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: end;
+  }
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    container-type: inline-size;
+  }
+  legend {
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel-footer);
+    font-size: 16px;
+    font-weight: var(--font-bold);
+  }
+  label {
+    display: grid;
+    gap: var(--space-2);
+  }
+  select {
+    width: 100%;
+  }
+  .entry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 18px;
+    align-items: end;
+  }
+  .entry-grid > * {
+    min-width: 0;
+  }
+  dialog {
+    width: min(850px, calc(100% - 24px));
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    padding: var(--space-5);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-dialog);
+  }
+  dialog::backdrop {
+    background: var(--backdrop);
+  }
+}

@@ -1,3 +1,4 @@
+import { Panel } from '../../shared/ui/panel';
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FinanceiroService } from '../../core/financeiro.service';
@@ -13,10 +14,11 @@ import type {
 import type { DetalheCorrecao, DocumentoCorretivo } from '../../../../shared/correcoes-ipc';
 import { EstornoElegibilidade } from '../../shared/ui/estorno-elegibilidade';
 import { Button } from '../../shared/ui/button';
+import { StatusBadge } from '../../shared/ui/status-badge';
 import { reais } from '../estoque/format';
 @Component({
   selector: 'mnr-financeiro-detalhe',
-  imports: [RouterLink, Button, EstornoElegibilidade],
+  imports: [Panel, RouterLink, Button, EstornoElegibilidade, StatusBadge],
   templateUrl: './detalhe.html',
   styleUrl: './financeiro.scss',
 })

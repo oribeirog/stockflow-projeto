@@ -3,6 +3,7 @@ import { Component, input, output } from '@angular/core';
 export class Field {
   readonly controlId = input.required<string>();
   readonly label = input.required<string>();
+  readonly hideLabel = input(false);
   readonly value = input('');
   readonly placeholder = input('');
   readonly hint = input('');

@@ -1,3 +1,5 @@
+import { PageActions } from '../../shared/ui/page-actions';
+import { Panel } from '../../shared/ui/panel';
 import { Component, OnDestroy, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { Pessoa } from '../../../../shared/catalogos';
@@ -5,10 +7,11 @@ import { Badge } from '../../shared/ui/badge';
 import { Button } from '../../shared/ui/button';
 import { ContentState } from '../../shared/ui/content-state';
 import { contextoPessoa } from './contexto';
+import { Icon } from '../../shared/ui/icon';
 
 @Component({
   selector: 'mnr-pessoas',
-  imports: [RouterLink, Badge, Button, ContentState],
+  imports: [PageActions, Panel, RouterLink, Badge, Button, ContentState, Icon],
   templateUrl: './pessoas.html',
   styleUrl: './pessoas.scss',
 })

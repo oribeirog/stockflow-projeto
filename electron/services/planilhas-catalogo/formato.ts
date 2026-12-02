@@ -287,7 +287,7 @@ export async function gerarXlsx(
 ): Promise<Uint8Array> {
   validarMatriz(rows);
   const book = new ExcelJS.Workbook();
-  book.creator = 'MNR Gestão';
+  book.creator = 'MENARSS';
   const sheet = book.addWorksheet('Produtos', { views: [{ state: 'frozen', ySplit: 2 }] });
   sheet.columns = COLUNAS_CATALOGO.map((_, i) => ({
     width: [40, 12, 24, 28, 36, 55, 26, 26, 16, 18, 18, 18][i],
@@ -357,7 +357,7 @@ export async function gerarXlsx(
   const instructions = book.addWorksheet('Instruções');
   instructions.getColumn(1).width = 115;
   const lines = [
-    'MNR Gestão — Modelo de catálogo V1',
+    'MENARSS — Modelo de catálogo V1',
     'Preencha somente a aba Produtos, a partir da linha 3. Cabeçalhos amarelos são obrigatórios.',
     'Origem e ID: preserve ao editar uma exportação. Para cadastro por SKU deixe ambos vazios. Nunca altere SKU ou unidade de produto existente.',
     'SKU e CodigoBarras são texto. Preserve zeros iniciais. Código de barras é opcional e único inclusive em produtos inativos.',

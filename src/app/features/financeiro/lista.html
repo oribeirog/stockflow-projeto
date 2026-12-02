@@ -1,83 +1,94 @@
 <section class="stack" aria-label="Consultas financeiras">
-  <nav class="row" aria-label="Consultas do Financeiro">
+  <nav class="section-tabs" aria-label="Consultas do Financeiro">
     <a routerLink="/financeiro/parcelas" [attr.aria-current]="!reembolsos ? 'page' : null"
-      >Contas a receber</a
+      ><mnr-icon name="finance" />Contas a receber</a
     >
     <a routerLink="/financeiro/reembolsos" [attr.aria-current]="reembolsos ? 'page' : null"
-      >Obrigações de reembolso</a
+      ><mnr-icon name="arrow" />Obrigações de reembolso</a
     >
   </nav>
-  <h2>{{reembolsos ? 'Obrigações de reembolso' : 'Contas a receber'}}</h2>
-  <p>Consulta de valores e históricos. Nenhuma movimentação é realizada nesta tela.</p>
-  <div class="row">
-    <mnr-field
-      controlId="financeiro-cliente-busca"
-      label="Pesquisar cliente (inclui inativos)"
-      [value]="search()"
-      (valueChanged)="search.set($event); findClients()"
-    />
-    <label
-      >Cliente<select
-        id="financeiro-cliente"
-        [value]="client()"
-        (change)="client.set($any($event.target).value); load()"
-      >
-        <option value="" [selected]="!client()">Todos</option>
-        @if (client()) {
-        <option [value]="client()" [selected]="true">Cliente selecionado: {{client()}}</option>
-        } @for (c of clientOptions(); track c.id) {
-        <option [value]="c.id" [selected]="client() === c.id.toString()">
-          {{c.nome}}{{c.ativo ? '' : ' (inativo)'}}
-        </option>
+  <div class="financial-filter-container" role="group" aria-labelledby="financeiro-filtros-titulo">
+    <mnr-panel
+      title="Filtros da consulta"
+      headingId="financeiro-filtros-titulo"
+      icon="filter"
+      kind="filters"
+      ><div class="filter-grid financial-filters">
+        <mnr-field
+          controlId="financeiro-cliente-busca"
+          label="Buscar cliente"
+          placeholder="Nome do cliente"
+          [value]="search()"
+          (valueChanged)="search.set($event); findClients()"
+        />
+        <label
+          >Cliente (inclui inativos)<select
+            id="financeiro-cliente"
+            [value]="client()"
+            (change)="client.set($any($event.target).value); load()"
+          >
+            <option value="" [selected]="!client()">Todos</option>
+            @if (client()) {
+            <option [value]="client()" [selected]="true">Cliente selecionado: {{client()}}</option>
+            } @for (c of clientOptions(); track c.id) {
+            <option [value]="c.id" [selected]="client() === c.id.toString()">
+              {{c.nome}}{{c.ativo ? '' : ' (inativo)'}}
+            </option>
+            }
+          </select></label
+        >
+        @if (clientMore()) {
+        <mnr-button variant="secondary" (pressed)="findClients(true)">Mais clientes</mnr-button> }
+        <mnr-field
+          controlId="financeiro-venda"
+          label="Número da venda"
+          [value]="venda()"
+          inputMode="numeric"
+          (valueChanged)="venda.set($event)"
+        />
+        <label
+          >Situação<select
+            id="financeiro-situacao"
+            [value]="state()"
+            (change)="state.set($any($event.target).value); load()"
+          >
+            @if (reembolsos) {
+            <option value="ATIVAS">Ativas</option>
+            <option value="PENDENTES">Pendentes</option>
+            <option value="QUITADAS">Quitadas</option>
+            <option value="ANULADAS">Anuladas</option>
+            <option value="TODAS">Todas</option>
+            } @else {
+            <option value="EM_ABERTO">Em aberto</option>
+            <option value="PENDENTE">Pendentes, ainda não vencidas</option>
+            <option value="PARCIALMENTE_PAGO">Parcialmente pagas (inclui vencidas)</option>
+            <option value="QUITADO">Quitadas</option>
+            <option value="VENCIDO">Vencidas</option>
+            <option value="TODAS">Todas</option>
+            }
+          </select></label
+        >
+        @if (!reembolsos) {
+        <mnr-date-field
+          controlId="financeiro-de"
+          label="Vencimento inicial"
+          [value]="de()"
+          (valueChanged)="de.set($event)"
+        />
+        <mnr-date-field
+          controlId="financeiro-ate"
+          label="Vencimento final"
+          [value]="ate()"
+          (valueChanged)="ate.set($event)"
+        />
         }
-      </select></label
+        <div class="filter-submit">
+          <mnr-button icon="search" [disabled]="loading()" (pressed)="load(0,true)"
+            >Consultar financeiro</mnr-button
+          >
+        </div>
+      </div></mnr-panel
     >
-    @if (clientMore()) {
-    <mnr-button variant="secondary" (pressed)="findClients(true)">Mais clientes</mnr-button> }
-    <mnr-field
-      controlId="financeiro-venda"
-      label="Venda (ID do número VENDA-ID)"
-      [value]="venda()"
-      inputMode="numeric"
-      (valueChanged)="venda.set($event)"
-    />
-    <label
-      >Situação<select
-        id="financeiro-situacao"
-        [value]="state()"
-        (change)="state.set($any($event.target).value); load()"
-      >
-        @if (reembolsos) {
-        <option value="ATIVAS">Ativas</option>
-        <option value="PENDENTES">Pendentes</option>
-        <option value="QUITADAS">Quitadas</option>
-        <option value="ANULADAS">Anuladas</option>
-        <option value="TODAS">Todas</option>
-        } @else {
-        <option value="EM_ABERTO">Em aberto</option>
-        <option value="PENDENTE">Pendentes, ainda não vencidas</option>
-        <option value="PARCIALMENTE_PAGO">Parcialmente pagas (inclui vencidas)</option>
-        <option value="QUITADO">Quitadas</option>
-        <option value="VENCIDO">Vencidas</option>
-        <option value="TODAS">Todas</option>
-        }
-      </select></label
-    >
-    @if (!reembolsos) {
-    <mnr-field
-      controlId="financeiro-de"
-      label="Vencimento de (AAAA-MM-DD)"
-      [value]="de()"
-      (valueChanged)="de.set($event)"
-    />
-    <mnr-field
-      controlId="financeiro-ate"
-      label="Vencimento até (AAAA-MM-DD)"
-      [value]="ate()"
-      (valueChanged)="ate.set($event)"
-    />
-    }
-    <mnr-button [disabled]="loading()" (pressed)="load(0,true)">Consultar financeiro</mnr-button>
   </div>
   @if (clientError()) {
   <p role="alert">{{clientError()}}</p>
@@ -89,123 +100,161 @@
   } @if (error()) {
   <p class="feedback" tabindex="-1" role="alert">{{error()}}</p>
   <mnr-button (pressed)="load(page,true)">Tentar consulta novamente</mnr-button> } @if (loaded()) {
-  <h3 id="financeiro-resultados" tabindex="-1">
-    Resultados · data local de referência: {{reference()}}
-  </h3>
-  @if (reembolsos) { @if (!obrigacoes().length) {
-  <p>Nenhuma obrigação encontrada.</p>
-  }
-  <div class="table-wrap">
-    <table>
-      <caption>
-        Obrigações individuais de reembolso
-      </caption>
-      <thead>
-        <tr>
-          <th>Obrigação / venda</th>
-          <th>Cliente histórico</th>
-          <th>Situação</th>
-          <th>Original</th>
-          <th>Pagamentos registrados</th>
-          <th>Estornos</th>
-          <th>Pago líquido</th>
-          <th>Pendente exigível</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (r of obrigacoes(); track r.id) {
-        <tr>
-          <td>
-            <a [routerLink]="['/financeiro/reembolsos',r.id]" [queryParams]="{vendaId:r.vendaId}"
-              >Reembolso {{r.id}}</a
-            ><br /><a [routerLink]="['/financeiro/vendas',r.vendaId]">{{r.vendaNumero}}</a>
-          </td>
-          <td>
-            {{r.clienteNomeHistorico || 'Não informado'}}{{r.clienteAtivo === false ? ' (cadastro
-            inativo)' : ''}}
-          </td>
-          <td>{{r.ativa ? 'Ativa' : 'Anulada por estorno da correção'}}</td>
-          <td>{{reais(r.valorOriginalCentavos)}}</td>
-          <td>{{reais(r.pagosCentavos)}}</td>
-          <td>{{reais(r.estornosCentavos)}}</td>
-          <td>{{reais(r.pagoLiquidoCentavos)}}</td>
-          <td>{{reais(r.saldoExigivelCentavos)}}</td>
-        </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-  } @else { @if (!parcelas().length) {
-  <p>Nenhuma parcela encontrada.</p>
-  }
-  <div class="table-wrap">
-    <table>
-      <caption>
-        Parcelas por vencimento
-      </caption>
-      <thead>
-        <tr>
-          <th>Parcela / venda</th>
-          <th>Cliente histórico</th>
-          <th>Vencimento</th>
-          <th>Identificação</th>
-          <th>Situação</th>
-          <th>Original</th>
-          <th>Recebido líquido alocado</th>
-          <th>Abatimentos líquidos</th>
-          <th>Saldo exigível</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (p of parcelas(); track p.id) {
-        <tr>
-          <td>
-            <a [routerLink]="['/financeiro/parcelas',p.id]">Parcela {{p.numero}}</a><br /><a
-              [routerLink]="['/financeiro/vendas',p.vendaId]"
-              >{{p.vendaNumero}}</a
-            >
-          </td>
-          <td>
-            {{p.clienteNomeHistorico || 'Não informado'}}{{p.clienteAtivo === false ? ' (cadastro
-            inativo)' : ''}}
-          </td>
-          <td>{{p.vencimento}}</td>
-          <td>
-            {{p.tipo === 'ENTRADA' ? 'Entrada da confirmação' : p.modalidadeVenda === 'A_VISTA' ?
-            'Parcela técnica à vista' : 'Regular'}}
-          </td>
-          <td>
-            {{p.status}}{{p.status === 'VENCIDO' && p.recebimentoParcial ? ' · parcialmente paga' :
-            ''}}
-          </td>
-          <td>{{reais(p.valorOriginalCentavos)}}</td>
-          <td>{{reais(p.recebimentosCentavos)}}</td>
-          <td>{{reais(p.abatimentosCentavos)}}</td>
-          <td>
-            {{reais(p.saldoCentavos)}} @if(p.saldoCentavos > 0 && p.vendaEstado === 'CONFIRMADO') {
-            <a
-              [routerLink]="['/financeiro/vendas',p.vendaId,'receber']"
-              [queryParams]="{parcelaId:p.id}"
-              >Registrar recebimento</a
-            >
-            }
-          </td>
-        </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-  }
-  <div class="row">
-    <mnr-button
-      variant="secondary"
-      [disabled]="page === 0 || loading()"
-      (pressed)="load(page-1,true)"
-      >Anterior</mnr-button
-    ><span>Página {{page+1}}</span
-    ><mnr-button variant="secondary" [disabled]="!more() || loading()" (pressed)="load(page+1,true)"
-      >Próxima</mnr-button
-    >
-  </div>
+  <mnr-panel
+    [title]="reembolsos ? 'Obrigações de reembolso' : 'Contas a receber'"
+    headingId="financeiro-resultados"
+    icon="finance"
+    kind="results"
+  >
+    <div panel-summary class="result-summary">
+      Resultados da consulta em {{date(reference())}} · {{reembolsos ? obrigacoes().length :
+      parcelas().length}} registro(s) nesta página.
+    </div>
+    @if (reembolsos) { @if (!obrigacoes().length) {
+    <p class="empty-result">
+      Nenhuma obrigação encontrada. Ajuste os filtros para consultar outros resultados.
+    </p>
+    }
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">
+          Obrigações individuais de reembolso
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" class="col-text">Obrigação / venda</th>
+            <th scope="col" class="col-text">Cliente histórico</th>
+            <th scope="col" class="col-center">Situação</th>
+            <th scope="col" class="col-money">Original</th>
+            <th scope="col" class="col-money">Pagamentos registrados</th>
+            <th scope="col" class="col-money">Estornos</th>
+            <th scope="col" class="col-money">Pago líquido</th>
+            <th scope="col" class="col-money">Pendente exigível</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of obrigacoes(); track r.id) {
+          <tr>
+            <td class="col-text">
+              <div class="document-chips">
+                <a
+                  [routerLink]="['/financeiro/reembolsos',r.id]"
+                  [queryParams]="{vendaId:r.vendaId}"
+                  >Reembolso {{r.id}}</a
+                ><a [routerLink]="['/financeiro/vendas',r.vendaId]">{{r.vendaNumero}}</a>
+              </div>
+            </td>
+            <td class="entity col-text">
+              {{r.clienteNomeHistorico || 'Não informado'}}{{r.clienteAtivo === false ? ' (cadastro
+              inativo)' : ''}}
+            </td>
+            <td class="col-center">
+              <mnr-badge [tone]="r.ativa ? 'success' : 'neutral'"
+                >{{r.ativa ? 'Ativa' : 'Anulada por estorno da correção'}}</mnr-badge
+              >
+            </td>
+            <td class="numeric col-money">{{reais(r.valorOriginalCentavos)}}</td>
+            <td class="numeric col-money">{{reais(r.pagosCentavos)}}</td>
+            <td class="numeric col-money">{{reais(r.estornosCentavos)}}</td>
+            <td class="numeric col-money">{{reais(r.pagoLiquidoCentavos)}}</td>
+            <td class="numeric col-money">{{reais(r.saldoExigivelCentavos)}}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    } @else { @if (!parcelas().length) {
+    <p class="empty-result">
+      Nenhuma parcela encontrada. Ajuste os filtros para consultar outros resultados.
+    </p>
+    }
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">
+          Parcelas por vencimento
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" class="col-text">Parcela / venda</th>
+            <th scope="col" class="col-text">Cliente histórico</th>
+            <th scope="col" class="col-center">Vencimento</th>
+            <th scope="col" class="col-center">Identificação</th>
+            <th scope="col" class="col-center">Situação</th>
+            <th scope="col" class="col-center">Recebimento</th>
+            <th scope="col" class="col-money">Original</th>
+            <th scope="col" class="col-money">Recebido líquido alocado</th>
+            <th scope="col" class="col-money">Abatimentos líquidos</th>
+            <th scope="col" class="col-money">Saldo exigível</th>
+            <th scope="col" class="col-actions">Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of parcelas(); track p.id) {
+          <tr>
+            <td class="col-text">
+              <div class="document-chips">
+                <a [routerLink]="['/financeiro/parcelas',p.id]">Parcela {{p.numero}}</a
+                ><a [routerLink]="['/financeiro/vendas',p.vendaId]">{{p.vendaNumero}}</a>
+              </div>
+            </td>
+            <td class="entity col-text">
+              {{p.clienteNomeHistorico || 'Não informado'}}{{p.clienteAtivo === false ? ' (cadastro
+              inativo)' : ''}}
+            </td>
+            <td class="col-center">{{date(p.vencimento)}}</td>
+            <td class="col-center">
+              {{p.tipo === 'ENTRADA' ? 'Entrada da confirmação' : p.modalidadeVenda === 'A_VISTA' ?
+              'Pagamento à vista' : 'Regular'}}
+            </td>
+            <td class="col-center">
+              @if(p.status === 'PENDENTE' || p.status === 'PARCIALMENTE_PAGO') {<mnr-badge
+                tone="info"
+                >Em aberto</mnr-badge
+              >} @else {<mnr-status-badge [status]="p.status" />}
+            </td>
+            <td class="col-center">
+              <mnr-badge [tone]="receipt(p).tone" [attr.title]="receipt(p).explanation"
+                >@if(receipt(p).tone === 'info') {<mnr-icon
+                  name="info"
+                  role="img"
+                  aria-label="Informação sobre recebimento"
+                />}{{receipt(p).label}}</mnr-badge
+              >
+            </td>
+            <td class="numeric col-money">{{reais(p.valorOriginalCentavos)}}</td>
+            <td class="numeric col-money">{{reais(p.recebimentosCentavos)}}</td>
+            <td class="numeric col-money">{{reais(p.abatimentosCentavos)}}</td>
+            <td class="numeric col-money">{{reais(p.saldoCentavos)}}</td>
+            <td class="col-actions">
+              @if(p.saldoCentavos > 0 && p.vendaEstado === 'CONFIRMADO') {
+              <a
+                [routerLink]="['/financeiro/vendas',p.vendaId,'receber']"
+                [queryParams]="{parcelaId:p.id}"
+                >Registrar recebimento</a
+              >
+              }
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    }
+    <div class="page-navigation" panel-footer>
+      <small>Consulta de valores e históricos. Nenhuma movimentação é realizada nesta tela.</small>
+      <mnr-button
+        variant="secondary"
+        [disabled]="page === 0 || loading()"
+        (pressed)="load(page-1,true)"
+        >Anterior</mnr-button
+      ><span>Página {{page+1}}</span
+      ><mnr-button
+        variant="secondary"
+        [disabled]="!more() || loading()"
+        (pressed)="load(page+1,true)"
+        >Próxima</mnr-button
+      >
+    </div>
+  </mnr-panel>
   }
 </section>

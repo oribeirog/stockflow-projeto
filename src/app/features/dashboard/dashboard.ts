@@ -1,3 +1,5 @@
+import { Panel } from '../../shared/ui/panel';
+import { MetricCard } from '../../shared/ui/metric-card';
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RelatoriosService } from '../../core/relatorios.service';
@@ -37,7 +39,7 @@ interface DashboardData {
 
 @Component({
   selector: 'mnr-dashboard',
-  imports: [RouterLink, Button, Card, ContentState, DashboardChart],
+  imports: [Panel, MetricCard, RouterLink, Button, Card, ContentState, DashboardChart],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })

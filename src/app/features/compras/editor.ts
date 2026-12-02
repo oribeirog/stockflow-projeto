@@ -1,3 +1,4 @@
+import { Panel } from '../../shared/ui/panel';
 import {
   Component,
   HostListener,
@@ -24,6 +25,7 @@ import type {
 import type { Desconto, PagamentoConfirmacao } from '../../../../shared/comercial';
 import { decimalInteger, decimalText } from '../../../../shared/perfume-values';
 import { Button } from '../../shared/ui/button';
+import { StatusBadge } from '../../shared/ui/status-badge';
 import { Field } from '../../shared/ui/field';
 import { Confirm } from '../../shared/ui/confirm';
 import { FormasPagamento } from './formas';
@@ -44,7 +46,7 @@ interface PaymentInput {
 }
 @Component({
   selector: 'mnr-compra-editor',
-  imports: [Button, Field, Confirm, FormasPagamento, RouterLink],
+  imports: [Panel, Button, Field, Confirm, FormasPagamento, RouterLink, StatusBadge],
   templateUrl: './editor.html',
   styleUrl: './compras.scss',
 })

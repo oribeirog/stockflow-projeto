@@ -1,0 +1,14 @@
+@use './primitives';
+@include primitives.controls;
+@include primitives.tables;
+@include primitives.feedback;
+:host {
+  min-width: 0;
+}
+mnr-card {
+  display: grid;
+  gap: var(--space-3);
+}
+table {
+  min-width: 620px;
+}

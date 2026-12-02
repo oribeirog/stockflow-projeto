@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import electron from 'electron';
 import { environment } from './env.mjs';
+import { connect as connectInspector } from './exportacoes-cdp.mjs';
 const require = createRequire(import.meta.url);
 const { openDatabase } = require('../dist/electron/infrastructure/database');
 const { cycle, command, clock, day } = require('../tests/helpers/consolidacao-fixture.cjs');
@@ -145,8 +146,12 @@ try {
   }
   for (const reopen of [false, true]) {
     const child = spawn(
-      packaged ? resolve('release/win-unpacked/MNR Gestao.exe') : electron,
-      [...(packaged ? [] : ['.cache/dashboard-app']), '--remote-debugging-port=19236'],
+      packaged ? resolve('release/win-unpacked/MENARSS.exe') : electron,
+      [
+        ...(packaged ? [] : ['.cache/dashboard-app']),
+        '--remote-debugging-port=19236',
+        '--inspect=19237',
+      ],
       {
         cwd: packaged ? root : process.cwd(),
         stdio: ['ignore', 'ignore', 'inherit'],
@@ -158,7 +163,7 @@ try {
         }),
       },
     );
-    let socket;
+    let socket, captureMain;
     const timeout = setTimeout(() => child.kill(), 180000);
     try {
       let target;
@@ -224,6 +229,7 @@ try {
         if (r.exceptionDetails) throw Error(JSON.stringify(r.exceptionDetails));
         return r.result.value;
       };
+      await call('Emulation.setFocusEmulationEnabled', { enabled: true });
       if (packaged) {
         await call('Network.enable');
         await call('Network.emulateNetworkConditions', {
@@ -242,6 +248,14 @@ try {
         await new Promise((r) => setTimeout(r, 30));
       }
       assert.equal(ready, true);
+      captureMain = await connectInspector(19237, () => true, child);
+      assert.equal(
+        await captureMain.evaluate('process.env.MNR_UI_TEST_RUN || process.env.LOCALAPPDATA'),
+        packaged ? root : basename(root),
+      );
+      await captureMain.evaluate(
+        `globalThis.__dashboardElectron=process.mainModule.require('electron');void 0`,
+      );
       const key = async (key, modifiers = 0) => {
         await call('Page.bringToFront');
         await call('Emulation.setFocusEmulationEnabled', { enabled: true });
@@ -273,6 +287,10 @@ try {
             ]
           : [[1366, 768]]) {
           for (const zoom of matrix ? [1, 1.25, 1.5] : [1]) {
+            await captureMain.evaluate(
+              `(()=>{const w=__dashboardElectron.BrowserWindow.getAllWindows().find(w=>w.webContents.getURL().split('#')[0]===${JSON.stringify(target.url.split('#')[0])});if(!w)throw Error('Verified Dashboard window unavailable');w.webContents.setBackgroundThrottling(false);w.setContentSize(${width - 16},${height - 39});if(w.isMinimized())w.restore();w.show();})()`,
+            );
+            await call('Page.bringToFront');
             await call('Emulation.setDeviceMetricsOverride', {
               width: Math.floor((width - 16) / zoom),
               height: Math.floor((height - 39) / zoom),
@@ -287,7 +305,9 @@ try {
               true,
               `${name} ${width} ${zoom}`,
             );
-            const shot = await call('Page.captureScreenshot');
+            const shot = await captureMain.evaluate(
+              `(async()=>{const w=__dashboardElectron.BrowserWindow.getAllWindows().find(w=>w.webContents.getURL().split('#')[0]===${JSON.stringify(target.url.split('#')[0])});const image=await w.webContents.capturePage();if(image.isEmpty())throw Error('Empty Dashboard capture');return {data:image.toPNG().toString('base64')};})()`,
+            );
             writeFileSync(
               resolve(
                 `.cache/ui/dashboard-${packaged ? 'package' : development ? 'http' : 'local'}-${name}-${width}-${zoom}.png`,
@@ -316,6 +336,7 @@ try {
     } finally {
       clearTimeout(timeout);
       socket?.close();
+      captureMain?.close();
       child.kill();
       if (child.exitCode === null) await new Promise((r) => child.once('exit', r));
     }

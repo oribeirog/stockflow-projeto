@@ -6,5 +6,12 @@ th {
 
 td mnr-field {
   display: block;
-  min-width: 148px;
+  width: 148px;
+  margin-inline: auto;
+}
+.return-selection {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }

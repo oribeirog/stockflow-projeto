@@ -1,5 +1,5 @@
 <section class="stack" aria-label="Estoque do produto">
-  <a routerLink="/estoque">Voltar ao estoque</a>
+  <a routerLink="/estoque" class="back-action">Voltar ao estoque</a>
   @if(loading()){<mnr-content-state
     kind="loading"
     title="Consultando saldo"
@@ -26,7 +26,7 @@
   >} @if(busy()){
   <p role="status">Registrando operação…</p>
   } @if(produto(); as p){
-  <div class="summary stack">
+  <div class="summary stack summary-panel">
     <h2>{{p.nome}}</h2>
     <p>
       SKU {{p.sku}} · {{p.unidadeComercial}} · {{p.ativo?'Ativo':'Inativo — ajustes permitidos'}}
@@ -150,52 +150,58 @@
       title="Nenhuma movimentação"
       description="O produto ainda não possui movimentos de estoque."
     />} @else {
-    <table>
-      <caption class="sr-only">
-        Movimentos registrados
-      </caption>
-      <thead>
-        <tr>
-          <th scope="col">Identificação</th>
-          <th scope="col">Quantidade / valor</th>
-          <th scope="col">Saldo posterior</th>
-          <th scope="col">Datas e justificativa</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for(m of h.itens;track m.id){
-        <tr>
-          <td data-label="Identificação">
-            <strong>Movimento {{m.id}} · {{naturezas[m.natureza]}}</strong
-            ><small
-              >{{m.contagem?'Originado de contagem física':'Operação registrada'}} ·
-              {{m.operacaoId}}</small
-            >
-            @if(m.ajusteManual) {<a [routerLink]="['/estoque',produto()!.produtoId,'ajustes',m.id]"
-              >Consultar ajuste / estorno</a
-            >} @if(m.ajusteOrigemId) {<a
-              [routerLink]="['/estoque',produto()!.produtoId,'ajustes',m.ajusteOrigemId]"
-              >Consultar ajuste original #{{m.ajusteOrigemId}}</a
-            >}
-          </td>
-          <td data-label="Movimentado">
-            {{m.quantidadeDelta>0?'+':''}}{{m.quantidadeDelta}} · {{reais(m.valorDeltaCentavos)}}
-          </td>
-          <td data-label="Saldo posterior">
-            {{m.quantidadeApos}} · {{reais(m.valorAposCentavos)}}<small
-              >Versão {{m.versaoApos}}</small
-            >
-          </td>
-          <td data-label="Registro">
-            <div>
-              Efetiva: {{m.dataEfetiva}}<small>Registrado: {{m.registradoEm}}</small>
-              <p>{{m.motivo}}</p>
-            </div>
-          </td>
-        </tr>
-        }
-      </tbody>
-    </table>
+    <mnr-panel title="Movimentos registrados" icon="reports" kind="results"
+      ><div class="table-wrap" role="region" aria-label="Histórico de movimentações" tabindex="0">
+        <table>
+          <caption class="sr-only">
+            Movimentos registrados
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-text">Identificação</th>
+              <th scope="col" class="col-money">Quantidade / valor</th>
+              <th scope="col" class="col-money">Saldo posterior</th>
+              <th scope="col" class="col-center">Datas e justificativa</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for(m of h.itens;track m.id){
+            <tr>
+              <td data-label="Identificação" class="col-text">
+                <strong>Movimento {{m.id}} · {{naturezas[m.natureza]}}</strong
+                ><small
+                  >{{m.contagem?'Originado de contagem física':'Operação registrada'}} ·
+                  {{m.operacaoId}}</small
+                >
+                @if(m.ajusteManual) {<a
+                  [routerLink]="['/estoque',produto()!.produtoId,'ajustes',m.id]"
+                  >Consultar ajuste / estorno</a
+                >} @if(m.ajusteOrigemId) {<a
+                  [routerLink]="['/estoque',produto()!.produtoId,'ajustes',m.ajusteOrigemId]"
+                  >Consultar ajuste original #{{m.ajusteOrigemId}}</a
+                >}
+              </td>
+              <td class="numeric col-money" data-label="Movimentado">
+                {{m.quantidadeDelta>0?'+':''}}{{m.quantidadeDelta}} ·
+                {{reais(m.valorDeltaCentavos)}}
+              </td>
+              <td class="numeric col-money" data-label="Saldo posterior">
+                {{m.quantidadeApos}} · {{reais(m.valorAposCentavos)}}<small
+                  >Versão {{m.versaoApos}}</small
+                >
+              </td>
+              <td data-label="Registro" class="col-center">
+                <div>
+                  Efetiva: {{m.dataEfetiva}}<small>Registrado: {{m.registradoEm}}</small>
+                  <p>{{m.motivo}}</p>
+                </div>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div></mnr-panel
+    >
     <nav class="pagination" aria-label="Páginas de movimentações">
       <mnr-button
         variant="secondary"

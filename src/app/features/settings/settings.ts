@@ -1,10 +1,11 @@
+import { Panel } from '../../shared/ui/panel';
 import { Component, inject, signal } from '@angular/core';
 import { DesktopService } from '../../core/desktop.service';
 import { SystemStatus } from '../../../../shared/contracts';
 import { Badge } from '../../shared/ui/badge';
 import { Button } from '../../shared/ui/button';
-import { Card } from '../../shared/ui/card';
 import { ContentState } from '../../shared/ui/content-state';
+import { ThemeService } from '../../core/theme.service';
 
 type Diagnostic =
   | { state: 'loading' }
@@ -12,11 +13,12 @@ type Diagnostic =
   | { state: 'ready'; data: SystemStatus };
 @Component({
   selector: 'mnr-settings',
-  imports: [Badge, Button, Card, ContentState],
+  imports: [Panel, Badge, Button, ContentState],
   templateUrl: './settings.html',
   styleUrl: './settings.scss',
 })
 export class Settings {
+  readonly appearance = inject(ThemeService);
   private readonly desktop = inject(DesktopService);
   readonly diagnostic = signal<Diagnostic>({ state: 'loading' });
   constructor() {

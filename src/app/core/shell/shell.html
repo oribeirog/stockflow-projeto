@@ -19,9 +19,22 @@
     >
       <mnr-icon name="menu" />
     </button>
-    <a class="brand" routerLink="/dashboard" aria-label="MNR Gestão — Dashboard"
-      ><span class="brand-mark">M</span
-      ><span class="nav-label"><strong>MNR Gestão</strong><small>MNR SOFTWARE</small></span></a
+    <a class="brand" routerLink="/dashboard" aria-label="MENARSS — Dashboard"
+      ><img
+        class="brand-logo nav-label"
+        src="assets/brand/menarss-logo.png"
+        alt="MENARSS"
+        width="204"
+        height="92"
+      />
+      <img
+        class="brand-icon"
+        src="assets/brand/menarss-icon-48.png"
+        alt=""
+        width="40"
+        height="40"
+      />
+      <small class="nav-label">Gestão Comercial</small></a
     >
     <span class="nav-caption nav-label">Área de trabalho</span>
     <nav aria-label="Navegação principal" id="main-navigation">
@@ -53,10 +66,14 @@
       >
         <mnr-icon name="menu" />
       </button>
+      <span class="section-emblem"><mnr-icon [name]="current().icon" /></span>
       <div class="page-heading">
-        <span class="eyebrow">MNR Gestão</span>
         <h1 #heading id="main-content" tabindex="-1">{{ current().title }}</h1>
+        <p class="page-description">{{ current().description }}</p>
       </div>
+      @if (pageActions.template(); as actions) {
+      <div class="page-actions"><ng-container [ngTemplateOutlet]="actions" /></div>
+      }
       <span class="local-label"><span class="local-dot"></span>Aplicativo local</span>
     </header>
     <mnr-backup-notice />

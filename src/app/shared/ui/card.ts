@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
   selector: 'mnr-card',
   template: '<ng-content />',
   styles: [
-    ':host { display: block; min-width: 0; padding: var(--space-6); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }',
+    ':host { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }',
   ],
 })
 export class Card {}

@@ -6,20 +6,26 @@ import {
   output,
   viewChild,
   signal,
+  OnDestroy,
 } from '@angular/core';
 import { Button } from './button';
 import { Field } from './field';
+import { Icon } from './icon';
 @Component({
   selector: 'mnr-confirm',
-  imports: [Button, Field],
+  imports: [Button, Field, Icon],
   template: `<dialog
     #dialog
     aria-labelledby="confirm-title"
+    aria-describedby="confirm-description"
     (cancel)="$event.preventDefault(); cancelled.emit()"
   >
     <div class="stack">
-      <h2 id="confirm-title" tabindex="-1">{{ title() }}</h2>
-      <p>{{ description() }}</p>
+      <header class="dialog-heading">
+        <span [class.danger]="danger()"><mnr-icon [name]="danger() ? 'warning' : 'info'" /></span>
+        <h2 id="confirm-title" tabindex="-1">{{ title() }}</h2>
+      </header>
+      <p id="confirm-description">{{ description() }}</p>
       @if (reasonRequired()) {
         <mnr-field
           controlId="confirm-reason"
@@ -31,9 +37,11 @@ import { Field } from './field';
           (valueChanged)="reason.set($event)"
         />
       }
-      <div class="row">
+      <ng-content />
+      <div class="dialog-actions">
         <mnr-button variant="secondary" (pressed)="cancelled.emit()">Voltar</mnr-button
         ><mnr-button
+          [variant]="danger() ? 'danger' : 'primary'"
           [disabled]="reasonRequired() && !reason().trim()"
           (pressed)="confirmed.emit(reason())"
           >Confirmar</mnr-button
@@ -52,18 +60,48 @@ import { Field } from './field';
         background: var(--surface);
         color: var(--text);
         padding: 24px;
+        box-shadow: var(--shadow-dialog);
       }
       dialog::backdrop {
-        background: #0009;
+        background: var(--backdrop);
       }
       p {
         white-space: pre-line;
         overflow-wrap: anywhere;
       }
+      .dialog-heading {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .dialog-heading > span {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+        border-radius: 12px;
+        background: var(--info-soft);
+        color: var(--focus);
+      }
+      .dialog-heading > span.danger {
+        background: var(--error-soft);
+        color: var(--error);
+      }
+      .dialog-actions {
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+      }
     `,
   ],
 })
-export class Confirm {
+export class Confirm implements OnDestroy {
+  private readonly origin = document.activeElement;
+  readonly danger = input(false);
   readonly focusReview = input(false);
   readonly title = input.required<string>();
   readonly description = input('');
@@ -78,6 +116,18 @@ export class Confirm {
       const dialog = this.dialog().nativeElement;
       dialog.showModal();
       if (this.focusReview()) dialog.querySelector<HTMLElement>('h2')?.focus();
+    });
+  }
+  ngOnDestroy() {
+    const origin = this.origin;
+    queueMicrotask(() => {
+      if (
+        (document.activeElement === document.body || !document.activeElement?.isConnected) &&
+        origin instanceof HTMLElement &&
+        origin.isConnected &&
+        !origin.matches(':disabled')
+      )
+        origin.focus();
     });
   }
 }

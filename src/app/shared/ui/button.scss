@@ -1,19 +1,33 @@
 :host {
   display: inline-block;
+  max-width: 100%;
+  min-width: 0;
+}
+:host-context(.person-editor-actions) {
+  display: block;
+  button {
+    width: 100%;
+  }
 }
 button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-shadow: var(--shadow-control);
   min-height: var(--control-height);
   padding: var(--space-2) var(--space-4);
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   background: var(--action);
   color: #fff;
-  font-weight: 600;
+  font-size: var(--text-action);
+  font-weight: var(--font-semibold);
   cursor: pointer;
-  &:hover {
+  &:hover:not(:disabled) {
     background: var(--action-hover);
   }
-  &:active {
+  &:active:not(:disabled) {
     background: var(--action-pressed);
   }
   &.secondary {
@@ -21,11 +35,27 @@ button {
     border-color: var(--control-border);
     color: var(--text);
   }
-  &.secondary:hover {
+  &.secondary:hover:not(:disabled) {
     background: var(--surface-raised);
   }
-  &.secondary:active {
+  &.secondary:active:not(:disabled) {
     background: var(--selection);
+  }
+  &.tertiary {
+    background: transparent;
+    color: var(--text-secondary);
+    border-color: transparent;
+  }
+  &.tertiary:hover:not(:disabled) {
+    background: var(--surface-raised);
+    color: var(--text);
+  }
+  &.danger {
+    background: var(--danger-action);
+    color: #fff;
+  }
+  &.danger:hover:not(:disabled) {
+    background: var(--danger-hover);
   }
   &:disabled {
     background: var(--surface-raised);

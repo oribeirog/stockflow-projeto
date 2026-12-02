@@ -1,5 +1,5 @@
 <section class="stack" aria-label="Detalhe financeiro">
-  <nav class="row" aria-label="Navegação financeira">
+  <nav class="section-tabs" aria-label="Navegação financeira">
     <a routerLink="/financeiro/parcelas">Contas a receber</a
     ><a routerLink="/financeiro/reembolsos">Obrigações de reembolso</a>
   </nav>
@@ -56,8 +56,8 @@
   </dl>
   } @if (parcela(); as p) {
   <h3>
-    Parcela {{p.numero}} · {{p.status}}{{p.status === 'VENCIDO' && p.recebimentoParcial ? ' ·
-    parcialmente paga' : ''}}
+    Parcela {{p.numero}} · <mnr-status-badge [status]="p.status" />{{p.status === 'VENCIDO' &&
+    p.recebimentoParcial ? ' · parcialmente paga' : ''}}
   </h3>
   <p>Vencimento: {{p.vencimento}} · Data local de referência: {{p.dataReferencia}}</p>
   <p>
@@ -212,33 +212,35 @@
     >Estorno vinculado {{c.estornadoPorId}}</a
   >
   }
-  <div class="table-wrap">
-    <table>
-      <caption>
-        Itens históricos do documento corretivo
-      </caption>
-      <thead>
-        <tr>
-          <th>Produto / SKU</th>
-          <th>Quantidade</th>
-          <th>Impróprias</th>
-          <th>Valor líquido</th>
-          <th>Custo histórico</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for(i of c.itens; track i.id) {
-        <tr>
-          <td>{{i.descricaoHistorica}} / {{i.skuHistorico}}</td>
-          <td>{{i.quantidade}}</td>
-          <td>{{i.quantidadePerda}}</td>
-          <td>{{reais(i.valorLiquidoCentavos)}}</td>
-          <td>{{reais(i.custoHistoricoCentavos)}}</td>
-        </tr>
-        }
-      </tbody>
-    </table>
-  </div>
+  <mnr-panel title="Itens históricos do documento corretivo" icon="reports" kind="results"
+    ><div class="table-wrap">
+      <table>
+        <caption>
+          Itens históricos do documento corretivo
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" class="col-text">Produto / SKU</th>
+            <th scope="col" class="col-count">Quantidade</th>
+            <th scope="col" class="col-count">Impróprias</th>
+            <th scope="col" class="col-money">Valor líquido</th>
+            <th scope="col" class="col-money">Custo histórico</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(i of c.itens; track i.id) {
+          <tr>
+            <td class="col-text">{{i.descricaoHistorica}} / {{i.skuHistorico}}</td>
+            <td class="numeric col-count">{{i.quantidade}}</td>
+            <td class="col-count">{{i.quantidadePerda}}</td>
+            <td class="numeric col-money">{{reais(i.valorLiquidoCentavos)}}</td>
+            <td class="numeric col-money">{{reais(i.custoHistoricoCentavos)}}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div></mnr-panel
+  >
   <h3>Efeitos históricos no estoque</h3>
   @for (e of c.movimentosEstoque; track e.id) {
   <p>
@@ -265,46 +267,48 @@
     @if(historyLoading()) {
     <p role="status">Consultando movimentos…</p>
     }
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Movimento</th>
-            <th>Natureza</th>
-            <th>Forma histórica</th>
-            <th>Data efetiva</th>
-            <th>Valor</th>
-            <th>Vínculos</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for(m of movements(); track m.id) {
-          <tr>
-            <td>
-              <a [routerLink]="['/financeiro/vendas',m.vendaId,'movimentos',m.id]"
-                >Movimento {{m.id}}</a
-              >
-            </td>
-            <td>{{m.natureza}} · {{m.sentido}}</td>
-            <td>{{m.formaHistorica}}</td>
-            <td>{{m.dataEfetiva}}</td>
-            <td>{{reais(m.valorCentavos)}}</td>
-            <td>
-              @if(m.estornaMovimentoId) {
-              <a [routerLink]="['/financeiro/vendas',m.vendaId,'movimentos',m.estornaMovimentoId]"
-                >Original {{m.estornaMovimentoId}}</a
-              >
-              } @if(m.estornadoPorId) {
-              <a [routerLink]="['/financeiro/vendas',m.vendaId,'movimentos',m.estornadoPorId]"
-                >Estorno {{m.estornadoPorId}}</a
-              >
-              }
-            </td>
-          </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+    <mnr-panel title="Histórico de movimentos" icon="reports" kind="results"
+      ><div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" class="col-text">Movimento</th>
+              <th scope="col" class="col-text">Natureza</th>
+              <th scope="col" class="col-text">Forma histórica</th>
+              <th scope="col" class="col-center">Data efetiva</th>
+              <th scope="col" class="col-money">Valor</th>
+              <th scope="col" class="col-text">Vínculos</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for(m of movements(); track m.id) {
+            <tr>
+              <td class="col-text">
+                <a [routerLink]="['/financeiro/vendas',m.vendaId,'movimentos',m.id]"
+                  >Movimento {{m.id}}</a
+                >
+              </td>
+              <td class="col-text">{{m.natureza}} · {{m.sentido}}</td>
+              <td class="col-text">{{m.formaHistorica}}</td>
+              <td class="col-center">{{m.dataEfetiva}}</td>
+              <td class="numeric col-money">{{reais(m.valorCentavos)}}</td>
+              <td class="col-text">
+                @if(m.estornaMovimentoId) {
+                <a [routerLink]="['/financeiro/vendas',m.vendaId,'movimentos',m.estornaMovimentoId]"
+                  >Original {{m.estornaMovimentoId}}</a
+                >
+                } @if(m.estornadoPorId) {
+                <a [routerLink]="['/financeiro/vendas',m.vendaId,'movimentos',m.estornadoPorId]"
+                  >Estorno {{m.estornadoPorId}}</a
+                >
+                }
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div></mnr-panel
+    >
     @if(!movements().length && !historyLoading()) {
     <p>Nenhum movimento encontrado.</p>
     }

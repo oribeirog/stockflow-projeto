@@ -1,3 +1,4 @@
+import { Panel } from '../../shared/ui/panel';
 import {
   Component,
   HostListener,
@@ -44,7 +45,7 @@ const naturezas: Record<NaturezaEstoque, string> = {
 };
 @Component({
   selector: 'mnr-estoque-detalhe',
-  imports: [RouterLink, Button, Field, ContentState, Confirm],
+  imports: [Panel, RouterLink, Button, Field, ContentState, Confirm],
   templateUrl: './detalhe.html',
   styleUrl: './detalhe.scss',
 })

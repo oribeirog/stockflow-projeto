@@ -1,3 +1,5 @@
+import { Panel } from '../../shared/ui/panel';
+import { Icon } from '../../shared/ui/icon';
 import { Component, HostListener, inject, output, signal } from '@angular/core';
 import { DesktopService } from '../../core/desktop.service';
 import { Button } from '../../shared/ui/button';
@@ -5,34 +7,47 @@ import { Card } from '../../shared/ui/card';
 import type { PreviaCatalogo } from '../../../../shared/planilhas-catalogo';
 @Component({
   selector: 'mnr-planilhas-catalogo',
-  imports: [Button, Card],
-  template: `<mnr-card>
-    <h3>Planilhas do catálogo</h3>
-    <p>
-      Baixe o modelo, confira a prévia e confirme o lote. A planilha não altera saldo de estoque,
-      custos ou fotografias. Limite: 5000 produtos e 8 MiB.
-    </p>
-    <div class="actions">
-      <mnr-button [disabled]="locked()" variant="secondary" (pressed)="model()"
-        >Baixar modelo XLSX</mnr-button
-      >
-      <mnr-button [disabled]="locked()" (pressed)="select()">Importar planilha</mnr-button>
-      <div>
-        <label for="catalogo-formato">Formato de exportação</label
-        ><select
-          id="catalogo-formato"
-          [disabled]="locked()"
-          [value]="format()"
-          (change)="format.set($any($event.target).value)"
-        >
-          <option value="xlsx">XLSX</option>
-          <option value="csv">CSV UTF-8</option>
-        </select>
+  imports: [Button, Card, Panel, Icon],
+  template: `<mnr-card class="tools-card">
+    <div class="tools-toolbar">
+      <div class="tools-heading">
+        <mnr-icon name="reports" />
+        <div>
+          <h3>Planilhas do catálogo</h3>
+          <small>Modelo, importação e exportação</small>
+        </div>
       </div>
-      <mnr-button [disabled]="locked()" variant="secondary" (pressed)="export()"
-        >Exportar catálogo completo</mnr-button
-      >
+      <div class="actions">
+        <mnr-button [disabled]="locked()" variant="secondary" icon="download" (pressed)="model()"
+          >Baixar modelo XLSX</mnr-button
+        >
+        <mnr-button variant="secondary" [disabled]="locked()" icon="upload" (pressed)="select()"
+          >Importar planilha</mnr-button
+        >
+        <div>
+          <label class="sr-only" for="catalogo-formato">Formato de exportação</label
+          ><select
+            id="catalogo-formato"
+            [disabled]="locked()"
+            [value]="format()"
+            (change)="format.set($any($event.target).value)"
+          >
+            <option value="xlsx">XLSX</option>
+            <option value="csv">CSV UTF-8</option>
+          </select>
+        </div>
+        <mnr-button [disabled]="locked()" variant="secondary" icon="download" (pressed)="export()"
+          >Exportar catálogo<span class="sr-only"> completo</span></mnr-button
+        >
+      </div>
     </div>
+    <details class="tools-help">
+      <summary>Orientações para usar planilhas</summary>
+      <p>
+        Baixe o modelo, confira a prévia e confirme o lote. A planilha não altera saldo de estoque,
+        custos ou fotografias. Limite: 5000 produtos e 8 MiB.
+      </p>
+    </details>
     @if (busy()) {
       <p role="status">Processando a planilha. Aguarde a conclusão.</p>
     }
@@ -46,137 +61,201 @@ import type { PreviaCatalogo } from '../../../../shared/planilhas-catalogo';
       </p>
     }
     @if (preview(); as p) {
-      <section aria-label="Prévia de importação" class="preview">
-        <h4 id="catalogo-previa-titulo" tabindex="-1">Prévia — {{ p.nomeArquivo }}</h4>
-        <p id="catalogo-previa-resumo">
-          {{ p.total }} linhas: {{ p.novos }} novos, {{ p.atualizados }} atualizações,
-          {{ p.inalterados }} inalterados, {{ p.erros }} com erros.
-        </p>
-        <p>Nenhuma alteração foi aplicada. Produtos inalterados não serão gravados novamente.</p>
-        @if (p.auxiliares.categorias.length || p.auxiliares.marcas.length) {
-          <p>
-            Novas categorias: {{ p.auxiliares.categorias.join(', ') || 'nenhuma' }}. Novas marcas:
-            {{ p.auxiliares.marcas.join(', ') || 'nenhuma' }}.
+      <mnr-panel
+        [title]="'Prévia — ' + p.nomeArquivo"
+        headingId="catalogo-previa-titulo"
+        icon="reports"
+        ><section aria-label="Prévia de importação" class="preview">
+          <p id="catalogo-previa-resumo">
+            {{ p.total }} linhas: {{ p.novos }} novos, {{ p.atualizados }} atualizações,
+            {{ p.inalterados }} inalterados, {{ p.erros }} com erros.
           </p>
+          <p>Nenhuma alteração foi aplicada. Produtos inalterados não serão gravados novamente.</p>
+          @if (p.auxiliares.categorias.length || p.auxiliares.marcas.length) {
+            <p>
+              Novas categorias: {{ p.auxiliares.categorias.join(', ') || 'nenhuma' }}. Novas marcas:
+              {{ p.auxiliares.marcas.join(', ') || 'nenhuma' }}.
+            </p>
+            <label
+              ><input
+                id="catalogo-confirmar-auxiliares"
+                type="checkbox"
+                [disabled]="busy() || uncertain()"
+                [checked]="allowAux()"
+                (change)="allowAux.set($any($event.target).checked)"
+              />
+              Autorizo criar as categorias e marcas apresentadas.</label
+            >
+          }
           <label
             ><input
-              id="catalogo-confirmar-auxiliares"
+              id="catalogo-apenas-erros"
               type="checkbox"
-              [disabled]="busy() || uncertain()"
-              [checked]="allowAux()"
-              (change)="allowAux.set($any($event.target).checked)"
+              [checked]="errorsOnly()"
+              (change)="errorsOnly.set($any($event.target).checked); page.set(0)"
             />
-            Autorizo criar as categorias e marcas apresentadas.</label
+            Mostrar somente erros</label
           >
-        }
-        <label
-          ><input
-            id="catalogo-apenas-erros"
-            type="checkbox"
-            [checked]="errorsOnly()"
-            (change)="errorsOnly.set($any($event.target).checked); page.set(0)"
-          />
-          Mostrar somente erros</label
-        >
-        <div
-          class="table-wrap"
-          role="region"
-          aria-label="Linhas e alterações da planilha"
-          tabindex="0"
-        >
-          <table>
-            <thead>
-              <tr>
-                <th>Linha</th>
-                <th>SKU / Produto</th>
-                <th>Operação</th>
-                <th>Alterações e erros</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (row of visible(); track row.linha) {
+          <div
+            class="table-wrap"
+            role="region"
+            aria-label="Linhas e alterações da planilha"
+            tabindex="0"
+          >
+            <table>
+              <thead>
                 <tr>
-                  <td>{{ row.linha }}</td>
-                  <td>{{ row.sku }}<br />{{ row.nome }}</td>
-                  <td>{{ actionLabel(row.acao) }}</td>
-                  <td>
-                    @for (error of row.erros; track $index) {
-                      <p class="error">{{ error }}</p>
-                    }
-                    @for (change of row.alteracoes; track change.campo) {
-                      <p>
-                        <strong>{{ change.campo }}</strong
-                        >: {{ change.anterior || '(vazio)' }} → {{ change.novo || '(vazio)' }}
-                      </p>
-                    }
-                    @if (row.acao === 'novo') {
-                      <span>Novo cadastro conforme os campos validados da planilha.</span>
-                    }
-                  </td>
+                  <th scope="col" class="col-count">Linha</th>
+                  <th scope="col" class="col-text">SKU / Produto</th>
+                  <th scope="col" class="col-center">Operação</th>
+                  <th scope="col" class="col-text">Alterações e erros</th>
                 </tr>
-              }
-            </tbody>
-          </table>
-        </div>
-        <div class="actions">
-          <mnr-button variant="secondary" [disabled]="page() === 0" (pressed)="page.set(page() - 1)"
-            >Linhas anteriores</mnr-button
-          ><span>Página {{ page() + 1 }} · até 50 linhas por página</span
-          ><mnr-button variant="secondary" [disabled]="!hasNext()" (pressed)="page.set(page() + 1)"
-            >Próximas linhas</mnr-button
+              </thead>
+              <tbody>
+                @for (row of visible(); track row.linha) {
+                  <tr>
+                    <td class="col-count">{{ row.linha }}</td>
+                    <td class="col-text">{{ row.sku }}<br />{{ row.nome }}</td>
+                    <td class="col-center">{{ actionLabel(row.acao) }}</td>
+                    <td class="col-text">
+                      @for (error of row.erros; track $index) {
+                        <p class="error">{{ error }}</p>
+                      }
+                      @for (change of row.alteracoes; track change.campo) {
+                        <p>
+                          <strong>{{ change.campo }}</strong
+                          >: <span class="diff-before">{{ change.anterior || '(vazio)' }}</span> →
+                          <span class="diff-after">{{ change.novo || '(vazio)' }}</span>
+                        </p>
+                      }
+                      @if (row.acao === 'novo') {
+                        <span>Novo cadastro conforme os campos validados da planilha.</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <div class="actions">
+            <mnr-button
+              variant="secondary"
+              [disabled]="page() === 0"
+              (pressed)="page.set(page() - 1)"
+              >Linhas anteriores</mnr-button
+            ><span>Página {{ page() + 1 }} · até 50 linhas por página</span
+            ><mnr-button
+              variant="secondary"
+              [disabled]="!hasNext()"
+              (pressed)="page.set(page() + 1)"
+              >Próximas linhas</mnr-button
+            >
+          </div>
+          @if (p.erros) {
+            <p role="alert">
+              Corrija todas as linhas com erros no arquivo e selecione a planilha novamente. O lote
+              inteiro permanece bloqueado.
+            </p>
+          }
+          <label
+            ><input
+              id="catalogo-revisado"
+              type="checkbox"
+              [checked]="reviewed()"
+              [disabled]="busy() || uncertain()"
+              (change)="reviewed.set($any($event.target).checked)"
+            />
+            Conferi os produtos e autorizo aplicar este lote ao catálogo.</label
           >
-        </div>
-        @if (p.erros) {
-          <p role="alert">
-            Corrija todas as linhas com erros no arquivo e selecione a planilha novamente. O lote
-            inteiro permanece bloqueado.
-          </p>
-        }
-        <label
-          ><input
-            id="catalogo-revisado"
-            type="checkbox"
-            [checked]="reviewed()"
-            [disabled]="busy() || uncertain()"
-            (change)="reviewed.set($any($event.target).checked)"
-          />
-          Conferi os produtos e autorizo aplicar este lote ao catálogo.</label
-        >
-        <div class="actions">
-          <mnr-button
-            [disabled]="
-              busy() ||
-              p.erros > 0 ||
-              !reviewed() ||
-              (!allowAux() &&
-                (p.auxiliares.categorias.length > 0 || p.auxiliares.marcas.length > 0))
-            "
-            (pressed)="confirm()"
-            >{{ uncertain() ? 'Repetir mesma confirmação' : 'Confirmar importação' }}</mnr-button
-          >
-          <mnr-button variant="secondary" [disabled]="locked()" (pressed)="cancel()"
-            >Cancelar importação</mnr-button
-          >
-        </div>
-      </section>
+          <div class="actions">
+            <mnr-button
+              [disabled]="
+                busy() ||
+                p.erros > 0 ||
+                !reviewed() ||
+                (!allowAux() &&
+                  (p.auxiliares.categorias.length > 0 || p.auxiliares.marcas.length > 0))
+              "
+              (pressed)="confirm()"
+              >{{ uncertain() ? 'Repetir mesma confirmação' : 'Confirmar importação' }}</mnr-button
+            >
+            <mnr-button variant="secondary" [disabled]="locked()" (pressed)="cancel()"
+              >Cancelar importação</mnr-button
+            >
+          </div>
+        </section></mnr-panel
+      >
     }
   </mnr-card>`,
+  styleUrl: '../../../styles/_inline-controls.scss',
   styles: `
     :host {
       display: block;
       min-width: 0;
+    }
+    .tools-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .tools-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .tools-heading > mnr-icon {
+      width: 32px;
+      height: 32px;
+      flex-basis: 32px;
+      color: var(--focus);
+    }
+    mnr-card.tools-card {
+      padding: 16px 20px;
+      gap: 10px;
+    }
+    .tools-heading small {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+    .tools-help {
+      font-size: 13px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .preview {
+      display: grid;
+      gap: 16px;
     }
     .actions {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
       align-items: end;
-      margin: 12px 0;
+      margin: 0;
+    }
+    #catalogo-previa-resumo {
+      padding: var(--space-3);
+      background: var(--selection);
+      border-radius: var(--radius-control);
+      color: var(--text);
+      font-weight: var(--font-semibold);
+    }
+    .diff-before {
+      color: var(--text-secondary);
+    }
+    .diff-after {
+      color: var(--success);
+      font-weight: var(--font-semibold);
     }
     .preview {
-      margin-top: 20px;
-      border-top: 1px solid var(--control-border);
-      padding-top: 12px;
+      margin: 0;
     }
     .table-wrap {
       max-width: 100%;

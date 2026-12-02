@@ -19,7 +19,7 @@ const ids = seedReembolsos(db);
 let stockAfter;
 async function run(reopen = false) {
   const child = spawn(
-    resolve('release/win-unpacked/MNR Gestao.exe'),
+    resolve('release/win-unpacked/MENARSS.exe'),
     ['--remote-debugging-port=19234'],
     {
       cwd: isolated,

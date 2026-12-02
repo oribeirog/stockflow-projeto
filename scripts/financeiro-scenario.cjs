@@ -97,8 +97,19 @@ module.exports = async function scenario({ evaluate, ids, capture, keyboard, rel
   );
   await fill('financeiro-venda', String(ids.overdue));
   await fill('financeiro-situacao', 'PARCIALMENTE_PAGO');
-  await until(`document.querySelector('tbody')?.innerText.includes('parcialmente paga')`);
-  assert.match(await text(), /VENCIDO.*parcialmente paga/);
+  await until(`document.querySelector('tbody')?.innerText.includes('Parcialmente recebido')`);
+  assert.equal(
+    await evaluate(
+      `document.querySelector('mnr-status-badge[data-status="VENCIDO"]').closest('td').textContent.trim()`,
+    ),
+    'Vencida',
+  );
+  assert.equal(
+    await evaluate(
+      `(()=>{const status=document.querySelector('mnr-status-badge[data-status="VENCIDO"]').closest('td'),row=status.closest('tr'),table=row.closest('table'),index=[...table.tHead.rows[0].cells].findIndex(c=>c.textContent.trim()==='Recebimento'),receipt=row.cells[index];return receipt!==status&&receipt.textContent.trim()==='Parcialmente recebido'&&!!receipt.querySelector('mnr-icon[role="img"][aria-label]');})()`,
+    ),
+    true,
+  );
   assert.match(await text(), /Cliente histórico financeiro.*inativo/);
   await capture?.('parcelas');
   await keyboard?.();

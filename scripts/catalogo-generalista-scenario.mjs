@@ -143,7 +143,7 @@ export async function catalogScenario({ e, until, click, key, call, m, mode }) {
     await route(kind + '/' + draftId);
     await until(`!!document.getElementById('${path}-motivo')`);
     await until(
-      "Array.from(document.querySelectorAll('legend')).some(x=>x.innerText.includes('CX'))",
+      "Array.from(document.querySelectorAll('legend, .sale-item-heading')).some(x=>x.innerText.includes('CX'))",
     );
     await click('Adicionar pagamento');
     await until(`!!document.querySelector('#pagamento-forma-0 option[value="${form.id}"]')`);

@@ -1,5 +1,5 @@
 <div [attr.role]="kind() === 'error' ? 'alert' : 'status'" [class]="kind()">
-  <mnr-icon [name]="icons[kind()]" />
+  <span class="state-icon"><mnr-icon [name]="icons[kind()]" /></span>
   <div>
     <h3>{{ title() }}</h3>
     <p>{{ description() }}</p>

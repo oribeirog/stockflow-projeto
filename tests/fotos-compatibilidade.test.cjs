@@ -16,14 +16,14 @@ test('Pré-5.2 B: real Electron normalizes photographic variants, EXIF pixels, c
 test('Pré-5.2 B: public branding preserves technical storage, recovery ownership and backup identity', () => {
   const text = (p) => fs.readFileSync(p, 'utf8');
   assert.match(text('electron-builder.yml'), /^appId: br\.com\.mnrsoftware\.mnrperfumes$/m);
-  assert.match(text('electron-builder.yml'), /^productName: MNR Gestão$/m);
+  assert.match(text('electron-builder.yml'), /^productName: MENARSS$/m);
   assert.match(text('electron/infrastructure/paths/index.ts'), /'MNR Software', 'MNR Perfumes'/);
   assert.match(text('electron/services/backup/control.ts'), /app: 'MNR Perfumes'/);
   assert.match(
     text('electron/services/backup/format.ts'),
     /BACKUP_APP = 'br\.com\.mnrsoftware\.mnrperfumes'/,
   );
-  assert.match(text('electron/main/index.ts'), /app\.setName\('MNR Gestão'\)/);
+  assert.match(text('electron/main/index.ts'), /app\.setName\('MENARSS'\)/);
   for (const p of [
     'src/index.html',
     'src/app/core/navigation.ts',
@@ -31,7 +31,7 @@ test('Pré-5.2 B: public branding preserves technical storage, recovery ownershi
     'electron/services/exportacoes/html.ts',
     'electron/services/exportacoes/xlsx.ts',
   ]) {
-    assert(text(p).includes('MNR Gestão'), p);
+    assert(text(p).includes('MENARSS'), p);
     assert(!text(p).includes('MNR Perfumes'), p);
   }
 });

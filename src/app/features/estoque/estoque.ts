@@ -1,3 +1,5 @@
+import { MetricCard } from '../../shared/ui/metric-card';
+import { Panel } from '../../shared/ui/panel';
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EstoqueService } from '../../core/estoque.service';
@@ -6,10 +8,11 @@ import { Button } from '../../shared/ui/button';
 import { Badge } from '../../shared/ui/badge';
 import { ContentState } from '../../shared/ui/content-state';
 import { reais } from './format';
+import { Icon } from '../../shared/ui/icon';
 
 @Component({
   selector: 'mnr-estoque',
-  imports: [RouterLink, Button, Badge, ContentState],
+  imports: [Panel, MetricCard, RouterLink, Button, Badge, ContentState, Icon],
   templateUrl: './estoque.html',
   styleUrl: './estoque.scss',
 })

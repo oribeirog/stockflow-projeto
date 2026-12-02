@@ -1,1 +1,43 @@
 @use '../../../styles/catalog';
+
+.product-list-table {
+  --columns-min-width: 1420px;
+  .column-product {
+    width: 25%;
+  }
+  .column-brand {
+    width: 13%;
+  }
+  .column-category {
+    width: 14%;
+  }
+  .column-unit {
+    width: 6%;
+  }
+  .column-price {
+    width: 10%;
+  }
+  .column-status {
+    width: 8%;
+  }
+  .column-actions {
+    width: 24%;
+  }
+  :is(th, td) {
+    padding-inline: 16px;
+  }
+  :is(th, td):first-child {
+    padding-inline: 22px;
+  }
+  :is(th, td):not(:first-child) {
+    text-align: center;
+  }
+  td.product-price {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  td.col-actions .row {
+    justify-content: center;
+    align-items: center;
+  }
+}

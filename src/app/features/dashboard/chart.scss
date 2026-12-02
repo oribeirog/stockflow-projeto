@@ -1,5 +1,8 @@
+@use '../../../styles/primitives';
+@include primitives.tables;
 :host {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   min-width: 0;
 }
@@ -9,16 +12,22 @@ h3 {
 figure {
   margin: 0;
   min-width: 0;
+  overflow: auto;
+  width: 100%;
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
 }
 svg {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
+  min-width: 420px;
 }
 text {
   fill: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--text-label);
+  font-weight: var(--font-semibold);
 }
 .grid {
   stroke: var(--border);
@@ -64,13 +73,4 @@ td {
   text-align: left;
   padding: var(--space-2);
   border-bottom: 1px solid var(--border);
-}
-td {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-@media (max-width: 600px) {
-  text {
-    font-size: 14px;
-  }
 }

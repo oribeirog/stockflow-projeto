@@ -1,4 +1,5 @@
-﻿import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Panel } from '../../shared/ui/panel';
+import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CorrecoesService } from '../../core/correcoes.service';
 import type {
@@ -14,7 +15,7 @@ import { reais, hojeLocal } from '../estoque/format';
 
 @Component({
   selector: 'mnr-correcao-venda',
-  imports: [RouterLink, Button, Field, Confirm],
+  imports: [Panel, RouterLink, Button, Field, Confirm],
   templateUrl: './correcao.html',
   styleUrl: './correcao.scss',
 })

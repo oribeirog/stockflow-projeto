@@ -42,7 +42,7 @@ export function registerPlanilhasCatalogo(
   const service = createPlanilhasController(db, version, {
     chooseOpen: async () => {
       const r = await dialog.showOpenDialog(window, {
-        title: 'Importar catálogo MNR Gestão',
+        title: 'Importar catálogo MENARSS',
         properties: ['openFile', 'dontAddToRecent'],
         filters: [{ name: 'Catálogo XLSX ou CSV', extensions: ['xlsx', 'csv'] }],
       });

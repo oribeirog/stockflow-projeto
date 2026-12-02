@@ -1,6 +1,6 @@
 <section class="stack" [attr.aria-label]="'Editor de ' + contexto.singular">
-  <div class="row">
-    <a [routerLink]="contexto.path">← Voltar à listagem</a>
+  <div class="document-toolbar">
+    <a [routerLink]="contexto.path" class="back-action">← Voltar à listagem</a>
     <h2>{{pessoa() ? 'Editar ' : 'Cadastrar '}}{{contexto.singular}}</h2>
     @if (pessoa(); as p) {<mnr-badge [tone]="p.ativo ? 'success' : 'neutral'"
       >{{p.ativo ? 'Ativo' : 'Inativo'}}</mnr-badge
@@ -42,10 +42,13 @@
     (pressed)="refresh()"
     >Consultar cadastro novamente</mnr-button
   >}
-  <form novalidate (submit)="$event.preventDefault(); save()" class="stack">
-    <p>Campos com * são obrigatórios. CPF e CNPJ são opcionais.</p>
+  <form novalidate (submit)="$event.preventDefault(); save()" class="editor-layout">
+    <p class="editor-wide">Campos com * são obrigatórios. CPF e CNPJ são opcionais.</p>
     @for (group of groups; track group.title) {
-    <fieldset [disabled]="locked">
+    <fieldset
+      [disabled]="locked"
+      [class.editor-wide]="group.title === 'Identificação' || group.title === 'Observações'"
+    >
       <legend>{{group.title}}</legend>
       <div class="form-grid">
         @if (group.title === 'Identificação') {
@@ -83,33 +86,38 @@
         }
       </div>
     </fieldset>
-    } @if (pessoa()) {
-    <fieldset [disabled]="locked">
-      <legend>Justificativa</legend>
-      <mnr-field
-        controlId="pessoa-motivo"
-        label="Justificativa da alteração"
-        [required]="true"
-        [multiline]="true"
-        [maxLength]="4000"
-        [value]="form().motivo"
-        [error]="errors()['motivo'] || ''"
-        (valueChanged)="update('motivo', $event)"
-      />
-    </fieldset>
     }
-    <div class="row">
-      <mnr-button
-        type="submit"
-        [disabled]="busy() || blocked() || (!!pessoa() && !dirty() && !uncertain())"
-        >{{uncertain() ? 'Tentar confirmar novamente' : 'Salvar ' + contexto.singular}}</mnr-button
-      ><a [routerLink]="contexto.path">Voltar à listagem</a> @if (pessoa(); as p) {<mnr-button
-        data-status
-        variant="secondary"
-        [disabled]="locked || dirty()"
-        (pressed)="openStatus()"
-        >{{p.ativo ? 'Inativar ' : 'Reativar '}}{{contexto.singular}}</mnr-button
-      >}
+    <div class="person-editor-footer editor-wide">
+      @if (pessoa()) {
+      <fieldset [disabled]="locked">
+        <legend>Justificativa</legend>
+        <mnr-field
+          controlId="pessoa-motivo"
+          label="Justificativa da alteração"
+          [required]="true"
+          [multiline]="true"
+          [maxLength]="4000"
+          [value]="form().motivo"
+          [error]="errors()['motivo'] || ''"
+          (valueChanged)="update('motivo', $event)"
+        />
+      </fieldset>
+      }
+      <div class="person-editor-actions">
+        <mnr-button
+          type="submit"
+          [disabled]="busy() || blocked() || (!!pessoa() && !dirty() && !uncertain())"
+          >{{uncertain() ? 'Tentar confirmar novamente' : 'Salvar ' +
+          contexto.singular}}</mnr-button
+        ><a [routerLink]="contexto.path" class="back-action">Voltar à listagem</a> @if (pessoa(); as
+        p) {<mnr-button
+          data-status
+          [variant]="p.ativo ? 'danger' : 'secondary'"
+          [disabled]="locked || dirty()"
+          (pressed)="openStatus()"
+          >{{p.ativo ? 'Inativar ' : 'Reativar '}}{{contexto.singular}}</mnr-button
+        >}
+      </div>
     </div>
   </form>
   } @if (confirmation() === 'discard') {<mnr-confirm

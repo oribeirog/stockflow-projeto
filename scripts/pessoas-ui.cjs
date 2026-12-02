@@ -289,7 +289,9 @@ module.exports = async function pessoasUi({
           await pause(70);
           await noOverflow();
           await screenshot(`${path}-editor-${width}-${height}-${zoom}`);
-          await evaluate(`document.querySelector('form .row').scrollIntoView({block:'end'})`);
+          await evaluate(
+            `(()=>{const main=document.querySelector('main'),actions=document.querySelector('form .person-editor-actions');main.scrollTop+=actions.getBoundingClientRect().bottom-main.getBoundingClientRect().bottom;})()`,
+          );
           await screenshot(`${path}-editor-actions-${width}-${height}-${zoom}`);
           await evaluate(`document.querySelector('main').scrollTop=0`);
         }

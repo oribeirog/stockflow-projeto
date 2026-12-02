@@ -15,11 +15,27 @@ export type IconName =
   | 'info'
   | 'check'
   | 'warning'
-  | 'clock';
+  | 'clock'
+  | 'search'
+  | 'filter'
+  | 'add'
+  | 'edit'
+  | 'download'
+  | 'upload'
+  | 'restore'
+  | 'calendar';
 const paths: Record<IconName, string> = {
+  add: 'M12 5v14 M5 12h14',
+  edit: 'M4 16l-1 5 5-1L21 7l-4-4z M14 6l4 4',
+  download: 'M12 3v12 M7 10l5 5 5-5 M4 16v5h16v-5',
+  upload: 'M12 16V4 M7 9l5-5 5 5 M4 16v5h16v-5',
+  restore: 'M3 10a9 9 0 1 1 1 8 M3 4v6h6 M12 7v5l3 2',
+  calendar: 'M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4',
+  search: 'M21 21l-5-5 M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0',
+  filter: 'M3 4h18l-7 8v7l-4 2v-9z',
   finance: 'M3 5h18v14H3z M3 9h18 M7 14h3 M16 13v3 M14 14.5h4',
   dashboard: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
-  perfumes: 'M9 3h6v4H9z M8 7h8v3H8z M6 10h12v11H6z M9 14h6',
+  perfumes: 'M3 4h8l10 10-7 7L3 10z M7 8h.01',
   stock: 'M3 7l9-4 9 4-9 4z M3 7v10l9 4 9-4V7 M12 11v10',
   sales: 'M3 3h2l3 12h11l2-8H6 M9 20h.01 M18 20h.01',
   purchases: 'M5 7h14l1 14H4z M9 8V6a3 3 0 0 1 6 0v2',

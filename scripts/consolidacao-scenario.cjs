@@ -77,7 +77,7 @@ module.exports = async (options) => {
     await button('Salvar e revisar compra');
     await until(`!!document.querySelector('[aria-label="Revisão pronta"]')`);
     await confirm('Confirmar compra revisada');
-    await until(`document.querySelector('main')?.innerText.includes('CONFIRMADO')`);
+    await until(`!!document.querySelector('main mnr-status-badge[data-status="CONFIRMADO"]')`);
   };
   await buy('20', '1', '20');
   assert.equal((await api(`estoque.obter(${product.id})`)).quantidade, 20);
@@ -143,7 +143,7 @@ module.exports = async (options) => {
     );
     await until(`!!document.querySelector('[aria-label="Revisão pronta"]')`);
     await confirm('Confirmar venda revisada');
-    await until(`document.querySelector('main')?.innerText.includes('CONFIRMADO')`);
+    await until(`!!document.querySelector('main mnr-status-badge[data-status="CONFIRMADO"]')`);
     const sale = (await api('vendas.listar({})')).itens[0];
     sales[mode] = sale.id;
     await financial(sale.id, {

@@ -1,4 +1,6 @@
-﻿import {
+import { Panel } from '../../shared/ui/panel';
+import { Photo } from '../perfumes/photo';
+import {
   Component,
   HostListener,
   OnInit,
@@ -25,6 +27,7 @@ type DetalheVenda = Venda;
 import type { Desconto, PagamentoConfirmacao } from '../../../../shared/comercial';
 import { decimalInteger, decimalText } from '../../../../shared/perfume-values';
 import { Button } from '../../shared/ui/button';
+import { StatusBadge } from '../../shared/ui/status-badge';
 import { Field } from '../../shared/ui/field';
 import { Confirm } from '../../shared/ui/confirm';
 import { FormasPagamento } from '../compras/formas';
@@ -45,7 +48,7 @@ interface PaymentInput {
 }
 @Component({
   selector: 'mnr-venda-editor',
-  imports: [Button, Field, Confirm, FormasPagamento, RouterLink],
+  imports: [Photo, Panel, Button, Field, Confirm, FormasPagamento, RouterLink, StatusBadge],
   templateUrl: './editor.html',
   styleUrl: './vendas.scss',
 })
@@ -69,8 +72,17 @@ export class VendaEditor implements OnInit, OnDestroy {
   readonly manageDialog = viewChild<ElementRef<HTMLDialogElement>>('manageDialog');
   readonly doc = signal<Venda | DetalheVenda | null>(null);
   readonly reviewed = signal<RevisaoVenda | null>(null);
+  readonly costReasonRequired = signal(false);
+  private divideAfterReason = false;
+  resumeReviewAfterReason() {
+    this.costReasonRequired.set(false);
+    void this.review(this.divideAfterReason);
+  }
   modalidade: 'A_VISTA' | 'A_PRAZO' = 'A_VISTA';
   entrada = false;
+  readonly paymentTransition = signal<{ mode?: 'A_VISTA' | 'A_PRAZO'; entry?: boolean } | null>(
+    null,
+  );
   readonly parcelas = signal<{ valor: string; vencimento: string }[]>([]);
   addParcela() {
     if (this.locked) return;
@@ -173,6 +185,13 @@ export class VendaEditor implements OnInit, OnDestroy {
   }
   changeMode(value: 'A_VISTA' | 'A_PRAZO') {
     if (this.locked || value === this.modalidade) return;
+    if (this.payments().length || this.parcelas().length) {
+      this.paymentTransition.set({ mode: value });
+      return;
+    }
+    this.applyMode(value);
+  }
+  private applyMode(value: 'A_VISTA' | 'A_PRAZO') {
     this.modalidade = value;
     this.entrada = false;
     this.payments.set([]);
@@ -181,9 +200,25 @@ export class VendaEditor implements OnInit, OnDestroy {
   }
   changeEntry(value: boolean) {
     if (this.locked) return;
+    if (!value && this.payments().length) {
+      this.paymentTransition.set({ entry: value });
+      return;
+    }
     this.entrada = value;
     if (!value) this.payments.set([]);
     this.financialTouch();
+  }
+  confirmPaymentTransition() {
+    if (this.locked) return;
+    const transition = this.paymentTransition();
+    this.paymentTransition.set(null);
+    if (!transition) return;
+    if (transition.mode) this.applyMode(transition.mode);
+    else {
+      this.entrada = false;
+      this.payments.set([]);
+      this.financialTouch();
+    }
   }
   private commercialFingerprint() {
     const data = this.draft();
@@ -262,6 +297,7 @@ export class VendaEditor implements OnInit, OnDestroy {
     if (kind === 'form') {
       this.formOptions.set([...(more ? this.formOptions() : []), ...r.data.slice(0, 25)]);
       this.formMore.set(r.data.length > 25);
+      if (r.data.length > 25) await this.options('form', true);
     }
   }
   private adopt(d: Venda, preserve = false) {
@@ -597,6 +633,10 @@ export class VendaEditor implements OnInit, OnDestroy {
       if (!r.ok) {
         this.message.set(r.error.message);
         this.stale.set(r.error.code === 'VERSION_CONFLICT');
+        if (r.error.code === 'BELOW_COST') {
+          this.divideAfterReason = dividir;
+          this.costReasonRequired.set(true);
+        }
         return;
       }
       this.parcelas.set(

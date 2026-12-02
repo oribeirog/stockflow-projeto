@@ -1,13 +1,16 @@
 import { Component, inject } from '@angular/core';
 import { BackupPolicyClient } from '../../core/backup-policy-client';
-import { Card } from '../../shared/ui/card';
+import { Panel } from '../../shared/ui/panel';
 import { Button } from '../../shared/ui/button';
 @Component({
   selector: 'mnr-recurring-backup',
-  imports: [Card, Button],
+  imports: [Panel, Button],
   template: ` @if (client.state(); as s) {
-    <mnr-card>
-      <h3 id="recurring-backup-title">Backup recorrente por dias de uso</h3>
+    <mnr-panel
+      title="Backup recorrente por dias de uso"
+      headingId="recurring-backup-title"
+      icon="restore"
+    >
       <p>
         Uma cópia é obrigatória a cada três dias distintos de utilização. Desabilitar a execução
         automática não desativa a obrigação nem os avisos.
@@ -34,21 +37,25 @@ import { Button } from '../../shared/ui/button';
           cópia verificada estabelece um novo ciclo.
         </p>
       }
-      <dl>
-        <dt>Destino autorizado</dt>
-        <dd id="recurring-backup-destination">{{ s.destino || 'Nenhuma pasta selecionada' }}</dd>
-        <dt>Última cópia concluída</dt>
-        <dd>
-          {{
-            s.ultimoBackup
-              ? date(s.ultimoBackup.criadoEm) +
-                ' · ' +
-                s.ultimoBackup.nome +
-                ' · ' +
-                s.ultimoBackup.tipo
-              : 'Ainda não registrada neste dispositivo'
-          }}
-        </dd>
+      <dl class="recurring-facts">
+        <div>
+          <dt>Destino autorizado</dt>
+          <dd id="recurring-backup-destination">{{ s.destino || 'Nenhuma pasta selecionada' }}</dd>
+        </div>
+        <div>
+          <dt>Última cópia concluída</dt>
+          <dd>
+            {{
+              s.ultimoBackup
+                ? date(s.ultimoBackup.criadoEm) +
+                  ' · ' +
+                  s.ultimoBackup.nome +
+                  ' · ' +
+                  s.ultimoBackup.tipo
+                : 'Ainda não registrada neste dispositivo'
+            }}
+          </dd>
+        </div>
       </dl>
       <fieldset [disabled]="client.busy() || s.estado === 'executando'">
         <label
@@ -104,8 +111,9 @@ import { Button } from '../../shared/ui/button';
           </ul>
         </details>
       }
-    </mnr-card>
+    </mnr-panel>
   }`,
+  styleUrl: '../../../styles/_inline-controls.scss',
   styles: `
     :host {
       display: block;
@@ -115,6 +123,23 @@ import { Button } from '../../shared/ui/button';
     dd,
     li {
       overflow-wrap: anywhere;
+    }
+    .recurring-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 0;
+    }
+    .recurring-facts > div {
+      padding: 16px;
+      background: var(--panel-footer);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+    }
+    @media (max-width: 800px) {
+      .recurring-facts {
+        grid-template-columns: 1fr;
+      }
     }
     dd {
       margin: 4px 0 12px;

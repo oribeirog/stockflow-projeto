@@ -20,6 +20,9 @@ import { catalogScenario } from './catalogo-generalista-scenario.mjs';
 import { fotosScenario } from './fotos-scenario.mjs';
 import { recurringScenario } from './backup-automatico-scenario.mjs';
 import { planilhasScenario } from './planilhas-catalogo-scenario.mjs';
+import { menarssScenario } from './menarss-scenario.mjs';
+import { visualScenario, visualDialog } from './visual-scenario.mjs';
+import { themeScenario, selectTheme } from './theme-scenario.mjs';
 import { auditCheckpoint } from './consolidacao-gerencial-scenario.mjs';
 const require = createRequire(import.meta.url),
   { backupFixture } = require('../tests/helpers/backup-fixture.cjs'),
@@ -75,11 +78,84 @@ const launchRoot = mkdtempSync(resolve('.local-data/test/ui-backup-')),
   root = packaged ? join(launchRoot, 'MNR Software/MNR Perfumes') : launchRoot;
 mkdirSync(root, { recursive: true });
 const f = legacyMode
-    ? await require('../tests/helpers/catalogo-v5-fixture.cjs').legacyUiFixture(root)
-    : photosMode || legacy6Mode
-      ? await require('../tests/helpers/approved-v6.cjs').legacyProfile6(root)
-      : await backupFixture(undefined, true, { root }),
-  initialSnapshot = stateSnapshot(f.db),
+  ? await require('../tests/helpers/catalogo-v5-fixture.cjs').legacyUiFixture(root)
+  : photosMode || legacy6Mode
+    ? await require('../tests/helpers/approved-v6.cjs').legacyProfile6(root)
+    : await backupFixture(undefined, true, { root });
+if (process.argv.includes('--correcoes-operacionais')) {
+  // Extend only this isolated fixture, before taking the snapshot used by restore.
+  const visualClient = f.cycle.cat.savePerson(
+    'CLIENTE',
+    f.command({ nome: 'Cliente ativo para conferir edição e inativação' }),
+  );
+  f.cycle.cat.savePerson(
+    'FORNECEDOR',
+    f.command({ nome: 'Fornecedor ativo para conferir edição e inativação' }),
+  );
+  const brand = f.cycle.cat.saveReference(
+    'MARCA',
+    f.command({ nome: 'Marca com nome extenso para verificar alinhamento e leitura comercial' }),
+  );
+  const category = f.cycle.cat.saveReference(
+    'CATEGORIA',
+    f.command({ nome: 'Acessórios e presentes com classificação extensa para auditoria visual' }),
+  );
+  for (let n = 1; n <= 28; n++)
+    f.cycle.cat.saveReference(
+      'FORMA_PAGAMENTO',
+      f.command({ nome: 'Forma visual ' + String(n).padStart(2, '0') }),
+    );
+  for (let n = 1; n <= 40; n++)
+    f.cycle.cat.saveProduct(
+      f.command({
+        ...f.cycle.manualData,
+        sku: 'VISUAL-' + String(n).padStart(3, '0'),
+        nome:
+          'Teste visual ' +
+          String(n).padStart(3, '0') +
+          ' — mercadoria com identificação comercial extensa',
+        marcaId: brand.id,
+        categoriaId: category.id,
+        ativo: n % 4 !== 0,
+        precoVendaCentavos: 123456789 + n,
+      }),
+    );
+  f.cycle.cat.saveProduct(
+    f.command({
+      ...f.cycle.manualData,
+      id: f.cycle.manual.id,
+      nome: 'Produto de demonstração com nome longo para conferir alinhamento, fotografia e ações na mesma linha',
+      marcaId: brand.id,
+      categoriaId: category.id,
+      precoVendaCentavos: 123456789,
+    }),
+  );
+  const visualDraft = f.cycle.com.salvarRascunho(
+    f.command({
+      tipo: 'VENDA',
+      clienteId: visualClient.id,
+      modalidadeVenda: 'A_PRAZO',
+      dataComercial: '2026-11-01',
+      itens: [{ produtoId: f.cycle.manual.id, quantidade: 1, valorUnitarioCentavos: 10000 }],
+    }),
+  );
+  const visualSale = f.cycle.com.confirmar(
+    f.command({
+      id: visualDraft.id,
+      versaoEsperada: visualDraft.versao,
+      pagamentos: [],
+      parcelas: [{ vencimento: '2026-11-10', valorCentavos: 10000 }],
+    }),
+  );
+  f.cycle.execute('financeiro:revisar-recebimento', 'financeiro:registrar-recebimento', {
+    vendaId: visualSale.id,
+    dataEfetiva: '2026-11-05',
+    pagamentos: [{ formaPagamentoId: f.cycle.pix, valorCentavos: 5000 }],
+  });
+  const token = await f.photos.prepare(f.png, 7);
+  await f.photos.save(f.command({ produtoId: f.cycle.manual.id, token: token.token }), 7);
+}
+const initialSnapshot = stateSnapshot(f.db),
   initialSequences = f.db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all(),
   archive = join(f.outputs, 'MNR Teste + @.mnrbackup'),
   manifest = [],
@@ -109,7 +185,7 @@ const spawnApp = () =>
     supervised
       ? process.execPath
       : packaged
-        ? resolve('release/win-unpacked/MNR Gestao.exe')
+        ? resolve('release/win-unpacked/MENARSS.exe')
         : electron,
     [
       ...(supervised ? ['scripts/dev.mjs'] : packaged ? [] : ['.']),
@@ -198,6 +274,17 @@ async function attach(current) {
   );
   assert.equal(uiWindows.length, 1, 'Capture must target the connected application window');
   captureWindowId = uiWindows[0];
+  // Real renderer pixels through Electron, matching the export/UI harness.
+  // Avoid the intermittent Windows CDP Page.captureScreenshot timeout. This is
+  // external test orchestration only; no production IPC or packaged hook.
+  call = async (method, params = {}) => {
+    if (method !== 'Page.captureScreenshot') return renderer.call(method, params);
+    assert(!params.clip && (!params.format || params.format === 'png'));
+    await e('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+    return main.evaluate(
+      `(async()=>{const w=__e.BrowserWindow.fromId(${captureWindowId});if(!w||w.isDestroyed())throw Error('Connected capture window unavailable');const image=await w.webContents.capturePage();if(image.isEmpty())throw Error('Real screenshot is empty');return {data:image.toPNG().toString('base64'),size:image.getSize()};})()`,
+    );
+  };
   assert.equal(await e('typeof require'), 'undefined');
   assert.equal(await e('typeof process'), 'undefined');
   console.log('BACKUP_STEP', mode, 'attached', await m('process.pid'));
@@ -383,6 +470,8 @@ try {
   child = spawnApp();
   await attach(child);
   let oldPid = await m('process.pid');
+  if (process.argv.includes('--menarss'))
+    await menarssScenario({ e, m, until, mode, root, launchRoot });
   if (recurringMode)
     recurringAudit = await recurringScenario({
       e,
@@ -396,13 +485,15 @@ try {
       outputs: f.outputs,
     });
   if (photosMode || legacy6Mode) {
-    assert.equal(await m('__e.app.getName()'), 'MNR Gestão');
+    assert.equal(await m('__e.app.getName()'), 'MENARSS');
     assert(!/[^\x20-\x7e]/.test(await m('__e.app.userAgentFallback')));
     const selected = selectedPaths(root, await selection(root));
     assert.equal(resolve(selected.data), resolve(f.data));
     assert.equal(stateSnapshot(db), initialSnapshot);
     assert(!existsSync(join(launchRoot, 'MNR Software/MNR Gestão')));
     assert(!existsSync(join(launchRoot, 'MNR Gestão')));
+    assert(!existsSync(join(launchRoot, 'MENARSS')));
+    assert(!existsSync(join(launchRoot, 'MNR Software/MENARSS')));
   }
   if (photosMode) {
     if (internetMode)
@@ -464,6 +555,19 @@ try {
     before = stateSnapshot(db);
     sequencesA = db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all();
   }
+  const visualStage = process.argv.find((arg) => arg.startsWith('--visual='))?.split('=')[1];
+  const themeMode = process.argv.includes('--themes');
+  if (themeMode) await themeScenario({ e, m, call, until, mode, productId: f.cycle.productId });
+  if (visualStage)
+    await visualScenario({
+      e,
+      m,
+      call,
+      until,
+      mode,
+      stage: visualStage,
+      productId: f.cycle.productId,
+    });
   await navBackup();
   console.log('BACKUP_STEP', mode, 'route');
   await key('Tab');
@@ -551,6 +655,19 @@ try {
   await click('Restaurar este backup');
   await until('!!document.querySelector("dialog[open]")');
   measurements.push(...(await m('__metrics')));
+  if (visualStage) await visualDialog({ e, m, call, mode, stage: visualStage });
+  if (themeMode)
+    for (const theme of ['light', 'dark']) {
+      await e(`document.documentElement.dataset.theme='${theme}'`);
+      await visualDialog({
+        e,
+        m,
+        call,
+        mode,
+        stage: 'after',
+        artifactRoot: '.cache/themes/' + theme,
+      });
+    }
   db.close();
   const restartAt = performance.now();
   const oldInspector = (await (await fetch('http://127.0.0.1:19268/json/list')).json())[0].id;
@@ -598,6 +715,7 @@ try {
   await until('document.getElementById("backup-last-result")?.innerText.includes("concluída")');
   const reopenMs = performance.now() - restartAt;
   console.log('BACKUP_STEP', mode, 'actual-relaunch', oldPid, newPid);
+  if (themeMode) assert.equal(await e('document.documentElement.dataset.theme'), 'dark');
   if (recurringMode) {
     await until(
       `window.mnrApi.backupRecorrente.estado().then(r=>r.ok&&r.data.devido&&r.data.destino===${JSON.stringify(f.outputs)})`,
@@ -720,6 +838,10 @@ try {
   await attach(child);
   db = new Database(join(paths.data, 'mnr-perfumes.db'), { readonly: true, fileMustExist: true });
   assert.equal(stateSnapshot(db), before, 'SECOND opening must still be exactly A');
+  if (themeMode) {
+    assert.equal(await e('document.documentElement.dataset.theme'), 'dark');
+    await selectTheme({ e, until }, 'light');
+  }
   assert.deepEqual(db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all(), sequencesA);
   assert.equal(db.prepare("SELECT count(*) n FROM produtos WHERE sku='BACKUP-B-ONLY'").get().n, 0);
   const next = f.cycle.stockCommand({
@@ -743,6 +865,26 @@ try {
   await attach(child);
   db = new Database(join(paths.data, 'mnr-perfumes.db'), { readonly: true, fileMustExist: true });
   assert.equal(stateSnapshot(db), restoredSnapshot);
+  if (themeMode) {
+    assert.equal(await e('document.documentElement.dataset.theme'), 'light');
+    writeFileSync(
+      `.cache/themes/${mode}-result.json`,
+      JSON.stringify(
+        {
+          default: 'light',
+          switched: ['dark', 'light'],
+          rendererReload: true,
+          firstAutomaticOpening: 'dark',
+          secondProcessOpening: 'dark',
+          thirdProcessOpening: 'light',
+          restorationData: 'A',
+          protection: 'B',
+        },
+        null,
+        2,
+      ),
+    );
+  }
   await generate('ESTOQUE', 'xlsx', 'terceira-abertura', {});
   await generate('ESTOQUE', 'pdf', 'terceira-abertura', {});
   assert.equal(stateSnapshot(db), restoredSnapshot);

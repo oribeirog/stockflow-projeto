@@ -1,3 +1,4 @@
+import { Panel } from '../../shared/ui/panel';
 import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FinanceiroService, IntencaoRecebimento } from '../../core/financeiro.service';
@@ -12,13 +13,14 @@ import type {
 import type { DadosRecebimento } from '../../../../shared/financeiro';
 import { decimalInteger } from '../../../../shared/perfume-values';
 import { Button } from '../../shared/ui/button';
+import { StatusBadge } from '../../shared/ui/status-badge';
 import { Field } from '../../shared/ui/field';
 import { Confirm } from '../../shared/ui/confirm';
 import { reais, hojeLocal } from '../estoque/format';
 
 @Component({
   selector: 'mnr-recebimento',
-  imports: [RouterLink, Button, Field, Confirm],
+  imports: [Panel, RouterLink, Button, Field, Confirm, StatusBadge],
   templateUrl: './receber.html',
   styleUrl: './financeiro.scss',
 })

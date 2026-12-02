@@ -1,4 +1,58 @@
 @use '../../../styles/catalog';
+.stock-balances {
+  --columns-min-width: 1200px;
+  .stock-product {
+    width: 45%;
+  }
+  .stock-quantity-column {
+    width: 12%;
+  }
+  .stock-cost,
+  .stock-value {
+    width: 14%;
+  }
+  .stock-action {
+    width: 15%;
+  }
+  :is(th, td) {
+    padding-inline: 16px;
+    vertical-align: middle;
+  }
+  :is(th, td):first-child {
+    padding-inline: 22px;
+  }
+  :is(th, td):not(:first-child) {
+    text-align: center;
+  }
+  td.stock-amount {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .stock-quantity {
+    display: block;
+  }
+  td.col-count mnr-badge {
+    justify-content: center;
+  }
+}
+@container (max-width: 1200px) {
+  .stock-balances {
+    --columns-min-width: 1040px;
+    .stock-product {
+      width: 34%;
+    }
+    .stock-quantity-column {
+      width: 14%;
+    }
+    .stock-cost,
+    .stock-value {
+      width: 16%;
+    }
+    .stock-action {
+      width: 20%;
+    }
+  }
+}
 .check {
   display: flex;
   align-items: center;

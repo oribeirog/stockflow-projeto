@@ -1,3 +1,4 @@
+import { Panel } from '../../shared/ui/panel';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {
@@ -14,7 +15,7 @@ import { ContentState } from '../../shared/ui/content-state';
 import { presetPeriod, validPeriod } from '../dashboard/presentation';
 @Component({
   selector: 'mnr-relatorios',
-  imports: [Button, Card, ContentState],
+  imports: [Panel, Button, Card, ContentState],
   templateUrl: './relatorios.html',
   styleUrl: './relatorios.scss',
 })

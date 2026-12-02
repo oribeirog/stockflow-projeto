@@ -1,6 +1,8 @@
-﻿<section class="stack" aria-label="Correção de venda">
-  <a [routerLink]="['/vendas',id]">Voltar à venda original</a>
-  <h2>{{cancelamento ? 'Cancelamento integral' : 'Devolução de venda'}}</h2>
+<section class="stack" aria-label="Correção de venda">
+  <div class="document-toolbar">
+    <a [routerLink]="['/vendas',id]" class="back-action">Voltar à venda original</a>
+    <h2>{{cancelamento ? 'Cancelamento integral' : 'Devolução de venda'}}</h2>
+  </div>
   <p>
     Devolução permite corrigir parte ou todos os itens ainda elegíveis, indicando unidades
     impróprias. Cancelamento é integral, retorna todas as mercadorias ao estoque e exige ausência de
@@ -31,79 +33,85 @@
   } @if(errors()['correcao-selecao']) {
   <p id="correcao-itens-erro" role="alert">{{errors()['correcao-selecao']}}</p>
   }
-  <div
-    class="table-wrap"
-    id="correcao-selecao"
-    tabindex="-1"
-    role="group"
-    aria-label="Seleção dos itens para correção"
-    [attr.aria-describedby]="errors()['correcao-selecao'] ? 'correcao-itens-erro' : null"
-  >
-    <table>
-      <caption>
-        Itens históricos da venda
-      </caption>
-      <thead>
-        <tr>
-          <th>Produto / SKU</th>
-          <th>Vendida</th>
-          <th>Devolvida efetiva</th>
-          <th>Disponível</th>
-          <th>Líquido original</th>
-          @if(!cancelamento && !result()) {
-          <th>Selecionar</th>
-          <th>Devolver</th>
-          <th>Impróprias</th>
-          }
-        </tr>
-      </thead>
-      <tbody>
-        @for(i of c.itens; track i.id) {
-        <tr>
-          <td>{{i.descricaoHistorica}} / {{i.skuHistorico}}</td>
-          <td>{{i.quantidadeOriginal}}</td>
-          <td>{{i.quantidadeDevolvida}}</td>
-          <td>{{i.quantidadeDisponivel}}</td>
-          <td>{{reais(i.valorLiquidoCentavos)}}</td>
-          @if(!cancelamento && !result()) {
-          <td>
-            <label
-              ><input
-                type="checkbox"
-                [id]="'correcao-s-'+i.id"
-                [checked]="selecao()[i.id]?.selected || false"
-                [disabled]="locked || !eligible || !i.quantidadeDisponivel"
-                (change)="item(i.id,'selected',$any($event.target).checked)"
+  <mnr-panel title="Itens históricos da venda" icon="reports" kind="results"
+    ><div
+      class="table-wrap"
+      id="correcao-selecao"
+      tabindex="-1"
+      role="group"
+      aria-label="Seleção dos itens para correção"
+      [attr.aria-describedby]="errors()['correcao-selecao'] ? 'correcao-itens-erro' : null"
+    >
+      <table>
+        <caption class="sr-only">
+          Itens históricos da venda
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" class="col-text">Produto / SKU</th>
+            <th scope="col" class="col-count">Vendida</th>
+            <th scope="col" class="col-count">Devolvida efetiva</th>
+            <th scope="col" class="col-count">Disponível</th>
+            <th scope="col" class="col-money">Líquido original</th>
+            @if(!cancelamento && !result()) {
+            <th scope="col" class="col-count">Devolver</th>
+            <th scope="col" class="col-count">Quantidade devolvida</th>
+            <th scope="col" class="col-count">Impróprias</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for(i of c.itens; track i.id) {
+          <tr>
+            <td class="col-text">{{i.descricaoHistorica}} / {{i.skuHistorico}}</td>
+            <td class="col-count">{{i.quantidadeOriginal}}</td>
+            <td class="numeric col-count">{{i.quantidadeDevolvida}}</td>
+            <td class="numeric col-count">{{i.quantidadeDisponivel}}</td>
+            <td class="numeric col-money">{{reais(i.valorLiquidoCentavos)}}</td>
+            @if(!cancelamento && !result()) {
+            <td class="col-count">
+              <label class="return-selection"
+                ><input
+                  type="checkbox"
+                  [id]="'correcao-s-'+i.id"
+                  [checked]="selecao()[i.id]?.selected || false"
+                  [disabled]="locked || !eligible || !i.quantidadeDisponivel"
+                  (change)="item(i.id,'selected',$any($event.target).checked)"
+                />
+                <span class="sr-only"
+                  >Selecionar produto {{i.descricaoHistorica}} para devolução</span
+                ></label
+              >
+            </td>
+            <td class="col-count">
+              <mnr-field
+                [controlId]="'correcao-q-'+i.id"
+                label="Quantidade devolvida"
+                [hideLabel]="true"
+                [value]="selecao()[i.id]?.quantidade || ''"
+                [error]="errors()['correcao-q-'+i.id] || ''"
+                [disabled]="locked || !selecao()[i.id]?.selected"
+                (valueChanged)="item(i.id,'quantidade',$event)"
               />
-              Devolver {{i.descricaoHistorica}}</label
-            >
-          </td>
-          <td>
-            <mnr-field
-              [controlId]="'correcao-q-'+i.id"
-              label="Quantidade devolvida"
-              [value]="selecao()[i.id]?.quantidade || ''"
-              [error]="errors()['correcao-q-'+i.id] || ''"
-              [disabled]="locked || !selecao()[i.id]?.selected"
-              (valueChanged)="item(i.id,'quantidade',$event)"
-            />
-          </td>
-          <td>
-            <mnr-field
-              [controlId]="'correcao-p-'+i.id"
-              label="Unidades impróprias"
-              [value]="selecao()[i.id]?.perda || '0'"
-              [error]="errors()['correcao-p-'+i.id] || ''"
-              [disabled]="locked || !selecao()[i.id]?.selected"
-              (valueChanged)="item(i.id,'perda',$event)"
-            />
-          </td>
+            </td>
+            <td class="col-count">
+              <mnr-field
+                [controlId]="'correcao-p-'+i.id"
+                label="Unidades impróprias"
+                [hideLabel]="true"
+                [value]="selecao()[i.id]?.perda || '0'"
+                [error]="errors()['correcao-p-'+i.id] || ''"
+                [disabled]="locked || !selecao()[i.id]?.selected"
+                (valueChanged)="item(i.id,'perda',$event)"
+              />
+            </td>
+            }
+          </tr>
           }
-        </tr>
-        }
-      </tbody>
-    </table>
-  </div>
+        </tbody>
+      </table>
+    </div></mnr-panel
+  >
   @if(!result()) { @if(!cancelamento) {
   <mnr-button
     id="correcao-integral"
@@ -212,6 +220,7 @@
     </p>
   </section>
   } @if(dialog()) {<mnr-confirm
+    [danger]="dialog()!=='leave'"
     [title]="dialog() === 'leave' ? 'Sair da correção' : 'Confirmar correção de venda'"
     [description]="description()"
     [focusReview]="true"

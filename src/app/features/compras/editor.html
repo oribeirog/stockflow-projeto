@@ -1,8 +1,11 @@
 <section class="stack" aria-label="Compra de fornecedor">
-  <div class="row">
+  <div class="document-toolbar">
     <mnr-button variant="secondary" (pressed)="back()">Voltar às compras</mnr-button>@if (doc(); as
     d) {
-    <h2>{{d.numero}} · {{d.estado}} · versão {{d.versao}}</h2>
+    <div class="document-heading">
+      <h2>{{d.numero}}</h2>
+      <mnr-status-badge [status]="d.estado" /><small>Versão {{d.versao}}</small>
+    </div>
     @if(d.estado==='CONFIRMADO' || d.estado==='ESTORNADO') {<a
       [routerLink]="['/compras',d.id,'correcoes']"
       >Correções e movimentos vinculados</a
@@ -29,7 +32,7 @@
   <p>Valores de preenchimento. Os totais oficiais serão apresentados após salvar e revisar.</p>
   <fieldset [disabled]="locked || !!readError()" class="stack">
     <legend>Rascunho de compra</legend>
-    <div class="row">
+    <div class="entry-grid">
       <mnr-field
         controlId="compra-fornecedor-busca"
         label="Pesquisar fornecedor ativo"
@@ -64,7 +67,7 @@
         (valueChanged)="data=$event; touch()"
       />
     </div>
-    <div class="row">
+    <div class="entry-grid">
       <mnr-field
         controlId="compra-produto-busca"
         label="Pesquisar produto ativo por nome, SKU ou código de barras"
@@ -87,7 +90,7 @@
     @for (i of items(); track i.produtoId; let n=$index) {
     <fieldset class="stack">
       <legend>{{i.nome}}</legend>
-      <div class="row">
+      <div class="entry-grid">
         <mnr-field
           [controlId]="'item-q-'+n"
           label="Quantidade"
@@ -180,7 +183,7 @@
   <fieldset [disabled]="locked || !!readError()" class="stack">
     <legend>Pagamento integral na confirmação</legend>
     <p>Os pagamentos são preparados nesta sessão e só são gravados ao confirmar a compra.</p>
-    <div class="row">
+    <div class="entry-grid">
       <mnr-field
         controlId="compra-forma-busca"
         label="Pesquisar forma ativa"
@@ -259,48 +262,50 @@
       Frete: {{reais(d.freteCentavos)}} · Despesas: {{reais(d.despesasDiretasCentavos)}}
     </p>
     <strong>Total oficial: {{reais(d.totalCentavos)}}</strong>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Produto / SKU</th>
-            <th>Quantidade</th>
-            <th>Unitário</th>
-            <th>Bruto</th>
-            <th>Desconto item</th>
-            <th>Global rateado</th>
-            <th>Frete rateado</th>
-            <th>Despesas rateadas</th>
-            <th>Líquido</th>
-            <th>Custo de aquisição</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (i of d.itens; track i.id) {
-          <tr>
-            <td>
-              {{i.descricaoHistorica || i.produtoId}} / {{i.skuHistorico}} · {{i.unidadeHistorica ??
-              'UN'}} @if(i.motivo) {
-              <p>{{i.motivo}}</p>
-              }
-            </td>
-            <td>{{i.quantidade}}</td>
-            <td>{{reais(i.valorUnitarioCentavos)}}</td>
-            <td>{{reais(i.valorBrutoCentavos)}}</td>
-            <td>{{reais(i.descontoItemCentavos)}}</td>
-            <td>{{reais(i.descontoGlobalRateadoCentavos)}}</td>
-            <td>{{reais(i.freteRateadoCentavos)}}</td>
-            <td>{{reais(i.despesasRateadasCentavos)}}</td>
-            <td>{{reais(i.valorLiquidoCentavos)}}</td>
-            <td>
-              {{reais(d.estado === 'CONFIRMADO' || d.estado === 'ESTORNADO' ?
-              i.valorCustoEstoqueCentavos : i.custoAquisicaoCentavos)}}
-            </td>
-          </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+    <mnr-panel title="Itens e valores do documento" icon="reports" kind="results"
+      ><div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" class="col-text">Produto / SKU</th>
+              <th scope="col" class="col-count">Quantidade</th>
+              <th scope="col" class="col-money">Unitário</th>
+              <th scope="col" class="col-money">Bruto</th>
+              <th scope="col" class="col-money">Desconto item</th>
+              <th scope="col" class="col-money">Global rateado</th>
+              <th scope="col" class="col-money">Frete rateado</th>
+              <th scope="col" class="col-money">Despesas rateadas</th>
+              <th scope="col" class="col-money">Líquido</th>
+              <th scope="col" class="col-money">Custo de aquisição</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (i of d.itens; track i.id) {
+            <tr>
+              <td class="col-text">
+                {{i.descricaoHistorica || i.produtoId}} / {{i.skuHistorico}} · {{i.unidadeHistorica
+                ?? 'UN'}} @if(i.motivo) {
+                <p>{{i.motivo}}</p>
+                }
+              </td>
+              <td class="numeric col-count">{{i.quantidade}}</td>
+              <td class="numeric col-money">{{reais(i.valorUnitarioCentavos)}}</td>
+              <td class="numeric col-money">{{reais(i.valorBrutoCentavos)}}</td>
+              <td class="numeric col-money">{{reais(i.descontoItemCentavos)}}</td>
+              <td class="numeric col-money">{{reais(i.descontoGlobalRateadoCentavos)}}</td>
+              <td class="numeric col-money">{{reais(i.freteRateadoCentavos)}}</td>
+              <td class="numeric col-money">{{reais(i.despesasRateadasCentavos)}}</td>
+              <td class="numeric col-money">{{reais(i.valorLiquidoCentavos)}}</td>
+              <td class="numeric col-money">
+                {{reais(d.estado === 'CONFIRMADO' || d.estado === 'ESTORNADO' ?
+                i.valorCustoEstoqueCentavos : i.custoAquisicaoCentavos)}}
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div></mnr-panel
+    >
     @if (d.observacoes) {
     <p>Observações: {{d.observacoes}}</p>
     } @if (!editable) {
@@ -329,6 +334,7 @@
 </section>
 @if (confirmation()) {
 <mnr-confirm
+  [danger]="confirmation() !== 'confirm'"
   [title]="confirmation() === 'leave' ? 'Sair da compra' : confirmation() === 'discard' ? 'Descartar rascunho' : 'Confirmar compra'"
   [description]="description()"
   [focusReview]="true"

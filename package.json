@@ -2,7 +2,7 @@
   "name": "mnr-perfumes",
   "version": "0.1.0",
   "private": true,
-  "description": "Aplicativo desktop local MNR Gestão",
+  "description": "Aplicativo desktop local MENARSS",
   "author": "MNR Software",
   "license": "UNLICENSED",
   "main": "dist/electron/main/index.js",
@@ -46,7 +46,10 @@
     "test:fotos-compatibilidade": "npm run build && node --test tests/fotos.test.cjs tests/fotos-runtime.test.cjs tests/fotos-compatibilidade.test.cjs && node scripts/backup-restauracao-smoke.mjs --fotos",
     "test:fotos-internet": "npm run build && node --test tests/fotos.test.cjs tests/fotos-runtime.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs && node scripts/backup-restauracao-smoke.mjs --fotos-internet",
     "test:backup-automatico": "npm run build && node --test tests/backup-automatico.test.cjs tests/cadastros-ipc.test.cjs && node scripts/backup-restauracao-smoke.mjs --backup-automatico",
-    "test:planilhas-catalogo": "npm run build && node --test tests/planilhas-catalogo.test.cjs tests/cadastros-ipc.test.cjs && node scripts/backup-restauracao-smoke.mjs --planilhas-catalogo --backup-automatico"
+    "test:planilhas-catalogo": "npm run build && node --test tests/planilhas-catalogo.test.cjs tests/cadastros-ipc.test.cjs && node scripts/backup-restauracao-smoke.mjs --planilhas-catalogo --backup-automatico",
+    "test:visual": "npm run build && node --test tests/design-system.test.cjs && node scripts/backup-restauracao-smoke.mjs --planilhas-catalogo --backup-automatico --visual=after",
+    "test:temas": "npm run build && node --test tests/design-system.test.cjs tests/theme-preference.test.cjs && node scripts/backup-restauracao-smoke.mjs --planilhas-catalogo --backup-automatico --themes",
+    "test:correcoes-operacionais": "npm run build && node --test tests/receipt-presentation.test.cjs && node scripts/vendas-ui-smoke.mjs && node scripts/backup-restauracao-smoke.mjs --planilhas-catalogo --backup-automatico --themes --correcoes-operacionais"
   },
   "dependencies": {
     "@angular/common": "22.2.4",

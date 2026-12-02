@@ -1,3 +1,4 @@
+@use '../../../styles/primitives';
 :host {
   display: block;
   min-width: 0;
@@ -16,7 +17,7 @@ fieldset {
   background: var(--surface);
 }
 legend {
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   padding: 0 var(--space-2);
 }
 .filters {
@@ -24,6 +25,12 @@ legend {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: var(--space-4);
   margin-bottom: var(--space-4);
+}
+.panel-fieldset {
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  background: none;
 }
 .filters > div {
   min-width: 0;
@@ -33,7 +40,7 @@ legend {
 }
 label {
   display: block;
-  font-weight: 600;
+  font-weight: var(--font-semibold);
   margin-bottom: var(--space-2);
 }
 input,
@@ -66,3 +73,7 @@ mnr-card {
 li {
   margin: var(--space-2) 0;
 }
+
+@include primitives.controls;
+@include primitives.tables;
+@include primitives.feedback;

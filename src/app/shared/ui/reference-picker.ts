@@ -9,75 +9,82 @@ import { Button } from './button';
 @Component({
   selector: 'mnr-reference-picker',
   imports: [Field, Button],
-  template: ` <div class="stack" style="gap: var(--space-3)">
-    <mnr-field
-      [controlId]="kind() + '-search'"
-      [label]="'Pesquisar ' + label()"
-      [maxLength]="120"
-      [disabled]="disabled() || locked()"
-      [value]="search()"
-      (valueChanged)="search.set($event); load(0)"
-    />
-    <div>
-      <label [for]="kind() + '-select'">{{ label() }} *</label>
-      <select
-        [id]="kind() + '-select'"
+  template: ` <section class="reference-control">
+    <header>
+      <h3>{{ label() }}</h3>
+      <p>Busque ou selecione um cadastro.</p>
+    </header>
+    <div class="stack" style="gap: var(--space-3)">
+      <mnr-field
+        [controlId]="kind() + '-search'"
+        [label]="'Pesquisar ' + label()"
+        [maxLength]="120"
         [disabled]="disabled() || locked()"
-        [value]="selected()?.id || ''"
-        [attr.aria-invalid]="error() ? 'true' : null"
-        [attr.aria-describedby]="kind() + '-message'"
-        (change)="choose($any($event.target).value)"
-      >
-        <option value="" [selected]="!selected()">Selecione</option>
-        @if (selected() && !includesSelected()) {
-          <option [value]="selected()!.id" [selected]="true">
-            {{ selected()!.nome }}{{ selected()!.ativo ? '' : ' (inativa — vínculo atual)' }}
-          </option>
-        }
-        @for (r of rows(); track r.id) {
-          <option [value]="r.id" [selected]="r.id === selected()?.id">{{ r.nome }}</option>
-        }
-      </select>
-    </div>
-    <p [id]="kind() + '-message'" [class.error]="error() || message()">
-      {{
-        error() ||
-          message() ||
-          (loading()
-            ? 'Carregando opções…'
-            : !rows().length
-              ? 'Nenhuma opção ativa. Cadastre uma abaixo.'
-              : 'Selecione uma opção ativa.')
-      }}
-    </p>
-    @if (more()) {
-      <mnr-button
-        variant="secondary"
-        [disabled]="disabled() || loading() || locked()"
-        (pressed)="load(offset + 25)"
-        >Carregar mais opções</mnr-button
-      >
-    }
-    <details>
-      <summary>Cadastrar {{ label() }}</summary>
-      <div class="quick">
-        <mnr-field
-          [controlId]="kind() + '-new'"
-          label="Nome"
-          [maxLength]="120"
+        [value]="search()"
+        (valueChanged)="search.set($event); load(0)"
+      />
+      <div>
+        <label [for]="kind() + '-select'">{{ label() }} *</label>
+        <select
+          [id]="kind() + '-select'"
           [disabled]="disabled() || locked()"
-          [value]="newName()"
-          (valueChanged)="newName.set($event)"
-        />
+          [value]="selected()?.id || ''"
+          [attr.aria-invalid]="error() ? 'true' : null"
+          [attr.aria-describedby]="kind() + '-message'"
+          (change)="choose($any($event.target).value)"
+        >
+          <option value="" [selected]="!selected()">Selecione</option>
+          @if (selected() && !includesSelected()) {
+            <option [value]="selected()!.id" [selected]="true">
+              {{ selected()!.nome }}{{ selected()!.ativo ? '' : ' (inativa — vínculo atual)' }}
+            </option>
+          }
+          @for (r of rows(); track r.id) {
+            <option [value]="r.id" [selected]="r.id === selected()?.id">{{ r.nome }}</option>
+          }
+        </select>
+      </div>
+      <p [id]="kind() + '-message'" [class.error]="error() || message()">
+        {{
+          error() ||
+            message() ||
+            (loading()
+              ? 'Carregando opções…'
+              : !rows().length
+                ? 'Nenhuma opção ativa. Cadastre uma abaixo.'
+                : 'Selecione uma opção ativa.')
+        }}
+      </p>
+      @if (more()) {
         <mnr-button
           variant="secondary"
-          [disabled]="disabled() || saving() || (!locked() && !newName().trim())"
-          (pressed)="create()"
-          >{{ locked() ? 'Tentar confirmar novamente' : 'Cadastrar e selecionar' }}</mnr-button
+          [disabled]="disabled() || loading() || locked()"
+          (pressed)="load(offset + 25)"
+          >Carregar mais opções</mnr-button
         >
-      </div>
-    </details>
-  </div>`,
+      }
+      <details>
+        <summary>Cadastrar {{ label() }}</summary>
+        <div class="quick">
+          <mnr-field
+            [controlId]="kind() + '-new'"
+            label="Nome"
+            [maxLength]="120"
+            [disabled]="disabled() || locked()"
+            [value]="newName()"
+            (valueChanged)="newName.set($event)"
+          />
+          <mnr-button
+            variant="secondary"
+            [disabled]="disabled() || saving() || (!locked() && !newName().trim())"
+            (pressed)="create()"
+            >{{ locked() ? 'Tentar confirmar novamente' : 'Cadastrar e selecionar' }}</mnr-button
+          >
+        </div>
+      </details>
+    </div>
+  </section>`,
+  styleUrl: '../../../styles/_inline-controls.scss',
   styles: [
     `
       :host {
@@ -86,18 +93,32 @@ import { Button } from './button';
       }
       label {
         display: block;
-        font-weight: 600;
+        font-weight: var(--font-semibold);
         margin-bottom: 8px;
       }
       select {
+        font-size: var(--text-body);
+        font-weight: var(--font-data);
         width: 100%;
         min-width: 0;
-        height: 40px;
-        background: var(--background);
+        height: var(--control-height);
+        background: var(--control-background);
         color: var(--text);
         border: 1px solid var(--control-border);
-        border-radius: 6px;
+        border-radius: var(--radius-control);
         padding: 8px;
+      }
+      .reference-control {
+        display: grid;
+        gap: 14px;
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        background: var(--panel-footer);
+      }
+      header p {
+        font-size: 13px;
+        margin-top: 4px;
       }
       .quick {
         display: grid;
