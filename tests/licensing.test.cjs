@@ -464,5 +464,5 @@ test('D.1: package auditor detects PEM, DER and JWK secrets; permits public SPKI
   const renderer =
     fs.readFileSync('shared/contracts.ts', 'utf8') +
     fs.readFileSync('electron/preload/index.ts', 'utf8');
-  assert(!/licensing|offlineLicensing/.test(renderer));
+  assert(!/offlineLicensing|storeVerified|privateKey|SMBIOS/.test(renderer));
 });

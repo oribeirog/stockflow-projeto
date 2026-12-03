@@ -1,4 +1,5 @@
 import { CANAIS_VENDAS } from '../../shared/vendas-ipc';
+import { CANAIS_LICENCA } from '../../shared/licensing-ipc';
 import { CANAIS_EXPORTACOES } from '../../shared/exportacoes';
 import { CANAIS_RELATORIOS } from '../../shared/relatorios-ipc';
 import { CANAIS_FINANCEIRO } from '../../shared/financeiro-ipc';
@@ -26,6 +27,11 @@ function cadastro<T, E>(channels: {
   };
 }
 const api: DesktopApi = {
+  licenca: {
+    consultar: () => ipcRenderer.invoke(CANAIS_LICENCA.consultar),
+    copiarCodigo: () => ipcRenderer.invoke(CANAIS_LICENCA.copiarCodigo),
+    importar: () => ipcRenderer.invoke(CANAIS_LICENCA.importar),
+  },
   planilhasCatalogo: {
     modelo: () => ipcRenderer.invoke(CANAIS_PLANILHAS_CATALOGO.modelo),
     exportar: (i) => ipcRenderer.invoke(CANAIS_PLANILHAS_CATALOGO.exportar, i),

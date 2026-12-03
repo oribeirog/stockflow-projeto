@@ -69,6 +69,12 @@ export const navigation: readonly {
   },
 ];
 export const routes: Routes = [
+  {
+    path: 'configuracoes/licenca',
+    title: 'Licença • MENARSS',
+    loadComponent: () => import('../features/settings/license').then((m) => m.LicensePage),
+    canDeactivate: [(c: { canLeave(): boolean }) => c.canLeave()],
+  },
   { path: 'perfumes', redirectTo: 'produtos', pathMatch: 'full' },
   { path: 'perfumes/novo', redirectTo: 'produtos/novo', pathMatch: 'full' },
   { path: 'perfumes/:id/editar', redirectTo: 'produtos/:id/editar', pathMatch: 'full' },

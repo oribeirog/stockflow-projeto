@@ -294,12 +294,20 @@ test('bundled preload exposes only the approved fixed namespaces and cadastral A
     'exportacoes',
     'financeiro',
     'fotos',
+    'licenca',
     'planilhasCatalogo',
     'relatorios',
     'system',
     'vendas',
   ]);
   const { CANAIS_BACKUP } = require('../dist/shared/backup');
+  const { CANAIS_LICENCA } = require('../dist/shared/licensing-ipc');
+  assert.deepEqual(Object.keys(exposed.licenca).sort(), Object.keys(CANAIS_LICENCA).sort());
+  for (const [method, channel] of Object.entries(CANAIS_LICENCA)) {
+    await exposed.licenca[method]({ path: 'C:/arbitrary' });
+    assert.equal(calls.at(-1).channel, channel);
+    assert.equal(calls.at(-1).args.length, 0, 'License preload cannot forward a path/payload');
+  }
   const { CANAIS_PLANILHAS_CATALOGO } = require('../dist/shared/planilhas-catalogo');
   assert.deepEqual(
     Object.keys(exposed.planilhasCatalogo).sort(),

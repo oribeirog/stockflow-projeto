@@ -23,7 +23,17 @@ for (const file of renderer) {
   assert(!text.includes('MNR Gestão'), 'Previous public brand in current renderer');
 }
 assert(files.includes('/dist/electron/preload/index.cjs'), 'Production preload missing');
-for (const file of ['core', 'device-code', 'device', 'issuers', 'storage', 'index']) {
+for (const file of [
+  'core',
+  'device-code',
+  'device',
+  'issuers',
+  'storage',
+  'index',
+  'controller',
+  'import-file',
+  'access-policy',
+]) {
   const module = `dist/electron/services/licensing/${file}.js`;
   assert(files.includes('/' + module), 'Licensing module missing: ' + module);
   assert.deepEqual(
@@ -32,6 +42,20 @@ for (const file of ['core', 'device-code', 'device', 'issuers', 'storage', 'inde
     'Stale licensing module: ' + module,
   );
 }
+for (const file of ['dist/shared/licensing-ipc.js', 'dist/electron/ipc/licensing.js']) {
+  assert(files.includes('/' + file), 'License interface missing: ' + file);
+  assert.deepEqual(
+    extractFile(archive, normalize(file)),
+    readFileSync(file),
+    'Stale license interface: ' + file,
+  );
+}
+assert(
+  extractFile(archive, normalize('dist/electron/services/licensing/access-policy.js'))
+    .toString()
+    .includes("'preparation'"),
+  'D.2 must remain preparation-only',
+);
 assert(
   files.includes('/dist/renderer/browser/assets/brand/menarss-logo.png'),
   'MENARSS logo missing',

@@ -1,0 +1,76 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.license-page,
+.license-grid,
+mnr-panel {
+  min-width: 0;
+}
+.license-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+#licenca-codigo {
+  display: block;
+  max-width: 100%;
+  padding: var(--space-4);
+  margin: var(--space-4) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  color: var(--text);
+  font:
+    600 16px/1.8 Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  user-select: all;
+}
+.license-hint {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: var(--space-4);
+}
+.license-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+.license-details {
+  margin: var(--space-4) 0 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.license-details div {
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-3);
+}
+dt {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.license-feedback {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--info-soft);
+}
+.license-feedback.failure {
+  background: var(--error-soft);
+  color: var(--error);
+}
+@media (max-width: 1100px) {
+  .license-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

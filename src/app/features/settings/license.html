@@ -1,0 +1,108 @@
+<section class="stack license-page" aria-label="Licença MENARSS">
+  <div class="license-toolbar">
+    <a class="nav-action" routerLink="/configuracoes">Voltar às configurações</a>
+  </div>
+  @if (state(); as current) {
+  <div class="license-grid">
+    <mnr-panel
+      title="Identificação da instalação"
+      icon="info"
+      description="Este código identifica o computador para ativação offline."
+    >
+      <p>Envie o código abaixo ao fornecedor do MENARSS para solicitar sua licença.</p>
+      @if (current.deviceCode) {
+      <code id="licenca-codigo" tabindex="0" aria-label="Código público deste computador"
+        >{{current.deviceCode}}</code
+      >
+      <mnr-button id="licenca-copiar" variant="secondary" [disabled]="!!busy()" (pressed)="copy()"
+        >{{busy() === 'copy' ? 'Copiando…' : 'Copiar código'}}</mnr-button
+      >
+      } @else {
+      <mnr-content-state
+        kind="error"
+        title="Código indisponível"
+        description="Não foi possível identificar este computador. Atualize a situação ou contate o suporte."
+      />
+      }
+      <p class="license-hint">
+        Não é necessário compartilhar produtos, vendas, dados financeiros ou backups para solicitar
+        a ativação.
+      </p>
+    </mnr-panel>
+    <mnr-panel title="Situação da licença" icon="check">
+      <div id="licenca-situacao" class="license-status" role="status">
+        <mnr-badge [tone]="labels[current.state].tone">{{labels[current.state].title}}</mnr-badge>
+        <p>{{labels[current.state].description}}</p>
+      </div>
+      @if (current.license; as license) {
+      <dl class="license-details">
+        <div>
+          <dt>Tipo</dt>
+          <dd>Permanente</dd>
+        </div>
+        <div>
+          <dt>Cliente</dt>
+          <dd>{{license.customerId}}</dd>
+        </div>
+        <div>
+          <dt>Identificador da licença</dt>
+          <dd>{{license.licenseId}}</dd>
+        </div>
+        <div>
+          <dt>Data de emissão</dt>
+          <dd>{{issuedAt(license.issuedAt)}}</dd>
+        </div>
+      </dl>
+      }
+      <div class="license-actions">
+        <mnr-button id="licenca-importar" icon="upload" [disabled]="!!busy()" (pressed)="import()"
+          >{{busy() === 'import' ? 'Importando licença…' : 'Importar licença'}}</mnr-button
+        ><mnr-button
+          id="licenca-atualizar"
+          variant="secondary"
+          [disabled]="!!busy()"
+          (pressed)="refresh()"
+          >Atualizar situação</mnr-button
+        >
+      </div>
+      <p class="license-hint">
+        Selecione o arquivo .menarss-license enviado pelo fornecedor. Uma importação recusada
+        preserva a licença anterior.
+      </p>
+    </mnr-panel>
+  </div>
+  <mnr-panel title="Ativação em preparação" icon="info">
+    @if (!current.issuerConfigured) {
+    <p>
+      A ativação de produção ainda não foi configurada nesta versão. Aguarde as orientações do
+      fornecedor antes de importar uma licença.
+    </p>
+    }
+    <p>
+      O uso comercial permanece disponível nesta etapa. A ausência de licença não restringe vendas,
+      compras, estoque, consultas ou a recuperação dos seus dados.
+    </p>
+    <p>Uma licença de teste não equivale a uma ativação de produção.</p>
+  </mnr-panel>
+  } @else {
+  <mnr-content-state
+    [kind]="busy() ? 'loading' : 'error'"
+    [title]="busy() ? 'Consultando licença' : 'Não foi possível consultar'"
+    description="A identificação pode levar alguns segundos. Seus dados comerciais permanecem disponíveis."
+  />
+  @if (!busy()) {<mnr-button (pressed)="refresh()">Tentar novamente</mnr-button>} } @if (busy()) {
+  <p role="status">
+    {{busy() === 'import' ? 'Aguarde a seleção e a verificação da licença.' : 'Consultando este
+    computador…'}}
+  </p>
+  } @if (message()) {
+  <p
+    id="licenca-mensagem"
+    class="license-feedback"
+    [class.failure]="error()"
+    [attr.role]="error() ? 'alert' : 'status'"
+  >
+    {{message()}}
+  </p>
+  }
+</section>

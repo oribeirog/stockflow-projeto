@@ -1,4 +1,5 @@
 import type { VendasApi } from './vendas-ipc';
+import type { LicensingApi } from './licensing-ipc';
 import type { RecurringBackupApi } from './backup-policy';
 import type { PlanilhasCatalogoApi } from './planilhas-catalogo';
 import type { ExportacoesApi } from './exportacoes';
@@ -21,6 +22,7 @@ export type Result<T> =
   | { ok: true; data: T }
   | { ok: false; error: { code: string; message: string } };
 export interface DesktopApi {
+  licenca: LicensingApi;
   planilhasCatalogo: PlanilhasCatalogoApi;
   backupRecorrente: RecurringBackupApi;
   backup: BackupApi;

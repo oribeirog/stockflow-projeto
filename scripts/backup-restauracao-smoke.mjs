@@ -22,6 +22,11 @@ import { recurringScenario } from './backup-automatico-scenario.mjs';
 import { planilhasScenario } from './planilhas-catalogo-scenario.mjs';
 import { menarssScenario } from './menarss-scenario.mjs';
 import {
+  licensingUiStart,
+  licensingUiCheckpoint,
+  licensingUiFinish,
+} from './licensing-ui-scenario.mjs';
+import {
   licensingRuntimeStart,
   licensingRuntimeCheckpoint,
   licensingRuntimeFinish,
@@ -43,6 +48,7 @@ const require = createRequire(import.meta.url),
   Database = require('better-sqlite3');
 const catalogo = process.argv.includes('--catalogo-generalista');
 let licensingAudit;
+let licensingUiAudit;
 const recurringMode = process.argv.includes('--backup-automatico');
 const planilhasMode = process.argv.includes('--planilhas-catalogo');
 const legacyMode = process.argv.includes('--legacy-schema5');
@@ -476,6 +482,8 @@ try {
   child = spawnApp();
   await attach(child);
   let oldPid = await m('process.pid');
+  if (process.argv.includes('--licenciamento-interface'))
+    licensingUiAudit = await licensingUiStart({ e, m, until, call, root, mode });
   if (process.argv.includes('--licenciamento'))
     licensingAudit = await licensingRuntimeStart({ e, m, root });
   if (process.argv.includes('--menarss'))
@@ -723,6 +731,7 @@ try {
   await until('document.getElementById("backup-last-result")?.innerText.includes("concluída")');
   const reopenMs = performance.now() - restartAt;
   console.log('BACKUP_STEP', mode, 'actual-relaunch', oldPid, newPid);
+  if (licensingUiAudit) await licensingUiCheckpoint({ e, m, until, root, mode }, licensingUiAudit);
   if (licensingAudit) await licensingRuntimeCheckpoint({ m, root, state: licensingAudit });
   if (themeMode) assert.equal(await e('document.documentElement.dataset.theme'), 'dark');
   if (recurringMode) {
@@ -847,6 +856,7 @@ try {
   await attach(child);
   db = new Database(join(paths.data, 'mnr-perfumes.db'), { readonly: true, fileMustExist: true });
   assert.equal(stateSnapshot(db), before, 'SECOND opening must still be exactly A');
+  if (licensingUiAudit) await licensingUiCheckpoint({ e, m, until, root, mode }, licensingUiAudit);
   if (themeMode) {
     assert.equal(await e('document.documentElement.dataset.theme'), 'dark');
     await selectTheme({ e, until }, 'light');
@@ -897,6 +907,12 @@ try {
   await generate('ESTOQUE', 'xlsx', 'terceira-abertura', {});
   await generate('ESTOQUE', 'pdf', 'terceira-abertura', {});
   assert.equal(stateSnapshot(db), restoredSnapshot);
+  if (licensingUiAudit)
+    await licensingUiFinish(
+      { e, m, until, root, mode },
+      licensingUiAudit,
+      await readArchive(archive),
+    );
   if (licensingAudit)
     await licensingRuntimeFinish({
       m,

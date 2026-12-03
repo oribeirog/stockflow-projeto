@@ -18,7 +18,7 @@ let sequence = 0;
 // The existing main inspector helper intentionally evaluates synchronously.
 // Poll an external test-owned promise slot instead of treating a Promise as its
 // result or holding Electron's main thread in a CDP awaitPromise operation.
-async function mainAsync(m, expression) {
+export async function mainAsync(m, expression) {
   const slot = JSON.stringify('__licenseProbe' + ++sequence);
   await m(
     `globalThis[${slot}]={done:false};Promise.resolve().then(()=>(${expression})).then(value=>globalThis[${slot}]={done:true,value},()=>globalThis[${slot}]={done:true,failed:true});undefined`,
@@ -46,7 +46,10 @@ export async function licensingRuntimeStart({ e, m, root }) {
   assert(identity.ok, 'Windows CIM identity unavailable in this tested environment');
   assert.equal((await mainAsync(m, `${service}.installationCode()`)).code, identity.code);
   assert.equal(await e('document.documentElement.dataset.theme'), 'light');
-  assert(!(await e('Object.keys(window.mnrApi)')).some((k) => /licens/i.test(k)));
+  assert.deepEqual(
+    await e('Object.keys(window.mnrApi.licenca).sort()'),
+    ['consultar', 'copiarCodigo', 'importar'].sort(),
+  );
   const pair = generateKeyPairSync('ed25519');
   const issuer = {
     keyId: 'isolated-runtime-owner',
