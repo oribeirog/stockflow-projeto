@@ -1,3 +1,5 @@
+import { PRODUCT_COLUMNS } from '../../shared/table-query';
+import { columnSql, sqlColumns } from './table-query';
 import type Database from 'better-sqlite3';
 import { createHash } from 'node:crypto';
 import { UNIDADES_COMERCIAIS } from '../../shared/catalogos';
@@ -113,7 +115,13 @@ export function createCatalogService(db: Database.Database, appVersion: string) 
     return mapped<T>(row);
   }
   function list<T extends Referencia>(table: string, fields: string, input: unknown): T[] {
-    const value = record(input, ['busca', 'ativo', 'limite', 'deslocamento']);
+    const value = record(input, [
+      'busca',
+      'ativo',
+      'limite',
+      'deslocamento',
+      ...(table === 'produtos' ? ['tabela'] : []),
+    ]);
     const search = optionalText(value['busca'], 'busca', 200) ?? '';
     const isActive = active(value['ativo']);
     const limit = value['limite'] === undefined ? 50 : integer(value['limite'], 'limite', 1, 200);
@@ -124,13 +132,26 @@ export function createCatalogService(db: Database.Database, appVersion: string) 
     // Product search includes SKU, using the same accent-insensitive normalization as names.
     const expression =
       table === 'produtos' ? 'mnr_nome_chave(nome || char(32) || sku)' : 'nome_chave';
+    const columns = sqlColumns(PRODUCT_COLUMNS, [
+      'nome',
+      'marca_id',
+      'categoria_id',
+      'unidade_comercial',
+      'preco_venda_centavos',
+      'ativo',
+    ]);
+    columns['marca'].order = '(SELECT m.nome_chave FROM marcas m WHERE m.id=produtos.marca_id)';
+    columns['categoria'].order =
+      '(SELECT c.nome_chave FROM categorias c WHERE c.id=produtos.categoria_id)';
+    const query = columnSql(value['tabela'], columns, 'nome, id');
     return db
       .prepare(
         `SELECT ${fields} FROM ${table}
       WHERE (instr(${expression}, ?) > 0 ${table === 'produtos' ? 'OR codigo_barras = ?' : ''}) AND (? IS NULL OR ativo = ?)
-      ORDER BY nome, id LIMIT ? OFFSET ?`,
+      ${query.where} ORDER BY ${query.order} LIMIT ? OFFSET ?`,
       )
       .all(
+        query.params,
         ...[
           nameKey(search),
           ...(table === 'produtos' ? [search] : []),

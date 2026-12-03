@@ -1,3 +1,5 @@
+import { ColumnHeader, ColumnState, TableTools } from '../../shared/ui/column-header';
+import { INSTALLMENT_COLUMNS, REFUND_COLUMNS } from '../../../../shared/table-query';
 import { DateField } from '../../shared/ui/date-field';
 import { receiptPresentation } from '../../shared/ui/receipt-presentation';
 import { Panel } from '../../shared/ui/panel';
@@ -22,11 +24,27 @@ import { commercialDate } from '../../shared/ui/commercial-presentation';
 
 @Component({
   selector: 'mnr-financeiro-lista',
-  imports: [DateField, Panel, RouterLink, Button, Field, Icon, StatusBadge, Badge],
+  imports: [
+    ColumnHeader,
+    TableTools,
+    DateField,
+    Panel,
+    RouterLink,
+    Button,
+    Field,
+    Icon,
+    StatusBadge,
+    Badge,
+  ],
   templateUrl: './lista.html',
   styleUrl: './financeiro.scss',
 })
 export class FinanceiroLista implements OnInit, OnDestroy {
+  readonly table = new ColumnState('data', 'desc');
+  get columns() {
+    return this.reembolsos ? REFUND_COLUMNS : INSTALLMENT_COLUMNS;
+  }
+
   private readonly service = inject(FinanceiroService);
   private readonly clients = inject(ClientesService);
   private readonly route = inject(ActivatedRoute);
@@ -84,6 +102,7 @@ export class FinanceiroLista implements OnInit, OnDestroy {
     this.loaded.set(false);
     this.error.set('');
     const common = {
+      tabela: this.table.query,
       clienteId: this.client() ? Number(this.client()) : undefined,
       vendaId: this.venda() ? Number(this.venda()) : undefined,
       limite: 25,

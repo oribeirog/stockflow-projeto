@@ -1,3 +1,5 @@
+import { ColumnHeader, ColumnState, TableTools } from '../../shared/ui/column-header';
+import { STOCK_COLUMNS } from '../../../../shared/table-query';
 import { MetricCard } from '../../shared/ui/metric-card';
 import { Panel } from '../../shared/ui/panel';
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
@@ -12,11 +14,24 @@ import { Icon } from '../../shared/ui/icon';
 
 @Component({
   selector: 'mnr-estoque',
-  imports: [Panel, MetricCard, RouterLink, Button, Badge, ContentState, Icon],
+  imports: [
+    ColumnHeader,
+    TableTools,
+    Panel,
+    MetricCard,
+    RouterLink,
+    Button,
+    Badge,
+    ContentState,
+    Icon,
+  ],
   templateUrl: './estoque.html',
   styleUrl: './estoque.scss',
 })
 export class Estoque implements OnInit, OnDestroy {
+  readonly table = new ColumnState('nome', 'asc');
+  readonly columns = STOCK_COLUMNS;
+
   private readonly service = inject(EstoqueService);
   readonly dados = signal<PaginaEstoque | null>(null);
   readonly loading = signal(false);
@@ -47,6 +62,7 @@ export class Estoque implements OnInit, OnDestroy {
     this.loading.set(true);
     this.error.set('');
     const result = await this.service.listar({
+      tabela: this.table.query,
       busca: this.search(),
       ativo: this.active() === 'all' ? undefined : this.active() === 'true',
       somenteBaixo: this.low(),

@@ -82,14 +82,19 @@ module.exports = async function ({ evaluate, ids, capture, keyboard, faults }) {
   await evaluate(
     `document.querySelector('a[href="#/financeiro/parcelas/${ids.main.parcelas[0].id}"]').click()`,
   );
-  await until(`!!document.querySelector('a[href*="/receber"]')`);
-  await evaluate(`document.querySelector('a[href*="/receber"]').click()`);
+  const receivingLink = `mnr-financeiro-detalhe a[href*="/receber"][href*="parcelaId=${ids.main.parcelas[0].id}"]`;
+  await until(`!!document.querySelector(${JSON.stringify(receivingLink)})`);
+  await evaluate(`document.querySelector(${JSON.stringify(receivingLink)}).click()`);
   await until('!!document.getElementById("receber-data")');
   await pause(100);
   assert.equal(await evaluate('document.getElementById("receber-modalidade").value'), 'MANUAL');
   assert.match(await text(), /Cliente histórico recebimentos/);
   assert.match(await text(), /inativo/);
   const first = ids.main.parcelas[0].id;
+  assert.equal(
+    await evaluate(`new URLSearchParams(location.hash.split('?')[1]).get('parcelaId')`),
+    String(first),
+  );
   await defaults();
   await fill('receber-alocacao-' + first, '50');
   await fill('receber-valor-0', '0');

@@ -263,6 +263,12 @@
   >
   } } @if (kind !== 'movimento' && kind !== 'correcao') {
   <section class="stack" aria-label="Histórico de movimentos">
+    <mnr-table-tools
+      [columns]="historyColumns"
+      [state]="historyTable"
+      [query]="historyTable.query"
+      (changed)="loadMovements(0)"
+    />
     <h3>Histórico de movimentos financeiros</h3>
     @if(historyLoading()) {
     <p role="status">Consultando movimentos…</p>
@@ -272,11 +278,46 @@
         <table>
           <thead>
             <tr>
-              <th scope="col" class="col-text">Movimento</th>
-              <th scope="col" class="col-text">Natureza</th>
-              <th scope="col" class="col-text">Forma histórica</th>
-              <th scope="col" class="col-center">Data efetiva</th>
-              <th scope="col" class="col-money">Valor</th>
+              <th
+                mnrColumn
+                class="col-text"
+                [definition]="historyColumns[0]"
+                [state]="historyTable"
+                [query]="historyTable.query"
+                (changed)="loadMovements(0)"
+              ></th>
+              <th
+                mnrColumn
+                class="col-text"
+                [definition]="historyColumns[1]"
+                [state]="historyTable"
+                [query]="historyTable.query"
+                (changed)="loadMovements(0)"
+              ></th>
+              <th
+                mnrColumn
+                class="col-text"
+                [definition]="historyColumns[2]"
+                [state]="historyTable"
+                [query]="historyTable.query"
+                (changed)="loadMovements(0)"
+              ></th>
+              <th
+                mnrColumn
+                class="col-center"
+                [definition]="historyColumns[3]"
+                [state]="historyTable"
+                [query]="historyTable.query"
+                (changed)="loadMovements(0)"
+              ></th>
+              <th
+                mnrColumn
+                class="col-money"
+                [definition]="historyColumns[4]"
+                [state]="historyTable"
+                [query]="historyTable.query"
+                (changed)="loadMovements(0)"
+              ></th>
               <th scope="col" class="col-text">Vínculos</th>
             </tr>
           </thead>

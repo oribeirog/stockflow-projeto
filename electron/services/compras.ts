@@ -1,3 +1,5 @@
+import { PURCHASE_COLUMNS } from '../../shared/table-query';
+import { columnSql, sqlColumns, registerTableFunctions } from './table-query';
 import type Database from 'better-sqlite3';
 import type {
   Compra,
@@ -138,7 +140,7 @@ export function createPurchaseService(db: Database.Database, version: string) {
         return { ...d, pagamentos };
       })(),
     listar: (input: unknown): PaginaCompras => {
-      const f = record(input, ['estado', 'fornecedorId', 'limite', 'deslocamento']);
+      const f = record(input, ['estado', 'fornecedorId', 'limite', 'deslocamento', 'tabela']);
       const estado = f['estado'] ?? null;
       if (
         estado !== null &&
@@ -151,11 +153,25 @@ export function createPurchaseService(db: Database.Database, version: string) {
         f['deslocamento'] === undefined
           ? 0
           : integer(f['deslocamento'], 'deslocamento', 0, 1_000_000_000);
+      registerTableFunctions(db);
+      const columns = sqlColumns(PURCHASE_COLUMNS, [
+        'd.numero',
+        'd.data_comercial',
+        "CASE WHEN d.estado='RASCUNHO' THEN f.nome ELSE d.contraparte_nome END",
+        'd.estado',
+        'd.total_centavos',
+      ]);
+      const table = columnSql(
+        f['tabela'],
+        columns,
+        f['tabela'] === undefined ? 'd.id DESC' : 'd.data_comercial DESC,d.id DESC',
+      );
       const rows = db
         .prepare(
-          `SELECT d.id,d.numero,d.estado,d.fornecedor_id AS fornecedorId,CASE WHEN d.estado='RASCUNHO' THEN f.nome ELSE d.contraparte_nome END AS contraparteNome,d.data_comercial AS dataComercial,d.total_centavos AS totalCentavos FROM documentos d LEFT JOIN fornecedores f ON f.id=d.fornecedor_id WHERE d.tipo='COMPRA' AND (? IS NULL OR d.estado=?) AND (? IS NULL OR d.fornecedor_id=?) ORDER BY d.id DESC LIMIT ? OFFSET ?`,
+          `SELECT d.id,d.numero,d.estado,d.fornecedor_id AS fornecedorId,CASE WHEN d.estado='RASCUNHO' THEN f.nome ELSE d.contraparte_nome END AS contraparteNome,d.data_comercial AS dataComercial,d.total_centavos AS totalCentavos FROM documentos d LEFT JOIN fornecedores f ON f.id=d.fornecedor_id WHERE d.tipo='COMPRA' AND (? IS NULL OR d.estado=?) AND (? IS NULL OR d.fornecedor_id=?) ${table.where} ORDER BY ${table.order} LIMIT ? OFFSET ?`,
         )
         .all(
+          table.params,
           estado as string | null,
           estado as string | null,
           supplier,

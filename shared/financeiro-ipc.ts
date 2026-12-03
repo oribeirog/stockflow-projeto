@@ -1,3 +1,4 @@
+import type { TableQuery } from './table-query';
 import type {
   ResumoFinanceiro,
   DadosRecebimento,
@@ -17,6 +18,7 @@ export interface PaginacaoFinanceira {
   deslocamento?: number;
 }
 export interface FiltrosFinanceiros extends PaginacaoFinanceira {
+  tabela?: TableQuery;
   clienteId?: number;
   vendaId?: number;
 }
@@ -78,6 +80,8 @@ export interface MovimentoConsultaFinanceiro {
   estornadoPorId: number | null;
 }
 export interface ConsultaMovimentosFinanceiros {
+  tabela?: TableQuery;
+  deslocamento?: number;
   limite?: number;
   vendaId: number;
   aposId?: number;

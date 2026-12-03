@@ -7,6 +7,23 @@ e os backups existentes permanecem compatíveis.
 Consulte [Produtos e identidade MENARSS](docs/menarss-produtos-identidade.md) para
 centralização, ativos de marca, ícones, testes e checklist de validação.
 
+## Pré-5.2 E.1 — Tabelas comerciais
+
+Vendas, Compras, Produtos, Estoque e Financeiro possuem controles de ordenação e
+filtro nos cabeçalhos das listagens abrangidas. Os filtros de coluna combinam-se
+com os filtros gerais e são aplicados no SQLite antes da paginação. Listagens
+cronológicas abrem com datas mais recentes primeiro. A limpeza das colunas não
+remove os filtros gerais; a ordem padrão pode ser restaurada separadamente.
+
+Consulte o [relatório E.1](docs/pre-5.2-e1-ordenacao-filtros-tabelas.md) para as oito
+tabelas nominais, regras, testes e checklist. Recorte: `npm.cmd run test:tabelas`.
+Evidências locais: `.cache/table-query/index.html`.
+
+Os ensaios E.1 utilizam development e isolated-test. O cofre definitivo homologado
+pelo proprietário não é acessado nem provisionado automaticamente. Recompilar
+restaura development; a distribuição comercial deve ser provisionada e auditada
+novamente pelo proprietário no momento apropriado.
+
 ## Licenciamento offline — D.1, D.2 e D.3
 
 O núcleo interno verifica licenças Ed25519 permanentes e identifica o computador

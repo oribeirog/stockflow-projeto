@@ -1,3 +1,4 @@
+import type { TableQuery } from './table-query';
 import type { ConsultaCadastro, UnidadeComercial } from './catalogos';
 import type {
   CodigoErroEstoque,
@@ -28,6 +29,8 @@ export interface PaginaEstoque {
   valorTotalFiltradoCentavos: string;
 }
 export interface ConsultaMovimentacoes {
+  tabela?: TableQuery;
+  deslocamento?: number;
   produtoId: number;
   aposId?: number;
   limite?: number;

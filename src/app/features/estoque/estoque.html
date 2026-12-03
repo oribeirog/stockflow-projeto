@@ -41,7 +41,7 @@
       @if(!loading() && !error() && dados(); as summary){<mnr-metric-card
         label="Valor do estoque"
         [value]="reais(summary.valorTotalFiltradoCentavos)"
-        hint="Total oficial no filtro aplicado"
+        hint="Total oficial nos filtros gerais e de colunas, em todas as páginas"
         icon="stock"
       />
       <p>Saldo e custo na unidade de cada produto, sem conversões.</p>
@@ -65,6 +65,12 @@
     icon="stock"
     kind="results"
   >
+    <mnr-table-tools
+      [columns]="columns"
+      [state]="table"
+      [query]="table.query"
+      (changed)="load(0)"
+    />
     @if (!d.itens.length) {
     <mnr-content-state
       kind="empty"
@@ -86,10 +92,38 @@
         </caption>
         <thead>
           <tr>
-            <th scope="col" class="col-text">Produto</th>
-            <th scope="col" class="col-count">Disponível / mínimo</th>
-            <th scope="col" class="col-center stock-amount">Custo médio unitário*</th>
-            <th scope="col" class="col-center stock-amount">Valor do saldo</th>
+            <th
+              mnrColumn
+              class="col-text"
+              [definition]="columns[0]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-count"
+              [definition]="columns[1]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center stock-amount"
+              [definition]="columns[2]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center stock-amount"
+              [definition]="columns[3]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
             <th scope="col" class="col-actions">Ação</th>
           </tr>
         </thead>

@@ -129,6 +129,12 @@
   </p>
   } }
   <section class="stack history" aria-label="Histórico de movimentações">
+    <mnr-table-tools
+      [columns]="historyColumns"
+      [state]="historyTable"
+      [query]="historyTable.query"
+      (changed)="loadHistory(0)"
+    />
     <h2>Movimentações de estoque</h2>
     <p>
       Ordem de registro, da mais antiga à mais recente. Contagens sem diferença ficam apenas na
@@ -158,10 +164,38 @@
           </caption>
           <thead>
             <tr>
-              <th scope="col" class="col-text">Identificação</th>
-              <th scope="col" class="col-money">Quantidade / valor</th>
-              <th scope="col" class="col-money">Saldo posterior</th>
-              <th scope="col" class="col-center">Datas e justificativa</th>
+              <th
+                mnrColumn
+                class="col-text"
+                [definition]="historyColumns[0]"
+                [state]="historyTable"
+                [query]="historyTable.query"
+                (changed)="loadHistory(0)"
+              ></th>
+              <th
+                mnrColumn
+                class="col-money"
+                [definition]="historyColumns[1]"
+                [state]="historyTable"
+                [query]="historyTable.query"
+                (changed)="loadHistory(0)"
+              ></th>
+              <th
+                mnrColumn
+                class="col-money"
+                [definition]="historyColumns[2]"
+                [state]="historyTable"
+                [query]="historyTable.query"
+                (changed)="loadHistory(0)"
+              ></th>
+              <th
+                mnrColumn
+                class="col-center"
+                [definition]="historyColumns[3]"
+                [state]="historyTable"
+                [query]="historyTable.query"
+                (changed)="loadHistory(0)"
+              ></th>
             </tr>
           </thead>
           <tbody>

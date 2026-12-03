@@ -1,3 +1,6 @@
+import { MOVEMENT_COLUMNS } from '../../shared/table-query';
+import { INSTALLMENT_COLUMNS, REFUND_COLUMNS } from '../../shared/table-query';
+import { columnSql, sqlColumns, registerTableFunctions } from './table-query';
 import { inspecionarEstorno } from './estornos-elegibilidade';
 import type Database from 'better-sqlite3';
 import type {
@@ -46,7 +49,7 @@ const link = (v: RawLink): VinculoVenda => ({
   clienteAtivo: v.clienteAtivo === null ? null : !!v.clienteAtivo,
 });
 const pageKeys = ['limite', 'deslocamento'];
-const filterKeys = [...pageKeys, 'clienteId', 'vendaId'];
+const filterKeys = [...pageKeys, 'clienteId', 'vendaId', 'tabela'];
 const page = (v: Record<string, unknown>) => ({
   limite: v['limite'] === undefined ? 25 : integer(v['limite'], 'limite', 1, 200),
   deslocamento:
@@ -62,6 +65,7 @@ export function createFinancialQueryService(
   db: Database.Database,
   clock: () => Date = () => new Date(),
 ) {
+  registerTableFunctions(db);
   const all = <T>(sql: string, ...args: (number | string | null)[]) =>
     db.prepare(sql).all(...args) as T[];
   const get = <T>(sql: string, ...args: (number | string | null)[]) =>
@@ -188,11 +192,31 @@ export function createFinancialQueryService(
           TODAS: '1=1',
         };
         if (!state || !Object.hasOwn(predicates, state)) invalid();
+        const columns = sqlColumns(INSTALLMENT_COLUMNS, [
+          "numero || ' ' || vendaNumero",
+          'clienteNome',
+          'vencimento',
+          "CASE WHEN tipo='ENTRADA' THEN 'entrada' WHEN modalidade='A_VISTA' THEN 'vista' ELSE 'regular' END",
+          "CASE WHEN saldo=0 THEN 'quitado' WHEN vencimento<@hoje THEN 'vencido' ELSE 'aberto' END",
+          "CASE WHEN recebido>=valor_original_centavos AND recebido>0 THEN 'integral' WHEN recebido>0 THEN 'parcial' WHEN saldo>0 THEN 'nenhum' ELSE 'sem' END",
+          'valor_original_centavos',
+          'recebido',
+          'abatido',
+          'saldo',
+        ]);
+        const query = columnSql(
+          v['tabela'],
+          columns,
+          v['tabela'] === undefined
+            ? 'vencimento,venda_id,numero,id'
+            : 'vencimento DESC,venda_id,numero,id',
+        );
         const rows = db
           .prepare(
-            `WITH base AS (SELECT p.*,coalesce((SELECT sum(CASE natureza WHEN 'APLICACAO' THEN valor_centavos ELSE -valor_centavos END) FROM alocacoes_recebimento WHERE parcela_id=p.id),0) AS recebido,coalesce((SELECT sum(CASE natureza WHEN 'ABATIMENTO' THEN valor_centavos ELSE -valor_centavos END) FROM abatimentos_parcela WHERE parcela_id=p.id),0) AS abatido FROM parcelas_receber p ${saleJoin} WHERE ${allowedSale} AND (@cliente IS NULL OR d.cliente_id=@cliente) AND (@venda IS NULL OR d.id=@venda) AND (@de IS NULL OR p.vencimento>=@de) AND (@ate IS NULL OR p.vencimento<=@ate)), balances AS (SELECT *,max(valor_original_centavos-recebido-abatido,0) AS saldo FROM base) SELECT id FROM balances WHERE ${predicates[state!]} ORDER BY vencimento,venda_id,numero,id LIMIT @limite OFFSET @offset`,
+            `WITH base AS (SELECT p.*,d.numero AS vendaNumero,d.contraparte_nome AS clienteNome,d.modalidade_venda AS modalidade,coalesce((SELECT sum(CASE natureza WHEN 'APLICACAO' THEN valor_centavos ELSE -valor_centavos END) FROM alocacoes_recebimento WHERE parcela_id=p.id),0) AS recebido,coalesce((SELECT sum(CASE natureza WHEN 'ABATIMENTO' THEN valor_centavos ELSE -valor_centavos END) FROM abatimentos_parcela WHERE parcela_id=p.id),0) AS abatido FROM parcelas_receber p ${saleJoin} WHERE ${allowedSale} AND (@cliente IS NULL OR d.cliente_id=@cliente) AND (@venda IS NULL OR d.id=@venda) AND (@de IS NULL OR p.vencimento>=@de) AND (@ate IS NULL OR p.vencimento<=@ate)), balances AS (SELECT *,max(valor_original_centavos-recebido-abatido,0) AS saldo FROM base) SELECT id FROM balances WHERE (${predicates[state!]}) ${query.where} ORDER BY ${query.order} LIMIT @limite OFFSET @offset`,
           )
           .all({
+            ...query.params,
             cliente,
             venda,
             de,
@@ -247,8 +271,17 @@ export function createFinancialQueryService(
     },
     listarMovimentos(input: unknown) {
       return read(() => {
-        const v = record(input, ['vendaId', 'aposId', 'limite', 'parcelaId', 'reembolsoId']);
+        const v = record(input, [
+          'vendaId',
+          'aposId',
+          'tabela',
+          'deslocamento',
+          'limite',
+          'parcelaId',
+          'reembolsoId',
+        ]);
         const id = identifier(v['vendaId']);
+        if (v['tabela'] === undefined && v['deslocamento'] !== undefined) invalid();
         sale(id);
         const { limite } = page(v),
           after =
@@ -258,16 +291,37 @@ export function createFinancialQueryService(
         const p = optionalId(v['parcelaId']),
           r = optionalId(v['reembolsoId']);
         if ((p && parcela(p, today()).vendaId !== id) || (r && refund(r).vendaId !== id)) missing();
-        const rows = all<MovimentoConsultaFinanceiro>(
-          `${movementSql} WHERE m.documento_id=? AND m.id>? AND (? IS NULL OR EXISTS(SELECT 1 FROM alocacoes_recebimento a WHERE a.movimento_financeiro_id=m.id AND a.parcela_id=?)) AND (? IS NULL OR EXISTS(SELECT 1 FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id WHERE a.movimento_financeiro_id=m.id AND o.reembolso_id=?)) ORDER BY m.id LIMIT ?`,
-          id,
-          after,
-          p,
-          p,
-          r,
-          r,
-          limite + 1,
+        if (v['tabela'] !== undefined && v['aposId'] !== undefined) invalid();
+        const table = columnSql(
+          v['tabela'],
+          sqlColumns(MOVEMENT_COLUMNS, [
+            'm.id',
+            'm.natureza',
+            'm.forma_pagamento_historica',
+            'm.data_efetiva',
+            'm.valor_centavos',
+          ]),
+          'm.data_efetiva DESC,m.id',
         );
+        const offset =
+          v['deslocamento'] === undefined
+            ? 0
+            : integer(v['deslocamento'], 'deslocamento', 0, 1_000_000_000);
+        const rows = db
+          .prepare(
+            `${movementSql} WHERE m.documento_id=? AND m.id>? AND (? IS NULL OR EXISTS(SELECT 1 FROM alocacoes_recebimento a WHERE a.movimento_financeiro_id=m.id AND a.parcela_id=?)) AND (? IS NULL OR EXISTS(SELECT 1 FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id WHERE a.movimento_financeiro_id=m.id AND o.reembolso_id=?)) ${table.where} ORDER BY ${v['tabela'] === undefined ? 'm.id' : table.order} LIMIT ? OFFSET ?`,
+          )
+          .all(
+            table.params,
+            id,
+            after,
+            p,
+            p,
+            r,
+            r,
+            limite + 1,
+            offset,
+          ) as MovimentoConsultaFinanceiro[];
         return slice(rows, limite, today());
       });
     },
@@ -302,11 +356,32 @@ export function createFinancialQueryService(
           TODAS: '1=1',
         };
         if (!state || !Object.hasOwn(predicates, state)) invalid();
+        const columns = sqlColumns(REFUND_COLUMNS, [
+          "id || ' ' || vendaNumero",
+          'clienteNome',
+          'data_comercial',
+          'estado',
+          'original',
+          'pagamentos',
+          'estornos',
+          'original-saldo',
+          "CASE WHEN estado='CONFIRMADO' THEN max(saldo,0) ELSE 0 END",
+        ]);
+        const query = columnSql(
+          v['tabela'],
+          columns,
+          v['tabela'] === undefined ? 'data_comercial,id' : 'data_comercial DESC,id',
+        );
         const rows = db
           .prepare(
-            `WITH base AS (SELECT r.id,x.estado,x.data_comercial,r.valor_centavos-coalesce((SELECT sum(CASE a.natureza WHEN 'PAGAMENTO' THEN a.valor_centavos ELSE -a.valor_centavos END) FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id WHERE o.reembolso_id=r.id),0) AS saldo FROM reembolsos_cliente r JOIN documentos x ON x.id=r.documento_correcao_id JOIN documentos d ON d.id=x.documento_origem_id WHERE ${allowedSale} AND (@cliente IS NULL OR d.cliente_id=@cliente) AND (@venda IS NULL OR d.id=@venda)) SELECT id FROM base WHERE ${predicates[state!]} ORDER BY data_comercial,id LIMIT @limite OFFSET @offset`,
+            `WITH base AS (SELECT r.id,x.estado,x.data_comercial,d.numero AS vendaNumero,d.contraparte_nome AS clienteNome,r.valor_centavos AS original,
+coalesce((SELECT sum(a.valor_centavos) FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id WHERE o.reembolso_id=r.id AND a.natureza='PAGAMENTO'),0) AS pagamentos,
+coalesce((SELECT sum(a.valor_centavos) FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id WHERE o.reembolso_id=r.id AND a.natureza='ESTORNO'),0) AS estornos,
+r.valor_centavos-coalesce((SELECT sum(CASE a.natureza WHEN 'PAGAMENTO' THEN a.valor_centavos ELSE -a.valor_centavos END) FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id WHERE o.reembolso_id=r.id),0) AS saldo FROM reembolsos_cliente r JOIN documentos x ON x.id=r.documento_correcao_id JOIN documentos d ON d.id=x.documento_origem_id WHERE ${allowedSale} AND (@cliente IS NULL OR d.cliente_id=@cliente) AND (@venda IS NULL OR d.id=@venda)) SELECT id FROM base WHERE (${predicates[state!]}) ${query.where} ORDER BY ${query.order} LIMIT @limite OFFSET @offset`,
           )
-          .all({ cliente, venda, limite: limite + 1, offset: deslocamento }) as { id: number }[];
+          .all({ ...query.params, cliente, venda, limite: limite + 1, offset: deslocamento }) as {
+          id: number;
+        }[];
         return slice(
           rows.map((r) => refund(r.id)),
           limite,

@@ -1,3 +1,4 @@
+import type { TableQuery } from './table-query';
 // Platform-independent DTOs. No commercial IPC channels are exposed in delivery 3A.
 export type TipoReferencia = 'MARCA' | 'CATEGORIA' | 'FORMA_PAGAMENTO';
 export type TipoPessoaCadastro = 'CLIENTE' | 'FORNECEDOR';
@@ -64,6 +65,7 @@ export interface Produto extends Referencia {
 export const UNIDADES_COMERCIAIS = ['UN', 'CX', 'PCT', 'KIT', 'PAR', 'FR'] as const;
 export type UnidadeComercial = (typeof UNIDADES_COMERCIAIS)[number];
 export interface ConsultaCadastro {
+  tabela?: TableQuery;
   busca?: string;
   ativo?: boolean;
   limite?: number;

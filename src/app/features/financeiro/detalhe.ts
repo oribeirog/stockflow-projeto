@@ -1,3 +1,5 @@
+import { ColumnHeader, ColumnState, TableTools } from '../../shared/ui/column-header';
+import { MOVEMENT_COLUMNS } from '../../../../shared/table-query';
 import { Panel } from '../../shared/ui/panel';
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -18,11 +20,14 @@ import { StatusBadge } from '../../shared/ui/status-badge';
 import { reais } from '../estoque/format';
 @Component({
   selector: 'mnr-financeiro-detalhe',
-  imports: [Panel, RouterLink, Button, EstornoElegibilidade, StatusBadge],
+  imports: [ColumnHeader, TableTools, Panel, RouterLink, Button, EstornoElegibilidade, StatusBadge],
   templateUrl: './detalhe.html',
   styleUrl: './financeiro.scss',
 })
 export class FinanceiroDetalhe implements OnInit, OnDestroy {
+  readonly historyTable = new ColumnState('data', 'desc');
+  readonly historyColumns = MOVEMENT_COLUMNS;
+
   private readonly service = inject(FinanceiroService);
   private readonly route = inject(ActivatedRoute);
   readonly kind = this.route.snapshot.data['financeiroTipo'] as string;
@@ -173,7 +178,8 @@ export class FinanceiroDetalhe implements OnInit, OnDestroy {
     const r = await this.service.financeiro((api) =>
       api.listarMovimentos({
         vendaId: h.vendaId,
-        aposId: this.cursors[page],
+        tabela: this.historyTable.query,
+        deslocamento: page * 25,
         limite: 25,
         parcelaId: this.parcela()?.id,
         reembolsoId: this.reembolso()?.id,

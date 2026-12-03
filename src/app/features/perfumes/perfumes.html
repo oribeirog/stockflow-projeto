@@ -34,6 +34,13 @@
     >
   </form>
   <mnr-panel title="Produtos cadastrados" icon="perfumes" kind="results">
+    <mnr-table-tools
+      [columns]="columns()"
+      [state]="table"
+      [query]="table.query"
+      (changed)="load(0)"
+    />
+
     @if (consulta.estado().fase === 'carregando') {
     <mnr-content-state
       kind="loading"
@@ -70,12 +77,54 @@
         </caption>
         <thead>
           <tr>
-            <th scope="col" class="col-text">Produto</th>
-            <th scope="col" class="col-center">Marca</th>
-            <th scope="col" class="col-center">Categoria</th>
-            <th scope="col" class="col-count">Unidade</th>
-            <th scope="col" class="col-center product-price">Preço</th>
-            <th scope="col" class="col-center">Situação</th>
+            <th
+              mnrColumn
+              class="col-text"
+              [definition]="columns()[0]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center"
+              [definition]="columns()[1]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center"
+              [definition]="columns()[2]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-count"
+              [definition]="columns()[3]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center product-price"
+              [definition]="columns()[4]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center"
+              [definition]="columns()[5]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
             <th scope="col" class="col-actions">Ações</th>
           </tr>
         </thead>

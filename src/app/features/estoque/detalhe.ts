@@ -1,3 +1,5 @@
+import { ColumnHeader, ColumnState, TableTools } from '../../shared/ui/column-header';
+import { STOCK_HISTORY_COLUMNS } from '../../../../shared/table-query';
 import { Panel } from '../../shared/ui/panel';
 import {
   Component,
@@ -45,11 +47,14 @@ const naturezas: Record<NaturezaEstoque, string> = {
 };
 @Component({
   selector: 'mnr-estoque-detalhe',
-  imports: [Panel, RouterLink, Button, Field, ContentState, Confirm],
+  imports: [ColumnHeader, TableTools, Panel, RouterLink, Button, Field, ContentState, Confirm],
   templateUrl: './detalhe.html',
   styleUrl: './detalhe.scss',
 })
 export class EstoqueDetalhe implements OnInit, OnDestroy {
+  readonly historyTable = new ColumnState('data', 'desc');
+  readonly historyColumns = STOCK_HISTORY_COLUMNS;
+
   private readonly service = inject(EstoqueService);
   private readonly route = inject(ActivatedRoute);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -147,7 +152,8 @@ export class EstoqueDetalhe implements OnInit, OnDestroy {
     this.historyError.set('');
     const result = await this.service.movimentos({
       produtoId: this.id(),
-      aposId: this.cursors[page] ?? 0,
+      tabela: this.historyTable.query,
+      deslocamento: page * 25,
       limite: 25,
     });
     if (this.destroyed || seq !== this.historySequence) return;

@@ -1,3 +1,5 @@
+import { SALE_COLUMNS } from '../../shared/table-query';
+import { columnSql, sqlColumns, registerTableFunctions } from './table-query';
 import type Database from 'better-sqlite3';
 import { createHash } from 'node:crypto';
 import type {
@@ -225,7 +227,7 @@ export function createSalesService(db: Database.Database, version: string) {
     obter: (i: unknown) => db.transaction(() => detail(i))(),
     revisarPlano: (i: unknown) => db.transaction(() => review(i))(),
     listar: (input: unknown): PaginaVendas => {
-      const f = record(input, ['estado', 'clienteId', 'limite', 'deslocamento']),
+      const f = record(input, ['estado', 'clienteId', 'limite', 'deslocamento', 'tabela']),
         state = f['estado'] ?? null;
       if (
         state !== null &&
@@ -238,11 +240,33 @@ export function createSalesService(db: Database.Database, version: string) {
           f['deslocamento'] === undefined
             ? 0
             : integer(f['deslocamento'], 'deslocamento', 0, 1_000_000_000);
+      registerTableFunctions(db);
+      const columns = sqlColumns(SALE_COLUMNS, [
+        'd.numero',
+        'd.data_comercial',
+        "CASE WHEN d.estado='RASCUNHO' THEN c.nome ELSE d.contraparte_nome END",
+        'd.estado',
+        'd.modalidade_venda',
+        'd.total_centavos',
+      ]);
+      const table = columnSql(
+        f['tabela'],
+        columns,
+        f['tabela'] === undefined ? 'd.id DESC' : 'd.data_comercial DESC,d.id DESC',
+      );
       const rows = db
         .prepare(
-          "SELECT d.id,d.numero,d.estado,d.cliente_id AS clienteId,CASE WHEN d.estado='RASCUNHO' THEN c.nome ELSE d.contraparte_nome END AS contraparteNome,d.modalidade_venda AS modalidadeVenda,d.data_comercial AS dataComercial,d.total_centavos AS totalCentavos FROM documentos d LEFT JOIN clientes c ON c.id=d.cliente_id WHERE d.tipo='VENDA' AND (? IS NULL OR d.estado=?) AND (? IS NULL OR d.cliente_id=?) ORDER BY d.id DESC LIMIT ? OFFSET ?",
+          `SELECT d.id,d.numero,d.estado,d.cliente_id AS clienteId,CASE WHEN d.estado='RASCUNHO' THEN c.nome ELSE d.contraparte_nome END AS contraparteNome,d.modalidade_venda AS modalidadeVenda,d.data_comercial AS dataComercial,d.total_centavos AS totalCentavos FROM documentos d LEFT JOIN clientes c ON c.id=d.cliente_id WHERE d.tipo='VENDA' AND (? IS NULL OR d.estado=?) AND (? IS NULL OR d.cliente_id=?) ${table.where} ORDER BY ${table.order} LIMIT ? OFFSET ?`,
         )
-        .all(state, state, client, client, limit + 1, offset) as PaginaVendas['itens'];
+        .all(
+          table.params,
+          state,
+          state,
+          client,
+          client,
+          limit + 1,
+          offset,
+        ) as PaginaVendas['itens'];
       return { itens: rows.slice(0, limit), temMais: rows.length > limit };
     },
   };

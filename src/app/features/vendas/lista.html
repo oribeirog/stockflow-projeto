@@ -59,6 +59,12 @@
     icon="sales"
     kind="results"
   >
+    <mnr-table-tools
+      [columns]="columns"
+      [state]="table"
+      [query]="table.query"
+      (changed)="load(0)"
+    />
     @if (message()) {
     <p role="alert">{{message()}}</p>
     } @if (loading()) {
@@ -81,12 +87,54 @@
         </colgroup>
         <thead>
           <tr>
-            <th scope="col" class="col-text">Venda</th>
-            <th scope="col" class="col-center">Data</th>
-            <th scope="col" class="col-center">Cliente</th>
-            <th scope="col" class="col-center">Estado</th>
-            <th scope="col" class="col-center">Modalidade</th>
-            <th scope="col" class="col-money">Total oficial</th>
+            <th
+              mnrColumn
+              class="col-text"
+              [definition]="columns[0]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center"
+              [definition]="columns[1]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center"
+              [definition]="columns[2]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center"
+              [definition]="columns[3]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center"
+              [definition]="columns[4]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-money"
+              [definition]="columns[5]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
           </tr>
         </thead>
         <tbody>

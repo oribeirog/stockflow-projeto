@@ -1,3 +1,4 @@
+import type { TableQuery } from './table-query';
 import type {
   ComandoComercial,
   DadosRascunho,
@@ -19,6 +20,7 @@ export interface DadosDescarteCompra {
   versaoEsperada: number;
 }
 export interface ConsultaCompras {
+  tabela?: TableQuery;
   estado?: EstadoDocumento;
   fornecedorId?: number;
   limite?: number;

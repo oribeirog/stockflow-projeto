@@ -1,3 +1,4 @@
+import type { TableQuery } from './table-query';
 import type {
   ComandoComercial,
   DadosRascunho,
@@ -24,6 +25,7 @@ export interface RevisaoVenda {
   saldoFuturoCentavos: number;
 }
 export interface ConsultaVendas {
+  tabela?: TableQuery;
   estado?: EstadoDocumento;
   clienteId?: number;
   limite?: number;

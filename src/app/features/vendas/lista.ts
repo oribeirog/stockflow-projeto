@@ -1,3 +1,5 @@
+import { ColumnHeader, ColumnState, TableTools } from '../../shared/ui/column-header';
+import { SALE_COLUMNS } from '../../../../shared/table-query';
 import { PageActions } from '../../shared/ui/page-actions';
 import { Panel } from '../../shared/ui/panel';
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
@@ -15,11 +17,24 @@ import { StatusBadge } from '../../shared/ui/status-badge';
 import { commercialDate } from '../../shared/ui/commercial-presentation';
 @Component({
   selector: 'mnr-vendas',
-  imports: [PageActions, Panel, RouterLink, Button, Field, Icon, StatusBadge],
+  imports: [
+    ColumnHeader,
+    TableTools,
+    PageActions,
+    Panel,
+    RouterLink,
+    Button,
+    Field,
+    Icon,
+    StatusBadge,
+  ],
   templateUrl: './lista.html',
   styleUrl: './vendas.scss',
 })
 export class Vendas implements OnInit, OnDestroy {
+  readonly table = new ColumnState('data', 'desc');
+  readonly columns = SALE_COLUMNS;
+
   private readonly service = inject(VendasService);
   private readonly clients = inject(ClientesService);
   readonly result = signal<PaginaVendas | null>(null);
@@ -68,6 +83,7 @@ export class Vendas implements OnInit, OnDestroy {
     this.loading.set(true);
     this.message.set('');
     const r = await this.service.listar({
+      tabela: this.table.query,
       estado: this.state() ? (this.state() as EstadoDocumento) : undefined,
       clienteId: this.client() ? Number(this.client()) : undefined,
       limite: 25,

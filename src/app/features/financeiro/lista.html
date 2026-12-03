@@ -106,6 +106,12 @@
     icon="finance"
     kind="results"
   >
+    <mnr-table-tools
+      [columns]="columns"
+      [state]="table"
+      [query]="table.query"
+      (changed)="load(0)"
+    />
     <div panel-summary class="result-summary">
       Resultados da consulta em {{date(reference())}} · {{reembolsos ? obrigacoes().length :
       parcelas().length}} registro(s) nesta página.
@@ -122,14 +128,78 @@
         </caption>
         <thead>
           <tr>
-            <th scope="col" class="col-text">Obrigação / venda</th>
-            <th scope="col" class="col-text">Cliente histórico</th>
-            <th scope="col" class="col-center">Situação</th>
-            <th scope="col" class="col-money">Original</th>
-            <th scope="col" class="col-money">Pagamentos registrados</th>
-            <th scope="col" class="col-money">Estornos</th>
-            <th scope="col" class="col-money">Pago líquido</th>
-            <th scope="col" class="col-money">Pendente exigível</th>
+            <th
+              mnrColumn
+              class="col-text"
+              [definition]="columns[0]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-text"
+              [definition]="columns[1]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center"
+              [definition]="columns[2]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center"
+              [definition]="columns[3]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-money"
+              [definition]="columns[4]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-money"
+              [definition]="columns[5]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-money"
+              [definition]="columns[6]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-money"
+              [definition]="columns[7]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-money"
+              [definition]="columns[8]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
           </tr>
         </thead>
         <tbody>
@@ -148,6 +218,7 @@
               {{r.clienteNomeHistorico || 'Não informado'}}{{r.clienteAtivo === false ? ' (cadastro
               inativo)' : ''}}
             </td>
+            <td class="col-center">{{date(r.dataEfetiva)}}</td>
             <td class="col-center">
               <mnr-badge [tone]="r.ativa ? 'success' : 'neutral'"
                 >{{r.ativa ? 'Ativa' : 'Anulada por estorno da correção'}}</mnr-badge
@@ -175,16 +246,86 @@
         </caption>
         <thead>
           <tr>
-            <th scope="col" class="col-text">Parcela / venda</th>
-            <th scope="col" class="col-text">Cliente histórico</th>
-            <th scope="col" class="col-center">Vencimento</th>
-            <th scope="col" class="col-center">Identificação</th>
-            <th scope="col" class="col-center">Situação</th>
-            <th scope="col" class="col-center">Recebimento</th>
-            <th scope="col" class="col-money">Original</th>
-            <th scope="col" class="col-money">Recebido líquido alocado</th>
-            <th scope="col" class="col-money">Abatimentos líquidos</th>
-            <th scope="col" class="col-money">Saldo exigível</th>
+            <th
+              mnrColumn
+              class="col-text"
+              [definition]="columns[0]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-text"
+              [definition]="columns[1]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center"
+              [definition]="columns[2]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center"
+              [definition]="columns[3]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center"
+              [definition]="columns[4]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-center"
+              [definition]="columns[5]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-money"
+              [definition]="columns[6]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-money"
+              [definition]="columns[7]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-money"
+              [definition]="columns[8]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
+            <th
+              mnrColumn
+              class="col-money"
+              [definition]="columns[9]"
+              [state]="table"
+              [query]="table.query"
+              (changed)="load(0)"
+            ></th>
             <th scope="col" class="col-actions">Ação</th>
           </tr>
         </thead>

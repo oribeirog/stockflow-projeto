@@ -21,6 +21,7 @@ import { fotosScenario } from './fotos-scenario.mjs';
 import { recurringScenario } from './backup-automatico-scenario.mjs';
 import { planilhasScenario } from './planilhas-catalogo-scenario.mjs';
 import { menarssScenario } from './menarss-scenario.mjs';
+import { tableQueryScenario, seedTableQueryExamples } from './table-query-scenario.mjs';
 import {
   prepareCommercialTest,
   commercialStart,
@@ -174,6 +175,7 @@ if (process.argv.includes('--correcoes-operacionais')) {
   const token = await f.photos.prepare(f.png, 7);
   await f.photos.save(f.command({ produtoId: f.cycle.manual.id, token: token.token }), 7);
 }
+if (process.argv.includes('--tabelas')) seedTableQueryExamples(f);
 const initialSnapshot = stateSnapshot(f.db),
   initialSequences = f.db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all(),
   archive = join(f.outputs, 'MNR Teste + @.mnrbackup'),
@@ -495,6 +497,8 @@ try {
   child = spawnApp();
   await attach(child);
   let oldPid = await m('process.pid');
+  if (process.argv.includes('--tabelas'))
+    await tableQueryScenario({ e, m, until, call, root, mode, snapshot: () => stateSnapshot(db) });
   if (commercialOwner)
     commercialAudit = await commercialStart(
       {

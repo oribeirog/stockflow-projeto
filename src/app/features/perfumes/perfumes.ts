@@ -1,3 +1,5 @@
+import { ColumnHeader, ColumnState, TableTools } from '../../shared/ui/column-header';
+import { PRODUCT_COLUMNS } from '../../../../shared/table-query';
 import { PageActions } from '../../shared/ui/page-actions';
 import { Panel } from '../../shared/ui/panel';
 import { Component, OnDestroy, inject, signal, ViewChild } from '@angular/core';
@@ -16,6 +18,8 @@ import { Icon } from '../../shared/ui/icon';
 @Component({
   selector: 'mnr-perfumes',
   imports: [
+    ColumnHeader,
+    TableTools,
     PageActions,
     Panel,
     RouterLink,
@@ -30,6 +34,9 @@ import { Icon } from '../../shared/ui/icon';
   styleUrl: './perfumes.scss',
 })
 export class Perfumes implements OnDestroy {
+  readonly table = new ColumnState('nome', 'asc');
+  readonly columns = signal(PRODUCT_COLUMNS);
+
   @ViewChild(PlanilhasCatalogo) planilhas?: PlanilhasCatalogo;
   canLeave() {
     return this.planilhas?.canLeave() ?? true;
@@ -48,11 +55,35 @@ export class Perfumes implements OnDestroy {
   private generation = 0;
   constructor() {
     void this.load();
+    void this.loadColumnOptions();
+  }
+  private async loadColumnOptions() {
+    const definitions = PRODUCT_COLUMNS.map((c) => ({ ...c }));
+    for (const [key, service] of [
+      ['marca', this.marcas],
+      ['categoria', this.categorias],
+    ] as const) {
+      const options: { value: string; label: string }[] = [];
+      for (let offset = 0; offset <= 1_000_000_000; offset += 200) {
+        const result = await service.listar({ limite: 200, deslocamento: offset });
+        if (!result.ok) break;
+        options.push(
+          ...result.data.map((r) => ({
+            value: String(r.id),
+            label: r.nome + (r.ativo ? '' : ' (inativa)'),
+          })),
+        );
+        if (result.data.length < 200) break;
+      }
+      definitions.find((c) => c.key === key)!.options = options;
+    }
+    this.columns.set(definitions);
   }
   async load(page = this.page()) {
     const generation = ++this.generation;
     this.page.set(page);
     await this.consulta.carregar({
+      tabela: this.table.query,
       busca: this.search(),
       ativo: this.active() === 'all' ? undefined : this.active() === 'true',
       limite: 26,

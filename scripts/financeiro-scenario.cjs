@@ -80,11 +80,11 @@ module.exports = async function scenario({ evaluate, ids, capture, keyboard, rel
     ),
     true,
   );
-  const first = await api('window.mnrApi.financeiro.listarParcelas({})');
+  const first = await api('window.mnrApi.financeiro.listarParcelas({tabela:{}})');
   assert.ok(first.temMais);
   await button('Próxima');
   await until(`document.getElementById('financeiro-resultados')===document.activeElement`);
-  const second = await api('window.mnrApi.financeiro.listarParcelas({deslocamento:25})');
+  const second = await api('window.mnrApi.financeiro.listarParcelas({tabela:{},deslocamento:25})');
   assert.equal(
     await evaluate(`document.querySelector('tbody a').getAttribute('href')`),
     '#/financeiro/parcelas/' + second.itens[0].id,
@@ -106,7 +106,7 @@ module.exports = async function scenario({ evaluate, ids, capture, keyboard, rel
   );
   assert.equal(
     await evaluate(
-      `(()=>{const status=document.querySelector('mnr-status-badge[data-status="VENCIDO"]').closest('td'),row=status.closest('tr'),table=row.closest('table'),index=[...table.tHead.rows[0].cells].findIndex(c=>c.textContent.trim()==='Recebimento'),receipt=row.cells[index];return receipt!==status&&receipt.textContent.trim()==='Parcialmente recebido'&&!!receipt.querySelector('mnr-icon[role="img"][aria-label]');})()`,
+      `(()=>{const status=document.querySelector('mnr-status-badge[data-status="VENCIDO"]').closest('td'),row=status.closest('tr'),table=row.closest('table'),index=[...table.tHead.rows[0].cells].findIndex(c=>c.dataset.column==='recebimento'),receipt=row.cells[index];return receipt!==status&&receipt.textContent.trim()==='Parcialmente recebido'&&!!receipt.querySelector('mnr-icon[role="img"][aria-label]');})()`,
     ),
     true,
   );
@@ -198,7 +198,9 @@ module.exports = async function scenario({ evaluate, ids, capture, keyboard, rel
   await reload?.();
   await until(`!!document.querySelector('[data-financial="valorOriginalCentavos"]')`);
   assert.equal(
-    await evaluate(`document.querySelectorAll('mnr-confirm,input,select,textarea').length`),
+    await evaluate(
+      `Array.from(document.querySelectorAll('mnr-confirm,input,select,textarea')).filter(el=>!el.closest('th[mnrColumn] dialog')).length`,
+    ),
     0,
   );
   console.log('FINANCEIRO_SCENARIO_OK');
