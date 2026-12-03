@@ -18,7 +18,8 @@ export interface LicenseState {
   state: LicenseStateName;
   deviceCode: string | null;
   issuerConfigured: boolean;
-  accessMode: 'preparation';
+  accessMode: 'preparation' | 'enforced';
+  buildKind: 'development' | 'isolated-test' | 'commercial';
   license: Pick<LicensePayload, 'type' | 'customerId' | 'licenseId' | 'issuedAt'> | null;
 }
 export type LicenseImportCode = LicenseFailure | 'READ_ERROR' | 'UNSUPPORTED_EXTENSION' | 'BUSY';

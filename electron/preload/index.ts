@@ -5,6 +5,11 @@ import { CANAIS_RELATORIOS } from '../../shared/relatorios-ipc';
 import { CANAIS_FINANCEIRO } from '../../shared/financeiro-ipc';
 import { CANAIS_CORRECOES } from '../../shared/correcoes-ipc';
 import { contextBridge, ipcRenderer } from 'electron';
+// Notification only. It cannot authorize operations or provide privileged inputs.
+if (typeof ipcRenderer.on === 'function')
+  ipcRenderer.on('license:required', () =>
+    window.dispatchEvent(new Event('menarss-license-required')),
+  );
 import { STATUS_CHANNEL, type DesktopApi } from '../../shared/contracts';
 import { CANAIS_CADASTROS, type ApiCadastro } from '../../shared/cadastros-ipc';
 import { CANAIS_FOTOS } from '../../shared/fotos';

@@ -16,16 +16,18 @@ import { registerFotos } from './fotos';
 import type { FotoService } from '../services/fotos';
 import { registerBackup } from './backup';
 import type { BackupController } from '../services/backup/controller';
+import { LICENSE_BUILD_PROFILE } from '../services/licensing/build-profile';
 export function registerIpc(
   window: BrowserWindow,
   db: Database.Database,
   allowedUrl: string,
   photos?: FotoService,
   backup?: BackupController,
+  outer: Pick<typeof ipcMain, 'handle'> = ipcMain,
 ) {
   const registrar: Pick<typeof ipcMain, 'handle'> = {
     handle: (channel, handler) =>
-      ipcMain.handle(channel, (event, ...args: unknown[]) => {
+      outer.handle(channel, (event, ...args: unknown[]) => {
         if (!isTrustedSender(event, window, allowedUrl))
           throw new Error('Operação IPC não autorizada.');
         return backup ? backup.gate.run(() => handler(event, ...args)) : handler(event, ...args);
@@ -34,7 +36,7 @@ export function registerIpc(
   registerExportacoes(window, db, allowedUrl, registrar);
   registerPlanilhasCatalogo(window, db, allowedUrl, registrar, app.getVersion());
   if (photos) registerFotos(window, allowedUrl, photos, registrar);
-  if (backup) registerBackup(window, allowedUrl, backup);
+  if (backup) registerBackup(window, allowedUrl, backup, outer);
   for (const [channel, handler] of [
     ...criarHandlersCadastros(db, app.getVersion()),
     ...criarHandlersEstoque(db, app.getVersion()),
@@ -45,14 +47,14 @@ export function registerIpc(
     ...criarHandlersRelatorios(db),
     ...criarHandlersConsultasFinanceiras(db, undefined, app.getVersion()),
   ]) {
-    ipcMain.handle(channel, (event, ...args: unknown[]) => {
+    registrar.handle(channel, (event, ...args: unknown[]) => {
       if (!isTrustedSender(event, window, allowedUrl)) {
         throw new Error('Operação IPC não autorizada.');
       }
-      return backup ? backup.gate.run(() => handler(...args)) : handler(...args);
+      return handler(...args);
     });
   }
-  ipcMain.handle(STATUS_CHANNEL, (event, ...args: unknown[]): Result<SystemStatus> => {
+  outer.handle(STATUS_CHANNEL, (event, ...args: unknown[]): Result<SystemStatus> => {
     if (!isTrustedRequest(event, window, allowedUrl, args)) {
       throw new Error('Operação IPC não autorizada.');
     }
@@ -66,7 +68,17 @@ export function registerIpc(
           },
         };
       db.prepare('SELECT 1').get();
-      return { ok: true, data: { database: 'ready', version: app.getVersion() } };
+      return {
+        ok: true,
+        data: {
+          database: 'ready',
+          version: app.getVersion(),
+          licenseBuild: {
+            kind: LICENSE_BUILD_PROFILE.kind,
+            enforcement: LICENSE_BUILD_PROFILE.enforcement,
+          },
+        },
+      };
     } catch (error) {
       console.error('Database status failed', error);
       return { ok: false, error: { code: 'DATABASE_UNAVAILABLE', message: 'Banco indisponível.' } };

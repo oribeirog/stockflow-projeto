@@ -1,4 +1,4 @@
-import { app, BrowserWindow, protocol, net, session, dialog, shell } from 'electron';
+import { app, BrowserWindow, protocol, net, session, dialog, shell, powerMonitor } from 'electron';
 import { join, resolve, relative, isAbsolute } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { preparePaths } from '../infrastructure/paths';
@@ -13,7 +13,10 @@ import { RecurringBackupService } from '../services/backup/recurring';
 import { registerRecurringBackup } from '../ipc/backup-recorrente';
 import { backupMessage } from '../services/backup/io';
 import { relaunchApplication, recordStartupError, type StartupPhase } from './lifecycle';
-import { createOfflineLicensing } from '../services/licensing';
+import { OfflineLicensing } from '../services/licensing';
+import { DeviceIdentityCache, LicenseAuthority } from '../services/licensing/authority';
+import { licensedRegistrar } from '../ipc/licensed-registrar';
+import { LICENSE_ACCESS_MODE } from '../services/licensing/access-policy';
 import { LicensingController } from '../services/licensing/controller';
 import { AUTHORIZED_LICENSE_ISSUERS } from '../services/licensing/issuers';
 import { registerLicensing } from '../ipc/licensing';
@@ -29,7 +32,12 @@ app.userAgentFallback = app.userAgentFallback.replaceAll('Gestão', 'Gestao');
 const paths = preparePaths();
 // Core construction remains lazy: no license I/O, identity query or access gate.
 // D.2 registers only the three closed license handlers after safe recovery below.
-export const offlineLicensing = createOfflineLicensing(paths.root);
+const deviceIdentity = new DeviceIdentityCache();
+export const offlineLicensing = new OfflineLicensing(
+  paths.root,
+  AUTHORIZED_LICENSE_ISSUERS,
+  deviceIdentity.read,
+);
 let db: Awaited<ReturnType<typeof openDatabase>> | undefined;
 let maintenance: BackupController | undefined;
 let recurring: RecurringBackupService | undefined;
@@ -164,7 +172,18 @@ else
           });
         }
       });
-      registerIpc(window, db, url, photos, maintenance);
+      const authority = new LicenseAuthority(
+        () => offlineLicensing.status(),
+        LICENSE_ACCESS_MODE,
+        () => deviceIdentity.invalidate(),
+        () => {
+          if (!window.isDestroyed()) window.webContents.send('license:required');
+        },
+      );
+      const secured = licensedRegistrar(window, url, authority);
+      window.on('focus', () => deviceIdentity.invalidate());
+      powerMonitor.on('resume', () => deviceIdentity.invalidate());
+      registerIpc(window, db, url, photos, maintenance, secured);
       registerLicensing(
         window,
         url,
@@ -182,6 +201,7 @@ else
           copy: (code) => clipboard.writeText(code),
         }),
         maintenance.gate,
+        secured,
       );
       recurring = new RecurringBackupService({
         root: paths.root,
@@ -194,7 +214,7 @@ else
           return r.canceled ? undefined : r.filePaths[0];
         },
       });
-      registerRecurringBackup(window, url, recurring);
+      registerRecurringBackup(window, url, recurring, secured);
       startupPhase = 'interface';
       await window.loadURL(opened.recovery ? url + '#/configuracoes/backup' : url);
       startupPhase = 'ready';

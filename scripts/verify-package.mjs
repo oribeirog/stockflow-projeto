@@ -2,11 +2,39 @@
 import assert from 'node:assert/strict';
 import { normalize, dirname, join } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { listPackage, extractFile } from '@electron/asar';
 import { auditLicensePackage } from './license-package-audit.mjs';
-const archive = process.argv[2] ?? 'release/win-unpacked/resources/app.asar';
+const archive =
+  process.argv.slice(2).find((a) => !a.startsWith('--')) ??
+  'release/win-unpacked/resources/app.asar';
 const files = listPackage(archive).map((file) => file.replaceAll('\\', '/'));
 auditLicensePackage(archive, files, extractFile);
+const require = createRequire(import.meta.url),
+  channels = [];
+const collect = (value) => {
+  if (typeof value === 'string') channels.push(value);
+  else for (const nested of Object.values(value)) collect(nested);
+};
+for (const file of readdirSync('dist/shared').filter((f) => f.endsWith('.js'))) {
+  for (const [key, value] of Object.entries(require('../dist/shared/' + file)))
+    if (key.startsWith('CANAIS_') || key === 'STATUS_CHANNEL') collect(value);
+  assert.deepEqual(
+    extractFile(archive, normalize('dist/shared/' + file)),
+    readFileSync('dist/shared/' + file),
+    'Stale shared contract: ' + file,
+  );
+}
+const classes =
+  require('../dist/electron/services/licensing/access-policy').LICENSE_OPERATION_CLASSES;
+assert.equal(channels.length, new Set(channels).size, 'Duplicate IPC channels');
+assert.deepEqual(Object.keys(classes).sort(), channels.sort(), 'Missing IPC classification');
+for (const file of files.filter((f) => /^\/dist\/electron\/ipc\/.*\.js$/.test(f))) {
+  const source = extractFile(archive, normalize(file.slice(1))).toString();
+  assert(!/\bipcMain\.handle\s*\(/.test(source), 'Unsecured direct IPC registration: ' + file);
+}
+console.log('LICENSE_CHANNEL_COVERAGE_OK', channels.length);
 assert(
   !files.some((file) => /^\/(tests|scripts|\.cache)(\/|$)/.test(file)),
   'Test entry/scripts/cache included',
@@ -33,14 +61,17 @@ for (const file of [
   'controller',
   'import-file',
   'access-policy',
+  'build-profile',
+  'authority',
 ]) {
   const module = `dist/electron/services/licensing/${file}.js`;
   assert(files.includes('/' + module), 'Licensing module missing: ' + module);
-  assert.deepEqual(
-    extractFile(archive, normalize(module)),
-    readFileSync(module),
-    'Stale licensing module: ' + module,
-  );
+  if (file !== 'build-profile')
+    assert.deepEqual(
+      extractFile(archive, normalize(module)),
+      readFileSync(module),
+      'Stale licensing module: ' + module,
+    );
 }
 for (const file of ['dist/shared/licensing-ipc.js', 'dist/electron/ipc/licensing.js']) {
   assert(files.includes('/' + file), 'License interface missing: ' + file);
@@ -51,10 +82,12 @@ for (const file of ['dist/shared/licensing-ipc.js', 'dist/electron/ipc/licensing
   );
 }
 assert(
-  extractFile(archive, normalize('dist/electron/services/licensing/access-policy.js'))
-    .toString()
-    .includes("'preparation'"),
-  'D.2 must remain preparation-only',
+  files.includes('/dist/electron/ipc/licensed-registrar.js'),
+  'Central licensing registrar missing',
+);
+assert.deepEqual(
+  extractFile(archive, normalize('dist/electron/ipc/licensed-registrar.js')),
+  readFileSync('dist/electron/ipc/licensed-registrar.js'),
 );
 assert(
   files.includes('/dist/renderer/browser/assets/brand/menarss-logo.png'),

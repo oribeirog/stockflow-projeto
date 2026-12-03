@@ -7,6 +7,7 @@ import type {
 import type { OfflineLicensing } from './index';
 import { LicenseImportError, readSelectedLicense } from './import-file';
 import { LICENSE_ACCESS_MODE } from './access-policy';
+import { LICENSE_BUILD_PROFILE } from './build-profile';
 
 export const LICENSE_MESSAGES: Record<LicenseImportCode, string> = {
   ABSENT: 'Nenhuma licença foi encontrada.',
@@ -69,6 +70,7 @@ export class LicensingController {
       deviceCode: device.ok ? device.code : null,
       issuerConfigured: this.deps.issuerConfigured,
       accessMode: LICENSE_ACCESS_MODE,
+      buildKind: LICENSE_BUILD_PROFILE.kind,
       license:
         result.ok && device.ok
           ? {

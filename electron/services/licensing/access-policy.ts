@@ -1,6 +1,8 @@
-// Reviewed channel inventory. This policy is NOT wired into commercial handlers in D.2.
-// D.3 must authorize enforcement, integrate ALL main registrars, and change release assertions.
-export const LICENSE_ACCESS_MODE = 'preparation' as const;
+// Reviewed channel inventory, enforced by the main registrar in non-development builds.
+// New channels fail closed until explicitly classified and tested.
+import { LICENSE_BUILD_PROFILE } from './build-profile';
+export const LICENSE_ACCESS_MODE =
+  LICENSE_BUILD_PROFILE.kind === 'development' ? 'preparation' : 'enforced';
 export type LicenseOperationClass =
   | 'commercial-write'
   | 'query'

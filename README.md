@@ -7,22 +7,28 @@ e os backups existentes permanecem compatíveis.
 Consulte [Produtos e identidade MENARSS](docs/menarss-produtos-identidade.md) para
 centralização, ativos de marca, ícones, testes e checklist de validação.
 
-## Licenciamento offline — D.1 e interface D.2
+## Licenciamento offline — D.1, D.2 e D.3
 
 O núcleo interno verifica licenças Ed25519 permanentes e identifica o computador
 por um código público derivado do UUID SMBIOS. A licença fica separada do SQLite,
 das fotografias e dos backups comerciais. **Configurações → Licença** apresenta
-o código do computador, cópia e importação pelo seletor nativo. **Não há
-bloqueio comercial na D.2.** A lista de emissores de produção permanece vazia até
-o provisionamento seguro da chave pública na D.3; nenhuma chave privada foi
-incluída no aplicativo. Schema 6, caminhos e formato de backup permanecem iguais.
+o código do computador, cópia e importação pelo seletor nativo. A D.3 integra a
+política aos 112 canais: as 31 escritas comerciais exigem licença no perfil
+obrigatório; consultas, exportações e recuperação autorizada permanecem disponíveis.
+O build padrão é explicitamente **desenvolvimento — não comercial**.
+Schema 6, caminhos e formato de backup permanecem iguais.
 
 Teste específico: `npm.cmd run test:licenciamento`. Consulte o
 [relatório D.1 e contrato criptográfico](docs/pre-5.2-d1-licenciamento-offline.md).
-A política futura de acesso está preparada e testada, sem obrigatoriedade na
-distribuição normal. Consulte o [relatório da interface D.2](docs/pre-5.2-d2-ativacao-interface.md),
-incluindo bloqueadores de liberação para D.3. Emissor D.3 e instalador não foram
-implementados; ativação de teste não equivale a ativação de produção.
+Consulte também o [relatório da interface D.2](docs/pre-5.2-d2-ativacao-interface.md),
+o [relatório D.3](docs/pre-5.2-d3-licenciamento-comercial.md) e o
+[manual operacional do emissor](docs/manual-emissor-offline-menarss.md).
+O emissor offline é exclusivo do proprietário e fica fora do cliente.
+**Nenhuma chave privada definitiva foi gerada.** O proprietário deverá gerá-la
+manualmente em local seguro, revisar/provisionar a pública e homologar a primeira
+ativação real. `pack:commercial` recusa falta de provisionamento; `pack` continua
+sendo desenvolvimento. Não entregar um pacote de desenvolvimento como comercial.
+Ativação efêmera de teste não equivale a produção. Instalador não implementado.
 
 ## Identidade comercial — Pré-5.2 C
 

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createPrivateKey } from 'node:crypto';
 import { normalize } from 'node:path';
+import { validateBuildProfile, decodeBuildProfile } from './license-build-profile.mjs';
 
 // Build-time auditor only, excluded from ASAR. Parsing a key here does not emit,
 // generate or publish any key. The client verifier has no private-key operation.
@@ -45,10 +46,32 @@ export function auditLicensePackage(archive, files, extractFile) {
       'Issuing operation in client: ' + file,
     );
   }
-  const issuers = extractFile(
+  assert(
+    !files.some((f) => /^\/(owner-tools|issuer-secrets)(\/|$)/.test(f)),
+    'Owner issuer included',
+  );
+  const source = extractFile(
     archive,
-    normalize('dist/electron/services/licensing/issuers.js'),
+    normalize('dist/electron/services/licensing/build-profile.js'),
   ).toString();
-  assert(issuers.includes('Object.freeze([])'), 'D.1 production issuers unexpectedly provisioned');
+  assert(
+    !/process\.(?:env|argv)|require\(['"](?:node:)?fs/.test(source),
+    'Runtime build switch shipped',
+  );
+  const profile = decodeBuildProfile(source);
+  validateBuildProfile(
+    profile,
+    process.argv.includes('--commercial')
+      ? 'commercial'
+      : process.argv.includes('--isolated-test')
+        ? 'isolated-test'
+        : 'development',
+  );
+  console.log(
+    'LICENSE_BUILD_PROFILE_OK',
+    profile.kind,
+    profile.enforcement,
+    profile.issuers.length,
+  );
   console.log('LICENSE_PACKAGE_NO_PRIVATE_KEYS_OK', files.length);
 }

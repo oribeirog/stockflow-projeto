@@ -17,3 +17,5 @@ coverage/
 *.menarss-private.pem
 *.menarss-private.key
 issuer-secrets/
+issuer-vault.json
+issuer.lock

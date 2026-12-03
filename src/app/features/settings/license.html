@@ -71,6 +71,7 @@
       </p>
     </mnr-panel>
   </div>
+  @if(current.accessMode==='preparation'){
   <mnr-panel title="Ativação em preparação" icon="info">
     @if (!current.issuerConfigured) {
     <p>
@@ -85,6 +86,16 @@
     <p>Uma licença de teste não equivale a uma ativação de produção.</p>
   </mnr-panel>
   } @else {
+  <mnr-panel title="Acesso comercial protegido" icon="info"
+    ><p>
+      Uma licença válida é necessária para cadastrar, vender, comprar ou alterar informações
+      comerciais. Consultas, exportações, backup e restauração permanecem disponíveis.
+    </p>
+    @if(current.buildKind==='isolated-test'){
+    <p>Este é um ensaio isolado. A ativação de teste não equivale a uma licença comercial.</p>
+    }</mnr-panel
+  >
+  } } @else {
   <mnr-content-state
     [kind]="busy() ? 'loading' : 'error'"
     [title]="busy() ? 'Consultando licença' : 'Não foi possível consultar'"

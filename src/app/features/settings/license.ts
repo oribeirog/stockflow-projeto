@@ -132,6 +132,8 @@ export class LicensePage {
         this.state.set(result.data.state);
         this.message.set(result.data.message);
         this.error.set(['failed', 'rejected'].includes(result.data.outcome));
+        if (result.data.outcome === 'imported')
+          window.dispatchEvent(new Event('menarss-license-updated'));
       } else {
         this.message.set(result.error.message);
         this.error.set(true);

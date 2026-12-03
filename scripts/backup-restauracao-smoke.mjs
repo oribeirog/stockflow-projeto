@@ -22,6 +22,12 @@ import { recurringScenario } from './backup-automatico-scenario.mjs';
 import { planilhasScenario } from './planilhas-catalogo-scenario.mjs';
 import { menarssScenario } from './menarss-scenario.mjs';
 import {
+  prepareCommercialTest,
+  commercialStart,
+  commercialCheckpoint,
+  commercialFinish,
+} from './licensing-commercial-scenario.mjs';
+import {
   licensingUiStart,
   licensingUiCheckpoint,
   licensingUiFinish,
@@ -49,6 +55,7 @@ const require = createRequire(import.meta.url),
 const catalogo = process.argv.includes('--catalogo-generalista');
 let licensingAudit;
 let licensingUiAudit;
+let commercialOwner, commercialAudit;
 const recurringMode = process.argv.includes('--backup-automatico');
 const planilhasMode = process.argv.includes('--planilhas-catalogo');
 const legacyMode = process.argv.includes('--legacy-schema5');
@@ -197,7 +204,11 @@ const spawnApp = () =>
     supervised
       ? process.execPath
       : packaged
-        ? resolve('release/win-unpacked/MENARSS.exe')
+        ? resolve(
+            process.argv.includes('--licenciamento-comercial')
+              ? 'release/licensing-isolated/win-unpacked/MENARSS.exe'
+              : 'release/win-unpacked/MENARSS.exe',
+          )
         : electron,
     [
       ...(supervised ? ['scripts/dev.mjs'] : packaged ? [] : ['.']),
@@ -479,9 +490,26 @@ try {
     }
     assert(ready);
   }
+  if (process.argv.includes('--licenciamento-comercial'))
+    commercialOwner = await prepareCommercialTest(packaged);
   child = spawnApp();
   await attach(child);
   let oldPid = await m('process.pid');
+  if (commercialOwner)
+    commercialAudit = await commercialStart(
+      {
+        e,
+        m,
+        until,
+        call,
+        root,
+        mode,
+        outputs: f.outputs,
+        readArchive,
+        snapshot: () => stateSnapshot(db),
+      },
+      commercialOwner,
+    );
   if (process.argv.includes('--licenciamento-interface'))
     licensingUiAudit = await licensingUiStart({ e, m, until, call, root, mode });
   if (process.argv.includes('--licenciamento'))
@@ -731,6 +759,7 @@ try {
   await until('document.getElementById("backup-last-result")?.innerText.includes("concluída")');
   const reopenMs = performance.now() - restartAt;
   console.log('BACKUP_STEP', mode, 'actual-relaunch', oldPid, newPid);
+  if (commercialAudit) await commercialCheckpoint({ e, root }, commercialAudit);
   if (licensingUiAudit) await licensingUiCheckpoint({ e, m, until, root, mode }, licensingUiAudit);
   if (licensingAudit) await licensingRuntimeCheckpoint({ m, root, state: licensingAudit });
   if (themeMode) assert.equal(await e('document.documentElement.dataset.theme'), 'dark');
@@ -856,6 +885,7 @@ try {
   await attach(child);
   db = new Database(join(paths.data, 'mnr-perfumes.db'), { readonly: true, fileMustExist: true });
   assert.equal(stateSnapshot(db), before, 'SECOND opening must still be exactly A');
+  if (commercialAudit) await commercialCheckpoint({ e, root }, commercialAudit);
   if (licensingUiAudit) await licensingUiCheckpoint({ e, m, until, root, mode }, licensingUiAudit);
   if (themeMode) {
     assert.equal(await e('document.documentElement.dataset.theme'), 'dark');
@@ -907,6 +937,12 @@ try {
   await generate('ESTOQUE', 'xlsx', 'terceira-abertura', {});
   await generate('ESTOQUE', 'pdf', 'terceira-abertura', {});
   assert.equal(stateSnapshot(db), restoredSnapshot);
+  if (commercialAudit)
+    await commercialFinish(
+      { e, m, until, call, root, mode, productId: f.cycle.manual.id, paymentId: f.cycle.pix },
+      commercialAudit,
+      await readArchive(archive),
+    );
   if (licensingUiAudit)
     await licensingUiFinish(
       { e, m, until, root, mode },
@@ -1003,4 +1039,5 @@ try {
     /* no owned process */
   }
   server?.kill();
+  commercialOwner?.cleanup();
 }

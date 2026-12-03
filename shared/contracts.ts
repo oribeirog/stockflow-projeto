@@ -15,6 +15,10 @@ import type { EstornosEstoqueApi } from './estornos-estoque-ipc';
 import type { BackupApi } from './backup';
 export const STATUS_CHANNEL = 'system:get-status';
 export interface SystemStatus {
+  licenseBuild?: {
+    kind: 'development' | 'isolated-test' | 'commercial';
+    enforcement: 'preparation' | 'enforced';
+  };
   database: 'ready';
   version: string;
 }
