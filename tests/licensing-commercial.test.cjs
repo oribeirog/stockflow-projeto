@@ -400,3 +400,52 @@ test('D.3 fresh file validation: valid license permits, adulterated file denies 
   assert((await service().status()).ok);
   assert.equal(await a.run('estoque:registrar-entrada', () => 44), 44);
 });
+
+test('E.2 real person handlers deny birth-date writes without a license and permit them with an isolated signed license', async (t) => {
+  const owner = await fixture(t);
+  const { backupFixture } = require('./helpers/backup-fixture.cjs');
+  const f = await backupFixture(t, true);
+  const p = owner.vault.publicInfo().manifest;
+  const license = new OfflineLicensing(
+    f.root,
+    [{ keyId: p.keyId, publicKeySpki: p.publicKeySpki }],
+    async () => ({ ok: true, code: device }),
+  );
+  const authority = new LicenseAuthority(
+    () => license.status(),
+    'enforced',
+    () => {},
+  );
+  const frame = { url: 'mnr://app/index.html' },
+    webContents = { mainFrame: frame };
+  const event = { sender: webContents, senderFrame: frame },
+    handlers = new Map();
+  const registrar = licensedRegistrar({ webContents }, frame.url, authority, {
+    handle: (c, h) => handlers.set(c, h),
+  });
+  for (const [channel, fn] of criarHandlersCadastros(f.db, 'test'))
+    registrar.handle(channel, (_e, ...args) => fn(...args));
+  const before = snapshot(f.db);
+  const commands = ['clientes', 'fornecedores'].map((path) => ({
+    path,
+    command: {
+      operacaoId: randomUUID(),
+      motivo: 'Ensaio E2',
+      dados: { nome: 'Nascimento protegido', dataNascimento: '2000-02-29' },
+    },
+  }));
+  for (const { path, command } of commands)
+    assert.equal(
+      (await handlers.get(`cadastros:${path}:salvar`)(event, command)).error.code,
+      'LICENSE_REQUIRED',
+    );
+  assert.equal(snapshot(f.db), before);
+  const issued = await owner.vault.emit({ customerId: 'isolated-e2', deviceId: device });
+  assert((await license.storeVerified(fs.readFileSync(issued.file))).ok);
+  for (const { path, command } of commands) {
+    const r = await handlers.get(`cadastros:${path}:salvar`)(event, command);
+    assert(r.ok);
+    assert.equal(r.data.dataNascimento, '2000-02-29');
+    assert.deepEqual(await handlers.get(`cadastros:${path}:salvar`)(event, command), r);
+  }
+});

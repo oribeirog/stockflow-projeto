@@ -1,4 +1,5 @@
 import { PRODUCT_COLUMNS } from '../../shared/table-query';
+import { dataNascimentoCivil } from '../../shared/pessoa-values';
 import { columnSql, sqlColumns } from './table-query';
 import type Database from 'better-sqlite3';
 import { createHash } from 'node:crypto';
@@ -34,7 +35,7 @@ const referenceTables = {
 } as const;
 const personTables = { CLIENTE: 'clientes', FORNECEDOR: 'fornecedores' } as const;
 const commonFields = 'id, nome, ativo, criado_em AS criadoEm, atualizado_em AS atualizadoEm';
-const personFields = `${commonFields}, tipo_pessoa AS tipoPessoa, documento, telefone, email, endereco, observacoes`;
+const personFields = `${commonFields}, tipo_pessoa AS tipoPessoa, documento, telefone, email, endereco, observacoes, data_nascimento AS dataNascimento`;
 const productFields = `${commonFields}, sku, codigo_barras AS codigoBarras, marca_id AS marcaId,
   categoria_id AS categoriaId, unidade_comercial AS unidadeComercial, descricao,
   preco_venda_centavos AS precoVendaCentavos, estoque_minimo AS estoqueMinimo`;
@@ -289,13 +290,23 @@ export function createCatalogService(db: Database.Database, appVersion: string) 
           'email',
           'endereco',
           'observacoes',
+          'dataNascimento',
         ]);
         const type = value['tipoPessoa'] ?? null;
         if (type !== null && type !== 'PF' && type !== 'PJ') invalid('tipoPessoa');
         const email = optionalText(value['email'], 'email', 254);
         if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) invalid('email');
+        let birth: { dataNascimento?: string | null } = {};
+        if (value['dataNascimento'] !== undefined) {
+          try {
+            birth = { dataNascimento: dataNascimentoCivil(value['dataNascimento']) };
+          } catch {
+            invalid('dataNascimento');
+          }
+        }
         return {
           ...base(value, 200),
+          ...birth,
           tipoPessoa: type,
           documento: documentNumber(value['documento'], type),
           telefone: optionalText(value['telefone'], 'telefone', 40),
@@ -316,20 +327,23 @@ export function createCatalogService(db: Database.Database, appVersion: string) 
           data['email'],
           data['endereco'],
           data['observacoes'],
+          data['dataNascimento'] === undefined
+            ? (before?.dataNascimento ?? null)
+            : data['dataNascimento'],
           Number(data['ativo'] ?? before?.ativo ?? true),
         ];
         let id = before?.id;
         if (before)
           db.prepare(
             `UPDATE ${table} SET nome = ?, nome_chave = ?, tipo_pessoa = ?, documento = ?,
-        telefone = ?, email = ?, endereco = ?, observacoes = ?, ativo = ?, atualizado_em = ? WHERE id = ?`,
+        telefone = ?, email = ?, endereco = ?, observacoes = ?, data_nascimento = ?, ativo = ?, atualizado_em = ? WHERE id = ?`,
           ).run(...values, now, id);
         else
           id = Number(
             db
               .prepare(
                 `INSERT INTO ${table} (nome, nome_chave, tipo_pessoa, documento, telefone, email,
-        endereco, observacoes, ativo, criado_em, atualizado_em) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        endereco, observacoes, data_nascimento, ativo, criado_em, atualizado_em) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
               )
               .run(...values, now, now).lastInsertRowid,
           );

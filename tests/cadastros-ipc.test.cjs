@@ -33,7 +33,7 @@ function error(result, code) {
   assert.equal(result.error.message, MENSAGENS_CADASTRO[code]);
 }
 
-test('18 explicit handlers preserve full saves, idempotency, audit, history and isolated schema v6', async (t) => {
+test('18 explicit handlers preserve full saves, idempotency, audit, history and isolated schema v7', async (t) => {
   const { db, handlers, invoke } = await fixture(t);
   assert.equal(handlers.size, 18);
   assert.equal(handlers.has('cadastros:formas-pagamento:listar'), true);
@@ -73,7 +73,7 @@ test('18 explicit handlers preserve full saves, idempotency, audit, history and 
   assert.equal(db.prepare('SELECT count(*) n FROM eventos_auditoria').get().n, 15);
   assert.equal(db.prepare('SELECT count(*) n FROM historico_precos').get().n, 1);
   assert.equal(db.prepare('SELECT count(*) n FROM movimentacoes_estoque').get().n, 0);
-  assert.equal(db.pragma('user_version', { simple: true }), 6);
+  assert.equal(db.pragma('user_version', { simple: true }), 7);
   assert.equal(db.pragma('integrity_check', { simple: true }), 'ok');
 });
 

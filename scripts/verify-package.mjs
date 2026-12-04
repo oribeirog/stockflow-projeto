@@ -170,6 +170,21 @@ assert(
   files.includes('/dist/electron/infrastructure/database/migrations/0006-catalogo-generalista.js'),
   'Universal catalog migration missing',
 );
+for (const file of [
+  'dist/electron/infrastructure/database/migrations/0007-data-nascimento.js',
+  'dist/electron/infrastructure/database/migrate.js',
+  'dist/shared/pessoa-values.js',
+  'dist/electron/services/backup/format.js',
+  'dist/electron/services/backup/control.js',
+  'dist/electron/services/backup/io.js',
+]) {
+  assert(files.includes('/' + file), 'Birth date/schema-7 module missing: ' + file);
+  assert.deepEqual(
+    extractFile(archive, normalize(file)),
+    readFileSync(file),
+    'Stale birth date/schema-7 module: ' + file,
+  );
+}
 assert(
   files.includes('/dist/electron/infrastructure/database/sqlite-path.js'),
   'SQLite path support missing',

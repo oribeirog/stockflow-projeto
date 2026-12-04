@@ -193,7 +193,7 @@ test('Recurring: automatic day three uses official full SQLite/photo capture and
   const generated = fs.readdirSync(f.outputs).filter((n) => n.startsWith('MNR-Gestao-Auto-'));
   assert.equal(generated.length, 1);
   const m = await readArchive(path.join(f.outputs, generated[0]));
-  assert.equal(m.schema, 6);
+  assert.equal(m.schema, 7);
   assert.equal(snapshot(f.db), before, 'Policy and export cannot write commercial data');
   assert.equal(s.status().historico.filter((x) => x.evento === 'concluido').length, 2);
 });

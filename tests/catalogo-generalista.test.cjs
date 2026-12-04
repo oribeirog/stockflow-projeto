@@ -16,6 +16,7 @@ function projected(db) {
         name,
         rows.map((row) => {
           const r = { ...row };
+          if (name === 'clientes' || name === 'fornecedores') delete r.data_nascimento;
           if (name === 'produtos') delete r.unidade_comercial;
           if (name === 'itens_documento') delete r.unidade_historica;
           return r;
@@ -44,7 +45,7 @@ async function migrated(t) {
 
 test('Pré-5.2 A: official 5→6 migration preserves complete historical tables, identities, triggers and sequences', async (t) => {
   const { old, db, root } = await migrated(t);
-  assert.equal(db.pragma('user_version', { simple: true }), 6);
+  assert.equal(db.pragma('user_version', { simple: true }), 7);
   assert.equal(db.pragma('foreign_keys', { simple: true }), 1);
   assert.deepEqual(projected(db), expected5(old.stateB));
   assert.deepEqual(db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all(), old.sequencesB);
@@ -147,11 +148,11 @@ test('Pré-5.2 A: approved schema-5 archive is strictly validated before isolate
     target = await newOwnedSet(root, 'sets'),
     before = await hashFile(old.archive),
     info = await prepareArchive(old.archive, staging.path, target.path);
-  assert.equal(info.schema, 6);
+  assert.equal(info.schema, 7);
   assert.equal(info.schemaOrigem, 5);
   assert.deepEqual(await hashFile(old.archive), before);
   assert.equal(before.sha256, old.archiveSha256);
-  assert.equal((await validateSet(target.path)).manifest.schema, 6);
+  assert.equal((await validateSet(target.path)).manifest.schema, 7);
   const db = new Database(join(target.path, 'data/mnr-perfumes.db'), {
     readonly: true,
     fileMustExist: true,
@@ -220,7 +221,7 @@ test('Pré-5.2 A: approved 5.1 pending journal migrates privately, restores A on
   const { recoverAndOpen, selection } = require('../dist/electron/services/backup/control');
   const active = await recoverAndOpen(root, 'test');
   try {
-    assert.equal(active.db.pragma('user_version', { simple: true }), 6);
+    assert.equal(active.db.pragma('user_version', { simple: true }), 7);
     assert.deepEqual(projected(active.db), expected5(old.stateA));
     assert.equal(
       active.db.prepare('SELECT count(*) n FROM produtos WHERE sku=?').get('LEGACY-B-ONLY').n,
@@ -501,7 +502,7 @@ test('Pré-5.2 A: previously active 5.1 generation migrates safely with long Win
     id = await selection(root),
     upgraded = await recoverAndOpen(root, 'test');
   try {
-    assert.equal(upgraded.db.pragma('user_version', { simple: true }), 6);
+    assert.equal(upgraded.db.pragma('user_version', { simple: true }), 7);
     assert.deepEqual(projected(upgraded.db), expected5(old.stateA));
     assert.equal(await selection(root), id);
     const backups = join(p.sets, id, 'data/backups'),
@@ -524,7 +525,7 @@ test('Pré-5.2 A: previously active 5.1 generation migrates safely with long Win
       { captureSet, validateSet } = require('../dist/electron/services/backup/format'),
       set = await newOwnedSet(root, 'work');
     await captureSet(upgraded.db.name, upgraded.images, set.path, 'test');
-    assert.equal((await validateSet(set.path)).manifest.schema, 6);
+    assert.equal((await validateSet(set.path)).manifest.schema, 7);
   } finally {
     upgraded.db.close();
   }

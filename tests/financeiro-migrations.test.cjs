@@ -137,7 +137,7 @@ for (const version of [1, 2, 3])
             protection.name,
           );
       }
-      assert.equal(inspectDatabase(db).version, 6);
+      assert.equal(inspectDatabase(db).version, 7);
       assert.deepEqual(db.pragma('foreign_key_check'), []);
       assert.equal(db.pragma('integrity_check', { simple: true }), 'ok');
     } finally {

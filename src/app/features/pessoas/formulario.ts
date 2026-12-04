@@ -1,5 +1,5 @@
 import type { EntradaPessoa, Pessoa } from '../../../../shared/catalogos';
-import { documentoCanonico } from '../../../../shared/pessoa-values';
+import { dataNascimentoCivil, documentoCanonico } from '../../../../shared/pessoa-values';
 
 export const camposPessoa = [
   { key: 'nome', label: 'Nome', max: 200, required: true },
@@ -10,7 +10,10 @@ export const camposPessoa = [
   { key: 'observacoes', label: 'Observações', max: 4000, multiline: true },
 ] as const;
 export type CampoPessoa = (typeof camposPessoa)[number]['key'];
-export type FormularioPessoa = Record<CampoPessoa | 'tipoPessoa' | 'motivo', string>;
+export type FormularioPessoa = Record<
+  CampoPessoa | 'tipoPessoa' | 'motivo' | 'dataNascimento',
+  string
+>;
 export const textoInvalido = (value: string, max: number, required = false) => {
   const normalized = value.trim().normalize('NFC');
   return (
@@ -23,6 +26,7 @@ export const textoInvalido = (value: string, max: number, required = false) => {
 export function formularioPessoa(p?: Pessoa): FormularioPessoa {
   return {
     nome: p?.nome ?? '',
+    dataNascimento: p?.dataNascimento ?? '',
     tipoPessoa: p?.tipoPessoa ?? '',
     documento: p?.documento ?? '',
     telefone: p?.telefone ?? '',
@@ -38,6 +42,7 @@ export function entradaPessoa(p: Pessoa): EntradaPessoa {
   return {
     id: p.id,
     nome: p.nome,
+    dataNascimento: p.dataNascimento,
     ativo: p.ativo,
     tipoPessoa: p.tipoPessoa,
     documento: p.documento,
@@ -72,6 +77,13 @@ export function validarPessoa(f: FormularioPessoa, pessoa: Pessoa | null) {
     }
   }
   const email = optional('email');
+  let dataNascimento: string | null = null;
+  try {
+    dataNascimento = dataNascimentoCivil(f.dataNascimento);
+  } catch {
+    errors['dataNascimento'] =
+      'Informe uma data válida, até hoje, no formato DD/MM/AAAA ou deixe vazio.';
+  }
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     errors['email'] = 'Informe um e-mail válido ou deixe vazio.';
   if (pessoa && textoInvalido(f.motivo, 4000, true))
@@ -79,6 +91,7 @@ export function validarPessoa(f: FormularioPessoa, pessoa: Pessoa | null) {
   const dados: EntradaPessoa = {
     id: pessoa?.id,
     nome: f.nome.trim().normalize('NFC'),
+    dataNascimento,
     tipoPessoa: tipoPessoa as 'PF' | 'PJ' | null,
     documento,
     telefone: optional('telefone'),

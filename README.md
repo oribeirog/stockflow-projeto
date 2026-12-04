@@ -1,11 +1,28 @@
 # MENARSS
 
 **Gestão Comercial.** Novo nome comercial do aplicativo anteriormente chamado
-MNR Gestão/MNR Perfumes. A identidade técnica, a raiz de dados legada, o schema 6
-e os backups existentes permanecem compatíveis.
+MNR Gestão/MNR Perfumes. A identidade técnica e a raiz de dados legada permanecem
+iguais. O schema atual é 7; backups oficiais dos schemas 5 e 6 são restaurados
+e migrados pelo mecanismo oficial.
 
 Consulte [Produtos e identidade MENARSS](docs/menarss-produtos-identidade.md) para
 centralização, ativos de marca, ícones, testes e checklist de validação.
+
+## Pré-5.2 E.2 — Data de nascimento
+
+Clientes e Fornecedores aceitam **Data de nascimento**, sem preenchimento
+obrigatório, no cadastro e na consulta/edição. O campo pode ser alterado ou
+apagado, aparece em DD/MM/AAAA e aceita somente datas reais até hoje.
+Somente o nome continua obrigatório nos dados cadastrais; alterações mantêm a
+justificativa existente. Não há cálculo de idade ou nova coluna nas listagens.
+
+A migração oficial 0007 acrescenta duas colunas anuláveis, preserva os registros
+anteriores com NULL e mantém IDs, associações e regras comerciais. Backups
+`.mnrbackup` continuam no formato 1, aceitando schemas 5, 6 e 7; a licença
+offline permanece separada. Um banco schema 7 exige executável que conheça 0007.
+
+Consulte o [relatório E.2](docs/pre-5.2-e2-data-nascimento.md) para compatibilidade,
+evidências e checklist. Recorte isolado: `npm.cmd run test:data-nascimento`.
 
 ## Pré-5.2 E.1 — Tabelas comerciais
 
@@ -33,7 +50,8 @@ o código do computador, cópia e importação pelo seletor nativo. A D.3 integr
 política aos 112 canais: as 31 escritas comerciais exigem licença no perfil
 obrigatório; consultas, exportações e recuperação autorizada permanecem disponíveis.
 O build padrão é explicitamente **desenvolvimento — não comercial**.
-Schema 6, caminhos e formato de backup permanecem iguais.
+O licenciamento não altera schema, caminhos ou formato de backup. A evolução
+atual para schema 7 é descrita na E.2 acima.
 
 Teste específico: `npm.cmd run test:licenciamento`. Consulte o
 [relatório D.1 e contrato criptográfico](docs/pre-5.2-d1-licenciamento-offline.md).
@@ -269,10 +287,10 @@ operações e histórico. As migrações 0001–0005 não foram alteradas. Docum
 guardam a unidade histórica; renomeações e inativação não reescrevem seus itens.
 O relatório de estoque XLSX/PDF identifica a unidade por produto.
 
-Backups formato 1 dos schemas 5 e 6 são suportados com validação exata do schema.
+Backups formato 1 dos schemas 5, 6 e 7 são suportados com validação exata do schema.
 Backups antigos são migrados em staging antes da ativação, preservando o arquivo
 original e a proteção pré-restauração. O journal também trata uma restauração 5.1
-pendente durante a atualização. Um aplicativo antigo não deve abrir o schema 6.
+pendente durante a atualização. Um aplicativo que desconheça a 0007 não deve abrir o schema 7.
 Não apague journals, gerações ou proteções para contornar incompatibilidades.
 
 Consulte o [relatório técnico e checklist](docs/pre-5-2-A-catalogo-generalista.md).
@@ -307,7 +325,9 @@ Para restaurar, use **Selecionar backup**, confira data, versão e contagens,
 marque o aviso e confirme no diálogo. **A restauração substitui os dados atuais
 pelo estado salvo; operações posteriores poderão deixar de aparecer.** Seleção
 e inspeção não alteram os dados ativos. Esta versão aceita somente formato 1 /
-schemas 5 e 6. O schema 5 é validado integralmente e migrado pela 0006 somente em staging; o arquivo original permanece imutável. Novos backups usam schema 6; arquivos corrompidos, incompletos ou incompatíveis são recusados.
+schemas 5, 6 e 7. Os schemas 5 e 6 são validados integralmente e migrados até a
+0007 somente em staging; o arquivo original permanece imutável. Novos backups
+usam schema 7; arquivos corrompidos, incompletos ou incompatíveis são recusados.
 
 Antes de ativar o conjunto restaurado, o aplicativo cria e valida uma proteção
 independente dos dados atuais. Depois reinicia e verifica banco e fotografias

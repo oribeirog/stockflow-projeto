@@ -9,6 +9,7 @@ import { comercialV3, commercialTables } from './migrations/0003-comercial';
 import { financeiroV4, financeiroTables } from './migrations/0004-financeiro';
 import { fotografiasV5 } from './migrations/0005-fotografias';
 import { catalogoV6 } from './migrations/0006-catalogo-generalista';
+import { nascimentoV7 } from './migrations/0007-data-nascimento';
 import { reconciliarEstoque } from '../../services/estoque-reconciliation';
 import { reconciliarComercial } from '../../services/comercial-reconciliation';
 import { createFotoService } from '../../services/fotos';
@@ -26,6 +27,7 @@ export const migrations: readonly Migration[] = [
   financeiroV4,
   fotografiasV5,
   catalogoV6,
+  nascimentoV7,
 ];
 export const APPLICATION_ID = 0x4d4e5250;
 export class DatabaseCompatibilityError extends Error {}
@@ -79,6 +81,17 @@ export function inspectDatabase(db: Database.Database, available = migrations) {
       'eventos_auditoria',
     ];
     const tableList = db.pragma('table_list') as { name: string; strict: number }[];
+    if (version >= 7 && available[6]?.name === nascimentoV7.name) {
+      for (const table of ['clientes', 'fornecedores']) {
+        const columns = db.prepare(`PRAGMA table_info(${table})`).all() as {
+          name: string;
+          type: string;
+          notnull: number;
+        }[];
+        if (!columns.some((c) => c.name === 'data_nascimento' && c.type === 'TEXT' && !c.notnull))
+          throw new Error('Campo de nascimento ausente');
+      }
+    }
     if (version >= 6) {
       if (
         !db

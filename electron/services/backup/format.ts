@@ -113,7 +113,7 @@ export async function databaseInfo(path: string) {
     db.pragma('cache_size=-8192');
     db.pragma('mmap_size=0');
     const version = db.pragma('user_version', { simple: true }) as number;
-    if (![5, 6].includes(version)) throw new BackupError('INCOMPATIBLE');
+    if (![5, 6, 7].includes(version)) throw new BackupError('INCOMPATIBLE');
     const expected = await trustedSchema(version);
     // Check stored SQL before invoking constraints, domain queries or any write.
     if (schemaSql(db) !== expected) throw new BackupError('INVALID_BACKUP');
@@ -183,7 +183,7 @@ export function decodeManifest(bytes: Buffer): Manifest {
     if (m['app'] !== BACKUP_APP) throw new BackupError('INVALID_BACKUP');
     if (
       m['format'] !== 1 ||
-      ![5, 6].includes(Number(m['schema'])) ||
+      ![5, 6, 7].includes(Number(m['schema'])) ||
       typeof m['schema'] !== 'number'
     )
       throw new BackupError('INCOMPATIBLE');
@@ -570,7 +570,7 @@ export async function prepareArchive(source: string, staging: string, target: st
 }
 export async function prepareValidatedSet(staging: string, target: string) {
   const original = (await validateSet(staging)).manifest;
-  if (original.schema === 5) {
+  if (original.schema < migrations.length) {
     const db = new Database(sqlitePath(join(staging, 'data/mnr-perfumes.db')), {
       fileMustExist: true,
     });
@@ -587,7 +587,7 @@ export async function prepareValidatedSet(staging: string, target: string) {
     } finally {
       db.close();
     }
-    if ((await databaseInfo(join(staging, 'data/mnr-perfumes.db'))).schema !== 6)
+    if ((await databaseInfo(join(staging, 'data/mnr-perfumes.db'))).schema !== migrations.length)
       throw new BackupError('INCOMPATIBLE');
   }
   const summary = await captureSet(
@@ -597,5 +597,8 @@ export async function prepareValidatedSet(staging: string, target: string) {
     original.appVersion,
     { createdAt: original.createdAt },
   );
-  return { ...summary, ...(original.schema === 5 ? { schemaOrigem: 5 } : {}) };
+  return {
+    ...summary,
+    ...(original.schema < migrations.length ? { schemaOrigem: original.schema } : {}),
+  };
 }

@@ -47,6 +47,7 @@ class Integration {
     const pessoaCompleta = {
       id: 42,
       nome: 'Pessoa',
+      dataNascimento: '2000-02-29',
       ativo: true,
       tipoPessoa: 'PJ' as const,
       documento: '12ABC34501DE35',
@@ -65,6 +66,7 @@ class Integration {
         JSON.stringify({
           id: 42,
           nome: pessoaCompleta.nome,
+          dataNascimento: pessoaCompleta.dataNascimento,
           tipoPessoa: 'PJ',
           documento: pessoaCompleta.documento,
           telefone: pessoaCompleta.telefone,
@@ -76,6 +78,21 @@ class Integration {
       'Full replacement includes every optional',
     );
     check(!('criadoEm' in entradaPessoa(pessoaCompleta)), 'Only input fields forwarded');
+    check(
+      entradaPessoa(pessoaCompleta).dataNascimento === '2000-02-29',
+      'Birth date preserved on status changes',
+    );
+    check(
+      validarPessoa({ ...form, dataNascimento: '' }, pessoaCompleta).dados.dataNascimento === null,
+      'Explicit birth date clearing',
+    );
+    for (const invalid of ['2023-02-29', '1900-02-29', '2026-04-31', '9999-01-01', '29/02/2000'])
+      check(
+        !!validarPessoa({ ...form, dataNascimento: invalid }, pessoaCompleta).errors[
+          'dataNascimento'
+        ],
+        'Invalid/future civil birth date',
+      );
     for (const [key, max] of [
       ['nome', 200],
       ['documento', 40],

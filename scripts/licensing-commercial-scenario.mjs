@@ -119,7 +119,15 @@ export async function commercialStart(ctx, owner) {
   const before = ctx.snapshot();
   const denied = [];
   for (const { channel, expression } of protectedCalls) {
-    const r = await ctx.e(expression);
+    const birthCommand = {
+      operacaoId: 'e2-unlicensed-' + channel.split(':')[1],
+      motivo: 'Ensaio E2 sem licen?a',
+      dados: { nome: 'Ensaio E2', dataNascimento: '2000-02-29' },
+    };
+    const input = /^cadastros:(clientes|fornecedores):salvar$/.test(channel)
+      ? expression.replace('{}', JSON.stringify(birthCommand))
+      : expression;
+    const r = await ctx.e(input);
     assert.equal(r.error.code, 'LICENSE_REQUIRED');
     denied.push(channel);
   }
@@ -193,7 +201,7 @@ export async function commercialCheckpoint(ctx, state) {
 }
 export async function commercialFinish(ctx, state, manifest) {
   await commercialCheckpoint(ctx, state);
-  assert.equal(manifest.schema, 6);
+  assert.equal(manifest.schema, 7);
   assert(manifest.files.every((f) => !f.path.includes('licens')));
   const sale = await ctx.e(
     `(async()=>{const d=await window.mnrApi.vendas.salvarRascunho({operacaoId:crypto.randomUUID(),motivo:'Ensaio D3 autorizado',dados:{modalidadeVenda:'A_VISTA',dataComercial:'2026-10-01',itens:[{produtoId:${ctx.productId},quantidade:1,valorUnitarioCentavos:100000,motivo:'Ensaio D3 autorizado'}]}});if(!d.ok)return d;const r=await window.mnrApi.vendas.revisarPlano({id:d.data.id,versaoEsperada:d.data.versao,comEntrada:false,pagamentos:[{formaPagamentoId:${ctx.paymentId},valorCentavos:100000}],parcelas:[]});if(!r.ok)return r;const {comEntrada,...plan}=r.data.plano;return window.mnrApi.vendas.confirmar({operacaoId:crypto.randomUUID(),motivo:'Ensaio D3 autorizado',dados:{...plan,revisao:r.data.revisao}});})()`,

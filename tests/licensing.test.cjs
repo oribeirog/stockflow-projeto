@@ -408,7 +408,7 @@ test('D.1: license is excluded from official commercial backup, schema and busin
   const result = await controller.create();
   assert(result);
   const manifest = await readArchive(destination);
-  assert.equal(manifest.schema, 6);
+  assert.equal(manifest.schema, 7);
   assert(manifest.files.every((x) => !x.path.includes('licens')));
   assert.equal(snapshot(f.db), before);
   const file = join(f.root, 'licensing/license.menarss-license');

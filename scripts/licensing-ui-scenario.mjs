@@ -320,7 +320,7 @@ export async function licensingUiCheckpoint(ctx, state) {
 export async function licensingUiFinish(ctx, state, manifest) {
   await licensingUiCheckpoint(ctx, state);
   assert(manifest.files.every((f) => !f.path.includes('licens')));
-  assert.equal(manifest.schema, 6);
+  assert.equal(manifest.schema, 7);
   writeFileSync(
     join('.cache/licensing-d2', ctx.mode, 'result.json'),
     JSON.stringify(

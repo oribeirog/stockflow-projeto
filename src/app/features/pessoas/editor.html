@@ -83,6 +83,15 @@
           [error]="errors()[field.key] || ''"
           (valueChanged)="update(field.key, $event)"
         />
+        } @if (group.title === 'Identificação') {
+        <mnr-date-field
+          controlId="pessoa-dataNascimento"
+          label="Data de nascimento"
+          [mask]="true"
+          [value]="form().dataNascimento"
+          [error]="errors()['dataNascimento'] || ''"
+          (valueChanged)="update('dataNascimento', $event)"
+        />
         }
       </div>
     </fieldset>

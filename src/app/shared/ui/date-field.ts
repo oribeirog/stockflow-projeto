@@ -1,5 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { dateForDisplay, dateFromDisplay } from './date-presentation';
+import { editDateMask, normalizeDateMask, type DateMaskValue } from './date-mask';
 @Component({
   selector: 'mnr-date-field',
   template: `
@@ -12,7 +13,12 @@ import { dateForDisplay, dateFromDisplay } from './date-presentation';
         maxlength="4000"
         placeholder="dd/mm/aaaa"
         [value]="display(value())"
-        (input)="valueChanged.emit(fromDisplay($any($event.target).value))"
+        [attr.aria-invalid]="error() ? 'true' : null"
+        [attr.aria-describedby]="error() ? controlId() + '-error' : null"
+        (beforeinput)="beforeInput($event)"
+        (paste)="paste($event)"
+        (input)="textInput($event)"
+        (compositionend)="mask() && textInput($event)"
       />
       <label class="sr-only" [for]="controlId() + '-calendar'"
         >Escolher {{ label() }} no calendário</label
@@ -22,13 +28,19 @@ import { dateForDisplay, dateFromDisplay } from './date-presentation';
         [id]="controlId() + '-calendar'"
         type="date"
         [value]="value()"
+        [attr.aria-invalid]="error() ? 'true' : null"
+        [attr.aria-describedby]="error() ? controlId() + '-error' : null"
         (input)="valueChanged.emit($any($event.target).value)"
       />
     </div>
+    @if (error()) {
+      <p class="field-error" [id]="controlId() + '-error'">{{ error() }}</p>
+    }
   `,
   styles: `
     :host {
       display: grid;
+      align-content: start;
       gap: 8px;
       min-width: 0;
     }
@@ -75,13 +87,90 @@ import { dateForDisplay, dateFromDisplay } from './date-presentation';
       overflow: hidden;
       clip-path: inset(50%);
     }
+    .field-error {
+      margin: 0;
+      color: var(--danger);
+      font-size: 14px;
+    }
+    [aria-invalid='true'] {
+      border-color: var(--error);
+    }
   `,
 })
 export class DateField {
   readonly controlId = input.required<string>();
   readonly label = input.required<string>();
   readonly value = input('');
+  readonly error = input('');
+  readonly mask = input(false);
   readonly valueChanged = output<string>();
   readonly display = dateForDisplay;
   readonly fromDisplay = dateFromDisplay;
+
+  beforeInput(event: Event) {
+    const inputEvent = event as InputEvent;
+    if (!this.mask() || !event.cancelable || inputEvent.isComposing) return;
+    const control = event.target as HTMLInputElement;
+    const action = {
+      insertText: 'insert',
+      insertReplacementText: 'insert',
+      deleteContentBackward: 'backward',
+      deleteContentForward: 'forward',
+      deleteByCut: 'cut',
+    } as const;
+    const operation = action[inputEvent.inputType as keyof typeof action];
+    if (!operation || (operation === 'insert' && inputEvent.data === null)) return;
+    event.preventDefault();
+    this.apply(
+      control,
+      editDateMask(
+        control.value,
+        control.selectionStart ?? 0,
+        control.selectionEnd ?? 0,
+        operation,
+        inputEvent.data ?? '',
+      ),
+    );
+  }
+
+  paste(event: ClipboardEvent) {
+    if (!this.mask() || !event.clipboardData) return;
+    event.preventDefault();
+    const control = event.target as HTMLInputElement;
+    this.apply(
+      control,
+      editDateMask(
+        control.value,
+        control.selectionStart ?? 0,
+        control.selectionEnd ?? 0,
+        'insert',
+        dateForDisplay(event.clipboardData.getData('text')),
+      ),
+    );
+  }
+
+  textInput(event: Event) {
+    const control = event.target as HTMLInputElement;
+    if (!this.mask()) {
+      this.valueChanged.emit(dateFromDisplay(control.value));
+      return;
+    }
+    if ((event as InputEvent).isComposing) return;
+    const formatted = normalizeDateMask(
+      dateForDisplay(control.value),
+      control.selectionStart ?? control.value.length,
+      control.selectionEnd ?? control.value.length,
+    );
+    if (formatted) this.apply(control, formatted);
+    else control.value = dateForDisplay(this.value());
+  }
+
+  private apply(control: HTMLInputElement, value: DateMaskValue) {
+    control.value = value.text;
+    control.setSelectionRange(value.start, value.end);
+    const converted = dateFromDisplay(value.text);
+    // Inputs can still contain the previous render's value during rapid edits.
+    // Always publish the latest text, including when it matches that older input.
+    this.valueChanged.emit(converted);
+  }
 }

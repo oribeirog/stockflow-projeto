@@ -104,7 +104,7 @@ export async function licensingRuntimeCheckpoint({ m, root, state }) {
 }
 export async function licensingRuntimeFinish({ m, root, state, manifest, mode }) {
   await licensingRuntimeCheckpoint({ m, root, state });
-  assert.equal(manifest.schema, 6);
+  assert.equal(manifest.schema, 7);
   assert(manifest.files.every((f) => !f.path.includes('licens')));
   mkdirSync('.cache/licensing', { recursive: true });
   writeFileSync(

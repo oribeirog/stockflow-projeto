@@ -26,6 +26,8 @@ export interface Referencia {
   atualizadoEm: string;
 }
 export interface EntradaPessoa extends EntradaReferencia {
+  // Absent preserves an existing date (legacy command); null explicitly clears it.
+  dataNascimento?: string | null;
   tipoPessoa?: 'PF' | 'PJ' | null;
   documento?: string | null;
   telefone?: string | null;
@@ -34,6 +36,8 @@ export interface EntradaPessoa extends EntradaReferencia {
   observacoes?: string | null;
 }
 export interface Pessoa extends Referencia {
+  // Absent only in cached operation replies persisted before schema 7.
+  dataNascimento?: string | null;
   tipoPessoa: 'PF' | 'PJ' | null;
   documento: string | null;
   telefone: string | null;

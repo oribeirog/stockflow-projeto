@@ -40,6 +40,7 @@ import {
 } from './licensing-scenario.mjs';
 import { visualScenario, visualDialog } from './visual-scenario.mjs';
 import { themeScenario, selectTheme } from './theme-scenario.mjs';
+import { nascimentoScenario, nascimentoCheckpoint } from './data-nascimento-scenario.mjs';
 import { auditCheckpoint } from './consolidacao-gerencial-scenario.mjs';
 const require = createRequire(import.meta.url),
   { backupFixture } = require('../tests/helpers/backup-fixture.cjs'),
@@ -54,6 +55,8 @@ const require = createRequire(import.meta.url),
   { readArchive, inspectArchive } = require('../dist/electron/services/backup/format'),
   Database = require('better-sqlite3');
 const catalogo = process.argv.includes('--catalogo-generalista');
+const nascimentoMode = process.argv.includes('--data-nascimento');
+let nascimentoRecords;
 let licensingAudit;
 let licensingUiAudit;
 let commercialOwner, commercialAudit;
@@ -79,14 +82,32 @@ const comparable = (value) =>
         .filter((r) => name !== 'schema_migrations' || r.versao <= 5)
         .map((r) => {
           const x = { ...r };
+          if (name === 'clientes' || name === 'fornecedores') delete x.data_nascimento;
           if (name === 'produtos') delete x.unidade_comercial;
           if (name === 'itens_documento') delete x.unidade_historica;
           return x;
         }),
     ]),
   );
+const comparable6 = (value) =>
+  JSON.stringify(
+    JSON.parse(value).map(([name, rows]) => [
+      name,
+      rows
+        .filter((r) => name !== 'schema_migrations' || r.versao <= 6)
+        .map((r) => {
+          const x = { ...r };
+          if (name === 'clientes' || name === 'fornecedores') delete x.data_nascimento;
+          return x;
+        }),
+    ]),
+  );
 const stateSnapshot = (db) =>
-  legacyMode ? comparable(snapshotComplete(db)) : snapshotComplete(db);
+  legacyMode
+    ? comparable(snapshotComplete(db))
+    : legacy6Mode || photosMode
+      ? comparable6(snapshotComplete(db))
+      : snapshotComplete(db);
 const packaged = process.argv.includes('--package'),
   supervised = process.argv.includes('--supervised-development'),
   development = supervised || process.argv.includes('--development'),
@@ -603,6 +624,11 @@ try {
     before = stateSnapshot(db);
     sequencesA = db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all();
   }
+  if (nascimentoMode) {
+    nascimentoRecords = await nascimentoScenario({ e, m, until, click, call, mode });
+    before = stateSnapshot(db);
+    sequencesA = db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all();
+  }
   const visualStage = process.argv.find((arg) => arg.startsWith('--visual='))?.split('=')[1];
   const themeMode = process.argv.includes('--themes');
   if (themeMode) await themeScenario({ e, m, call, until, mode, productId: f.cycle.productId });
@@ -777,6 +803,7 @@ try {
     recurringAudit.restoredLocalPolicy = true;
   }
   const state = await e('window.mnrApi.backup.estado()');
+  if (nascimentoRecords) await nascimentoCheckpoint({ e }, nascimentoRecords);
   assert.equal(state.ok, true);
   assert.equal(state.data.resultado.situacao, 'restaurado');
   assert.equal(state.data.bloqueado, false);
@@ -785,7 +812,7 @@ try {
     sequencesA = legacy.sequencesA;
   }
   if (legacy6Mode) {
-    before = legacy.stateA;
+    before = comparable6(legacy.stateA);
     sequencesA = legacy.sequencesA;
   }
   const paths = selectedPaths(root, await selection(root));
@@ -823,7 +850,7 @@ try {
   } finally {
     preservedB.close();
   }
-  assert.equal(db.pragma('user_version', { simple: true }), 6);
+  assert.equal(db.pragma('user_version', { simple: true }), 7);
   if (legacyMode) {
     assert.equal(
       db.prepare("SELECT count(*) n FROM produtos WHERE unidade_comercial<>'UN'").get().n,

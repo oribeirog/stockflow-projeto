@@ -1,4 +1,5 @@
 import { sqlitePath } from '../../infrastructure/database/sqlite-path';
+import { migrations } from '../../infrastructure/database/migrate';
 import { readFile, readdir, lstat, mkdir, unlink, rmdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -182,7 +183,9 @@ export async function armRestore(
 // A legacy pending plan is immutable. This durable binding identifies its privately
 // migrated generation without changing the original payload or protection archive.
 async function upgradeFor(root: string, plan: RestorePlan) {
-  const path = join(recoveryPaths(root).plans, plan.id + '.upgrade.json');
+  const paths = recoveryPaths(root);
+  let path = join(paths.plans, plan.id + `.upgrade-${migrations.length}.json`);
+  if (!(await exists(path))) path = join(paths.plans, plan.id + '.upgrade.json');
   if (!(await exists(path))) return undefined;
   const o = record(await json(path), ['format', 'source', 'id', 'payload']);
   if (
@@ -197,14 +200,24 @@ async function upgradeFor(root: string, plan: RestorePlan) {
 }
 async function preparedGeneration(root: string, plan: RestorePlan) {
   const p = recoveryPaths(root),
-    source = join(p.sets, plan.id);
+    originalSource = join(p.sets, plan.id);
+  let source = originalSource;
   const original = await validateSet(source);
-  if (original.manifest.schema === 6) return plan.id;
+  if (original.manifest.schema === migrations.length) return plan.id;
   let upgrade = await upgradeFor(root, plan);
+  if (upgrade) {
+    const previous = join(p.sets, upgrade.id);
+    if ((await hashFile(join(previous, 'manifest.json'))).sha256 !== upgrade.payload)
+      throw new BackupError('RECOVERY_REQUIRED');
+    if ((await validateSet(previous)).manifest.schema < migrations.length) {
+      source = previous;
+      upgrade = undefined;
+    }
+  }
   if (!upgrade) {
     const work = await newOwnedSet(root, 'work'),
       target = await newOwnedSet(root, 'sets');
-    // Copy first: never migrate or rewrite the archived schema-5 generation.
+    // Copy first: never migrate or rewrite an archived legacy generation.
     await captureSet(
       join(source, 'data/mnr-perfumes.db'),
       join(source, 'images'),
@@ -217,7 +230,7 @@ async function preparedGeneration(root: string, plan: RestorePlan) {
       id: target.id,
       payload: (await hashFile(join(target.path, 'manifest.json'))).sha256,
     };
-    await durableJson(join(p.plans, plan.id + '.upgrade.json'), {
+    await durableJson(join(p.plans, plan.id + `.upgrade-${migrations.length}.json`), {
       format: 1,
       source: plan.payload,
       ...upgrade,
@@ -227,7 +240,8 @@ async function preparedGeneration(root: string, plan: RestorePlan) {
   const target = join(p.sets, upgrade.id);
   if ((await hashFile(join(target, 'manifest.json'))).sha256 !== upgrade.payload)
     throw new BackupError('RECOVERY_REQUIRED');
-  if ((await validateSet(target)).manifest.schema !== 6) throw new BackupError('INCOMPATIBLE');
+  if ((await validateSet(target)).manifest.schema !== migrations.length)
+    throw new BackupError('INCOMPATIBLE');
   return upgrade.id;
 }
 interface Done {
@@ -380,7 +394,12 @@ export async function pruneProtections(root: string) {
       !protectedSets.has(plan.id) &&
       !(upgrade && protectedSets.has(upgrade.id))
     ) {
-      if (upgrade) await unlink(join(p.plans, plan.id + '.upgrade.json'));
+      if (upgrade) {
+        for (const suffix of ['.upgrade.json', `.upgrade-${migrations.length}.json`]) {
+          const binding = join(p.plans, plan.id + suffix);
+          if (await exists(binding)) await unlink(binding);
+        }
+      }
       await unlink(join(p.plans, plan.id + '.done.json'));
       await unlink(join(p.plans, plan.id + '.json'));
     }

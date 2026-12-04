@@ -4,6 +4,7 @@ import type { EntradaPessoa, Pessoa } from '../../../../shared/catalogos';
 import { GravacaoEstado } from '../../core/cadastros/estado';
 import { Button } from '../../shared/ui/button';
 import { Field } from '../../shared/ui/field';
+import { DateField } from '../../shared/ui/date-field';
 import { ContentState } from '../../shared/ui/content-state';
 import { Confirm } from '../../shared/ui/confirm';
 import { Badge } from '../../shared/ui/badge';
@@ -19,7 +20,7 @@ import {
 
 @Component({
   selector: 'mnr-pessoa-editor',
-  imports: [RouterLink, Button, Field, ContentState, Confirm, Badge],
+  imports: [RouterLink, Button, Field, DateField, ContentState, Confirm, Badge],
   templateUrl: './editor.html',
   styleUrl: './editor.scss',
 })

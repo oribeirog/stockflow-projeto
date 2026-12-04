@@ -335,7 +335,7 @@ test('backup fails closed for unavailable images; restore rejects corruption, tr
   await assert.rejects(createMediaSnapshot(f.db, f.photos, join(f.root, 'invalid-backup'), '4B'));
   assert.equal(existsSync(join(f.root, 'invalid-backup')), false);
 });
-test('future pre-migration backup includes independently restorable v6 images and manifest', async (t) => {
+test('future pre-migration backup includes independently restorable v7 images and manifest', async (t) => {
   const f = await fixture(t),
     staged = await f.photos.prepare(Buffer.from('pre migration'), 1);
   await f.photos.save(cmd({ produtoId: f.product.id, token: staged.token }), 1);
@@ -349,7 +349,7 @@ test('future pre-migration backup includes independently restorable v6 images an
     },
     [
       ...migrations,
-      { version: 7, name: 'fixture7', sql: 'CREATE TABLE fixture7(id INTEGER) STRICT;' },
+      { version: 8, name: 'fixture8', sql: 'CREATE TABLE fixture8(id INTEGER) STRICT;' },
     ],
   );
   const folder = readdirSync(join(f.root, 'backups')).find((name) => name.endsWith('.assets'));
