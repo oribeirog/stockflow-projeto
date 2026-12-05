@@ -268,7 +268,7 @@ test('D.3 identity cache: coalescing, bounded monotonic lifetime, failure and ex
   });
   assert.deepEqual(await bad.read(), { ok: false, code: 'DEVICE_UNAVAILABLE' });
 });
-test('D.3 authority: all 112 actual categories deny writes and unknown handlers, allow queries/recovery/export/activation', async () => {
+test('D.3 authority: all 114 actual categories deny writes and unknown handlers, allow queries/recovery/export/activation', async () => {
   let calls = 0,
     reads = 0;
   const a = new LicenseAuthority(
@@ -287,7 +287,7 @@ test('D.3 authority: all 112 actual categories deny writes and unknown handlers,
     assert.equal(result.ok, category !== 'commercial-write', channel);
   }
   assert.equal(reads, 31);
-  assert.equal(calls, 81);
+  assert.equal(calls, 83);
   assert.equal(
     (
       await a.run('unknown:write', () => {

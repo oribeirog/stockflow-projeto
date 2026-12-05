@@ -7,6 +7,7 @@ export class Field {
   readonly value = input('');
   readonly placeholder = input('');
   readonly hint = input('');
+  readonly inlineHint = input('');
   readonly disabled = input(false);
   readonly readonly = input(false);
   readonly required = input(false);

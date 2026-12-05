@@ -32,6 +32,8 @@ import { Field } from '../../shared/ui/field';
 import { Confirm } from '../../shared/ui/confirm';
 import { FormasPagamento } from '../compras/formas';
 import { reais, hojeLocal } from '../estoque/format';
+import { BarcodeReadQueue } from '../../shared/barcode-read-queue';
+import type { PreviaRascunhoVenda } from '../../../../shared/vendas-ipc';
 
 interface ItemInput {
   produtoId: number;
@@ -119,6 +121,22 @@ export class VendaEditor implements OnInit, OnDestroy {
   readonly formSearch = signal('');
   readonly clientMore = signal(false);
   readonly productMore = signal(false);
+  readonly scanPending = signal(0);
+  readonly scanMessage = signal('');
+  readonly scanErrors = signal<string[]>([]);
+  readonly scanErrorCount = signal(0);
+  readonly preview = signal<PreviaRascunhoVenda | null>(null);
+  readonly previewLoading = signal(false);
+  readonly previewError = signal('');
+  private productTimer?: ReturnType<typeof setTimeout>;
+  private previewTimer?: ReturnType<typeof setTimeout>;
+  private previewSequence = 0;
+  private productQuery = '';
+  private readonly reader = new BarcodeReadQueue(
+    (code) => this.readProduct(code),
+    (count) => this.scanPending.set(count),
+    (code) => this.scanFailure(code, 'Não foi possível concluir a leitura. Leia novamente.'),
+  );
   readonly formMore = signal(false);
   readonly managing = signal(false);
   readonly formPending = signal(false);
@@ -166,6 +184,10 @@ export class VendaEditor implements OnInit, OnDestroy {
   }
   ngOnDestroy() {
     this.destroyed = true;
+    this.reader.close();
+    clearTimeout(this.productTimer);
+    clearTimeout(this.previewTimer);
+    ++this.previewSequence;
     ++this.sequence;
     this.leaveResolver?.(false);
   }
@@ -177,6 +199,7 @@ export class VendaEditor implements OnInit, OnDestroy {
       this.dirty.set(true);
     }
     this.invalidate();
+    this.schedulePreview();
   }
   financialTouch() {
     if (this.locked) return;
@@ -254,7 +277,8 @@ export class VendaEditor implements OnInit, OnDestroy {
       payments: this.payments(),
     });
   }
-  async options(kind: 'client' | 'product' | 'form', more = false) {
+  async options(kind: 'client' | 'product' | 'form', more = false, productQuery?: string) {
+    if (kind === 'product' && !more) this.productQuery = productQuery ?? this.productSearch();
     const seq = ++this.optionSequences[kind],
       offset = more ? this.offsets[kind] + 25 : 0;
     const query = {
@@ -262,7 +286,7 @@ export class VendaEditor implements OnInit, OnDestroy {
         kind === 'client'
           ? this.clientSearch()
           : kind === 'product'
-            ? this.productSearch()
+            ? this.productQuery
             : this.formSearch(),
       ativo: true,
       limite: 26,
@@ -301,6 +325,20 @@ export class VendaEditor implements OnInit, OnDestroy {
     }
   }
   private adopt(d: Venda, preserve = false) {
+    clearTimeout(this.previewTimer);
+    ++this.previewSequence;
+    this.previewLoading.set(false);
+    this.previewError.set('');
+    this.preview.set(
+      d.itens.length
+        ? {
+            subtotalCentavos: d.subtotalCentavos,
+            descontoItensCentavos: d.descontoItensCentavos,
+            descontoGlobalCentavos: d.descontoGlobalCentavos,
+            totalCentavos: d.totalCentavos,
+          }
+        : null,
+    );
     this.correctionContext.set(null);
     if (d.estado === 'CONFIRMADO')
       void this.correctionsService
@@ -348,7 +386,7 @@ export class VendaEditor implements OnInit, OnDestroy {
     }
   }
   async load(id = this.doc()?.id ?? Number(this.route.snapshot.paramMap.get('id'))) {
-    if (this.locked) return;
+    if (this.locked || this.scanPending()) return;
     if (this.dirty() && !this.stale()) {
       this.message.set('Salve o preenchimento ou saia da edição antes de recarregar.');
       return;
@@ -394,19 +432,201 @@ export class VendaEditor implements OnInit, OnDestroy {
       this.message.set('Produto já incluído. Edite sua quantidade.');
       return;
     }
-    this.items.update((items) => [
-      ...items,
-      {
-        produtoId: p.id,
-        nome: `${p.nome} · ${p.sku}`,
-        quantidade: '1',
-        unitario: decimalText(p.precoVendaCentavos, 2),
-        descontoTipo: 'CENTAVOS',
-        desconto: '0,00',
-        motivo: '',
-      },
-    ]);
+    this.appendProduct(p);
+  }
+  private newItem(p: Produto): ItemInput {
+    return {
+      produtoId: p.id,
+      nome: `${p.nome} · ${p.sku}`,
+      quantidade: '1',
+      unitario: decimalText(p.precoVendaCentavos, 2),
+      descontoTipo: 'CENTAVOS',
+      desconto: '0,00',
+      motivo: '',
+    };
+  }
+  private appendProduct(p: Produto) {
+    this.items.update((items) => [...items, this.newItem(p)]);
     this.touch();
+  }
+  searchProducts(value: string) {
+    this.productSearch.set(value);
+    ++this.optionSequences.product;
+    clearTimeout(this.productTimer);
+    this.productTimer = setTimeout(() => void this.options('product'), 300);
+  }
+  readProductCode(event: Event) {
+    if (!(event instanceof KeyboardEvent)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const control = event.target as HTMLInputElement;
+    if (
+      event.repeat ||
+      event.isComposing ||
+      event.ctrlKey ||
+      event.altKey ||
+      event.metaKey ||
+      control.id !== 'venda-produto-busca' ||
+      control.ownerDocument.activeElement !== control ||
+      !this.canRead()
+    )
+      return;
+    const code = control.value.trim().normalize('NFC');
+    if (!code) return;
+    clearTimeout(this.productTimer);
+    ++this.optionSequences.product;
+    if (!this.reader.enqueue(code)) {
+      this.scanFailure(
+        code,
+        'Fila de leitura cheia. Aguarde e pressione Enter novamente; o código permanece no campo.',
+      );
+      return;
+    }
+    this.productSearch.set('');
+    control.value = '';
+  }
+  private canRead() {
+    return (
+      !this.destroyed &&
+      this.editable &&
+      !this.locked &&
+      !this.stale() &&
+      !this.readError() &&
+      !this.confirmation() &&
+      !this.managing() &&
+      !this.costReasonRequired() &&
+      !this.paymentTransition() &&
+      !document.querySelector('dialog[open]')
+    );
+  }
+  private scanFailure(code: string, message: string) {
+    if (this.destroyed) return;
+    this.scanErrorCount.update((n) => n + 1);
+    this.scanErrors.update((errors) => [...errors, `${code}: ${message}`].slice(-20));
+  }
+  clearScanErrors() {
+    this.scanErrors.set([]);
+    this.scanErrorCount.set(0);
+  }
+  private async readProduct(code: string) {
+    if (!this.canRead()) {
+      this.scanFailure(
+        code,
+        'A venda não está disponível para inclusão. Confira o estado e leia novamente.',
+      );
+      return;
+    }
+    if (code.length <= 4 || code.length > 128) {
+      await this.options('product', false, code);
+      this.scanMessage.set('Pesquisa pronta. Selecione o produto explicitamente na lista.');
+      return;
+    }
+    const found = await this.products.listar({ codigoBarrasExato: code, limite: 2 });
+    if (this.destroyed) return;
+    if (!found.ok) {
+      this.scanFailure(code, found.error.message);
+      return;
+    }
+    const matches = found.data.filter((p) => p.codigoBarras === code);
+    if (matches.length !== 1) {
+      await this.options('product', false, code);
+      if (this.destroyed) return;
+      if (matches.length)
+        this.scanMessage.set('Código ambíguo. Selecione o produto explicitamente na lista.');
+      else this.scanFailure(code, 'Produto não encontrado para este código.');
+      return;
+    }
+    const p = matches[0];
+    if (!p.ativo) {
+      this.scanFailure(code, 'Produto inativo.');
+      return;
+    }
+    const balance = await this.stock.obter(p.id);
+    if (this.destroyed) return;
+    if (!balance.ok) {
+      this.scanFailure(code, balance.error.message);
+      return;
+    }
+    if (!balance.data.ativo) {
+      this.scanFailure(code, 'Produto inativo.');
+      return;
+    }
+    this.saldos.update((s) => ({ ...s, [p.id]: balance.data.quantidade }));
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (!this.canRead()) break;
+      const existing = this.items().find((i) => i.produtoId === p.id);
+      const current = existing ? decimalInteger(existing.quantidade, 0, 1, 1_000_000_000) : 0;
+      if (current === null || current >= 1_000_000_000) {
+        this.scanFailure(code, 'Confira a quantidade do item antes de continuar.');
+        return;
+      }
+      const quantity = current + 1;
+      if (quantity > balance.data.quantidade) {
+        this.scanFailure(code, 'Estoque insuficiente para mais uma unidade.');
+        return;
+      }
+      const fingerprint = this.fingerprint();
+      const candidate = existing
+        ? this.items().map((i) =>
+            i.produtoId === p.id ? { ...i, quantidade: String(quantity) } : i,
+          )
+        : [...this.items(), this.newItem(p)];
+      let input: DadosRascunhoVenda;
+      try {
+        input = this.draft(candidate);
+      } catch (error) {
+        this.scanFailure(code, (error as Error).message);
+        return;
+      }
+      const total = await this.service.preverRascunho(input);
+      if (this.destroyed) return;
+      if (!this.canRead()) break;
+      if (fingerprint !== this.fingerprint()) continue;
+      if (!total.ok) {
+        this.scanFailure(code, total.error.message);
+        return;
+      }
+      // Same local item model and official draft builder used by manual selection.
+      if (existing) this.items.set(candidate);
+      else this.appendProduct(p);
+      if (existing) this.touch();
+      clearTimeout(this.previewTimer);
+      ++this.previewSequence;
+      this.previewLoading.set(false);
+      this.previewError.set('');
+      this.preview.set(total.data);
+      this.scanMessage.set(`${p.nome}: ${quantity} unidade(s) no preenchimento.`);
+      return;
+    }
+    this.scanFailure(
+      code,
+      'A venda mudou durante a consulta. Confira o preenchimento e leia novamente.',
+    );
+  }
+  private schedulePreview() {
+    clearTimeout(this.previewTimer);
+    const sequence = ++this.previewSequence;
+    this.preview.set(null);
+    this.previewError.set('');
+    this.previewLoading.set(this.items().length > 0);
+    this.previewTimer = setTimeout(() => void this.refreshPreview(sequence), 150);
+  }
+  private async refreshPreview(sequence: number) {
+    if (this.destroyed || !this.editable || !this.items().length) {
+      this.previewLoading.set(false);
+      return;
+    }
+    try {
+      const result = await this.service.preverRascunho(this.draft());
+      if (this.destroyed || sequence !== this.previewSequence) return;
+      this.previewLoading.set(false);
+      if (result.ok) this.preview.set(result.data);
+      else this.previewError.set(result.error.message);
+    } catch (error) {
+      if (sequence !== this.previewSequence) return;
+      this.previewLoading.set(false);
+      this.previewError.set((error as Error).message);
+    }
   }
   itemChange(index: number, key: keyof Omit<ItemInput, 'produtoId' | 'nome'>, value: string) {
     if (this.locked) return;
@@ -452,13 +672,13 @@ export class VendaEditor implements OnInit, OnDestroy {
       throw Error('Informe um percentual de 0 a 100, com até duas casas decimais.');
     return { tipo, valor };
   }
-  private draft(): DadosRascunhoVenda {
+  private draft(items = this.items()): DadosRascunhoVenda {
     return {
       id: this.doc()?.id,
       versaoEsperada: this.doc()?.versao,
       clienteId: this.cliente ? Number(this.cliente) : null,
       dataComercial: this.data,
-      itens: this.items().map((i) => {
+      itens: items.map((i) => {
         const quantidade = decimalInteger(i.quantidade, 0, 1, 1_000_000_000);
         if (quantidade === null) throw Error('Informe quantidades inteiras positivas.');
         return {
@@ -479,6 +699,10 @@ export class VendaEditor implements OnInit, OnDestroy {
       throw Error('Informe justificativa de até 4.000 caracteres.');
   }
   async save() {
+    if (this.scanPending()) {
+      this.message.set('Aguarde as leituras pendentes antes de salvar.');
+      return false;
+    }
     if (this.locked || !this.editable || this.stale() || this.readError()) return false;
     this.invalidate();
     if (this.doc() && !this.dirty() && this.doc()!.modalidadeVenda === this.modalidade) {
@@ -574,6 +798,10 @@ export class VendaEditor implements OnInit, OnDestroy {
     };
   }
   async review(dividir = false) {
+    if (this.scanPending()) {
+      this.message.set('Aguarde as leituras pendentes antes de revisar.');
+      return;
+    }
     if (this.locked || !this.editable || this.stale() || this.readError()) {
       this.message.set(
         this.uncertain()
@@ -655,6 +883,7 @@ export class VendaEditor implements OnInit, OnDestroy {
     }
   }
   prepareConfirm() {
+    if (this.scanPending()) return;
     if (this.locked || !this.reviewed() || this.fingerprint() !== this.reviewFingerprint) {
       this.invalidate();
       this.message.set('O plano mudou ou não foi revisado. Revise novamente antes de confirmar.');
@@ -677,6 +906,7 @@ export class VendaEditor implements OnInit, OnDestroy {
     this.confirmation.set('confirm');
   }
   prepareDiscard() {
+    if (this.scanPending()) return;
     if (this.locked || !this.doc() || !this.editable || this.stale()) return;
     try {
       this.validReason();
@@ -691,6 +921,7 @@ export class VendaEditor implements OnInit, OnDestroy {
     this.confirmation.set('discard');
   }
   async confirm() {
+    if (this.scanPending()) return;
     const mode = this.confirmation();
     this.confirmation.set(null);
     if (mode === 'leave') {
@@ -736,6 +967,10 @@ export class VendaEditor implements OnInit, OnDestroy {
     if (!this.busy() && this.uncertain() && this.intention) await this.execute();
   }
   private async execute(): Promise<boolean> {
+    clearTimeout(this.previewTimer);
+    ++this.previewSequence;
+    this.previewLoading.set(false);
+    this.preview.set(null);
     this.busy.set(true);
     this.operationId.set(this.intention!.operacaoId);
     this.message.set('');
@@ -784,7 +1019,7 @@ export class VendaEditor implements OnInit, OnDestroy {
     return !this.readError();
   }
   async openForms() {
-    if (this.locked) return;
+    if (this.locked || this.scanPending()) return;
     this.invalidate();
     this.managing.set(true);
     setTimeout(() => this.manageDialog()?.nativeElement.showModal(), 0);
@@ -812,7 +1047,7 @@ export class VendaEditor implements OnInit, OnDestroy {
     this.leaveResolver = undefined;
   }
   canLeave(): boolean | Promise<boolean> {
-    if (this.locked || this.managing()) {
+    if (this.locked || this.managing() || this.scanPending()) {
       this.message.set('Conclua a operação pendente antes de sair.');
       return false;
     }
@@ -837,7 +1072,13 @@ export class VendaEditor implements OnInit, OnDestroy {
     );
   }
   @HostListener('window:beforeunload', ['$event']) beforeUnload(event: BeforeUnloadEvent) {
-    if (this.dirty() || this.financialPending || this.locked || this.managing()) {
+    if (
+      this.dirty() ||
+      this.financialPending ||
+      this.locked ||
+      this.managing() ||
+      this.scanPending()
+    ) {
       event.preventDefault();
       event.returnValue = '';
     }

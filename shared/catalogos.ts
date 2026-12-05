@@ -69,6 +69,8 @@ export interface Produto extends Referencia {
 export const UNIDADES_COMERCIAIS = ['UN', 'CX', 'PCT', 'KIT', 'PAR', 'FR'] as const;
 export type UnidadeComercial = (typeof UNIDADES_COMERCIAIS)[number];
 export interface ConsultaCadastro {
+  // Products/stock only: exact lookup, without matching names, SKU or fragments.
+  codigoBarrasExato?: string;
   tabela?: TableQuery;
   busca?: string;
   ativo?: boolean;

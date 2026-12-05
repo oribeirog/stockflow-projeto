@@ -4,13 +4,19 @@
       <mnr-panel title="Consultar estoque" icon="filter" kind="filters"
         ><div class="filter-grid stock-filter-grid">
           <div>
-            <label for="estoque-search">Nome ou SKU</label
+            <label class="barcode-label" for="estoque-search"
+              >Nome, SKU ou código de barras<span class="barcode-hint" id="estoque-search-hint">
+                | Leitor USB: Enter • Trechos: 4+ dígitos</span
+              ></label
             ><input
               id="estoque-search"
               type="search"
               maxlength="200"
               [value]="search()"
               (input)="search.set($any($event.target).value)"
+              (keydown.enter)="searchEnter($event)"
+              placeholder="Nome, SKU ou código (leitor USB)"
+              aria-describedby="estoque-search-hint"
             />
           </div>
           <div>

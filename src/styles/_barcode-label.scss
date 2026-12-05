@@ -1,0 +1,31 @@
+// Opt-in styles for barcode search labels; no global selector changes.
+@mixin label {
+  .barcode-label {
+    display: block;
+  }
+  .barcode-hint {
+    display: inline;
+    margin: 0;
+    font-size: var(--text-small);
+    font-weight: 400;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+  }
+}
+@mixin reader-row {
+  .product-reader-row.entry-grid {
+    grid-template-columns: minmax(0, 3fr) minmax(180px, 1fr);
+    > mnr-button {
+      grid-column: 2;
+      justify-self: end;
+    }
+  }
+  @container (max-width: 650px) {
+    .product-reader-row.entry-grid {
+      grid-template-columns: minmax(0, 1fr);
+      > mnr-button {
+        grid-column: 1;
+      }
+    }
+  }
+}

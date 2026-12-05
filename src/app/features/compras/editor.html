@@ -29,7 +29,7 @@
     >Consultar versão atual preservando preenchimento</mnr-button
   >
   } @if (editable && !loading() && (!readError() || doc())) {
-  <p>Valores de preenchimento. Os totais oficiais serão apresentados após salvar e revisar.</p>
+  <p>Inclua os produtos e informe os custos de aquisição. Salve e revise antes de confirmar.</p>
   <fieldset [disabled]="locked || !!readError()" class="stack">
     <legend>Rascunho de compra</legend>
     <div class="entry-grid">
@@ -67,12 +67,15 @@
         (valueChanged)="data=$event; touch()"
       />
     </div>
-    <div class="entry-grid">
+    <div class="entry-grid product-reader-row">
       <mnr-field
         controlId="compra-produto-busca"
-        label="Pesquisar produto ativo por nome, SKU ou código de barras"
+        label="Ler código de barras ou pesquisar produto"
+        inlineHint="Leitor USB: Enter • Busca parcial: seleção manual"
+        [maxLength]="200"
+        (keydown.enter)="readProductCode($event)"
         [value]="productSearch()"
-        (valueChanged)="productSearch.set($event); options('product')"
+        (valueChanged)="searchProducts($event)"
       /><label
         >Adicionar produto<select
           id="compra-produto"
@@ -87,7 +90,36 @@
       <mnr-button variant="secondary" (pressed)="options('product',true)">Mais produtos</mnr-button>
       }
     </div>
-    @for (i of items(); track i.produtoId; let n=$index) {
+    @if (scanPending()) {
+    <p id="compra-leituras-pendentes" role="status">
+      Leituras pendentes: {{scanPending()}}. Aguarde antes de salvar ou revisar.
+    </p>
+    } @if (scanMessage()) {
+    <p id="compra-leitura-mensagem" role="status">{{scanMessage()}}</p>
+    } @if (scanErrorCount()) {
+    <div id="compra-leitura-erros" role="status">
+      <p>Leituras não incluídas: {{scanErrorCount()}}. Últimas ocorrências:</p>
+      <ul>
+        @for (error of scanErrors(); track $index) {
+        <li>{{error}}</li>
+        }
+      </ul>
+      <mnr-button variant="secondary" (pressed)="clearScanErrors()"
+        >Limpar avisos de leitura</mnr-button
+      >
+    </div>
+    } @if (previewLoading()) {
+    <p role="status">Atualizando total do preenchimento…</p>
+    } @if (preview(); as total) {
+    <p id="compra-previa" role="status">
+      <strong>Total do preenchimento: {{reais(total.totalCentavos)}}</strong> · Confira na revisão
+      antes de confirmar.
+    </p>
+    } @if (previewError()) {
+    <p id="compra-previa-erro" role="status">
+      Confira o preenchimento para calcular o total: {{previewError()}}
+    </p>
+    } @for (i of items(); track i.produtoId; let n=$index) {
     <fieldset class="stack">
       <legend>{{i.nome}}</legend>
       <div class="entry-grid">
@@ -173,7 +205,9 @@
       [value]="motivo"
       (valueChanged)="motivo=$event; invalidate()"
     />
-    <mnr-button [disabled]="stale()" (pressed)="save()">Salvar rascunho</mnr-button>
+    <mnr-button [disabled]="stale() || !!scanPending()" (pressed)="save()"
+      >Salvar rascunho</mnr-button
+    >
     @if (doc() && !dirty()) {
     <p>
       Dados comerciais salvos. Configure o pagamento e revise sem repetir a justificativa comercial.
@@ -236,7 +270,10 @@
     }
   </fieldset>
   <div class="row">
-    <mnr-button [disabled]="locked || stale() || !!readError()" (pressed)="review()"
+    <mnr-button
+      [disabled]="locked || stale() || !!readError()"
+      [disabled]="!!scanPending()"
+      (pressed)="review()"
       >Salvar e revisar compra</mnr-button
     >@if (doc()) {
     <mnr-button

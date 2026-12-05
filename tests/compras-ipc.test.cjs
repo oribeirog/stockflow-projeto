@@ -291,7 +291,7 @@ test('purchase boundary filters before pagination and rejects sales, generic fie
   ])
     assert.equal(s.call('listar', query).error.code, 'VALIDATION');
 });
-test('preload exposes exactly five fixed purchase operations with no generic invocation', async () => {
+test('preload exposes exactly six fixed purchase operations with no generic invocation', async () => {
   let api;
   const calls = [];
   vm.runInNewContext(readFileSync('dist/electron/preload/index.cjs', 'utf8'), {

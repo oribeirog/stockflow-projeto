@@ -33,6 +33,9 @@ export class IntencaoVenda<T> {
 @Injectable({ providedIn: 'root' })
 export class VendasService {
   private readonly desktop = inject(DesktopService);
+  preverRascunho(input: Parameters<VendasApi['preverRascunho']>[0]) {
+    return this.call((api) => api.preverRascunho(input));
+  }
   listar(input: ConsultaVendas) {
     return this.call((api) => api.listar(input));
   }

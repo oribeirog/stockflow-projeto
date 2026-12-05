@@ -115,8 +115,17 @@ export class Perfumes implements OnDestroy {
     clearTimeout(this.timer);
     void this.load(0);
   }
+  searchEnter(event: Event) {
+    if (!(event instanceof KeyboardEvent)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.repeat || event.isComposing) return;
+    this.filter();
+    (event.target as HTMLInputElement).select();
+  }
   searching(value: string) {
     this.search.set(value);
+    ++this.generation;
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.filter(), 300);
   }

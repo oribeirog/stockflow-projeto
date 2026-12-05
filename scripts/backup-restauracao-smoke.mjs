@@ -23,6 +23,11 @@ import { planilhasScenario } from './planilhas-catalogo-scenario.mjs';
 import { menarssScenario } from './menarss-scenario.mjs';
 import { tableQueryScenario, seedTableQueryExamples } from './table-query-scenario.mjs';
 import {
+  seedBarcodeExamples,
+  barcodeScenario,
+  barcodeUnlicensedScenario,
+} from './barcode-scenario.mjs';
+import {
   prepareCommercialTest,
   commercialStart,
   commercialCheckpoint,
@@ -41,6 +46,10 @@ import {
 import { visualScenario, visualDialog } from './visual-scenario.mjs';
 import { themeScenario, selectTheme } from './theme-scenario.mjs';
 import { nascimentoScenario, nascimentoCheckpoint } from './data-nascimento-scenario.mjs';
+import {
+  barcodePurchaseScenario,
+  barcodePurchaseUnlicensedScenario,
+} from './barcode-purchase-scenario.mjs';
 import { auditCheckpoint } from './consolidacao-gerencial-scenario.mjs';
 const require = createRequire(import.meta.url),
   { backupFixture } = require('../tests/helpers/backup-fixture.cjs'),
@@ -197,6 +206,7 @@ if (process.argv.includes('--correcoes-operacionais')) {
   await f.photos.save(f.command({ produtoId: f.cycle.manual.id, token: token.token }), 7);
 }
 if (process.argv.includes('--tabelas')) seedTableQueryExamples(f);
+const barcodeExamples = process.argv.includes('--barcode') ? seedBarcodeExamples(f) : undefined;
 const initialSnapshot = stateSnapshot(f.db),
   initialSequences = f.db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all(),
   archive = join(f.outputs, 'MNR Teste + @.mnrbackup'),
@@ -518,6 +528,28 @@ try {
   child = spawnApp();
   await attach(child);
   let oldPid = await m('process.pid');
+  if (barcodeExamples && commercialOwner) {
+    await barcodeUnlicensedScenario({
+      e,
+      m,
+      until,
+      click,
+      call,
+      mode,
+      examples: barcodeExamples,
+      snapshot: () => stateSnapshot(db),
+    });
+    await barcodePurchaseUnlicensedScenario({
+      e,
+      m,
+      until,
+      click,
+      call,
+      mode,
+      examples: barcodeExamples,
+      snapshot: () => stateSnapshot(db),
+    });
+  }
   if (process.argv.includes('--tabelas'))
     await tableQueryScenario({ e, m, until, call, root, mode, snapshot: () => stateSnapshot(db) });
   if (commercialOwner)
@@ -626,6 +658,32 @@ try {
   }
   if (nascimentoMode) {
     nascimentoRecords = await nascimentoScenario({ e, m, until, click, call, mode });
+    before = stateSnapshot(db);
+    sequencesA = db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all();
+  }
+  if (barcodeExamples) {
+    await barcodeScenario({
+      e,
+      m,
+      until,
+      click,
+      call,
+      mode,
+      examples: barcodeExamples,
+      paymentId: f.cycle.pix,
+      snapshot: () => stateSnapshot(db),
+    });
+    await barcodePurchaseScenario({
+      e,
+      m,
+      until,
+      click,
+      call,
+      mode,
+      examples: barcodeExamples,
+      paymentId: f.cycle.pix,
+      snapshot: () => stateSnapshot(db),
+    });
     before = stateSnapshot(db);
     sequencesA = db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all();
   }

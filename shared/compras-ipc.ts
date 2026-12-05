@@ -80,7 +80,12 @@ export type CodigoErroCompra =
 export type ResultadoCompra<T> =
   | { ok: true; data: T }
   | { ok: false; error: { code: CodigoErroCompra; message: string } };
+export type PreviaRascunhoCompra = Pick<
+  Compra,
+  'subtotalCentavos' | 'descontoItensCentavos' | 'descontoGlobalCentavos' | 'totalCentavos'
+>;
 export interface ComprasApi {
+  preverRascunho(input: DadosRascunhoCompra): Promise<ResultadoCompra<PreviaRascunhoCompra>>;
   listar(input: ConsultaCompras): Promise<ResultadoCompra<PaginaCompras>>;
   obter(id: number): Promise<ResultadoCompra<DetalheCompra>>;
   salvarRascunho(command: ComandoComercial<DadosRascunhoCompra>): Promise<ResultadoCompra<Compra>>;
@@ -90,6 +95,7 @@ export interface ComprasApi {
   ): Promise<ResultadoCompra<Compra>>;
 }
 export const CANAIS_COMPRAS = {
+  preverRascunho: 'compras:prever-rascunho',
   listar: 'compras:listar',
   obter: 'compras:obter',
   salvarRascunho: 'compras:salvar-rascunho',

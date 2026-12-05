@@ -47,6 +47,14 @@ export class Estoque implements OnInit, OnDestroy {
   retry() {
     return this.load(this.requestedPage);
   }
+  searchEnter(event: Event) {
+    if (!(event instanceof KeyboardEvent)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.repeat || event.isComposing) return;
+    void this.load(0);
+    (event.target as HTMLInputElement).select();
+  }
   ngOnInit() {
     void this.load();
   }

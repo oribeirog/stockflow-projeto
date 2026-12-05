@@ -1,4 +1,5 @@
 import { STOCK_HISTORY_COLUMNS } from '../../shared/table-query';
+import { barcodeSearch } from './barcode-search';
 import { STOCK_COLUMNS, STOCK_CONDITION } from '../../shared/table-query';
 import { columnSql, sqlColumns, registerTableFunctions } from './table-query';
 import type Database from 'better-sqlite3';
@@ -11,6 +12,7 @@ import {
   optionalText,
   record,
   CadastroError,
+  text,
 } from './catalog-validation';
 import { createStockService } from './estoque';
 
@@ -56,8 +58,13 @@ export function createStockQueryService(db: Database.Database, version: string) 
         'limite',
         'deslocamento',
         'tabela',
+        'codigoBarrasExato',
       ]);
       const texto = optionalText(f['busca'], 'busca', 200) ?? '';
+      const exact =
+        f['codigoBarrasExato'] === undefined
+          ? undefined
+          : text(f['codigoBarrasExato'], 'codigoBarrasExato', 128);
       const busca = nameKey(texto);
       const ativo = active(f['ativo']);
       const baixo = active(f['somenteBaixo']) ?? false;
@@ -87,25 +94,33 @@ export function createStockQueryService(db: Database.Database, version: string) 
         expression: 'p.estoque_minimo',
       };
       const query = columnSql(f['tabela'], columns, 'p.nome,p.id');
+      const barcode = barcodeSearch('p.codigo_barras', texto);
+      const params = {
+        ...query.params,
+        ...barcode.params,
+        ...(exact === undefined ? {} : { barcodeExact: exact }),
+      };
       const from = `FROM produtos p JOIN saldos_estoque s ON s.produto_id=p.id
-        WHERE (instr(mnr_nome_chave(p.nome || char(32) || p.sku),?)>0 OR p.codigo_barras=?)
-        AND (? IS NULL OR p.ativo=?) AND (?=0 OR s.quantidade<p.estoque_minimo) ${query.where}`;
+        WHERE (instr(mnr_nome_chave(p.nome || char(32) || p.sku),?)>0 OR ${barcode.where})
+        AND (? IS NULL OR p.ativo=?) AND (?=0 OR s.quantidade<p.estoque_minimo)
+        ${exact === undefined ? '' : 'AND p.codigo_barras=@barcodeExact'} ${query.where}`;
       const args = [
         busca,
-        texto,
         ativo === undefined ? null : Number(ativo),
         ativo === undefined ? null : Number(ativo),
         Number(baixo),
       ];
       return db.transaction(() => {
         const rows = db
-          .prepare(`SELECT ${fields} ${from} ORDER BY ${query.order} LIMIT ? OFFSET ?`)
-          .all(query.params, ...args, limite + 1, offset) as Stored[];
+          .prepare(
+            `SELECT ${fields} ${from} ORDER BY ${barcode.order}${query.order} LIMIT ? OFFSET ?`,
+          )
+          .all(params, ...args, limite + 1, offset) as Stored[];
         let total = 0n;
         // Avoid SQLite SUM overflow and Number precision loss across many products.
         for (const row of db
           .prepare(`SELECT s.valor_total_centavos AS valor ${from}`)
-          .iterate(query.params, ...args) as Iterable<{ valor: number }>)
+          .iterate(params, ...args) as Iterable<{ valor: number }>)
           total += BigInt(row.valor);
         return {
           itens: rows.slice(0, limite).map(dto),

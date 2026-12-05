@@ -1,5 +1,10 @@
 <label [for]="controlId()" [class.sr-only]="hideLabel()"
-  >{{ label() }}{{required() ? ' *' : ''}}</label
+  >{{ label() }}{{required() ? ' *' : ''}}@if (inlineHint()) {<span
+    class="barcode-hint"
+    [id]="controlId() + '-inline-hint'"
+  >
+    | {{inlineHint()}}</span
+  >}</label
 >
 @if (multiline()) {
 <textarea
@@ -10,7 +15,7 @@
   [readOnly]="readonly()"
   [maxLength]="maxLength()"
   [attr.aria-invalid]="error() ? 'true' : null"
-  [attr.aria-describedby]="(hint() ? controlId() + '-hint ' : '') + (error() ? controlId() + '-error' : '')"
+  [attr.aria-describedby]="(inlineHint() ? controlId() + '-inline-hint ' : '') + (hint() ? controlId() + '-hint ' : '') + (error() ? controlId() + '-error' : '')"
   (input)="valueChanged.emit($any($event.target).value)"
 ></textarea>
 } @else {
@@ -24,7 +29,7 @@
   [maxLength]="maxLength()"
   [attr.inputmode]="inputMode()"
   [attr.aria-invalid]="error() ? 'true' : null"
-  [attr.aria-describedby]="(hint() ? controlId() + '-hint ' : '') + (error() ? controlId() + '-error' : '')"
+  [attr.aria-describedby]="(inlineHint() ? controlId() + '-inline-hint ' : '') + (hint() ? controlId() + '-hint ' : '') + (error() ? controlId() + '-error' : '')"
   (input)="valueChanged.emit($any($event.target).value)"
 />
 } @if (hint()) {

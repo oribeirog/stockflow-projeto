@@ -1,4 +1,5 @@
 import { PRODUCT_COLUMNS } from '../../shared/table-query';
+import { barcodeSearch } from './barcode-search';
 import { dataNascimentoCivil } from '../../shared/pessoa-values';
 import { columnSql, sqlColumns } from './table-query';
 import type Database from 'better-sqlite3';
@@ -121,7 +122,7 @@ export function createCatalogService(db: Database.Database, appVersion: string) 
       'ativo',
       'limite',
       'deslocamento',
-      ...(table === 'produtos' ? ['tabela'] : []),
+      ...(table === 'produtos' ? ['tabela', 'codigoBarrasExato'] : []),
     ]);
     const search = optionalText(value['busca'], 'busca', 200) ?? '';
     const isActive = active(value['ativo']);
@@ -145,17 +146,26 @@ export function createCatalogService(db: Database.Database, appVersion: string) 
     columns['categoria'].order =
       '(SELECT c.nome_chave FROM categorias c WHERE c.id=produtos.categoria_id)';
     const query = columnSql(value['tabela'], columns, 'nome, id');
+    const barcode = barcodeSearch('codigo_barras', search);
+    const exact =
+      value['codigoBarrasExato'] === undefined
+        ? undefined
+        : text(value['codigoBarrasExato'], 'codigoBarrasExato', 128);
     return db
       .prepare(
         `SELECT ${fields} FROM ${table}
-      WHERE (instr(${expression}, ?) > 0 ${table === 'produtos' ? 'OR codigo_barras = ?' : ''}) AND (? IS NULL OR ativo = ?)
-      ${query.where} ORDER BY ${query.order} LIMIT ? OFFSET ?`,
+      WHERE (instr(${expression}, ?) > 0 ${table === 'produtos' ? `OR ${barcode.where}` : ''}) AND (? IS NULL OR ativo = ?)
+      ${exact === undefined ? '' : 'AND codigo_barras=@barcodeExact'}
+      ${query.where} ORDER BY ${table === 'produtos' ? barcode.order : ''}${query.order} LIMIT ? OFFSET ?`,
       )
       .all(
-        query.params,
+        {
+          ...query.params,
+          ...(table === 'produtos' ? barcode.params : {}),
+          ...(exact === undefined ? {} : { barcodeExact: exact }),
+        },
         ...[
           nameKey(search),
-          ...(table === 'produtos' ? [search] : []),
           isActive === undefined ? null : Number(isActive),
           isActive === undefined ? null : Number(isActive),
           limit,

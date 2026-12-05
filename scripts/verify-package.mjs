@@ -124,6 +124,13 @@ assert(files.includes('/dist/electron/services/backup/worker.js'), 'Backup worke
 for (const file of [
   'dist/shared/planilhas-catalogo.js',
   'dist/electron/services/catalogos.js',
+  'dist/electron/services/barcode-search.js',
+  'dist/electron/services/estoque-consulta.js',
+  'dist/electron/services/vendas.js',
+  'dist/electron/services/compras.js',
+  'dist/electron/ipc/compras.js',
+  'dist/electron/services/comercial.js',
+  'dist/electron/ipc/vendas.js',
   'dist/electron/ipc/index.js',
   'dist/electron/ipc/planilhas-catalogo.js',
   'dist/electron/services/planilhas-catalogo/controller.js',

@@ -18,6 +18,7 @@ export class ConsultaEstado<T> {
   async carregar(consulta: ConsultaCadastro = {}) {
     const mudouFiltro =
       consulta.busca !== this.consulta.busca ||
+      consulta.codigoBarrasExato !== this.consulta.codigoBarrasExato ||
       consulta.ativo !== this.consulta.ativo ||
       consulta.limite !== this.consulta.limite;
     this.consulta = { ...consulta, deslocamento: mudouFiltro ? 0 : (consulta.deslocamento ?? 0) };

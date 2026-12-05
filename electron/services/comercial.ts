@@ -158,6 +158,29 @@ const itemFields = `id,sequencia,produto_id AS produtoId,sku_historico AS skuHis
   frete_rateado_centavos AS freteRateadoCentavos,despesas_rateadas_centavos AS despesasRateadasCentavos,
   valor_liquido_centavos AS valorLiquidoCentavos,valor_custo_estoque_centavos AS valorCustoEstoqueCentavos,motivo`;
 
+function draftValues(data: DadosRascunho) {
+  const bruto = data.itens.map((i) =>
+    dinheiro(BigInt(i.quantidade) * BigInt(i.valorUnitarioCentavos)),
+  );
+  const discounts = data.itens.map((i, n) => descontoCentavos(bruto[n], i.desconto));
+  const bases = bruto.map((n, i) => n - discounts[i]);
+  const global = descontoCentavos(somar(bases), data.descontoGlobal);
+  const globals = ratear(global, bases),
+    liquids = bases.map((n, i) => n - globals[i]);
+  const shippingBases = somar(liquids) === 0 ? data.itens.map((i) => i.quantidade) : liquids;
+  const shipping = ratear(data.freteCentavos ?? 0, shippingBases),
+    expenses = ratear(data.despesasDiretasCentavos ?? 0, shippingBases);
+  const totals = [
+    somar(bruto),
+    somar(discounts),
+    global,
+    data.freteCentavos ?? 0,
+    data.despesasDiretasCentavos ?? 0,
+    somar([...liquids, data.freteCentavos ?? 0, data.despesasDiretasCentavos ?? 0]),
+  ];
+  return { bruto, discounts, globals, shipping, expenses, liquids, totals };
+}
+
 export function createCommercialService(
   db: Database.Database,
   appVersion: string,
@@ -311,25 +334,7 @@ export function createCommercialService(
     const products = new Map(
       data.itens.map((item) => [item.produtoId, catalog.getProduct(item.produtoId)]),
     );
-    const bruto = data.itens.map((i) =>
-      dinheiro(BigInt(i.quantidade) * BigInt(i.valorUnitarioCentavos)),
-    );
-    const discounts = data.itens.map((i, n) => descontoCentavos(bruto[n], i.desconto));
-    const bases = bruto.map((n, i) => n - discounts[i]);
-    const global = descontoCentavos(somar(bases), data.descontoGlobal);
-    const globals = ratear(global, bases),
-      liquids = bases.map((n, i) => n - globals[i]);
-    const shippingBases = somar(liquids) === 0 ? data.itens.map((i) => i.quantidade) : liquids;
-    const shipping = ratear(data.freteCentavos ?? 0, shippingBases),
-      expenses = ratear(data.despesasDiretasCentavos ?? 0, shippingBases);
-    const totals = [
-      somar(bruto),
-      somar(discounts),
-      global,
-      data.freteCentavos ?? 0,
-      data.despesasDiretasCentavos ?? 0,
-      somar([...liquids, data.freteCentavos ?? 0, data.despesasDiretasCentavos ?? 0]),
-    ];
+    const { bruto, discounts, globals, shipping, expenses, liquids, totals } = draftValues(data);
     const values = [
       data.clienteId,
       data.fornecedorId,
@@ -534,6 +539,24 @@ export function createCommercialService(
       ).run(id, parcelIds[0], p.valorCentavos);
   }
   return {
+    preverRascunho: (input: unknown) =>
+      handle(() =>
+        db.transaction(() => {
+          const data = normalizeDraft(input, clock());
+          if (data.id && draft(data.id, data.versaoEsperada!).tipo !== data.tipo)
+            fail('Tipo do documento é imutável.');
+          if (data.clienteId) catalog.getPerson('CLIENTE', data.clienteId);
+          if (data.fornecedorId) catalog.getPerson('FORNECEDOR', data.fornecedorId);
+          for (const item of data.itens) catalog.getProduct(item.produtoId);
+          const { totals } = draftValues(data);
+          return {
+            subtotalCentavos: totals[0],
+            descontoItensCentavos: totals[1],
+            descontoGlobalCentavos: totals[2],
+            totalCentavos: totals[5],
+          };
+        })(),
+      ),
     salvarRascunho: (command: unknown) => write('COMERCIAL_SALVAR', command, normalizeDraft, save),
     confirmar: (command: unknown) =>
       write('COMERCIAL_CONFIRMAR', command, normalizeConfirmation, confirm),

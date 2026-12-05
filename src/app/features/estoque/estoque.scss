@@ -1,4 +1,11 @@
 @use '../../../styles/catalog';
+@use '../../../styles/barcode-label';
+@include barcode-label.label;
+@media (min-width: 1201px) {
+  .stock-filter-grid {
+    grid-template-columns: minmax(220px, 1fr) 112px auto;
+  }
+}
 .stock-balances {
   --columns-min-width: 1200px;
   .stock-product {

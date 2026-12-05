@@ -220,6 +220,20 @@ export function createSalesService(db: Database.Database, version: string) {
       .immediate();
   }
   return {
+    preverRascunho: (input: unknown) => {
+      const data = record(input, [
+        'id',
+        'versaoEsperada',
+        'clienteId',
+        'modalidadeVenda',
+        'dataComercial',
+        'itens',
+        'descontoGlobal',
+        'observacoes',
+      ]);
+      if (data['id'] !== undefined) sale(data['id']);
+      return commercial.preverRascunho({ ...data, tipo: 'VENDA' });
+    },
     salvarRascunho: (i: unknown) => write('salvarRascunho', i),
     confirmar: (i: unknown) => write('confirmar', i),
     confirmarComEntrada: (i: unknown) => write('confirmarComEntrada', i),

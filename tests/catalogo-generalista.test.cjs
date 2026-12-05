@@ -94,7 +94,9 @@ test('Pré-5.2 A: universal products, exact barcode text, immutable units, legac
   );
   for (const busca of ['carteira a mao', 'general-cx', '0000000123'])
     assert(cat.listProducts({ busca }).some((p) => p.id === saved.id));
-  assert(!cat.listProducts({ busca: '000000123' }).some((p) => p.id === saved.id));
+  assert(cat.listProducts({ busca: '000000123' }).some((p) => p.id === saved.id));
+  assert(!cat.listProducts({ codigoBarrasExato: '000000123' }).some((p) => p.id === saved.id));
+  assert.equal(cat.getProduct(saved.id).codigoBarras, '0000000123');
   for (const dados of [
     { ...base, sku: 'OTHER', codigoBarras: '0000000123' },
     { ...base, sku: 'GENERAL-CX', codigoBarras: null },

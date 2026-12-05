@@ -71,7 +71,12 @@ export interface PaginaVendas {
   temMais: boolean;
 }
 export type ResultadoVenda<T> = ResultadoCompra<T>;
+export type PreviaRascunhoVenda = Pick<
+  Venda,
+  'subtotalCentavos' | 'descontoItensCentavos' | 'descontoGlobalCentavos' | 'totalCentavos'
+>;
 export interface VendasApi {
+  preverRascunho(input: DadosRascunhoVenda): Promise<ResultadoVenda<PreviaRascunhoVenda>>;
   listar(input: ConsultaVendas): Promise<ResultadoVenda<PaginaVendas>>;
   obter(id: number): Promise<ResultadoVenda<Venda>>;
   salvarRascunho(command: ComandoComercial<DadosRascunhoVenda>): Promise<ResultadoVenda<Venda>>;
@@ -89,6 +94,7 @@ export interface VendasApi {
   ): Promise<ResultadoVenda<Venda>>;
 }
 export const CANAIS_VENDAS = {
+  preverRascunho: 'vendas:prever-rascunho',
   listar: 'vendas:listar',
   obter: 'vendas:obter',
   salvarRascunho: 'vendas:salvar-rascunho',

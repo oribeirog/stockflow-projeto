@@ -8,6 +8,33 @@ e migrados pelo mecanismo oficial.
 Consulte [Produtos e identidade MENARSS](docs/menarss-produtos-identidade.md) para
 centralização, ativos de marca, ícones, testes e checklist de validação.
 
+## Pré-5.2 E.3 — Código de barras e leitor
+
+Produtos e Estoque pesquisam códigos completos e trechos numéricos a partir de
+quatro dígitos, além de nome e SKU. A prioridade é código exato, final do código,
+outros trechos e nome/SKU; filtros, ordenação por coluna e paginação continuam
+combinados. Enter no campo de busca executa somente a consulta.
+
+Na Nova Venda e na Nova Compra, o campo **Ler código de barras ou pesquisar produto** recebe
+teclado, colagem ou leitor HID com sufixo Enter. Um código exato, inequívoco e
+com mais de quatro caracteres inclui uma unidade ou incrementa o item existente,
+respeitando as regras oficiais de cada operação. Trechos curtos e ambiguidades exigem
+seleção manual. Leituras são processadas em sequência, sem deduplicar códigos
+iguais. O total usa uma prévia oficial somente leitura; salvar, revisar e
+confirmar continuam ações explícitas e protegidas pelo licenciamento.
+
+Compras usa custo inicial R$ 0,00, como a inclusão manual, sem importar preço de
+venda. Repetir a leitura altera somente a quantidade; custos, descontos, frete,
+despesas, fornecedor e pagamento são preservados. Produto ativo com saldo zero
+pode ser adquirido. Recebimento, CMPM e financeiro ocorrem apenas na confirmação
+oficial. As quatro telas apresentam ajuda inline no rótulo, separada por `|`.
+
+O schema permanece 7. Não há driver USB, captura global de teclas ou integração
+externa. O proprietário informou em 05/12/2026 a homologação física de Produtos,
+Estoque e Nova Venda. A homologação física da Nova Compra permanece pendente.
+Consulte o [relatório E.3](docs/pre-5.2-e3-codigo-barras-leitor.md) e seu checklist.
+Recorte isolado: `npm.cmd run test:codigo-barras`.
+
 ## Pré-5.2 E.2 — Data de nascimento
 
 Clientes e Fornecedores aceitam **Data de nascimento**, sem preenchimento
@@ -47,7 +74,7 @@ O núcleo interno verifica licenças Ed25519 permanentes e identifica o computad
 por um código público derivado do UUID SMBIOS. A licença fica separada do SQLite,
 das fotografias e dos backups comerciais. **Configurações → Licença** apresenta
 o código do computador, cópia e importação pelo seletor nativo. A D.3 integra a
-política aos 112 canais: as 31 escritas comerciais exigem licença no perfil
+política aos 114 canais: as 31 escritas comerciais exigem licença no perfil
 obrigatório; consultas, exportações e recuperação autorizada permanecem disponíveis.
 O build padrão é explicitamente **desenvolvimento — não comercial**.
 O licenciamento não altera schema, caminhos ou formato de backup. A evolução

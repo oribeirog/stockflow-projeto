@@ -135,6 +135,7 @@ const api: DesktopApi = {
     obterDocumento: (input) => ipcRenderer.invoke(CANAIS_CORRECOES.obterDocumento, input),
   },
   vendas: {
+    preverRascunho: (input) => ipcRenderer.invoke(CANAIS_VENDAS.preverRascunho, input),
     listar: (input) => ipcRenderer.invoke(CANAIS_VENDAS.listar, input),
     obter: (input) => ipcRenderer.invoke(CANAIS_VENDAS.obter, input),
     revisarPlano: (input) => ipcRenderer.invoke(CANAIS_VENDAS.revisarPlano, input),
@@ -144,6 +145,7 @@ const api: DesktopApi = {
     descartarRascunho: (input) => ipcRenderer.invoke(CANAIS_VENDAS.descartarRascunho, input),
   },
   compras: {
+    preverRascunho: (input) => ipcRenderer.invoke(CANAIS_COMPRAS.preverRascunho, input),
     listar: (input) => ipcRenderer.invoke(CANAIS_COMPRAS.listar, input),
     obter: (input) => ipcRenderer.invoke(CANAIS_COMPRAS.obter, input),
     salvarRascunho: (input) => ipcRenderer.invoke(CANAIS_COMPRAS.salvarRascunho, input),

@@ -7,14 +7,19 @@
     <mnr-panel title="Buscar produtos" icon="filter" kind="filters"
       ><div class="filter-grid catalog-filter-grid">
         <div>
-          <label for="produto-search">Nome, SKU ou código de barras</label
+          <label class="barcode-label" for="produto-search"
+            >Nome, SKU ou código de barras<span class="barcode-hint" id="produto-search-hint">
+              | Leitor USB: Enter • Trechos: 4+ dígitos</span
+            ></label
           ><input
             id="produto-search"
             type="search"
             maxlength="200"
             [value]="search()"
             (input)="searching($any($event.target).value)"
-            placeholder="Pesquisar produtos"
+            (keydown.enter)="searchEnter($event)"
+            placeholder="Nome, SKU ou código (leitor USB)"
+            aria-describedby="produto-search-hint"
           />
         </div>
         <div>

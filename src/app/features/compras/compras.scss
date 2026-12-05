@@ -1,4 +1,6 @@
 @use '../../../styles/primitives';
+@use '../../../styles/barcode-label';
+@include barcode-label.reader-row;
 @include primitives.operational;
 
 .document-list-table {

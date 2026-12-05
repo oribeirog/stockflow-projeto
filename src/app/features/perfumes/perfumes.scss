@@ -1,4 +1,6 @@
 @use '../../../styles/catalog';
+@use '../../../styles/barcode-label';
+@include barcode-label.label;
 
 .product-list-table {
   --columns-min-width: 1420px;

@@ -1,4 +1,6 @@
 @use '../../../styles/primitives';
+@use '../../../styles/barcode-label';
+@include barcode-label.label;
 :host {
   position: relative;
   display: grid;

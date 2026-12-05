@@ -110,6 +110,21 @@ export function createPurchaseService(db: Database.Database, version: string) {
       .immediate();
   }
   return {
+    preverRascunho: (input: unknown) => {
+      const data = record(input, [
+        'id',
+        'versaoEsperada',
+        'fornecedorId',
+        'dataComercial',
+        'itens',
+        'descontoGlobal',
+        'freteCentavos',
+        'despesasDiretasCentavos',
+        'observacoes',
+      ]);
+      if (data['id'] !== undefined) purchase(data['id']);
+      return commercial.preverRascunho({ ...data, tipo: 'COMPRA' });
+    },
     salvarRascunho: (input: unknown) => write('salvarRascunho', input),
     confirmar: (input: unknown) => write('confirmar', input),
     descartarRascunho: (input: unknown) => write('descartarRascunho', input),
