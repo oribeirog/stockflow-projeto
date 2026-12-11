@@ -1,0 +1,21 @@
+{
+  "observedAt": "2026-12-09T21:53:23.928Z",
+  "readOnly": true,
+  "queue": "POS-58",
+  "driver": "POS-58 11.3.0.1",
+  "port": "USB001",
+  "statusCode": 0,
+  "manufacturerReportedByDriver": "POS",
+  "printerEnvironment": "Windows x64",
+  "majorVersion": 3,
+  "driverVersionProperty": 0,
+  "paperSizeProperty": null,
+  "printTicket": {
+    "option": "ns0000:ZIJIPAPER3276",
+    "widthMicrons": 58057,
+    "heightMicrons": 3275974
+  },
+  "baselineQueueJobs": 0,
+  "physicalTestPerformedByAgent": false,
+  "configurationChanged": false
+}

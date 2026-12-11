@@ -1,0 +1,13 @@
+{
+  "source": "src/assets/brand/menarss-logo.png",
+  "sha256": "57d4214f3a0d7fcf3975228257e4034b060dc3043339abc58493684c602714f3",
+  "method": "RGBA threshold; connected components >=300 pixels; exact horizontal pixel runs; uniform transforms; original word contours",
+  "arcs": {
+    "box": [197, 4, 1661, 835],
+    "components": [51915, 49476]
+  },
+  "word": {
+    "box": [112, 330, 1748, 514],
+    "components": [21097, 21227, 26040, 24034, 22538, 18665, 23073]
+  }
+}

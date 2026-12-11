@@ -1,4 +1,5 @@
 import { CANAIS_VENDAS } from '../../shared/vendas-ipc';
+import { CANAIS_IMPRESSAO } from '../../shared/impressao';
 import { CANAIS_LICENCA } from '../../shared/licensing-ipc';
 import { CANAIS_EXPORTACOES } from '../../shared/exportacoes';
 import { CANAIS_RELATORIOS } from '../../shared/relatorios-ipc';
@@ -32,6 +33,13 @@ function cadastro<T, E>(channels: {
   };
 }
 const api: DesktopApi = {
+  impressao: {
+    estado: () => ipcRenderer.invoke(CANAIS_IMPRESSAO.estado),
+    configurar: (i) => ipcRenderer.invoke(CANAIS_IMPRESSAO.configurar, i),
+    prever: (i) => ipcRenderer.invoke(CANAIS_IMPRESSAO.prever, i),
+    imprimir: (i) => ipcRenderer.invoke(CANAIS_IMPRESSAO.imprimir, i),
+    testar: (i) => ipcRenderer.invoke(CANAIS_IMPRESSAO.testar, i),
+  },
   licenca: {
     consultar: () => ipcRenderer.invoke(CANAIS_LICENCA.consultar),
     copiarCodigo: () => ipcRenderer.invoke(CANAIS_LICENCA.copiarCodigo),

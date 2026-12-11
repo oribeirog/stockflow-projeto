@@ -1,0 +1,49 @@
+@use '../../../styles/primitives';
+@include primitives.operational;
+dialog {
+  width: min(720px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 24px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-card);
+}
+dialog::backdrop {
+  background: var(--backdrop);
+}
+.paper-view {
+  max-height: 48dvh;
+  overflow: auto;
+  padding: 12px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+.paper {
+  width: 58mm;
+  max-width: 100%;
+  margin: auto;
+  background: white;
+  color: black;
+}
+.paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font: inherit;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+p {
+  overflow-wrap: anywhere;
+}

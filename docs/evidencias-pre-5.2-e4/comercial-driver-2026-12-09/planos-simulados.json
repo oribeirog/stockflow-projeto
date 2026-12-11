@@ -1,0 +1,183 @@
+{
+  "spoolSimulated": true,
+  "realRendering": true,
+  "commercialPhysicallyHomologated": false,
+  "plans": [
+    {
+      "strategy": "PAPEL_PADRAO_DRIVER",
+      "dialog": true,
+      "title": "MENARSS — Comprovante não fiscal",
+      "options": {
+        "deviceName": "__MENARSS_TEST_DRIVER_58__",
+        "silent": false,
+        "color": false,
+        "printBackground": false,
+        "copies": 1,
+        "usePrinterDefaultPageSize": true
+      },
+      "prefs": {
+        "sandbox": true,
+        "contextIsolation": true,
+        "nodeIntegration": false,
+        "javascript": false,
+        "preload": false
+      },
+      "layout": {
+        "width": 219.203125,
+        "contentWidth": 181.40792499999998,
+        "pageSized": false
+      }
+    },
+    {
+      "strategy": "PAPEL_PADRAO_DRIVER",
+      "dialog": false,
+      "title": "MENARSS — Comprovante não fiscal",
+      "options": {
+        "deviceName": "__MENARSS_TEST_DRIVER_58__",
+        "silent": true,
+        "color": false,
+        "printBackground": false,
+        "copies": 1,
+        "usePrinterDefaultPageSize": true
+      },
+      "prefs": {
+        "sandbox": true,
+        "contextIsolation": true,
+        "nodeIntegration": false,
+        "javascript": false,
+        "preload": false
+      },
+      "layout": {
+        "width": 219.203125,
+        "contentWidth": 181.40792499999998,
+        "pageSized": false
+      }
+    },
+    {
+      "strategy": "PAPEL_PADRAO_DRIVER",
+      "dialog": false,
+      "title": "MENARSS — Comprovante não fiscal",
+      "options": {
+        "deviceName": "__MENARSS_TEST_DRIVER_58__",
+        "silent": true,
+        "color": false,
+        "printBackground": false,
+        "copies": 1,
+        "usePrinterDefaultPageSize": true
+      },
+      "prefs": {
+        "sandbox": true,
+        "contextIsolation": true,
+        "nodeIntegration": false,
+        "javascript": false,
+        "preload": false
+      },
+      "layout": {
+        "width": 219.203125,
+        "contentWidth": 181.40792499999998,
+        "pageSized": false
+      }
+    },
+    {
+      "strategy": "PAPEL_PADRAO_DRIVER",
+      "dialog": false,
+      "title": "MENARSS — Comprovante não fiscal",
+      "options": {
+        "deviceName": "__MENARSS_TEST_DRIVER_58__",
+        "silent": true,
+        "color": false,
+        "printBackground": false,
+        "copies": 1,
+        "usePrinterDefaultPageSize": true
+      },
+      "prefs": {
+        "sandbox": true,
+        "contextIsolation": true,
+        "nodeIntegration": false,
+        "javascript": false,
+        "preload": false
+      },
+      "layout": {
+        "width": 219.203125,
+        "contentWidth": 181.40792499999998,
+        "pageSized": false
+      }
+    },
+    {
+      "strategy": "PAPEL_PERSONALIZADO",
+      "dialog": true,
+      "title": "MENARSS — Comprovante não fiscal",
+      "options": {
+        "deviceName": "__MENARSS_TEST_DRIVER_58__",
+        "silent": false,
+        "color": false,
+        "printBackground": false,
+        "landscape": false,
+        "margins": {
+          "marginType": "none"
+        },
+        "scaleFactor": 100,
+        "pagesPerSheet": 1,
+        "copies": 1,
+        "collate": false,
+        "duplexMode": "simplex",
+        "header": "",
+        "footer": "",
+        "pageSize": {
+          "width": 58000,
+          "height": 197000
+        }
+      },
+      "prefs": {
+        "sandbox": true,
+        "contextIsolation": true,
+        "nodeIntegration": false,
+        "javascript": false,
+        "preload": false
+      },
+      "layout": {
+        "width": 219.203125,
+        "contentWidth": 181.40792499999998,
+        "pageSized": true
+      }
+    },
+    {
+      "strategy": "PAPEL_PERSONALIZADO",
+      "dialog": false,
+      "title": "MENARSS — Comprovante não fiscal",
+      "options": {
+        "deviceName": "__MENARSS_TEST_DRIVER_58__",
+        "silent": true,
+        "color": false,
+        "printBackground": false,
+        "landscape": false,
+        "margins": {
+          "marginType": "none"
+        },
+        "scaleFactor": 100,
+        "pagesPerSheet": 1,
+        "copies": 1,
+        "collate": false,
+        "duplexMode": "simplex",
+        "header": "",
+        "footer": "",
+        "pageSize": {
+          "width": 58000,
+          "height": 215000
+        }
+      },
+      "prefs": {
+        "sandbox": true,
+        "contextIsolation": true,
+        "nodeIntegration": false,
+        "javascript": false,
+        "preload": false
+      },
+      "layout": {
+        "width": 219.203125,
+        "contentWidth": 181.40792499999998,
+        "pageSized": true
+      }
+    }
+  ]
+}

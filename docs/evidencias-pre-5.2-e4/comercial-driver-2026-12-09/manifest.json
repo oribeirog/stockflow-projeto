@@ -1,0 +1,119 @@
+{
+  "spoolSimulated": true,
+  "realRendering": true,
+  "commercialPhysicallyHomologated": false,
+  "files": [
+    {
+      "name": "settings-light-1366-1.png",
+      "origin": "Electron HTTP, synthetic data",
+      "width": 1366,
+      "height": 768,
+      "sha256": "8659a8cf8485ddc3cb9624408d0897ab02705ec924d0b20174152158e80e126e"
+    },
+    {
+      "name": "settings-dark-1366-1.png",
+      "origin": "Electron HTTP, synthetic data",
+      "width": 1366,
+      "height": 768,
+      "sha256": "98865ec7c8648520783b442b55195d6ce40012af8d25513b868b713d6ef64159"
+    },
+    {
+      "name": "strategy-light-1366-1.png",
+      "origin": "Electron HTTP, synthetic data",
+      "width": 1366,
+      "height": 768,
+      "sha256": "60a664ead77661d9ebe0c214a9d4f3b926fa0ba1095ac81695f88b53f751a2bb"
+    },
+    {
+      "name": "strategy-dark-1366-1.png",
+      "origin": "Electron HTTP, synthetic data",
+      "width": 1366,
+      "height": 768,
+      "sha256": "b29e1c70be3fbed27829d3009faea4cd802866934ed6d51f928c480a2dca020a"
+    },
+    {
+      "name": "strategy-light-900-1.25.png",
+      "origin": "Electron HTTP, synthetic data",
+      "width": 900,
+      "height": 700,
+      "sha256": "bbccf2196d7e5ff3c4d39d40cb7802108ac1c5df8e58f8c05deae5f3f60029b2"
+    },
+    {
+      "name": "strategy-dark-640-1.png",
+      "origin": "Electron HTTP, synthetic data",
+      "width": 640,
+      "height": 600,
+      "sha256": "0c32d27bde7f942a5c4af913df7ddf08b78c31590702d0965c504918976c8788"
+    },
+    {
+      "name": "preview-light-1366-1.png",
+      "origin": "Electron HTTP, synthetic data",
+      "width": 1366,
+      "height": 768,
+      "sha256": "82f306356c9d28164b2dfe4cebb20f075995e815ac6b1b3085392f069534f0a4"
+    },
+    {
+      "name": "preview-dark-1366-1.png",
+      "origin": "Electron HTTP, synthetic data",
+      "width": 1366,
+      "height": 768,
+      "sha256": "5f1abe053642d2026328f992103fe7a91423c54751e53ace809ded4bd11c17ff"
+    },
+    {
+      "name": "preview-light-900-1.25.png",
+      "origin": "Electron HTTP, synthetic data",
+      "width": 900,
+      "height": 700,
+      "sha256": "ca27e88fd4325d495aa3d93f2e963e4d73a5c3079b49c34dadb40b7cbc98e31a"
+    },
+    {
+      "name": "preview-dark-640-1.png",
+      "origin": "Electron HTTP, synthetic data",
+      "width": 640,
+      "height": 600,
+      "sha256": "1279b3a4092196aab790ffebfa95c35b835fd8a577bf4406ab6023e86e9e0216"
+    },
+    {
+      "name": "receipt-0.png",
+      "origin": "Electron HTTP, synthetic data",
+      "width": 220,
+      "height": 1400,
+      "sha256": "903c4a262b63408f468d9748c088aee46704158d068ebb7bfb54197e1fb06560"
+    },
+    {
+      "name": "receipt-1.png",
+      "origin": "Electron HTTP, synthetic data",
+      "width": 220,
+      "height": 1400,
+      "sha256": "046d3e8fb99cfa67120f934c125a7e52607c3cf339380103ad66b7b1319a4026"
+    },
+    {
+      "name": "receipt-2.png",
+      "origin": "Electron HTTP, synthetic data",
+      "width": 220,
+      "height": 676,
+      "sha256": "7af82d6eb71d42da7cc5106d29c98139622a3adb08e9b5f540156a51ef8baa0c"
+    },
+    {
+      "name": "asar-strategy-light-1366-1.png",
+      "origin": "Windows ASAR, synthetic data",
+      "width": 1366,
+      "height": 768,
+      "sha256": "10c40edf3241549d822e5d14867b96795cf372a885188e40be1156c40182d892"
+    },
+    {
+      "name": "asar-preview-dark-1366-1.png",
+      "origin": "Windows ASAR, synthetic data",
+      "width": 1366,
+      "height": 768,
+      "sha256": "ae26b1ea0bbafa94bfae38e031cc47e96ee0752504eb1cda0fbfa22fab5eeda1"
+    },
+    {
+      "name": "asar-strategy-light-900-1.25.png",
+      "origin": "Windows ASAR, synthetic data",
+      "width": 900,
+      "height": 700,
+      "sha256": "bbccf2196d7e5ff3c4d39d40cb7802108ac1c5df8e58f8c05deae5f3f60029b2"
+    }
+  ]
+}

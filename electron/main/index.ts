@@ -21,6 +21,8 @@ import { LicensingController } from '../services/licensing/controller';
 import { AUTHORIZED_LICENSE_ISSUERS } from '../services/licensing/issuers';
 import { registerLicensing } from '../ipc/licensing';
 import { clipboard } from 'electron';
+import { PrintingController } from '../services/impressao/controller';
+import { electronPrinting } from '../services/impressao/electron';
 protocol.registerSchemesAsPrivileged([
   { scheme: 'mnr', privileges: { standard: true, secure: true, supportFetchAPI: true } },
 ]);
@@ -183,7 +185,13 @@ else
       const secured = licensedRegistrar(window, url, authority);
       window.on('focus', () => deviceIdentity.invalidate());
       powerMonitor.on('resume', () => deviceIdentity.invalidate());
-      registerIpc(window, db, url, photos, maintenance, secured);
+      const printing = new PrintingController(
+        paths.root,
+        db,
+        app.getVersion(),
+        electronPrinting(window),
+      );
+      registerIpc(window, db, url, photos, maintenance, secured, printing);
       registerLicensing(
         window,
         url,

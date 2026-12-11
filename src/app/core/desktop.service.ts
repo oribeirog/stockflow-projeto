@@ -46,6 +46,9 @@ export class DesktopService {
   salesApi() {
     return this.getApi()?.vendas;
   }
+  printingApi() {
+    return this.getApi()?.impressao;
+  }
   purchaseApi() {
     return this.getApi()?.compras;
   }

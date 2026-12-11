@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-09",
+  "rendering": "Real Electron, unedited captures",
+  "printerSpool": "Externally simulated",
+  "physicalPrinterHomologated": false,
+  "files": [
+    {
+      "name": "pos58-dark-1366-1.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "bd395f6c495a24ade89530ded8f8a96d4267962e8f296a8e41d2a38492ff9b43",
+      "origin": "Electron local"
+    },
+    {
+      "name": "pos58-dark-1366-1.25.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "1bdd0401b1860eb9bad32829118f84f7d5c5c9441d7dc69a99bf1eabd0492673",
+      "origin": "Electron local"
+    },
+    {
+      "name": "pos58-dark-900-1.25.png",
+      "width": 900,
+      "height": 700,
+      "sha256": "2a7bab881fe78f6835e88172da8a979d9bd52eacb4728a34ae8431241e70574e",
+      "origin": "Electron local"
+    },
+    {
+      "name": "pos58-dark-640-1.png",
+      "width": 640,
+      "height": 600,
+      "sha256": "4dcf567e1bcf850e386302b47e961c228a6943630ec572e41d21225bcbfc9d63",
+      "origin": "Electron local"
+    },
+    {
+      "name": "pos58-light-1366-1.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "af35f27f95f150113e9379b63035a01f874271cfed85a91cedd591bc9f945fed",
+      "origin": "Electron local"
+    },
+    {
+      "name": "pos58-light-1366-1.25.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "13ea4cfbc05d0f56d0869d3b24b77583c89f1cdd1dc1e4ba76509742d02866e8",
+      "origin": "Electron local"
+    },
+    {
+      "name": "pos58-light-900-1.25.png",
+      "width": 900,
+      "height": 700,
+      "sha256": "88abf4f3db9390dc759703667efcdb91415541d3788270e91044691d3093ce42",
+      "origin": "Electron local"
+    },
+    {
+      "name": "pos58-light-640-1.png",
+      "width": 640,
+      "height": 600,
+      "sha256": "b5425a6c33aec581a6c97312b157e2af1ebe8631c55976e8ff573565376d210e",
+      "origin": "Electron local"
+    },
+    {
+      "name": "asar-pos58-dark-1366-1.png",
+      "width": 1366,
+      "height": 768,
+      "sha256": "68505f087c0fdf031b581eeb2208a14722828f92d9368595c3327dfe918ce393",
+      "origin": "Windows ASAR"
+    },
+    {
+      "name": "asar-pos58-light-900-1.25.png",
+      "width": 900,
+      "height": 700,
+      "sha256": "88abf4f3db9390dc759703667efcdb91415541d3788270e91044691d3093ce42",
+      "origin": "Windows ASAR"
+    }
+  ]
+}

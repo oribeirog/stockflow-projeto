@@ -1,0 +1,1868 @@
+{
+  "local": {
+    "mode": "local",
+    "shots": [
+      "settings-dark-1366-1.png",
+      "settings-dark-1366-1.25.png",
+      "settings-dark-900-1.25.png",
+      "settings-dark-640-1.png",
+      "calibration-dark-1366-1.png",
+      "calibration-dark-1366-1.25.png",
+      "calibration-dark-900-1.25.png",
+      "calibration-dark-640-1.png",
+      "branding-dark-1366-1.png",
+      "branding-dark-1366-1.25.png",
+      "branding-dark-900-1.25.png",
+      "branding-dark-640-1.png",
+      "preview-dark-1366-1.png",
+      "preview-dark-1366-1.25.png",
+      "preview-dark-900-1.25.png",
+      "preview-dark-640-1.png",
+      "settings-light-1366-1.png",
+      "settings-light-1366-1.25.png",
+      "settings-light-900-1.25.png",
+      "settings-light-640-1.png",
+      "calibration-light-1366-1.png",
+      "calibration-light-1366-1.25.png",
+      "calibration-light-900-1.25.png",
+      "calibration-light-640-1.png",
+      "branding-light-1366-1.png",
+      "branding-light-1366-1.25.png",
+      "branding-light-900-1.25.png",
+      "branding-light-640-1.png",
+      "preview-light-1366-1.png",
+      "preview-light-1366-1.25.png",
+      "preview-light-900-1.25.png",
+      "preview-light-640-1.png"
+    ],
+    "diagnosticShots": [
+      "pos58-dark-1366-1.png",
+      "pos58-dark-1366-1.25.png",
+      "pos58-dark-900-1.25.png",
+      "pos58-dark-640-1.png",
+      "pos58-light-1366-1.png",
+      "pos58-light-1366-1.25.png",
+      "pos58-light-900-1.25.png",
+      "pos58-light-640-1.png"
+    ],
+    "diagnosticModes": [
+      {
+        "theme": "dark",
+        "id": "bc3ee81f-a70f-4b2a-bfd8-14e34e56f1b1",
+        "modo": "A",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:51:15.027Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": false,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": { "success": true, "failureReason": { "texto": "", "redigido": false } },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:51:15.421Z",
+        "codigo": "WINDOWS_ACCEPTED"
+      },
+      {
+        "theme": "dark",
+        "id": "598e34e2-e413-48e6-88d8-e684572b402b",
+        "modo": "B",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:51:15.440Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": false,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": {
+          "success": false,
+          "failureReason": { "texto": "Print job canceled", "redigido": false }
+        },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:51:15.808Z",
+        "codigo": "WINDOWS_CANCELED"
+      },
+      {
+        "theme": "dark",
+        "id": "761c983d-6f0d-441a-8539-e7b78d36a291",
+        "modo": "C",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:51:15.829Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": true,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": {
+          "success": false,
+          "failureReason": { "texto": "Print job failed", "redigido": false }
+        },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:51:16.208Z",
+        "codigo": "PRINT_FAILED"
+      },
+      {
+        "theme": "dark",
+        "id": "c878d302-f117-419d-8e09-25e48a32f29b",
+        "modo": "D",
+        "estrategiaPapel": "PAPEL_PERSONALIZADO",
+        "inicio": "2026-12-10T03:51:16.235Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": true,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "pageSize": { "width": 58000, "height": 100000 },
+          "margins": { "marginType": "none" }
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": { "success": true, "failureReason": { "texto": "", "redigido": false } },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:51:16.612Z",
+        "codigo": "WINDOWS_ACCEPTED"
+      },
+      {
+        "theme": "light",
+        "id": "d6c501b2-03c4-45a8-b28c-2c46305e18f6",
+        "modo": "A",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:51:17.118Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": false,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": { "success": true, "failureReason": { "texto": "", "redigido": false } },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:51:17.502Z",
+        "codigo": "WINDOWS_ACCEPTED"
+      },
+      {
+        "theme": "light",
+        "id": "589618b1-6c53-4f76-a722-fa0b56f23725",
+        "modo": "B",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:51:17.545Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": false,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": {
+          "success": false,
+          "failureReason": { "texto": "Print job canceled", "redigido": false }
+        },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:51:17.936Z",
+        "codigo": "WINDOWS_CANCELED"
+      },
+      {
+        "theme": "light",
+        "id": "904ecf9f-8f0c-4ccf-868c-a89a883aa276",
+        "modo": "C",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:51:17.980Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": true,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": {
+          "success": false,
+          "failureReason": { "texto": "Print job failed", "redigido": false }
+        },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:51:18.369Z",
+        "codigo": "PRINT_FAILED"
+      },
+      {
+        "theme": "light",
+        "id": "7674111b-c794-4b8b-b76e-2efb8f09f15d",
+        "modo": "D",
+        "estrategiaPapel": "PAPEL_PERSONALIZADO",
+        "inicio": "2026-12-10T03:51:18.388Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": true,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "pageSize": { "width": 58000, "height": 100000 },
+          "margins": { "marginType": "none" }
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": { "success": true, "failureReason": { "texto": "", "redigido": false } },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:51:18.774Z",
+        "codigo": "WINDOWS_ACCEPTED"
+      }
+    ],
+    "commercialPlans": [
+      {
+        "strategy": "PAPEL_PADRAO_DRIVER",
+        "dialog": true,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": false,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": false }
+      },
+      {
+        "strategy": "PAPEL_PADRAO_DRIVER",
+        "dialog": false,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": true,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": false }
+      },
+      {
+        "strategy": "PAPEL_PADRAO_DRIVER",
+        "dialog": false,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": true,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": false }
+      },
+      {
+        "strategy": "PAPEL_PADRAO_DRIVER",
+        "dialog": false,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": true,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": false }
+      },
+      {
+        "strategy": "PAPEL_PERSONALIZADO",
+        "dialog": true,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": false,
+          "color": false,
+          "printBackground": false,
+          "landscape": false,
+          "margins": { "marginType": "none" },
+          "scaleFactor": 100,
+          "pagesPerSheet": 1,
+          "copies": 1,
+          "collate": false,
+          "duplexMode": "simplex",
+          "header": "",
+          "footer": "",
+          "pageSize": { "width": 58000, "height": 122000 }
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": true }
+      },
+      {
+        "strategy": "PAPEL_PERSONALIZADO",
+        "dialog": false,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": true,
+          "color": false,
+          "printBackground": false,
+          "landscape": false,
+          "margins": { "marginType": "none" },
+          "scaleFactor": 100,
+          "pagesPerSheet": 1,
+          "copies": 1,
+          "collate": false,
+          "duplexMode": "simplex",
+          "header": "",
+          "footer": "",
+          "pageSize": { "width": 58000, "height": 161000 }
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": true }
+      }
+    ],
+    "layoutCases": [
+      {
+        "width": 58,
+        "useful": 34,
+        "logo": true,
+        "fallback": false,
+        "height": 125,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": true,
+          "width": 128.5,
+          "body": 219.203125,
+          "viewBox": "0 0 1493.760 200"
+        },
+        "screenshot": "layout-58-34-true-false.png"
+      },
+      {
+        "width": 58,
+        "useful": 42,
+        "logo": true,
+        "fallback": false,
+        "height": 116,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": true,
+          "width": 158.734375,
+          "body": 219.203125,
+          "viewBox": "0 0 1493.760 200"
+        },
+        "screenshot": "layout-58-42-true-false.png"
+      },
+      {
+        "width": 58,
+        "useful": 46,
+        "logo": false,
+        "fallback": false,
+        "height": 93,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": false,
+          "width": 173.84375,
+          "body": 219.203125,
+          "viewBox": null
+        },
+        "screenshot": "layout-58-46-false-false.png"
+      },
+      {
+        "width": 80,
+        "useful": 68,
+        "logo": true,
+        "fallback": false,
+        "height": 75,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": true,
+          "width": 257,
+          "body": 302.359375,
+          "viewBox": "0 0 1493.760 200"
+        },
+        "screenshot": "layout-80-68-true-false.png"
+      },
+      {
+        "width": 80,
+        "useful": 72,
+        "logo": true,
+        "fallback": false,
+        "height": 75,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": true,
+          "width": 272.125,
+          "body": 302.359375,
+          "viewBox": "0 0 1493.760 200"
+        },
+        "screenshot": "layout-80-72-true-false.png"
+      },
+      {
+        "width": 58,
+        "useful": 42,
+        "logo": true,
+        "fallback": true,
+        "height": 110,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": false,
+          "width": 158.734375,
+          "body": 219.203125,
+          "viewBox": null
+        },
+        "screenshot": "layout-58-42-true-true.png"
+      }
+    ],
+    "strategyShots": [
+      "strategy-dark-1366-1.png",
+      "strategy-dark-1366-1.25.png",
+      "strategy-dark-900-1.25.png",
+      "strategy-dark-640-1.png",
+      "strategy-light-1366-1.png",
+      "strategy-light-1366-1.25.png",
+      "strategy-light-900-1.25.png",
+      "strategy-light-640-1.png"
+    ],
+    "manualExamples": {
+      "root": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto\\.local-data\\test\\ui-backup-DYgIz7",
+      "cash": {
+        "id": 20,
+        "numero": "VENDA-20",
+        "quantity": 1,
+        "unitCents": 10000,
+        "totalCents": 10000,
+        "receivedCents": 10000,
+        "balanceCents": 0
+      },
+      "credit": {
+        "id": 19,
+        "numero": "VENDA-19",
+        "quantity": 2,
+        "unitCents": 10000,
+        "totalCents": 20000,
+        "receivedCents": 5000,
+        "balanceCents": 15000
+      }
+    },
+    "spoolSimulated": true,
+    "realHtmlRendering": true,
+    "zoom": "webContents.setZoomFactor",
+    "physicalPrinterHomologated": false,
+    "firstSale": 50,
+    "secondSale": 51,
+    "preferences": {
+      "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+      "dispositivo": "__MENARSS_TEST_DRIVER_58__",
+      "larguraMm": 58,
+      "larguraUtilMm": 42,
+      "margemEsquerdaMm": 1,
+      "deslocamentoMm": 0,
+      "exibirLogo": true,
+      "estabelecimento": "Loja de ensaio áéãç",
+      "mensagemFinal": "Obrigado pela preferência!",
+      "aposConfirmacao": "OFERECER",
+      "altura": "CONTEUDO",
+      "alturaFixaMm": 150,
+      "dialogoWindows": false
+    },
+    "receiptSegments": 2,
+    "preferencesSurvivedRestore": true,
+    "syntheticPrinterClearedForManualUse": true
+  },
+  "http": {
+    "mode": "http",
+    "shots": [
+      "settings-dark-1366-1.png",
+      "settings-dark-1366-1.25.png",
+      "settings-dark-900-1.25.png",
+      "settings-dark-640-1.png",
+      "calibration-dark-1366-1.png",
+      "calibration-dark-1366-1.25.png",
+      "calibration-dark-900-1.25.png",
+      "calibration-dark-640-1.png",
+      "branding-dark-1366-1.png",
+      "branding-dark-1366-1.25.png",
+      "branding-dark-900-1.25.png",
+      "branding-dark-640-1.png",
+      "preview-dark-1366-1.png",
+      "preview-dark-1366-1.25.png",
+      "preview-dark-900-1.25.png",
+      "preview-dark-640-1.png",
+      "settings-light-1366-1.png",
+      "settings-light-1366-1.25.png",
+      "settings-light-900-1.25.png",
+      "settings-light-640-1.png",
+      "calibration-light-1366-1.png",
+      "calibration-light-1366-1.25.png",
+      "calibration-light-900-1.25.png",
+      "calibration-light-640-1.png",
+      "branding-light-1366-1.png",
+      "branding-light-1366-1.25.png",
+      "branding-light-900-1.25.png",
+      "branding-light-640-1.png",
+      "preview-light-1366-1.png",
+      "preview-light-1366-1.25.png",
+      "preview-light-900-1.25.png",
+      "preview-light-640-1.png"
+    ],
+    "diagnosticShots": [
+      "pos58-dark-1366-1.png",
+      "pos58-dark-1366-1.25.png",
+      "pos58-dark-900-1.25.png",
+      "pos58-dark-640-1.png",
+      "pos58-light-1366-1.png",
+      "pos58-light-1366-1.25.png",
+      "pos58-light-900-1.25.png",
+      "pos58-light-640-1.png"
+    ],
+    "diagnosticModes": [
+      {
+        "theme": "dark",
+        "id": "0d2bf4e3-f543-4acc-ab19-49a04ee7a5ed",
+        "modo": "A",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:47:15.504Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": false,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": { "success": true, "failureReason": { "texto": "", "redigido": false } },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:47:15.899Z",
+        "codigo": "WINDOWS_ACCEPTED"
+      },
+      {
+        "theme": "dark",
+        "id": "8a7eca3c-bb77-4d99-ab7e-9e0c4cc30be3",
+        "modo": "B",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:47:15.922Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": false,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": {
+          "success": false,
+          "failureReason": { "texto": "Print job canceled", "redigido": false }
+        },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:47:16.305Z",
+        "codigo": "WINDOWS_CANCELED"
+      },
+      {
+        "theme": "dark",
+        "id": "217d7626-6faa-4417-937b-dc17495b6d15",
+        "modo": "C",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:47:16.333Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": true,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": {
+          "success": false,
+          "failureReason": { "texto": "Print job failed", "redigido": false }
+        },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:47:16.759Z",
+        "codigo": "PRINT_FAILED"
+      },
+      {
+        "theme": "dark",
+        "id": "0f38381d-cded-4166-a2aa-345c4447a9aa",
+        "modo": "D",
+        "estrategiaPapel": "PAPEL_PERSONALIZADO",
+        "inicio": "2026-12-10T03:47:16.783Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": true,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "pageSize": { "width": 58000, "height": 100000 },
+          "margins": { "marginType": "none" }
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": { "success": true, "failureReason": { "texto": "", "redigido": false } },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:47:17.179Z",
+        "codigo": "WINDOWS_ACCEPTED"
+      },
+      {
+        "theme": "light",
+        "id": "69d3f5c7-022f-41f2-a29b-c9741c4757d4",
+        "modo": "A",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:47:17.641Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": false,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": { "success": true, "failureReason": { "texto": "", "redigido": false } },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:47:18.009Z",
+        "codigo": "WINDOWS_ACCEPTED"
+      },
+      {
+        "theme": "light",
+        "id": "cfe86a2e-7ad5-4e95-824d-6ac86fbb0013",
+        "modo": "B",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:47:18.027Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": false,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": {
+          "success": false,
+          "failureReason": { "texto": "Print job canceled", "redigido": false }
+        },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:47:18.391Z",
+        "codigo": "WINDOWS_CANCELED"
+      },
+      {
+        "theme": "light",
+        "id": "6e3a11ce-1b3b-41ca-9e30-fc1d5aa5be6f",
+        "modo": "C",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:47:18.425Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": true,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": {
+          "success": false,
+          "failureReason": { "texto": "Print job failed", "redigido": false }
+        },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:47:18.803Z",
+        "codigo": "PRINT_FAILED"
+      },
+      {
+        "theme": "light",
+        "id": "19688dac-04e0-408d-91d8-0674cc55fade",
+        "modo": "D",
+        "estrategiaPapel": "PAPEL_PERSONALIZADO",
+        "inicio": "2026-12-10T03:47:18.838Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": true,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "pageSize": { "width": 58000, "height": 100000 },
+          "margins": { "marginType": "none" }
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": { "success": true, "failureReason": { "texto": "", "redigido": false } },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:47:19.211Z",
+        "codigo": "WINDOWS_ACCEPTED"
+      }
+    ],
+    "commercialPlans": [
+      {
+        "strategy": "PAPEL_PADRAO_DRIVER",
+        "dialog": true,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": false,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": false }
+      },
+      {
+        "strategy": "PAPEL_PADRAO_DRIVER",
+        "dialog": false,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": true,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": false }
+      },
+      {
+        "strategy": "PAPEL_PADRAO_DRIVER",
+        "dialog": false,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": true,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": false }
+      },
+      {
+        "strategy": "PAPEL_PADRAO_DRIVER",
+        "dialog": false,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": true,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": false }
+      },
+      {
+        "strategy": "PAPEL_PERSONALIZADO",
+        "dialog": true,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": false,
+          "color": false,
+          "printBackground": false,
+          "landscape": false,
+          "margins": { "marginType": "none" },
+          "scaleFactor": 100,
+          "pagesPerSheet": 1,
+          "copies": 1,
+          "collate": false,
+          "duplexMode": "simplex",
+          "header": "",
+          "footer": "",
+          "pageSize": { "width": 58000, "height": 122000 }
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": true }
+      },
+      {
+        "strategy": "PAPEL_PERSONALIZADO",
+        "dialog": false,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": true,
+          "color": false,
+          "printBackground": false,
+          "landscape": false,
+          "margins": { "marginType": "none" },
+          "scaleFactor": 100,
+          "pagesPerSheet": 1,
+          "copies": 1,
+          "collate": false,
+          "duplexMode": "simplex",
+          "header": "",
+          "footer": "",
+          "pageSize": { "width": 58000, "height": 161000 }
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": true }
+      }
+    ],
+    "layoutCases": [
+      {
+        "width": 58,
+        "useful": 34,
+        "logo": true,
+        "fallback": false,
+        "height": 125,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": true,
+          "width": 128.5,
+          "body": 219.203125,
+          "viewBox": "0 0 1493.760 200"
+        },
+        "screenshot": "layout-58-34-true-false.png"
+      },
+      {
+        "width": 58,
+        "useful": 42,
+        "logo": true,
+        "fallback": false,
+        "height": 116,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": true,
+          "width": 158.734375,
+          "body": 219.203125,
+          "viewBox": "0 0 1493.760 200"
+        },
+        "screenshot": "layout-58-42-true-false.png"
+      },
+      {
+        "width": 58,
+        "useful": 46,
+        "logo": false,
+        "fallback": false,
+        "height": 93,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": false,
+          "width": 173.84375,
+          "body": 219.203125,
+          "viewBox": null
+        },
+        "screenshot": "layout-58-46-false-false.png"
+      },
+      {
+        "width": 80,
+        "useful": 68,
+        "logo": true,
+        "fallback": false,
+        "height": 75,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": true,
+          "width": 257,
+          "body": 302.359375,
+          "viewBox": "0 0 1493.760 200"
+        },
+        "screenshot": "layout-80-68-true-false.png"
+      },
+      {
+        "width": 80,
+        "useful": 72,
+        "logo": true,
+        "fallback": false,
+        "height": 75,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": true,
+          "width": 272.125,
+          "body": 302.359375,
+          "viewBox": "0 0 1493.760 200"
+        },
+        "screenshot": "layout-80-72-true-false.png"
+      },
+      {
+        "width": 58,
+        "useful": 42,
+        "logo": true,
+        "fallback": true,
+        "height": 110,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": false,
+          "width": 158.734375,
+          "body": 219.203125,
+          "viewBox": null
+        },
+        "screenshot": "layout-58-42-true-true.png"
+      }
+    ],
+    "strategyShots": [
+      "strategy-dark-1366-1.png",
+      "strategy-dark-1366-1.25.png",
+      "strategy-dark-900-1.25.png",
+      "strategy-dark-640-1.png",
+      "strategy-light-1366-1.png",
+      "strategy-light-1366-1.25.png",
+      "strategy-light-900-1.25.png",
+      "strategy-light-640-1.png"
+    ],
+    "manualExamples": {
+      "root": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto\\.local-data\\test\\ui-backup-PRGVqs",
+      "cash": {
+        "id": 20,
+        "numero": "VENDA-20",
+        "quantity": 1,
+        "unitCents": 10000,
+        "totalCents": 10000,
+        "receivedCents": 10000,
+        "balanceCents": 0
+      },
+      "credit": {
+        "id": 19,
+        "numero": "VENDA-19",
+        "quantity": 2,
+        "unitCents": 10000,
+        "totalCents": 20000,
+        "receivedCents": 5000,
+        "balanceCents": 15000
+      }
+    },
+    "spoolSimulated": true,
+    "realHtmlRendering": true,
+    "zoom": "webContents.setZoomFactor",
+    "physicalPrinterHomologated": false,
+    "firstSale": 50,
+    "secondSale": 51,
+    "preferences": {
+      "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+      "dispositivo": "__MENARSS_TEST_DRIVER_58__",
+      "larguraMm": 58,
+      "larguraUtilMm": 42,
+      "margemEsquerdaMm": 1,
+      "deslocamentoMm": 0,
+      "exibirLogo": true,
+      "estabelecimento": "Loja de ensaio áéãç",
+      "mensagemFinal": "Obrigado pela preferência!",
+      "aposConfirmacao": "OFERECER",
+      "altura": "CONTEUDO",
+      "alturaFixaMm": 150,
+      "dialogoWindows": false
+    },
+    "receiptSegments": 2,
+    "preferencesSurvivedRestore": true,
+    "syntheticPrinterClearedForManualUse": true
+  },
+  "package": {
+    "mode": "package",
+    "shots": [
+      "settings-dark-1366-1.png",
+      "settings-dark-1366-1.25.png",
+      "settings-dark-900-1.25.png",
+      "settings-dark-640-1.png",
+      "calibration-dark-1366-1.png",
+      "calibration-dark-1366-1.25.png",
+      "calibration-dark-900-1.25.png",
+      "calibration-dark-640-1.png",
+      "branding-dark-1366-1.png",
+      "branding-dark-1366-1.25.png",
+      "branding-dark-900-1.25.png",
+      "branding-dark-640-1.png",
+      "preview-dark-1366-1.png",
+      "preview-dark-1366-1.25.png",
+      "preview-dark-900-1.25.png",
+      "preview-dark-640-1.png",
+      "settings-light-1366-1.png",
+      "settings-light-1366-1.25.png",
+      "settings-light-900-1.25.png",
+      "settings-light-640-1.png",
+      "calibration-light-1366-1.png",
+      "calibration-light-1366-1.25.png",
+      "calibration-light-900-1.25.png",
+      "calibration-light-640-1.png",
+      "branding-light-1366-1.png",
+      "branding-light-1366-1.25.png",
+      "branding-light-900-1.25.png",
+      "branding-light-640-1.png",
+      "preview-light-1366-1.png",
+      "preview-light-1366-1.25.png",
+      "preview-light-900-1.25.png",
+      "preview-light-640-1.png"
+    ],
+    "diagnosticShots": [
+      "pos58-dark-1366-1.png",
+      "pos58-dark-1366-1.25.png",
+      "pos58-dark-900-1.25.png",
+      "pos58-dark-640-1.png",
+      "pos58-light-1366-1.png",
+      "pos58-light-1366-1.25.png",
+      "pos58-light-900-1.25.png",
+      "pos58-light-640-1.png"
+    ],
+    "diagnosticModes": [
+      {
+        "theme": "dark",
+        "id": "e3626bac-1832-4ca1-86ca-34ef5e239092",
+        "modo": "A",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:53:40.959Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": false,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": { "success": true, "failureReason": { "texto": "", "redigido": false } },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:53:41.330Z",
+        "codigo": "WINDOWS_ACCEPTED"
+      },
+      {
+        "theme": "dark",
+        "id": "d6fab54c-5121-47e4-9c9b-bfcc039e3389",
+        "modo": "B",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:53:41.349Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": false,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": {
+          "success": false,
+          "failureReason": { "texto": "Print job canceled", "redigido": false }
+        },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:53:41.712Z",
+        "codigo": "WINDOWS_CANCELED"
+      },
+      {
+        "theme": "dark",
+        "id": "0540540e-707c-44cd-93ed-f263492c9024",
+        "modo": "C",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:53:41.744Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": true,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": {
+          "success": false,
+          "failureReason": { "texto": "Print job failed", "redigido": false }
+        },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:53:42.134Z",
+        "codigo": "PRINT_FAILED"
+      },
+      {
+        "theme": "dark",
+        "id": "05672546-d798-4a89-8976-2968e21dda3a",
+        "modo": "D",
+        "estrategiaPapel": "PAPEL_PERSONALIZADO",
+        "inicio": "2026-12-10T03:53:42.159Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": true,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "pageSize": { "width": 58000, "height": 100000 },
+          "margins": { "marginType": "none" }
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": { "success": true, "failureReason": { "texto": "", "redigido": false } },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:53:42.534Z",
+        "codigo": "WINDOWS_ACCEPTED"
+      },
+      {
+        "theme": "light",
+        "id": "0cb2f401-86c2-4d6a-9619-f24fc7d453ac",
+        "modo": "A",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:53:42.998Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": false,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": { "success": true, "failureReason": { "texto": "", "redigido": false } },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:53:43.367Z",
+        "codigo": "WINDOWS_ACCEPTED"
+      },
+      {
+        "theme": "light",
+        "id": "027852a2-6590-4a39-907a-3895e05087e9",
+        "modo": "B",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:53:43.388Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": false,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": {
+          "success": false,
+          "failureReason": { "texto": "Print job canceled", "redigido": false }
+        },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:53:43.767Z",
+        "codigo": "WINDOWS_CANCELED"
+      },
+      {
+        "theme": "light",
+        "id": "eb690a3e-e0cf-4a0e-98b0-ece0d2f8664b",
+        "modo": "C",
+        "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+        "inicio": "2026-12-10T03:53:43.789Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": true,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": {
+          "success": false,
+          "failureReason": { "texto": "Print job failed", "redigido": false }
+        },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:53:44.175Z",
+        "codigo": "PRINT_FAILED"
+      },
+      {
+        "theme": "light",
+        "id": "a35125d9-a354-4e87-a447-b93ca9389b3d",
+        "modo": "D",
+        "estrategiaPapel": "PAPEL_PERSONALIZADO",
+        "inicio": "2026-12-10T03:53:44.218Z",
+        "etapa": "CALLBACK",
+        "opcoes": {
+          "silent": true,
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "pageSize": { "width": 58000, "height": 100000 },
+          "margins": { "marginType": "none" }
+        },
+        "htmlCarregado": true,
+        "readyState": "complete",
+        "carregandoAntesDeImprimir": false,
+        "renderizacaoConcluida": true,
+        "printChamado": true,
+        "callback": { "success": true, "failureReason": { "texto": "", "redigido": false } },
+        "excecao": null,
+        "timeout": false,
+        "filaWindows": "NAO_VERIFICADA",
+        "fim": "2026-12-10T03:53:44.603Z",
+        "codigo": "WINDOWS_ACCEPTED"
+      }
+    ],
+    "commercialPlans": [
+      {
+        "strategy": "PAPEL_PADRAO_DRIVER",
+        "dialog": true,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": false,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": false }
+      },
+      {
+        "strategy": "PAPEL_PADRAO_DRIVER",
+        "dialog": false,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": true,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": false }
+      },
+      {
+        "strategy": "PAPEL_PADRAO_DRIVER",
+        "dialog": false,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": true,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": false }
+      },
+      {
+        "strategy": "PAPEL_PADRAO_DRIVER",
+        "dialog": false,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": true,
+          "color": false,
+          "printBackground": false,
+          "copies": 1,
+          "usePrinterDefaultPageSize": true
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": false }
+      },
+      {
+        "strategy": "PAPEL_PERSONALIZADO",
+        "dialog": true,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": false,
+          "color": false,
+          "printBackground": false,
+          "landscape": false,
+          "margins": { "marginType": "none" },
+          "scaleFactor": 100,
+          "pagesPerSheet": 1,
+          "copies": 1,
+          "collate": false,
+          "duplexMode": "simplex",
+          "header": "",
+          "footer": "",
+          "pageSize": { "width": 58000, "height": 122000 }
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": true }
+      },
+      {
+        "strategy": "PAPEL_PERSONALIZADO",
+        "dialog": false,
+        "title": "MENARSS — Comprovante não fiscal",
+        "options": {
+          "deviceName": "__MENARSS_TEST_DRIVER_58__",
+          "silent": true,
+          "color": false,
+          "printBackground": false,
+          "landscape": false,
+          "margins": { "marginType": "none" },
+          "scaleFactor": 100,
+          "pagesPerSheet": 1,
+          "copies": 1,
+          "collate": false,
+          "duplexMode": "simplex",
+          "header": "",
+          "footer": "",
+          "pageSize": { "width": 58000, "height": 161000 }
+        },
+        "prefs": {
+          "sandbox": true,
+          "contextIsolation": true,
+          "nodeIntegration": false,
+          "javascript": false,
+          "preload": false
+        },
+        "layout": { "width": 158.734375, "contentWidth": 158.734375, "pageSized": true }
+      }
+    ],
+    "layoutCases": [
+      {
+        "width": 58,
+        "useful": 34,
+        "logo": true,
+        "fallback": false,
+        "height": 125,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": true,
+          "width": 128.5,
+          "body": 219.203125,
+          "viewBox": "0 0 1493.760 200"
+        },
+        "screenshot": "layout-58-34-true-false.png"
+      },
+      {
+        "width": 58,
+        "useful": 42,
+        "logo": true,
+        "fallback": false,
+        "height": 116,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": true,
+          "width": 158.734375,
+          "body": 219.203125,
+          "viewBox": "0 0 1493.760 200"
+        },
+        "screenshot": "layout-58-42-true-false.png"
+      },
+      {
+        "width": 58,
+        "useful": 46,
+        "logo": false,
+        "fallback": false,
+        "height": 93,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": false,
+          "width": 173.84375,
+          "body": 219.203125,
+          "viewBox": null
+        },
+        "screenshot": "layout-58-46-false-false.png"
+      },
+      {
+        "width": 80,
+        "useful": 68,
+        "logo": true,
+        "fallback": false,
+        "height": 75,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": true,
+          "width": 257,
+          "body": 302.359375,
+          "viewBox": "0 0 1493.760 200"
+        },
+        "screenshot": "layout-80-68-true-false.png"
+      },
+      {
+        "width": 80,
+        "useful": 72,
+        "logo": true,
+        "fallback": false,
+        "height": 75,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": true,
+          "width": 272.125,
+          "body": 302.359375,
+          "viewBox": "0 0 1493.760 200"
+        },
+        "screenshot": "layout-80-72-true-false.png"
+      },
+      {
+        "width": 58,
+        "useful": 42,
+        "logo": true,
+        "fallback": true,
+        "height": 110,
+        "geometry": {
+          "text": [
+            "Loja sintética áéãç",
+            "COMPROVANTE DE VENDA",
+            "NÃO É DOCUMENTO FISCAL",
+            "Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação Produto com nome longo < & > e acentuação ",
+            "1000000000 UN × R$ 90.000.000.000,00R$ 90.000.000.000,00",
+            "TOTAL DA VENDA COM RÓTULO LONGOR$ 90.000.000.000,00",
+            "12/12 — 31/12/2027R$ 1.250,90"
+          ],
+          "outside": [],
+          "logo": false,
+          "width": 158.734375,
+          "body": 219.203125,
+          "viewBox": null
+        },
+        "screenshot": "layout-58-42-true-true.png"
+      }
+    ],
+    "strategyShots": [
+      "strategy-dark-1366-1.png",
+      "strategy-dark-1366-1.25.png",
+      "strategy-dark-900-1.25.png",
+      "strategy-dark-640-1.png",
+      "strategy-light-1366-1.png",
+      "strategy-light-1366-1.25.png",
+      "strategy-light-900-1.25.png",
+      "strategy-light-640-1.png"
+    ],
+    "manualExamples": {
+      "root": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto\\.local-data\\test\\ui-backup-qpEW0V\\MNR Software\\MNR Perfumes",
+      "cash": {
+        "id": 20,
+        "numero": "VENDA-20",
+        "quantity": 1,
+        "unitCents": 10000,
+        "totalCents": 10000,
+        "receivedCents": 10000,
+        "balanceCents": 0
+      },
+      "credit": {
+        "id": 19,
+        "numero": "VENDA-19",
+        "quantity": 2,
+        "unitCents": 10000,
+        "totalCents": 20000,
+        "receivedCents": 5000,
+        "balanceCents": 15000
+      }
+    },
+    "spoolSimulated": true,
+    "realHtmlRendering": true,
+    "zoom": "webContents.setZoomFactor",
+    "physicalPrinterHomologated": false,
+    "firstSale": 50,
+    "secondSale": 51,
+    "preferences": {
+      "estrategiaPapel": "PAPEL_PADRAO_DRIVER",
+      "dispositivo": "__MENARSS_TEST_DRIVER_58__",
+      "larguraMm": 58,
+      "larguraUtilMm": 42,
+      "margemEsquerdaMm": 1,
+      "deslocamentoMm": 0,
+      "exibirLogo": true,
+      "estabelecimento": "Loja de ensaio áéãç",
+      "mensagemFinal": "Obrigado pela preferência!",
+      "aposConfirmacao": "OFERECER",
+      "altura": "CONTEUDO",
+      "alturaFixaMm": 150,
+      "dialogoWindows": false
+    },
+    "receiptSegments": 2,
+    "preferencesSurvivedRestore": true,
+    "syntheticPrinterClearedForManualUse": true
+  }
+}

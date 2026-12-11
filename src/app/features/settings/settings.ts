@@ -6,6 +6,7 @@ import { Badge } from '../../shared/ui/badge';
 import { Button } from '../../shared/ui/button';
 import { ContentState } from '../../shared/ui/content-state';
 import { ThemeService } from '../../core/theme.service';
+import { PrintingSettings } from './printing';
 
 type Diagnostic =
   | { state: 'loading' }
@@ -13,7 +14,7 @@ type Diagnostic =
   | { state: 'ready'; data: SystemStatus };
 @Component({
   selector: 'mnr-settings',
-  imports: [Panel, Badge, Button, ContentState],
+  imports: [Panel, Badge, Button, ContentState, PrintingSettings],
   templateUrl: './settings.html',
   styleUrl: './settings.scss',
 })

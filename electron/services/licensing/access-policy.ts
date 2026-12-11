@@ -12,6 +12,11 @@ export type LicenseOperationClass =
   | 'support';
 export const LICENSE_OPERATION_CLASSES: Readonly<Record<string, LicenseOperationClass>> =
   Object.freeze({
+    'impressao:estado': 'support',
+    'impressao:configurar': 'support',
+    'impressao:prever': 'query',
+    'impressao:imprimir': 'export-recovery',
+    'impressao:testar': 'support',
     'backup-recorrente:estado': 'recovery',
     'backup-recorrente:utilizar': 'recovery',
     'backup-recorrente:selecionar-pasta': 'recovery',

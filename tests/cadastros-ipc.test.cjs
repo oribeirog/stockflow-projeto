@@ -294,6 +294,7 @@ test('bundled preload exposes only the approved fixed namespaces and cadastral A
     'exportacoes',
     'financeiro',
     'fotos',
+    'impressao',
     'licenca',
     'planilhasCatalogo',
     'relatorios',
@@ -301,6 +302,13 @@ test('bundled preload exposes only the approved fixed namespaces and cadastral A
     'vendas',
   ]);
   const { CANAIS_BACKUP } = require('../dist/shared/backup');
+  const { CANAIS_IMPRESSAO } = require('../dist/shared/impressao');
+  assert.deepEqual(Object.keys(exposed.impressao).sort(), Object.keys(CANAIS_IMPRESSAO).sort());
+  for (const [method, channel] of Object.entries(CANAIS_IMPRESSAO)) {
+    await exposed.impressao[method]({ token: 'test', requisicaoId: 'fixed-request' });
+    assert.equal(calls.at(-1).channel, channel);
+    assert.equal(calls.at(-1).args.length, method === 'estado' ? 0 : 1);
+  }
   const { CANAIS_LICENCA } = require('../dist/shared/licensing-ipc');
   assert.deepEqual(Object.keys(exposed.licenca).sort(), Object.keys(CANAIS_LICENCA).sort());
   for (const [method, channel] of Object.entries(CANAIS_LICENCA)) {

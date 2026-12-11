@@ -123,6 +123,17 @@ assert(files.includes('/node_modules/exceljs/excel.js'), 'XLSX library missing')
 assert(files.includes('/dist/electron/services/backup/worker.js'), 'Backup worker missing');
 for (const file of [
   'dist/shared/planilhas-catalogo.js',
+  'dist/electron/main/index.js',
+  'dist/electron/preload/index.cjs',
+  'dist/electron/services/impressao/controller.js',
+  'dist/electron/services/impressao/document.js',
+  'dist/electron/services/impressao/preferences.js',
+  'dist/electron/services/impressao/electron.js',
+  'dist/electron/services/impressao/backend.js',
+  'dist/electron/services/impressao/diagnostic.js',
+  'dist/electron/services/impressao/windows-paper.js',
+  'dist/electron/services/impressao/brand.js',
+  'dist/electron/ipc/impressao.js',
   'dist/electron/services/catalogos.js',
   'dist/electron/services/barcode-search.js',
   'dist/electron/services/estoque-consulta.js',
@@ -170,6 +181,7 @@ for (const file of [
 for (const file of files.filter((file) => /^\/dist\/.*\.(js|cjs)$/.test(file))) {
   const source = extractFile(archive, normalize(file.slice(1))).toString();
   assert(!source.includes('__policyDay'), 'Test clock shipped: ' + file);
+  assert(!source.includes('_MENARSS_TEST_DRIVER_58_'), 'Synthetic printer shipped: ' + file);
 }
 assert(files.includes('/node_modules/yauzl/index.js'), 'Backup ZIP reader missing');
 assert(files.includes('/node_modules/yazl/index.js'), 'Backup ZIP writer missing');
@@ -197,3 +209,8 @@ assert(
   'SQLite path support missing',
 );
 console.log('PACKAGE_ISOLATION_OK', renderer.length, 'production renderer bundles');
+for (const file of ['menarss-thermal.svg', 'menarss-thermal-source.json']) {
+  const path = 'dist/renderer/browser/assets/brand/' + file;
+  assert(files.includes('/' + path), 'Thermal brand missing: ' + file);
+  assert.deepEqual(extractFile(archive, normalize(path)), readFileSync('src/assets/brand/' + file));
+}

@@ -1,0 +1,76 @@
+@if(notice()){
+<div class="feedback" role="status" id="thermal-offer">
+  <p>{{notice()}}</p>
+  @if(offeredId();as id){
+  <div class="actions">
+    <mnr-button (pressed)="open(id,false)">Visualizar e imprimir comprovante</mnr-button
+    ><mnr-button variant="secondary" (pressed)="dismissOffer()">Dispensar impressão</mnr-button>
+  </div>
+  }
+</div>
+}
+<dialog
+  #dialog
+  id="thermal-preview-dialog"
+  aria-labelledby="thermal-title"
+  (cancel)="$event.preventDefault(); close()"
+>
+  <div class="stack">
+    <h2 id="thermal-title" tabindex="-1">Comprovante de venda não fiscal</h2>
+    <p id="thermal-status" role="status">{{message()}}</p>
+    @if(busy()){
+    <p role="status">Preparando ou enviando impressão. Aguarde…</p>
+    } @if(preview();as p){
+    <p>
+      Papel de {{p.larguraMm}} mm · área útil {{p.larguraUtilMm}} mm · conteúdo de aproximadamente
+      {{p.alturaConteudoMm}} mm.
+    </p>
+    @if(p.estrategiaPapel==='PAPEL_PADRAO_DRIVER'){
+    <p id="thermal-driver-paper">
+      Papel padrão do driver. @if(p.papelDriver;as d){Perfil Windows: {{d.larguraMm}} ×
+      {{d.alturaMm}} mm.} @else{O formato selecionado ainda não pôde ser verificado. O envio fica
+      bloqueado.}
+    </p>
+    <p>
+      A altura do conteúdo não é o avanço físico da bobina. O driver pode avançar até o fim da
+      página virtual; confira comprimento, margens e largura no teste físico. A prévia não certifica
+      a paginação final do driver.
+    </p>
+    } @else{
+    <p>
+      Papel personalizado: altura solicitada {{p.alturaPapelMm}} mm; {{p.paginasEstimadas}}
+      página(s) estimada(s).
+    </p>
+    } @if(p.paginasEstimadas!==null && p.paginasEstimadas>1){
+    <p>
+      O driver fará a paginação. Confira comprimento, margens e avanço de papel no teste físico.
+    </p>
+    }
+    <div class="paper-view" tabindex="0" aria-label="Pré-visualização térmica rolável">
+      <div class="paper" [style.width]="p.larguraMm+'mm'">
+        @for(src of images();track src;let n=$index){<img
+          [src]="src"
+          [alt]="'Trecho '+(n+1)+' do comprovante térmico'"
+        />}
+      </div>
+    </div>
+    <details>
+      <summary>Conteúdo em texto acessível</summary>
+      <pre>{{p.texto}}</pre>
+    </details>
+    }
+    <div class="actions">
+      <mnr-button variant="secondary" [disabled]="busy()" (pressed)="close()"
+        >Dispensar / Fechar</mnr-button
+      ><mnr-button variant="secondary" [disabled]="busy()" (pressed)="refresh()"
+        >Atualizar prévia</mnr-button
+      ><mnr-button [disabled]="busy() || !preview() || missing() || sent()" (pressed)="print()"
+        >Imprimir comprovante</mnr-button
+      >
+    </div>
+    <p>
+      Trabalho aceito não confirma saída física. Após falha ou resposta incerta, confira a fila
+      antes de solicitar outra via.
+    </p>
+  </div>
+</dialog>

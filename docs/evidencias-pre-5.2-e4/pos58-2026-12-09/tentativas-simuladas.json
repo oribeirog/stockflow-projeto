@@ -1,0 +1,276 @@
+{
+  "electron": "43.8.6",
+  "origin": "Electron local",
+  "spoolSimulated": true,
+  "physicalPrinterHomologated": false,
+  "attempts": [
+    {
+      "theme": "dark",
+      "id": "76dcfa02-bd09-4ca3-95d7-a048a1067614",
+      "modo": "A",
+      "inicio": "2026-12-09T22:04:56.489Z",
+      "etapa": "CALLBACK",
+      "opcoes": {
+        "silent": false,
+        "color": false,
+        "printBackground": false,
+        "copies": 1,
+        "usePrinterDefaultPageSize": true
+      },
+      "htmlCarregado": true,
+      "readyState": "complete",
+      "carregandoAntesDeImprimir": false,
+      "renderizacaoConcluida": true,
+      "printChamado": true,
+      "callback": {
+        "success": true,
+        "failureReason": {
+          "texto": "",
+          "redigido": false
+        }
+      },
+      "excecao": null,
+      "timeout": false,
+      "filaWindows": "NAO_VERIFICADA",
+      "fim": "2026-12-09T22:04:56.905Z",
+      "codigo": "WINDOWS_ACCEPTED"
+    },
+    {
+      "theme": "dark",
+      "id": "254ea505-8cd7-4d2b-b19b-1516541ac62c",
+      "modo": "B",
+      "inicio": "2026-12-09T22:04:56.928Z",
+      "etapa": "CALLBACK",
+      "opcoes": {
+        "silent": false,
+        "deviceName": "__MENARSS_TEST_DRIVER_58__",
+        "color": false,
+        "printBackground": false,
+        "copies": 1,
+        "usePrinterDefaultPageSize": true
+      },
+      "htmlCarregado": true,
+      "readyState": "complete",
+      "carregandoAntesDeImprimir": false,
+      "renderizacaoConcluida": true,
+      "printChamado": true,
+      "callback": {
+        "success": false,
+        "failureReason": {
+          "texto": "Print job canceled",
+          "redigido": false
+        }
+      },
+      "excecao": null,
+      "timeout": false,
+      "filaWindows": "NAO_VERIFICADA",
+      "fim": "2026-12-09T22:04:57.307Z",
+      "codigo": "WINDOWS_CANCELED"
+    },
+    {
+      "theme": "dark",
+      "id": "ac7426b9-d151-46d1-9b36-3a49ab34032c",
+      "modo": "C",
+      "inicio": "2026-12-09T22:04:57.323Z",
+      "etapa": "CALLBACK",
+      "opcoes": {
+        "silent": true,
+        "deviceName": "__MENARSS_TEST_DRIVER_58__",
+        "color": false,
+        "printBackground": false,
+        "copies": 1,
+        "usePrinterDefaultPageSize": true
+      },
+      "htmlCarregado": true,
+      "readyState": "complete",
+      "carregandoAntesDeImprimir": false,
+      "renderizacaoConcluida": true,
+      "printChamado": true,
+      "callback": {
+        "success": false,
+        "failureReason": {
+          "texto": "Print job failed",
+          "redigido": false
+        }
+      },
+      "excecao": null,
+      "timeout": false,
+      "filaWindows": "NAO_VERIFICADA",
+      "fim": "2026-12-09T22:04:57.719Z",
+      "codigo": "PRINT_FAILED"
+    },
+    {
+      "theme": "dark",
+      "id": "70a10c08-11fa-491e-9277-9d1e4a3185e5",
+      "modo": "D",
+      "inicio": "2026-12-09T22:04:57.751Z",
+      "etapa": "CALLBACK",
+      "opcoes": {
+        "silent": true,
+        "deviceName": "__MENARSS_TEST_DRIVER_58__",
+        "color": false,
+        "printBackground": false,
+        "copies": 1,
+        "usePrinterDefaultPageSize": false,
+        "pageSize": {
+          "width": 58000,
+          "height": 100000
+        },
+        "margins": {
+          "marginType": "none"
+        }
+      },
+      "htmlCarregado": true,
+      "readyState": "complete",
+      "carregandoAntesDeImprimir": false,
+      "renderizacaoConcluida": true,
+      "printChamado": true,
+      "callback": {
+        "success": true,
+        "failureReason": {
+          "texto": "",
+          "redigido": false
+        }
+      },
+      "excecao": null,
+      "timeout": false,
+      "filaWindows": "NAO_VERIFICADA",
+      "fim": "2026-12-09T22:04:58.161Z",
+      "codigo": "WINDOWS_ACCEPTED"
+    },
+    {
+      "theme": "light",
+      "id": "57a21b02-640c-446d-8266-58b100e01aee",
+      "modo": "A",
+      "inicio": "2026-12-09T22:04:58.612Z",
+      "etapa": "CALLBACK",
+      "opcoes": {
+        "silent": false,
+        "color": false,
+        "printBackground": false,
+        "copies": 1,
+        "usePrinterDefaultPageSize": true
+      },
+      "htmlCarregado": true,
+      "readyState": "complete",
+      "carregandoAntesDeImprimir": false,
+      "renderizacaoConcluida": true,
+      "printChamado": true,
+      "callback": {
+        "success": true,
+        "failureReason": {
+          "texto": "",
+          "redigido": false
+        }
+      },
+      "excecao": null,
+      "timeout": false,
+      "filaWindows": "NAO_VERIFICADA",
+      "fim": "2026-12-09T22:04:59.013Z",
+      "codigo": "WINDOWS_ACCEPTED"
+    },
+    {
+      "theme": "light",
+      "id": "3550154d-bf20-4c84-9f8b-d72e2f568bca",
+      "modo": "B",
+      "inicio": "2026-12-09T22:04:59.042Z",
+      "etapa": "CALLBACK",
+      "opcoes": {
+        "silent": false,
+        "deviceName": "__MENARSS_TEST_DRIVER_58__",
+        "color": false,
+        "printBackground": false,
+        "copies": 1,
+        "usePrinterDefaultPageSize": true
+      },
+      "htmlCarregado": true,
+      "readyState": "complete",
+      "carregandoAntesDeImprimir": false,
+      "renderizacaoConcluida": true,
+      "printChamado": true,
+      "callback": {
+        "success": false,
+        "failureReason": {
+          "texto": "Print job canceled",
+          "redigido": false
+        }
+      },
+      "excecao": null,
+      "timeout": false,
+      "filaWindows": "NAO_VERIFICADA",
+      "fim": "2026-12-09T22:04:59.410Z",
+      "codigo": "WINDOWS_CANCELED"
+    },
+    {
+      "theme": "light",
+      "id": "8bff6fa8-0146-4329-af3f-363b4922ef3f",
+      "modo": "C",
+      "inicio": "2026-12-09T22:04:59.432Z",
+      "etapa": "CALLBACK",
+      "opcoes": {
+        "silent": true,
+        "deviceName": "__MENARSS_TEST_DRIVER_58__",
+        "color": false,
+        "printBackground": false,
+        "copies": 1,
+        "usePrinterDefaultPageSize": true
+      },
+      "htmlCarregado": true,
+      "readyState": "complete",
+      "carregandoAntesDeImprimir": false,
+      "renderizacaoConcluida": true,
+      "printChamado": true,
+      "callback": {
+        "success": false,
+        "failureReason": {
+          "texto": "Print job failed",
+          "redigido": false
+        }
+      },
+      "excecao": null,
+      "timeout": false,
+      "filaWindows": "NAO_VERIFICADA",
+      "fim": "2026-12-09T22:04:59.801Z",
+      "codigo": "PRINT_FAILED"
+    },
+    {
+      "theme": "light",
+      "id": "8894bb23-9d85-460c-a42c-e4041b61feab",
+      "modo": "D",
+      "inicio": "2026-12-09T22:04:59.824Z",
+      "etapa": "CALLBACK",
+      "opcoes": {
+        "silent": true,
+        "deviceName": "__MENARSS_TEST_DRIVER_58__",
+        "color": false,
+        "printBackground": false,
+        "copies": 1,
+        "usePrinterDefaultPageSize": false,
+        "pageSize": {
+          "width": 58000,
+          "height": 100000
+        },
+        "margins": {
+          "marginType": "none"
+        }
+      },
+      "htmlCarregado": true,
+      "readyState": "complete",
+      "carregandoAntesDeImprimir": false,
+      "renderizacaoConcluida": true,
+      "printChamado": true,
+      "callback": {
+        "success": true,
+        "failureReason": {
+          "texto": "",
+          "redigido": false
+        }
+      },
+      "excecao": null,
+      "timeout": false,
+      "filaWindows": "NAO_VERIFICADA",
+      "fim": "2026-12-09T22:05:00.197Z",
+      "codigo": "WINDOWS_ACCEPTED"
+    }
+  ]
+}

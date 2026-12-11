@@ -47,6 +47,12 @@ import { visualScenario, visualDialog } from './visual-scenario.mjs';
 import { themeScenario, selectTheme } from './theme-scenario.mjs';
 import { nascimentoScenario, nascimentoCheckpoint } from './data-nascimento-scenario.mjs';
 import {
+  seedThermalExamples,
+  thermalUnlicensedScenario,
+  thermalScenario,
+  thermalCheckpoint,
+} from './thermal-scenario.mjs';
+import {
   barcodePurchaseScenario,
   barcodePurchaseUnlicensedScenario,
 } from './barcode-purchase-scenario.mjs';
@@ -207,6 +213,8 @@ if (process.argv.includes('--correcoes-operacionais')) {
 }
 if (process.argv.includes('--tabelas')) seedTableQueryExamples(f);
 const barcodeExamples = process.argv.includes('--barcode') ? seedBarcodeExamples(f) : undefined;
+const thermalRecords = process.argv.includes('--impressao') ? seedThermalExamples(f) : undefined;
+let thermalAudit;
 const initialSnapshot = stateSnapshot(f.db),
   initialSequences = f.db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all(),
   archive = join(f.outputs, 'MNR Teste + @.mnrbackup'),
@@ -528,6 +536,17 @@ try {
   child = spawnApp();
   await attach(child);
   let oldPid = await m('process.pid');
+  if (thermalRecords && commercialOwner)
+    await thermalUnlicensedScenario({
+      e,
+      m,
+      until,
+      click,
+      call,
+      mode,
+      records: thermalRecords,
+      snapshot: () => stateSnapshot(db),
+    });
   if (barcodeExamples && commercialOwner) {
     await barcodeUnlicensedScenario({
       e,
@@ -688,6 +707,21 @@ try {
     sequencesA = db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all();
   }
   const visualStage = process.argv.find((arg) => arg.startsWith('--visual='))?.split('=')[1];
+  if (thermalRecords) {
+    thermalAudit = await thermalScenario({
+      root,
+      e,
+      m,
+      until,
+      click,
+      call,
+      mode,
+      records: thermalRecords,
+      snapshot: () => stateSnapshot(db),
+    });
+    before = stateSnapshot(db);
+    sequencesA = db.prepare('SELECT * FROM sqlite_sequence ORDER BY name').all();
+  }
   const themeMode = process.argv.includes('--themes');
   if (themeMode) await themeScenario({ e, m, call, until, mode, productId: f.cycle.productId });
   if (visualStage)
@@ -848,6 +882,7 @@ try {
   const reopenMs = performance.now() - restartAt;
   console.log('BACKUP_STEP', mode, 'actual-relaunch', oldPid, newPid);
   if (commercialAudit) await commercialCheckpoint({ e, root }, commercialAudit);
+  if (thermalAudit) await thermalCheckpoint({ e, mode }, thermalAudit);
   if (licensingUiAudit) await licensingUiCheckpoint({ e, m, until, root, mode }, licensingUiAudit);
   if (licensingAudit) await licensingRuntimeCheckpoint({ m, root, state: licensingAudit });
   if (themeMode) assert.equal(await e('document.documentElement.dataset.theme'), 'dark');

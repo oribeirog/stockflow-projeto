@@ -8,6 +8,38 @@ e migrados pelo mecanismo oficial.
 Consulte [Produtos e identidade MENARSS](docs/menarss-produtos-identidade.md) para
 centralização, ativos de marca, ícones, testes e checklist de validação.
 
+## Pré-5.2 E.4 — Impressão térmica não fiscal
+
+Configurações → Impressão permite selecionar uma impressora instalada pelo
+identificador do Windows, configurar bobina de 58 ou 80 mm e testar texto sintético.
+A área útil, margem e deslocamento são calibráveis; os padrões conservadores
+são 42 mm e 68 mm, sujeitos à conferência física. A logo monocromática MENARSS
+deriva da marca oficial e pode ser desativada. Comprovantes enxutos usam os
+valores históricos da venda e o financeiro oficial, identificando atualizações
+posteriores quando relevantes. Prévia e impressão
+usam o mesmo HTML, em preto e branco. É possível escolher papel padrão do driver
+ou tamanho personalizado. Perfis novos oferecem papel do driver e diálogo;
+preferências antigas são preservadas com aviso para revisão explícita.
+
+Após confirmar uma venda, o padrão é oferecer impressão sem enviar papel.
+Impressão automática exige preferência explícita. Reimpressão nos detalhes
+identifica a segunda via e não repete venda, estoque, recebimento ou auditoria.
+Falha de impressão mantém a venda confirmada. Preferências ficam no perfil local,
+separadas do banco comercial e da licença.
+
+O retorno da API significa trabalho aceito pelo subsistema, sem comprovar saída
+física. Em **10/12/2026**, o proprietário confirmou na **POS-58** o fluxo comercial:
+venda à vista e a prazo, logo, valores completos, corte lateral corrigido, diálogo,
+envio direto e segunda via, com avanço final aproximado de 2 cm. Essa homologação
+não comprova compatibilidade universal; bobina de 80 mm, outros equipamentos e
+cenários adicionais continuam sujeitos a validação física própria. Os testes
+automatizados usam renderização real e fila simulada. A correção de opções
+mutuamente exclusivas permanece: papel personalizado omite totalmente
+`usePrinterDefaultPageSize`. Não há fallback RAW
+ESC/POS automático, integração fiscal, guilhotina presumida ou instalador.
+Consulte o [relatório E.4 e checklist físico](docs/pre-5.2-e4-impressao-termica.md).
+Recorte isolado: `npm.cmd run test:impressao`.
+
 ## Pré-5.2 E.3 — Código de barras e leitor
 
 Produtos e Estoque pesquisam códigos completos e trechos numéricos a partir de
@@ -30,8 +62,8 @@ pode ser adquirido. Recebimento, CMPM e financeiro ocorrem apenas na confirmaç�
 oficial. As quatro telas apresentam ajuda inline no rótulo, separada por `|`.
 
 O schema permanece 7. Não há driver USB, captura global de teclas ou integração
-externa. O proprietário informou em 05/12/2026 a homologação física de Produtos,
-Estoque e Nova Venda. A homologação física da Nova Compra permanece pendente.
+externa. No contexto da E.4, o proprietário informou a homologação física das
+quatro telas: Produtos, Estoque, Nova Venda e Nova Compra.
 Consulte o [relatório E.3](docs/pre-5.2-e3-codigo-barras-leitor.md) e seu checklist.
 Recorte isolado: `npm.cmd run test:codigo-barras`.
 
@@ -74,7 +106,7 @@ O núcleo interno verifica licenças Ed25519 permanentes e identifica o computad
 por um código público derivado do UUID SMBIOS. A licença fica separada do SQLite,
 das fotografias e dos backups comerciais. **Configurações → Licença** apresenta
 o código do computador, cópia e importação pelo seletor nativo. A D.3 integra a
-política aos 114 canais: as 31 escritas comerciais exigem licença no perfil
+política aos 119 canais: as 31 escritas comerciais exigem licença no perfil
 obrigatório; consultas, exportações e recuperação autorizada permanecem disponíveis.
 O build padrão é explicitamente **desenvolvimento — não comercial**.
 O licenciamento não altera schema, caminhos ou formato de backup. A evolução

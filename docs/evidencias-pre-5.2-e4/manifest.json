@@ -1,0 +1,164 @@
+{
+  "head": "37223b7b1df3579d97b3f06067d043d6143cae1e",
+  "data": "synthetic",
+  "rendering": "real Electron, unedited captures",
+  "printerSpool": "externally simulated; no physical paper sent",
+  "physicalPrinterHomologated": false,
+  "zoom": "webContents.setZoomFactor (100% / 125%)",
+  "files": [
+    {
+      "name": "asar-preview-dark-1366-1.png",
+      "origin": "Windows ASAR, isolated commercial test profile",
+      "width": 1366,
+      "height": 768,
+      "sha256": "240bd1527190d98b90ef5dce338834cb11ec2ce160e81ffe6aae1335379361c5"
+    },
+    {
+      "name": "asar-preview-light-900-1.25.png",
+      "origin": "Windows ASAR, isolated commercial test profile",
+      "width": 900,
+      "height": 700,
+      "sha256": "023bf1ebf7425913ab9431c5b428ea8c0044cc3c26323194a640fbd57dfe1ee1"
+    },
+    {
+      "name": "asar-settings-light-1366-1.png",
+      "origin": "Windows ASAR, isolated commercial test profile",
+      "width": 1366,
+      "height": 768,
+      "sha256": "1ed70c7a17e8094e82213967cda0705500b30598e2dca3f9fade7d2094a58311"
+    },
+    {
+      "name": "preview-dark-1366-1.25.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 1366,
+      "height": 768,
+      "sha256": "88adc80288912d2fd2f010b77b716509d9a1d75c7125030092bef536afd1e9c1"
+    },
+    {
+      "name": "preview-dark-1366-1.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 1366,
+      "height": 768,
+      "sha256": "52ca73855da12e7031c7afb8aef3877358f15e53d159b2b913e6f07d4fe86b5a"
+    },
+    {
+      "name": "preview-dark-640-1.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 640,
+      "height": 600,
+      "sha256": "bd5b490c325ad1a28d71e2637abc69bc08b9015bfda59aab76ac576fe54b71ca"
+    },
+    {
+      "name": "preview-dark-900-1.25.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 900,
+      "height": 700,
+      "sha256": "45d57c51dc83aa6307e3a7b8802dffeada3e0d92e77cb2b0a90efae3e137e70a"
+    },
+    {
+      "name": "preview-light-1366-1.25.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 1366,
+      "height": 768,
+      "sha256": "7369cf45d2c21298a2b72cab41c001284968e53297706f114b47019d1304eab5"
+    },
+    {
+      "name": "preview-light-1366-1.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 1366,
+      "height": 768,
+      "sha256": "95b69bd0aef3bcd96769507ed2c00ff9f9338a249aca3b891bd6d462d140707d"
+    },
+    {
+      "name": "preview-light-640-1.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 640,
+      "height": 600,
+      "sha256": "4b4af4254d8a09a54e860d5185449caaf9ea7f76f8726d14e6f43ab8425a9e84"
+    },
+    {
+      "name": "preview-light-900-1.25.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 900,
+      "height": 700,
+      "sha256": "cdb7607775611626f465c56036bcf5c4dd8d3bdfaf5a2d7d93fc2894ff5147da"
+    },
+    {
+      "name": "receipt-0.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 220,
+      "height": 1400,
+      "sha256": "1ab6d07697a5d42df1c8cfbd1c134200c8108301bfe048f3d993eabedd78a364"
+    },
+    {
+      "name": "receipt-1.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 220,
+      "height": 1400,
+      "sha256": "046d3e8fb99cfa67120f934c125a7e52607c3cf339380103ad66b7b1319a4026"
+    },
+    {
+      "name": "receipt-2.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 220,
+      "height": 676,
+      "sha256": "2948474375a6fbe6899cdfc40350c8d8ff33f4c67fc4d3875f6ddb04982812e9"
+    },
+    {
+      "name": "settings-dark-1366-1.25.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 1366,
+      "height": 768,
+      "sha256": "7aef041f398fbfbdabcdb389b690d640f32798e61f0d5766833aeca0c11b208f"
+    },
+    {
+      "name": "settings-dark-1366-1.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 1366,
+      "height": 768,
+      "sha256": "df1669562a7da59e07e7213392c25cec703c6951c244f515c4f4d296d35751a0"
+    },
+    {
+      "name": "settings-dark-640-1.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 640,
+      "height": 600,
+      "sha256": "54e8716d0b334d8d6c33fa94391cee6e2b4960da22bdb0ed57f9cda163518b42"
+    },
+    {
+      "name": "settings-dark-900-1.25.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 900,
+      "height": 700,
+      "sha256": "957524d7b6d92cc8d31fea1d423a79a79530f2877d75131ffd7242bec873a830"
+    },
+    {
+      "name": "settings-light-1366-1.25.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 1366,
+      "height": 768,
+      "sha256": "894ad84b8d86258930dcd04d23dc38e89803fbf5a5ea1413aba2c90fb8f8f25a"
+    },
+    {
+      "name": "settings-light-1366-1.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 1366,
+      "height": 768,
+      "sha256": "8dd9e57e5f24a62a1605148954d85ab43c4369b04e78d21697b7f0c371f2880d"
+    },
+    {
+      "name": "settings-light-640-1.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 640,
+      "height": 600,
+      "sha256": "d0da828718d5f5d33559b9635e7c7b31ce1c1f2411c628a2f8b6a5497bd5b341"
+    },
+    {
+      "name": "settings-light-900-1.25.png",
+      "origin": "Electron local, isolated commercial test profile",
+      "width": 900,
+      "height": 700,
+      "sha256": "e69d069efd9d6d56d8aa52c7601c78615272a39efb7fca7414e81e2d87bad859"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "generatedAt": "2026-12-10T03:54:46.544Z",
+  "physicalHomologation": false,
+  "images": [
+    {
+      "file": "local-calibration-light-1366-1.png",
+      "source": ".cache\\thermal\\local\\calibration-light-1366-1.png",
+      "sha256": "038f8b6e06de690dd5626164b6bc849a934bd8f4ef87d0d7016b62a084f490c5",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "file": "local-calibration-dark-1366-1.png",
+      "source": ".cache\\thermal\\local\\calibration-dark-1366-1.png",
+      "sha256": "117da4f9f81ae00f3b211cc02af82f8f511e99a8db89ac9c6a9639f0f2afe569",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "file": "local-branding-light-1366-1.png",
+      "source": ".cache\\thermal\\local\\branding-light-1366-1.png",
+      "sha256": "0110b1ce0dc762848f41be41214cd2081fdb3550a50c03c75216f3557639e16f",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "file": "local-branding-dark-1366-1.png",
+      "source": ".cache\\thermal\\local\\branding-dark-1366-1.png",
+      "sha256": "092d9585f5889ac4a3fd4c05f8fc2f6b8f04987aedf9f50ff0a93ef35be366d1",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "file": "local-calibration-light-1366-1.25.png",
+      "source": ".cache\\thermal\\local\\calibration-light-1366-1.25.png",
+      "sha256": "4663bb4e195dff818fe182e6e563dac33737eef00108be3d0ecc3037e3a1d60d",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "file": "local-branding-dark-900-1.25.png",
+      "source": ".cache\\thermal\\local\\branding-dark-900-1.25.png",
+      "sha256": "b11e423ccd542e6efe02ae2457e8d3b1bf350a8d660840cf811970f5a52de97c",
+      "width": 900,
+      "height": 700
+    },
+    {
+      "file": "local-preview-light-1366-1.png",
+      "source": ".cache\\thermal\\local\\preview-light-1366-1.png",
+      "sha256": "80c152d1030e02fbba56663a54e8826a34a108c5779c53ab4108f7df3abe2499",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "file": "local-preview-dark-1366-1.png",
+      "source": ".cache\\thermal\\local\\preview-dark-1366-1.png",
+      "sha256": "e0c2b87d666b0a1b21038f2e4faea3e7d92b01c9561f7c53f5590797ade775d3",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "file": "local-preview-dark-640-1.png",
+      "source": ".cache\\thermal\\local\\preview-dark-640-1.png",
+      "sha256": "407baf0e81b10dd1595bd4b0498e079165f98366b2ee2a0c3adfd8a0a5268395",
+      "width": 640,
+      "height": 600
+    },
+    {
+      "file": "local-preview-dark-900-1.25.png",
+      "source": ".cache\\thermal\\local\\preview-dark-900-1.25.png",
+      "sha256": "7d0ceb6c5a4a014a8ed6a37a7280136439f7d42a24df9cb358a389fd23d78613",
+      "width": 900,
+      "height": 700
+    },
+    {
+      "file": "local-receipt-cash.png",
+      "source": ".cache\\thermal\\local\\receipt-cash.png",
+      "sha256": "6fa4d5c8eca8cf5150e7c0a65da81a5cfeb7bf7ca199ee2be58ea0c368398368",
+      "width": 220,
+      "height": 452
+    },
+    {
+      "file": "local-receipt-0.png",
+      "source": ".cache\\thermal\\local\\receipt-0.png",
+      "sha256": "09aa00f7acbe5eca23d2d92b2ed5925e075d4e60bfe1c7907810803a48671ba5",
+      "width": 220,
+      "height": 1400
+    },
+    {
+      "file": "local-receipt-1.png",
+      "source": ".cache\\thermal\\local\\receipt-1.png",
+      "sha256": "a22537bdf6809b4eea3943b507d1769e1a9790d109a504cd39b2d1b759290978",
+      "width": 220,
+      "height": 1035
+    },
+    {
+      "file": "local-layout-58-34-true-false.png",
+      "source": ".cache\\thermal\\local\\layout-58-34-true-false.png",
+      "sha256": "f912960777bb1573320c0604390b3f93899c96ec075418dcdc3c63bc373145bf",
+      "width": 220,
+      "height": 470
+    },
+    {
+      "file": "local-layout-58-46-false-false.png",
+      "source": ".cache\\thermal\\local\\layout-58-46-false-false.png",
+      "sha256": "af0a53f7a1d4b2ffdf76cefbd65cc0f5fe23bbf43e7b18d8ff39a431eb0e5f8e",
+      "width": 220,
+      "height": 351
+    },
+    {
+      "file": "local-layout-58-42-true-true.png",
+      "source": ".cache\\thermal\\local\\layout-58-42-true-true.png",
+      "sha256": "00fad46546c43fd0dcdd232ac8ce225e41121eea5bb5b3275379cee99f507a30",
+      "width": 220,
+      "height": 413
+    },
+    {
+      "file": "local-layout-80-68-true-false.png",
+      "source": ".cache\\thermal\\local\\layout-80-68-true-false.png",
+      "sha256": "9acd3d8e69aa8fc322488e529c938c542dad36c6be43206467426fb540acc829",
+      "width": 303,
+      "height": 282
+    },
+    {
+      "file": "http-preview-light-1366-1.png",
+      "source": ".cache\\thermal\\http\\preview-light-1366-1.png",
+      "sha256": "c261f1f6c357b4292683ef7fd0424f46a7a0e108d71ac1b84186f199c9595f3b",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "file": "package-calibration-light-1366-1.png",
+      "source": ".cache\\thermal\\package\\calibration-light-1366-1.png",
+      "sha256": "038f8b6e06de690dd5626164b6bc849a934bd8f4ef87d0d7016b62a084f490c5",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "file": "package-branding-dark-1366-1.png",
+      "source": ".cache\\thermal\\package\\branding-dark-1366-1.png",
+      "sha256": "092d9585f5889ac4a3fd4c05f8fc2f6b8f04987aedf9f50ff0a93ef35be366d1",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "file": "package-preview-dark-1366-1.png",
+      "source": ".cache\\thermal\\package\\preview-dark-1366-1.png",
+      "sha256": "58e6346fc055aa15417ad6481769c06bd69ab7550beb91d497a8d2270f81abc5",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "file": "package-layout-80-68-true-false.png",
+      "source": ".cache\\thermal\\package\\layout-80-68-true-false.png",
+      "sha256": "9acd3d8e69aa8fc322488e529c938c542dad36c6be43206467426fb540acc829",
+      "width": 303,
+      "height": 282
+    }
+  ]
+}

@@ -6,10 +6,16 @@
       <h2>{{d.numero}}</h2>
       <mnr-status-badge [status]="d.estado" /><small>Versão {{d.versao}}</small>
     </div>
-    } @else {
+    @if(d.estado==='CONFIRMADO'||d.estado==='ESTORNADO'){<mnr-button
+      id="sale-reprint"
+      variant="secondary"
+      (pressed)="printReceipt()?.open(d.id,true)"
+      >Reimprimir comprovante</mnr-button
+    >} } @else {
     <h2>Nova venda</h2>
     }
   </div>
+  <mnr-thermal-receipt />
   @if (loading()) {
   <p role="status">Carregando venda…</p>
   } @if (message()) {

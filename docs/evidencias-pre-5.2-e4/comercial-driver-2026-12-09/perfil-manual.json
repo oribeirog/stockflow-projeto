@@ -1,0 +1,29 @@
+{
+  "root": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto\\.local-data\\test\\ui-backup-s1EvIC",
+  "cash": {
+    "id": 20,
+    "numero": "VENDA-20",
+    "quantity": 1,
+    "unitCents": 10000,
+    "totalCents": 10000,
+    "receivedCents": 10000,
+    "balanceCents": 0
+  },
+  "credit": {
+    "id": 19,
+    "numero": "VENDA-19",
+    "quantity": 2,
+    "unitCents": 10000,
+    "totalCents": 20000,
+    "receivedCents": 5000,
+    "balanceCents": 15000
+  },
+  "printingInstructions": {
+    "device": "POS-58",
+    "strategy": "PAPEL_PADRAO_DRIVER",
+    "dialog": true,
+    "afterSale": "OFERECER"
+  },
+  "developmentOnly": true,
+  "physicalPrintingDuringTests": false
+}

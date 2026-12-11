@@ -1,4 +1,6 @@
 import { criarHandlersVendas } from './vendas';
+import { printingHandlers } from './impressao';
+import type { PrintingController } from '../services/impressao/controller';
 import { registerExportacoes } from './exportacoes';
 import { registerPlanilhasCatalogo } from './planilhas-catalogo';
 import { criarHandlersRelatorios } from './relatorios';
@@ -24,6 +26,7 @@ export function registerIpc(
   photos?: FotoService,
   backup?: BackupController,
   outer: Pick<typeof ipcMain, 'handle'> = ipcMain,
+  printing?: PrintingController,
 ) {
   const registrar: Pick<typeof ipcMain, 'handle'> = {
     handle: (channel, handler) =>
@@ -38,6 +41,7 @@ export function registerIpc(
   if (photos) registerFotos(window, allowedUrl, photos, registrar);
   if (backup) registerBackup(window, allowedUrl, backup, outer);
   for (const [channel, handler] of [
+    ...(printing ? printingHandlers(printing) : []),
     ...criarHandlersCadastros(db, app.getVersion()),
     ...criarHandlersEstoque(db, app.getVersion()),
     ...criarHandlersCompras(db, app.getVersion()),

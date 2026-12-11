@@ -1,4 +1,5 @@
 import { Panel } from '../../shared/ui/panel';
+import { ThermalReceipt } from '../../shared/ui/thermal-receipt';
 import { Photo } from '../perfumes/photo';
 import {
   Component,
@@ -50,11 +51,22 @@ interface PaymentInput {
 }
 @Component({
   selector: 'mnr-venda-editor',
-  imports: [Photo, Panel, Button, Field, Confirm, FormasPagamento, RouterLink, StatusBadge],
+  imports: [
+    Photo,
+    Panel,
+    Button,
+    Field,
+    Confirm,
+    FormasPagamento,
+    RouterLink,
+    StatusBadge,
+    ThermalReceipt,
+  ],
   templateUrl: './editor.html',
   styleUrl: './vendas.scss',
 })
 export class VendaEditor implements OnInit, OnDestroy {
+  readonly printReceipt = viewChild(ThermalReceipt);
   private readonly service = inject(VendasService);
   get podeDevolver() {
     return (
@@ -1016,6 +1028,7 @@ export class VendaEditor implements OnInit, OnDestroy {
       this.payments.set([]);
       this.parcelas.set([]);
     }
+    if (this.action === 'confirm') void this.printReceipt()?.afterConfirmation(r.data.id);
     return !this.readError();
   }
   async openForms() {
