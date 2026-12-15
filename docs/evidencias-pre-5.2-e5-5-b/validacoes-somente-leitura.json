@@ -1,0 +1,18 @@
+[
+  {
+    "name": "asar-audit",
+    "command": "node scripts/verify-package.mjs release/e54-development/win-unpacked/resources/app.asar",
+    "start": "2026-12-14T17:08:46.331Z",
+    "end": "2026-12-14T17:08:47.506Z",
+    "code": 0,
+    "log": ".cache/e5-5-b/asar-audit-confirmed.log"
+  },
+  {
+    "name": "asar-dependencies",
+    "command": "node scripts/dependency-package-audit.mjs release/e54-development/win-unpacked/resources/app.asar .cache/e5-5-b/asar-confirmed.json --require-patched",
+    "start": "2026-12-14T17:08:47.506Z",
+    "end": "2026-12-14T17:08:47.814Z",
+    "code": 0,
+    "log": ".cache/e5-5-b/asar-dependencies-confirmed.log"
+  }
+]

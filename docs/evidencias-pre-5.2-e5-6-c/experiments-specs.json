@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-15T00:37:10.956Z",
+  "base": ".cache\\e56c-experiments",
+  "specs": {
+    "runtimeGlob": {
+      "dependencies": {
+        "exceljs": "4.4.0"
+      },
+      "overrides": {
+        "exceljs": {
+          "uuid": "11.1.1"
+        },
+        "unzipper": "0.12.5",
+        "archiver-utils": {
+          "glob": "15.0.5"
+        }
+      }
+    },
+    "runtimeArchiver": {
+      "dependencies": {
+        "exceljs": "4.4.0"
+      },
+      "overrides": {
+        "exceljs": {
+          "uuid": "11.1.1",
+          "archiver": "8.0.0"
+        },
+        "unzipper": "0.12.5"
+      }
+    },
+    "buildRimraf": {
+      "dependencies": {
+        "temp": "0.9.4"
+      },
+      "overrides": {
+        "temp": {
+          "rimraf": "6.1.5"
+        }
+      }
+    }
+  },
+  "sourceCopied": false,
+  "dataCopied": false,
+  "licensesCopied": false,
+  "issuerCopied": false,
+  "productionChanged": false
+}

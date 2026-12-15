@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-15T11:34:46.998Z",
+  "kit": "release/homologacao-f01-f16-20261215",
+  "filesOutsideApplication": [
+    {
+      "file": "Iniciar-Homologacao.ps1",
+      "sha256": "227fed31b35ac501f2d49f43afea839385dbb0a3eca109c4f69c36a8c62e2253"
+    },
+    {
+      "file": "manifesto-aplicativo.json",
+      "sha256": "9e678f6083e4df943aadb09e0d39bd3562de0d6c8d1e0935a9efa1f3eccf62a3"
+    },
+    {
+      "file": "LEIA-ME.md",
+      "sha256": "c614db6a8b2db85532c1391b27c1cf89e6f3a348d9b2496a40f967f4ce9b1ed6"
+    },
+    {
+      "file": "ROTEIRO-F01-F16.md",
+      "sha256": "1707213dd83a2c980c89abaf1b842febc6550cc290b12ee06420637f3f76585a"
+    },
+    {
+      "file": "amostras/foto-sintetica.png",
+      "sha256": "e9e9999a45e26fdf50e4e2d8233d44f9f38ece19f5fb764975c5ce2084b4d773"
+    }
+  ],
+  "applicationFileCount": 190,
+  "sessionAbsent": true,
+  "physicalTestsApproved": 0
+}

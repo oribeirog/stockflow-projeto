@@ -1,0 +1,263 @@
+{
+  "at": "2026-12-14T23:38:15.383Z",
+  "paths": 911,
+  "comparisons": 5466,
+  "equivalent": true,
+  "officialYamlUnchanged": true,
+  "fullLocalEvidence": ".cache/e5-6-b/matcher-equivalence.json",
+  "fullLocalEvidenceSha256": "817df74d3a88c32f270a26525867ad76ad89e29a36b12c0a867b1749a944541b",
+  "selectedCases": [
+    {
+      "id": "official",
+      "path": "dist/electron/main/index.js",
+      "directory": false,
+      "accept": true
+    },
+    {
+      "id": "official",
+      "path": "dist/electron/main/index.js",
+      "directory": true,
+      "accept": true
+    },
+    {
+      "id": "official",
+      "path": "dist/renderer/browser/main.js",
+      "directory": false,
+      "accept": true
+    },
+    {
+      "id": "official",
+      "path": "dist/renderer/browser/main.js",
+      "directory": true,
+      "accept": true
+    },
+    {
+      "id": "official",
+      "path": ".cache/unsafe.db",
+      "directory": false,
+      "accept": false
+    },
+    {
+      "id": "official",
+      "path": ".cache/unsafe.db",
+      "directory": true,
+      "accept": false
+    },
+    {
+      "id": "official",
+      "path": ".local-data/unsafe.db",
+      "directory": false,
+      "accept": false
+    },
+    {
+      "id": "official",
+      "path": ".local-data/unsafe.db",
+      "directory": true,
+      "accept": false
+    },
+    {
+      "id": "official",
+      "path": "secret.menarss-license",
+      "directory": false,
+      "accept": false
+    },
+    {
+      "id": "official",
+      "path": "secret.menarss-license",
+      "directory": true,
+      "accept": false
+    },
+    {
+      "id": "official",
+      "path": "backup.mnrbackup",
+      "directory": false,
+      "accept": false
+    },
+    {
+      "id": "official",
+      "path": "backup.mnrbackup",
+      "directory": true,
+      "accept": false
+    },
+    {
+      "id": "official",
+      "path": "owner-tools/key.js",
+      "directory": false,
+      "accept": false
+    },
+    {
+      "id": "official",
+      "path": "owner-tools/key.js",
+      "directory": true,
+      "accept": false
+    },
+    {
+      "id": "exclusions",
+      "path": "dist/electron/main/index.js",
+      "directory": false,
+      "accept": true
+    },
+    {
+      "id": "exclusions",
+      "path": "dist/electron/main/index.js",
+      "directory": true,
+      "accept": true
+    },
+    {
+      "id": "exclusions",
+      "path": "dist/renderer/browser/main.js",
+      "directory": false,
+      "accept": true
+    },
+    {
+      "id": "exclusions",
+      "path": "dist/renderer/browser/main.js",
+      "directory": true,
+      "accept": true
+    },
+    {
+      "id": "exclusions",
+      "path": ".cache/unsafe.db",
+      "directory": false,
+      "accept": false
+    },
+    {
+      "id": "exclusions",
+      "path": ".cache/unsafe.db",
+      "directory": true,
+      "accept": false
+    },
+    {
+      "id": "exclusions",
+      "path": ".local-data/unsafe.db",
+      "directory": false,
+      "accept": false
+    },
+    {
+      "id": "exclusions",
+      "path": ".local-data/unsafe.db",
+      "directory": true,
+      "accept": false
+    },
+    {
+      "id": "exclusions",
+      "path": "secret.menarss-license",
+      "directory": false,
+      "accept": false
+    },
+    {
+      "id": "exclusions",
+      "path": "secret.menarss-license",
+      "directory": true,
+      "accept": false
+    },
+    {
+      "id": "exclusions",
+      "path": "backup.mnrbackup",
+      "directory": false,
+      "accept": false
+    },
+    {
+      "id": "exclusions",
+      "path": "backup.mnrbackup",
+      "directory": true,
+      "accept": false
+    },
+    {
+      "id": "exclusions",
+      "path": "owner-tools/key.js",
+      "directory": false,
+      "accept": false
+    },
+    {
+      "id": "exclusions",
+      "path": "owner-tools/key.js",
+      "directory": true,
+      "accept": false
+    },
+    {
+      "id": "extglob",
+      "path": "dist/electron/main/index.js",
+      "directory": false,
+      "accept": true
+    },
+    {
+      "id": "extglob",
+      "path": "dist/electron/main/index.js",
+      "directory": true,
+      "accept": true
+    },
+    {
+      "id": "extglob",
+      "path": "dist/renderer/browser/main.js",
+      "directory": false,
+      "accept": true
+    },
+    {
+      "id": "extglob",
+      "path": "dist/renderer/browser/main.js",
+      "directory": true,
+      "accept": true
+    },
+    {
+      "id": "extglob",
+      "path": ".cache/unsafe.db",
+      "directory": false,
+      "accept": false
+    },
+    {
+      "id": "extglob",
+      "path": ".cache/unsafe.db",
+      "directory": true,
+      "accept": true
+    },
+    {
+      "id": "extglob",
+      "path": ".local-data/unsafe.db",
+      "directory": false,
+      "accept": false
+    },
+    {
+      "id": "extglob",
+      "path": ".local-data/unsafe.db",
+      "directory": true,
+      "accept": true
+    },
+    {
+      "id": "extglob",
+      "path": "secret.menarss-license",
+      "directory": false,
+      "accept": false
+    },
+    {
+      "id": "extglob",
+      "path": "secret.menarss-license",
+      "directory": true,
+      "accept": true
+    },
+    {
+      "id": "extglob",
+      "path": "backup.mnrbackup",
+      "directory": false,
+      "accept": false
+    },
+    {
+      "id": "extglob",
+      "path": "backup.mnrbackup",
+      "directory": true,
+      "accept": true
+    },
+    {
+      "id": "extglob",
+      "path": "owner-tools/key.js",
+      "directory": false,
+      "accept": true
+    },
+    {
+      "id": "extglob",
+      "path": "owner-tools/key.js",
+      "directory": true,
+      "accept": true
+    }
+  ]
+}

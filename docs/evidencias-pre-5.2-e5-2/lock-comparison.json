@@ -1,0 +1,256 @@
+{
+  "beforeHash": "680a3d03c0f5263783ccbd0ae3444e73c37f4628bb7ce852f5a579fe074d6f12",
+  "afterHash": "4e4f2b1d0e986c2cc7c684ab04d419c5ca922b41d08ec1fccba839c81c30e37c",
+  "beforeRecords": 950,
+  "afterRecords": 840,
+  "versionChanges": [
+    {
+      "path": "node_modules/@electron/asar",
+      "before": "3.4.1",
+      "after": "4.3.4"
+    },
+    {
+      "path": "node_modules/@electron/asar/node_modules/minimatch",
+      "before": "3.1.5",
+      "after": "11.0.12"
+    },
+    {
+      "path": "node_modules/@eslint/config-array",
+      "before": "0.23.5",
+      "after": "0.23.7"
+    },
+    {
+      "path": "node_modules/@typescript-eslint/eslint-plugin",
+      "before": "8.62.0",
+      "after": "8.75.0"
+    },
+    {
+      "path": "node_modules/@typescript-eslint/parser",
+      "before": "8.62.0",
+      "after": "8.75.0"
+    },
+    {
+      "path": "node_modules/@typescript-eslint/project-service",
+      "before": "8.72.1",
+      "after": "8.75.0"
+    },
+    {
+      "path": "node_modules/@typescript-eslint/scope-manager",
+      "before": "8.72.1",
+      "after": "8.75.0"
+    },
+    {
+      "path": "node_modules/@typescript-eslint/tsconfig-utils",
+      "before": "8.72.1",
+      "after": "8.75.0"
+    },
+    {
+      "path": "node_modules/@typescript-eslint/type-utils",
+      "before": "8.62.0",
+      "after": "8.75.0"
+    },
+    {
+      "path": "node_modules/@typescript-eslint/types",
+      "before": "8.72.1",
+      "after": "8.75.0"
+    },
+    {
+      "path": "node_modules/@typescript-eslint/typescript-estree",
+      "before": "8.72.1",
+      "after": "8.75.0"
+    },
+    {
+      "path": "node_modules/@typescript-eslint/utils",
+      "before": "8.72.1",
+      "after": "8.75.0"
+    },
+    {
+      "path": "node_modules/@typescript-eslint/visitor-keys",
+      "before": "8.72.1",
+      "after": "8.75.0"
+    },
+    {
+      "path": "node_modules/cross-spawn",
+      "before": "7.0.6",
+      "after": "7.1.1"
+    },
+    {
+      "path": "node_modules/css-what",
+      "before": "8.0.0",
+      "after": "8.1.0"
+    },
+    {
+      "path": "node_modules/eslint",
+      "before": "10.14.0",
+      "after": "10.17.0"
+    },
+    {
+      "path": "node_modules/saxes",
+      "before": "5.0.1",
+      "after": "6.0.0"
+    },
+    {
+      "path": "node_modules/typescript-eslint",
+      "before": "8.62.0",
+      "after": "8.75.0"
+    }
+  ],
+  "added": [
+    "node_modules/@electron/asar/node_modules/glob",
+    "node_modules/@eslint/config-array/node_modules/minimatch",
+    "node_modules/@isaacs/nonrecursive-glob-match",
+    "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+    "node_modules/eslint/node_modules/eslint-scope",
+    "node_modules/eslint/node_modules/minimatch",
+    "node_modules/exceljs/node_modules/saxes",
+    "node_modules/path-scurry",
+    "node_modules/path-scurry/node_modules/lru-cache"
+  ],
+  "removed": [
+    "node_modules/@electron/asar/node_modules/balanced-match",
+    "node_modules/@electron/asar/node_modules/brace-expansion",
+    "node_modules/@typescript-eslint/eslint-plugin/node_modules/@typescript-eslint/project-service",
+    "node_modules/@typescript-eslint/eslint-plugin/node_modules/@typescript-eslint/scope-manager",
+    "node_modules/@typescript-eslint/eslint-plugin/node_modules/@typescript-eslint/tsconfig-utils",
+    "node_modules/@typescript-eslint/eslint-plugin/node_modules/@typescript-eslint/types",
+    "node_modules/@typescript-eslint/eslint-plugin/node_modules/@typescript-eslint/typescript-estree",
+    "node_modules/@typescript-eslint/eslint-plugin/node_modules/@typescript-eslint/utils",
+    "node_modules/@typescript-eslint/eslint-plugin/node_modules/@typescript-eslint/visitor-keys",
+    "node_modules/@typescript-eslint/eslint-plugin/node_modules/eslint-visitor-keys",
+    "node_modules/@typescript-eslint/parser/node_modules/@typescript-eslint/project-service",
+    "node_modules/@typescript-eslint/parser/node_modules/@typescript-eslint/scope-manager",
+    "node_modules/@typescript-eslint/parser/node_modules/@typescript-eslint/tsconfig-utils",
+    "node_modules/@typescript-eslint/parser/node_modules/@typescript-eslint/types",
+    "node_modules/@typescript-eslint/parser/node_modules/@typescript-eslint/typescript-estree",
+    "node_modules/@typescript-eslint/parser/node_modules/@typescript-eslint/visitor-keys",
+    "node_modules/@typescript-eslint/parser/node_modules/eslint-visitor-keys",
+    "node_modules/@typescript-eslint/type-utils/node_modules/@typescript-eslint/project-service",
+    "node_modules/@typescript-eslint/type-utils/node_modules/@typescript-eslint/scope-manager",
+    "node_modules/@typescript-eslint/type-utils/node_modules/@typescript-eslint/tsconfig-utils",
+    "node_modules/@typescript-eslint/type-utils/node_modules/@typescript-eslint/types",
+    "node_modules/@typescript-eslint/type-utils/node_modules/@typescript-eslint/typescript-estree",
+    "node_modules/@typescript-eslint/type-utils/node_modules/@typescript-eslint/utils",
+    "node_modules/@typescript-eslint/type-utils/node_modules/@typescript-eslint/visitor-keys",
+    "node_modules/@typescript-eslint/type-utils/node_modules/eslint-visitor-keys",
+    "node_modules/array-buffer-byte-length",
+    "node_modules/arraybuffer.prototype.slice",
+    "node_modules/async-function",
+    "node_modules/available-typed-arrays",
+    "node_modules/big-integer",
+    "node_modules/binary",
+    "node_modules/buffer-indexof-polyfill",
+    "node_modules/buffers",
+    "node_modules/call-bind",
+    "node_modules/call-bound",
+    "node_modules/chainsaw",
+    "node_modules/commander",
+    "node_modules/data-view-buffer",
+    "node_modules/data-view-byte-length",
+    "node_modules/data-view-byte-offset",
+    "node_modules/es-abstract",
+    "node_modules/es-abstract-get",
+    "node_modules/es-to-primitive",
+    "node_modules/exceljs/node_modules/bluebird",
+    "node_modules/exceljs/node_modules/unzipper",
+    "node_modules/for-each",
+    "node_modules/fstream",
+    "node_modules/function.prototype.name",
+    "node_modules/functions-have-names",
+    "node_modules/generator-function",
+    "node_modules/get-symbol-description",
+    "node_modules/has-bigints",
+    "node_modules/has-proto",
+    "node_modules/internal-slot",
+    "node_modules/is-array-buffer",
+    "node_modules/is-async-function",
+    "node_modules/is-bigint",
+    "node_modules/is-boolean-object",
+    "node_modules/is-callable",
+    "node_modules/is-data-view",
+    "node_modules/is-date-object",
+    "node_modules/is-document.all",
+    "node_modules/is-finalizationregistry",
+    "node_modules/is-generator-function",
+    "node_modules/is-map",
+    "node_modules/is-negative-zero",
+    "node_modules/is-number-object",
+    "node_modules/is-regex",
+    "node_modules/is-set",
+    "node_modules/is-shared-array-buffer",
+    "node_modules/is-string",
+    "node_modules/is-symbol",
+    "node_modules/is-typed-array",
+    "node_modules/is-weakmap",
+    "node_modules/is-weakref",
+    "node_modules/is-weakset",
+    "node_modules/listenercount",
+    "node_modules/object-inspect",
+    "node_modules/object.assign",
+    "node_modules/own-keys",
+    "node_modules/possible-typed-array-names",
+    "node_modules/reflect.getprototypeof",
+    "node_modules/regexp.prototype.flags",
+    "node_modules/safe-array-concat",
+    "node_modules/safe-array-concat/node_modules/isarray",
+    "node_modules/safe-push-apply",
+    "node_modules/safe-push-apply/node_modules/isarray",
+    "node_modules/safe-regex-test",
+    "node_modules/set-function-length",
+    "node_modules/set-function-name",
+    "node_modules/set-proto",
+    "node_modules/side-channel",
+    "node_modules/side-channel-list",
+    "node_modules/side-channel-map",
+    "node_modules/side-channel-weakmap",
+    "node_modules/stop-iteration-iterator",
+    "node_modules/string.prototype.trim",
+    "node_modules/string.prototype.trimend",
+    "node_modules/string.prototype.trimstart",
+    "node_modules/traverse",
+    "node_modules/typed-array-buffer",
+    "node_modules/typed-array-byte-length",
+    "node_modules/typed-array-byte-offset",
+    "node_modules/typed-array-length",
+    "node_modules/typedarray.prototype.slice",
+    "node_modules/typescript-eslint/node_modules/@typescript-eslint/project-service",
+    "node_modules/typescript-eslint/node_modules/@typescript-eslint/scope-manager",
+    "node_modules/typescript-eslint/node_modules/@typescript-eslint/tsconfig-utils",
+    "node_modules/typescript-eslint/node_modules/@typescript-eslint/types",
+    "node_modules/typescript-eslint/node_modules/@typescript-eslint/typescript-estree",
+    "node_modules/typescript-eslint/node_modules/@typescript-eslint/utils",
+    "node_modules/typescript-eslint/node_modules/@typescript-eslint/visitor-keys",
+    "node_modules/typescript-eslint/node_modules/eslint-visitor-keys",
+    "node_modules/unbox-primitive",
+    "node_modules/which-boxed-primitive",
+    "node_modules/which-builtin-type",
+    "node_modules/which-builtin-type/node_modules/isarray",
+    "node_modules/which-collection",
+    "node_modules/which-typed-array"
+  ],
+  "versionsUnchangedFor": [
+    {
+      "name": "exceljs",
+      "version": "4.4.0"
+    },
+    {
+      "name": "better-sqlite3",
+      "version": "13.0.3"
+    },
+    {
+      "name": "sharp",
+      "version": "0.35.5"
+    },
+    {
+      "name": "electron",
+      "version": "43.8.6"
+    },
+    {
+      "name": "@angular/core",
+      "version": "22.2.4"
+    },
+    {
+      "name": "typescript",
+      "version": "6.0.2"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "at": "2026-12-14T16:17:58.300Z",
+  "baselineFiles": 853,
+  "head": "14ac589533f39edeab6c2ff457776a04dcd53946",
+  "cacheScopeVerified": true,
+  "candidateHashesMatch": true,
+  "compiledScopeMatchesCandidatePlan": true,
+  "previousEvidenceHashesVerified": true,
+  "prior": [
+    {
+      "volume": 25,
+      "kind": "measure",
+      "runId": "9100e21c-3518-4929-8b8a-2061bd138846",
+      "reason": "NATURAL_EXIT",
+      "exitCode": 0,
+      "snapshotSha256": "d1f8c7c32f40750660e6742a15c6de4da287eddd1c3f7b0cb0988e883246f54e"
+    },
+    {
+      "volume": 25,
+      "kind": "reopen",
+      "runId": "04eaae65-82d0-4889-aef8-dfca468ea2b2",
+      "reason": "NATURAL_EXIT",
+      "exitCode": 0,
+      "snapshotSha256": "d1f8c7c32f40750660e6742a15c6de4da287eddd1c3f7b0cb0988e883246f54e",
+      "reopened": 2
+    },
+    {
+      "volume": 50,
+      "kind": "measure",
+      "runId": "88242b98-08d7-40f9-bfdf-02c48f794b61",
+      "reason": "NATURAL_EXIT",
+      "exitCode": 0,
+      "snapshotSha256": "33238878ec79667e5ad2716630fd7ed1a2ad4a51155ef879c8ce7bd9133d6a80"
+    },
+    {
+      "volume": 50,
+      "kind": "reopen",
+      "runId": "4339281d-735c-4b66-9c73-99e68833c40d",
+      "reason": "NATURAL_EXIT",
+      "exitCode": 0,
+      "snapshotSha256": "33238878ec79667e5ad2716630fd7ed1a2ad4a51155ef879c8ce7bd9133d6a80",
+      "reopened": 2
+    },
+    {
+      "volume": 100,
+      "kind": "measure",
+      "runId": "aab2a9af-8faa-416c-b9b5-ee1bfa5ee807",
+      "reason": "NATURAL_EXIT",
+      "exitCode": 0,
+      "snapshotSha256": "4a85670f14613bb98b9b484ac94aa6c4f209d55475609792d7b569e597cd0d8c"
+    },
+    {
+      "volume": 100,
+      "kind": "reopen",
+      "runId": "38132a40-b827-4f3d-b049-9fe62dbaca36",
+      "reason": "NATURAL_EXIT",
+      "exitCode": 0,
+      "snapshotSha256": "4a85670f14613bb98b9b484ac94aa6c4f209d55475609792d7b569e597cd0d8c",
+      "reopened": 2
+    },
+    {
+      "volume": 250,
+      "kind": "measure",
+      "runId": "9cea819b-a125-4a4c-9f8f-69cffa6a35f8",
+      "reason": "NATURAL_EXIT",
+      "exitCode": 0,
+      "snapshotSha256": "b66791a19272987f598c77dda1465b38adb0ad24b2859846626551dcf36f6644"
+    },
+    {
+      "volume": 250,
+      "kind": "reopen",
+      "runId": "6d009650-f2c0-42c3-8457-711cefe9351c",
+      "reason": "NATURAL_EXIT",
+      "exitCode": 0,
+      "snapshotSha256": "b66791a19272987f598c77dda1465b38adb0ad24b2859846626551dcf36f6644",
+      "reopened": 2
+    }
+  ],
+  "prerequisites": "BENCHMARK_PREREQUISITES_OK 10,25,50,100,250",
+  "system": {
+    "freeBytes": 3039805440,
+    "heavy": [],
+    "totalBytes": 17134968832,
+    "at": "2026-12-14T16:17:58.2293031Z"
+  },
+  "limits": {
+    "workingSetMiB": 512,
+    "privateMiB": 768,
+    "timeoutSeconds": 240,
+    "systemFreeFloorMiB": 512
+  },
+  "supervisorSha256": "f461fafe4f3a50bda89966732b37142b46800d1e9538478342eabcfe85924c55",
+  "workerSha256": "278419252a5ecc7e61748fba427e457a34b0df8ee52b12b869c376be3d6868a7",
+  "cliSha256": "4db4b062a71c3ff844bba39314f74ea69b126945641aae2a23d3eb8be9fe3b14",
+  "singleIsolatedRun": true,
+  "cumulative": false,
+  "productChanges": false,
+  "ready": true
+}

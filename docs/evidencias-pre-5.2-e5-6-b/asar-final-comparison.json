@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T00:03:08.331Z",
+  "baseline": "release/e56a-development/win-unpacked/resources/app.asar",
+  "candidate": "release/e56b-development/win-unpacked/resources/app.asar",
+  "baselineSha256": "b9155d0b15c613bd900196a2d8d400146cf547d827defa9f99eec9a5034e11d8",
+  "candidateSha256": "ee2af9841fd85e7e5489f70e261a992d8a5f1d61b2b1e27a173cc29739e048d3",
+  "baselineFileCount": 8007,
+  "candidateFileCount": 8007,
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "file": "/package.json",
+      "before": "0684de30dc6f81b5a6d8dbb247e714768bcd273366c055de8d5e638140233f04",
+      "after": "d895b304a9d335a61cd40c93de35c0ad629e910628b1556f572e6b8799d5ed59"
+    }
+  ],
+  "productionAndNativeIdentical": true
+}

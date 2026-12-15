@@ -1,0 +1,15 @@
+{
+  "fixedClock": "2026-11-06T15:00:00Z",
+  "fixedOperationIds": true,
+  "responses": 21,
+  "checkpoints": 9,
+  "tables": 26,
+  "records": 206,
+  "finalSnapshot": "c8465f9a8eb0b58c8b5a0301a9049f6f620eb8d9fb449e14e912a21ca7a9ca98",
+  "allResponsesAndTablesEqual": true,
+  "nativeBackupEqual": true,
+  "openingsPerSide": 4,
+  "goldenFixture": "tests/fixtures/financial-read-equivalence.json",
+  "fixtureSha256": "264ac459065281576925ca5b520c8f9f2249351612603f88038a7db69ce1f7c7",
+  "normalization": "Database identity and creation/migration metadata timestamps only; commercial/audit data retained; intra-database reopen snapshots compared raw"
+}

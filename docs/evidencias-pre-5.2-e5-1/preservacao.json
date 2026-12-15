@@ -1,0 +1,22 @@
+{
+  "recordedAt": "2026-12-12T01:33:08.639Z",
+  "head": "14ac589533f39edeab6c2ff457776a04dcd53946",
+  "baselineFileCount": 776,
+  "changedComparedWithE51Baseline": [
+    "docs/pre-5.2-e5-homologacao-geral.md",
+    "scripts/benchmark-financeiro.cjs"
+  ],
+  "missing": [],
+  "originalReportPrefixPreserved": true,
+  "staged": [],
+  "packageAndLockUnchanged": true,
+  "productionAndMigrationsUnchanged": true,
+  "previousE5SourceAndEvidencePreserved": true,
+  "status": " M scripts/benchmark-financeiro.cjs\n M scripts/redesign-geometry.mjs\n M scripts/table-query-scenario.mjs\n M src/app/features/perfumes/perfumes.scss\n M src/app/shared/ui/column-header.ts\n?? docs/evidencias-pre-5.2-e5-1/README.md\n?? docs/evidencias-pre-5.2-e5-1/baseline.json\n?? docs/evidencias-pre-5.2-e5-1/diagnostico-parcial.json\n?? docs/evidencias-pre-5.2-e5-1/execucoes.json\n?? docs/evidencias-pre-5.2-e5-1/preservacao.json\n?? docs/evidencias-pre-5.2-e5-1/validacoes.json\n?? docs/evidencias-pre-5.2-e5/README.md\n?? docs/evidencias-pre-5.2-e5/arvore-producao.json\n?? docs/evidencias-pre-5.2-e5/audit-producao.json\n?? docs/evidencias-pre-5.2-e5/benchmark-financeiro.json\n?? docs/evidencias-pre-5.2-e5/benchmark-resource-observation.json\n?? docs/evidencias-pre-5.2-e5/capturas.json\n?? docs/evidencias-pre-5.2-e5/comprovante-sintetico.png\n?? docs/evidencias-pre-5.2-e5/dependencias-asar-development.json\n?? docs/evidencias-pre-5.2-e5/dependencias-asar.json\n?? docs/evidencias-pre-5.2-e5/dependencias.json\n?? docs/evidencias-pre-5.2-e5/filesystem-observation.json\n?? docs/evidencias-pre-5.2-e5/impressao-asar-preview-dark-1366-1.25.png\n?? docs/evidencias-pre-5.2-e5/impressao-asar-preview-light-1366-1.25.png\n?? docs/evidencias-pre-5.2-e5/impressao-asar-settings-dark-1366-1.25.png\n?? docs/evidencias-pre-5.2-e5/impressao-asar-settings-light-1366-1.25.png\n?? docs/evidencias-pre-5.2-e5/integridade.json\n?? docs/evidencias-pre-5.2-e5/matriz-cenarios.json\n?? docs/evidencias-pre-5.2-e5/metadados-candidatos.json\n?? docs/evidencias-pre-5.2-e5/nova-compra-asar-dark.png\n?? docs/evidencias-pre-5.2-e5/nova-compra-asar-light.png\n?? docs/evidencias-pre-5.2-e5/product-header.json\n?? docs/evidencias-pre-5.2-e5/produtos-dark-125.png\n?? docs/evidencias-pre-5.2-e5/produtos-light-125.png\n?? docs/evidencias-pre-5.2-e5/produtos-stress-640-200.png\n?? docs/evidencias-pre-5.2-e5/produtos-unidade-antes.png\n?? docs/evidencias-pre-5.2-e5/resultados-automatizados.json\n?? docs/evidencias-pre-5.2-e5/visual-finding.json\n?? docs/pre-5.2-e5-homologacao-geral.md\n?? scripts/diagnostics/README.md\n?? scripts/diagnostics/filesystem-worker.cjs\n?? scripts/diagnostics/financeiro-cli.cjs\n?? scripts/diagnostics/financeiro-worker.cjs\n?? scripts/diagnostics/hold-file.ps1\n?? scripts/diagnostics/supervise.ps1\n?? tests/diagnostic-lifecycle.test.cjs\n?? tests/helpers/diagnostic-wait.cjs\n",
+  "historicalFailedSyntheticProfile": {
+    "databaseSha256": "cd0b493d6e669197617f033fb3f46bf168725021c93d0d66a63b553d4fee7637",
+    "schemaHeader": 5,
+    "backupEntriesUnchanged": true,
+    "databaseNotOpened": true
+  }
+}

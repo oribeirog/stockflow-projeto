@@ -1,0 +1,17 @@
+{
+  "observed": "HTTP dev-supervisor; wrong mnr URL window selector",
+  "failure": "TypeError: Cannot read properties of undefined (reading setContentSize)",
+  "initialExit": 1,
+  "initialLog": ".cache/e5-2/root-http-initial.log",
+  "initialLogHash": "48abddfd1aaecb9ef98a02a9d71712a2bfa192407a77d683d718548550ff1884",
+  "source": "scripts/planilhas-catalogo-scenario.mjs",
+  "before": "d534053a3d6c16401e352efe82aaceabcc59011c7c6ad9ad092869451e65c0bc",
+  "after": "317c15816bc2408db6db5ec4abed437549558c1b07fb2891a297af9509e3b2eb",
+  "correction": "Recognize dev-supervisor as HTTP in both window resize selections",
+  "productionChanges": false,
+  "testsRelaxed": false,
+  "retestExit": 0,
+  "retestLog": ".cache/e5-2/root-http.log",
+  "retestLogHash": "744117f5978a0af9619cb9710815b2bc425354ed2d83041f5eb025b9387a0d4a",
+  "responsivenessAssertionsPreserved": true
+}

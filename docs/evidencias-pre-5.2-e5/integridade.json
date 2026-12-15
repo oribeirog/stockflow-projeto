@@ -1,0 +1,34 @@
+{
+  "headInicial": "14ac589533f39edeab6c2ff457776a04dcd53946",
+  "headFinal": "14ac589533f39edeab6c2ff457776a04dcd53946",
+  "baselineAt": "2026-12-11T00:44:47.347Z",
+  "checkedAt": "2026-12-11T02:12:30.539Z",
+  "trackedBaselineCount": 748,
+  "changedBaselineFiles": [
+    {
+      "file": "scripts/redesign-geometry.mjs",
+      "baselineSha256": "989267969483dea2a3ce2577d6d056136bd311c2350e33f258643f0ab583e9a4",
+      "finalSha256": "1bf84f047a20c3972902685537de47b014f622eaa26af550b904cab801c37206"
+    },
+    {
+      "file": "scripts/table-query-scenario.mjs",
+      "baselineSha256": "ef276883b6e02bd5bdd941af1824f1b3ed2c764af2642a3a8f8079615a75c4f9",
+      "finalSha256": "5415106285c1f41c9e5f535a508156fec6b387bf89f96b5c19c36bb7b9f8b921"
+    },
+    {
+      "file": "src/app/features/perfumes/perfumes.scss",
+      "baselineSha256": "1408c92eb38d6df4cf0733f4a0ed6ea3901057a684a37936dd9d3b1d6b843b8b",
+      "finalSha256": "5e8ebb8f80b20fe207a94a3eeeea30ef01eb4e2e73fcb28a50dfd5d31d3ae63b"
+    },
+    {
+      "file": "src/app/shared/ui/column-header.ts",
+      "baselineSha256": "05860d815d6239d52ef921c6970e3abe65f7c98e46bf58ec366223cb553f6734",
+      "finalSha256": "335bd1439c4921672e2e1594fd3ca6a114bbf21e730179d829a013019a588be5"
+    }
+  ],
+  "unchangedCount": 744,
+  "staged": "",
+  "workingTree": "M scripts/redesign-geometry.mjs\n M scripts/table-query-scenario.mjs\n M src/app/features/perfumes/perfumes.scss\n M src/app/shared/ui/column-header.ts\n?? docs/evidencias-pre-5.2-e5/README.md\n?? docs/evidencias-pre-5.2-e5/arvore-producao.json\n?? docs/evidencias-pre-5.2-e5/audit-producao.json\n?? docs/evidencias-pre-5.2-e5/benchmark-financeiro.json\n?? docs/evidencias-pre-5.2-e5/benchmark-resource-observation.json\n?? docs/evidencias-pre-5.2-e5/capturas.json\n?? docs/evidencias-pre-5.2-e5/comprovante-sintetico.png\n?? docs/evidencias-pre-5.2-e5/dependencias-asar-development.json\n?? docs/evidencias-pre-5.2-e5/dependencias-asar.json\n?? docs/evidencias-pre-5.2-e5/dependencias.json\n?? docs/evidencias-pre-5.2-e5/filesystem-observation.json\n?? docs/evidencias-pre-5.2-e5/impressao-asar-preview-dark-1366-1.25.png\n?? docs/evidencias-pre-5.2-e5/impressao-asar-preview-light-1366-1.25.png\n?? docs/evidencias-pre-5.2-e5/impressao-asar-settings-dark-1366-1.25.png\n?? docs/evidencias-pre-5.2-e5/impressao-asar-settings-light-1366-1.25.png\n?? docs/evidencias-pre-5.2-e5/integridade.json\n?? docs/evidencias-pre-5.2-e5/matriz-cenarios.json\n?? docs/evidencias-pre-5.2-e5/metadados-candidatos.json\n?? docs/evidencias-pre-5.2-e5/nova-compra-asar-dark.png\n?? docs/evidencias-pre-5.2-e5/nova-compra-asar-light.png\n?? docs/evidencias-pre-5.2-e5/product-header.json\n?? docs/evidencias-pre-5.2-e5/produtos-dark-125.png\n?? docs/evidencias-pre-5.2-e5/produtos-light-125.png\n?? docs/evidencias-pre-5.2-e5/produtos-stress-640-200.png\n?? docs/evidencias-pre-5.2-e5/produtos-unidade-antes.png\n?? docs/evidencias-pre-5.2-e5/resultados-automatizados.json\n?? docs/evidencias-pre-5.2-e5/visual-finding.json\n?? docs/pre-5.2-e5-homologacao-geral.md",
+  "noDependencyChanges": true,
+  "notes": "Hash comparison concerns repository files only; commercial directories and definitive vault were not opened."
+}

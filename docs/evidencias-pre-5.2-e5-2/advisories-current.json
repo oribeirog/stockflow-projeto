@@ -1,0 +1,2072 @@
+{
+  "at": "2026-12-12T13:33:53.255Z",
+  "advisories": [
+    {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "cve": "CVE-2026-137199",
+      "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+      "summary": "cross-spawn: Command injection on Windows when spawning batch files",
+      "type": "reviewed",
+      "publishedAt": "2026-12-01T02:58:48Z",
+      "updatedAt": "2026-12-01T02:58:49Z",
+      "reviewedAt": "2026-12-01T02:58:48Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/moxystudio/node-cross-spawn",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+          "score": 9.2
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-78",
+          "name": "Improper Neutralization of Special Elements used in an OS Command"
+        }
+      ],
+      "severity": "critical",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "cross-spawn"
+          },
+          "vulnerable_version_range": ">= 7.0.0, < 7.1.0",
+          "first_patched_version": "7.1.0",
+          "vulnerable_functions": []
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "cross-spawn"
+          },
+          "vulnerable_version_range": "< 6.0.7",
+          "first_patched_version": "6.0.7",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137199",
+        "https://github.com/moxystudio/node-cross-spawn/issues/171",
+        "https://github.com/moxystudio/node-cross-spawn/pull/191",
+        "https://github.com/moxystudio/node-cross-spawn/pull/192",
+        "https://github.com/moxystudio/node-cross-spawn/commit/1b71aa519a2e4f97d1f3ee27f0e2fc24ba17cf1a",
+        "https://github.com/moxystudio/node-cross-spawn/commit/244ffeaa8473de0080c93ebbf779bb953b94114b",
+        "https://github.com/moxystudio/node-cross-spawn/releases/tag/v6.0.7",
+        "https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.0",
+        "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
+      ]
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "cve": "CVE-2026-137198",
+      "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+      "summary": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+      "type": "reviewed",
+      "publishedAt": "2026-12-04T00:14:09Z",
+      "updatedAt": "2026-12-04T00:14:11Z",
+      "reviewedAt": "2026-12-04T00:14:09Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/moxystudio/node-cross-spawn",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:H/VA:L/SC:N/SI:N/SA:N",
+          "score": 8.3
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-88",
+          "name": "Improper Neutralization of Argument Delimiters in a Command"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "cross-spawn"
+          },
+          "vulnerable_version_range": ">= 7.0.4, < 7.1.0",
+          "first_patched_version": "7.1.0",
+          "vulnerable_functions": []
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "cross-spawn"
+          },
+          "vulnerable_version_range": "= 6.0.6",
+          "first_patched_version": "6.0.7",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-m6qr-m48x-3xhh",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137198",
+        "https://github.com/moxystudio/node-cross-spawn/issues/188",
+        "https://github.com/moxystudio/node-cross-spawn/pull/160",
+        "https://github.com/moxystudio/node-cross-spawn/pull/162",
+        "https://github.com/moxystudio/node-cross-spawn/pull/191",
+        "https://github.com/moxystudio/node-cross-spawn/pull/192",
+        "https://github.com/moxystudio/node-cross-spawn/commit/1b71aa519a2e4f97d1f3ee27f0e2fc24ba17cf1a",
+        "https://github.com/moxystudio/node-cross-spawn/commit/244ffeaa8473de0080c93ebbf779bb953b94114b",
+        "https://github.com/moxystudio/node-cross-spawn/releases/tag/v6.0.7",
+        "https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.0",
+        "https://github.com/advisories/GHSA-m6qr-m48x-3xhh"
+      ]
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "cve": "CVE-2026-137197",
+      "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+      "summary": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+      "type": "reviewed",
+      "publishedAt": "2026-12-04T19:52:52Z",
+      "updatedAt": "2026-12-04T19:52:52Z",
+      "reviewedAt": "2026-12-04T19:52:52Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/moxystudio/node-cross-spawn",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "score": 8.1
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "score": 8.1
+        },
+        "cvss_v4": {
+          "vector_string": null,
+          "score": 0
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-78",
+          "name": "Improper Neutralization of Special Elements used in an OS Command"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "cross-spawn"
+          },
+          "vulnerable_version_range": ">= 7.0.0, < 7.1.1",
+          "first_patched_version": "7.1.1",
+          "vulnerable_functions": []
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "cross-spawn"
+          },
+          "vulnerable_version_range": "< 6.0.8",
+          "first_patched_version": "6.0.8",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137197",
+        "https://github.com/moxystudio/node-cross-spawn/pull/196",
+        "https://github.com/moxystudio/node-cross-spawn/pull/197",
+        "https://github.com/moxystudio/node-cross-spawn/commit/4a15965b05415e9f817315206771b25558804b16",
+        "https://github.com/moxystudio/node-cross-spawn/commit/d0ead352a7380492cbb0f6548fa86f19448323c9",
+        "https://github.com/moxystudio/node-cross-spawn/releases/tag/v6.0.8",
+        "https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.1",
+        "https://github.com/advisories/GHSA-w3gc-668g-rf8f"
+      ]
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "cve": "CVE-2026-141401",
+      "url": "https://github.com/advisories/GHSA-4x64-245j-54h4",
+      "summary": "css-what accepts and re-emits raw CSS structural delimiters in selectors (scope-escape / CSS injection in consumers)",
+      "type": "reviewed",
+      "publishedAt": "2026-12-10T00:04:39Z",
+      "updatedAt": "2026-12-10T00:04:43Z",
+      "reviewedAt": "2026-12-10T00:04:39Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/fb55/css-what",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 5.3
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+          "score": 5.3
+        },
+        "cvss_v4": {
+          "vector_string": null,
+          "score": 0
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-116",
+          "name": "Improper Encoding or Escaping of Output"
+        }
+      ],
+      "severity": "medium",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "css-what"
+          },
+          "vulnerable_version_range": ">= 3.0.0, < 8.1.0",
+          "first_patched_version": "8.1.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/fb55/css-what/security/advisories/GHSA-4x64-245j-54h4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-141401",
+        "https://github.com/fb55/css-what/commit/b8420ca444cc569d8ec3950bfa1b5a53945d255d",
+        "https://github.com/fb55/css-what/commit/b97940b368511f7bc34a905ab9bab5f920b7f1c1",
+        "https://github.com/fb55/css-what/releases/tag/v8.1.0",
+        "https://github.com/advisories/GHSA-4x64-245j-54h4"
+      ]
+    },
+    {
+      "id": "GHSA-2xp8-p559-r942",
+      "cve": "CVE-2026-141400",
+      "url": "https://github.com/advisories/GHSA-2xp8-p559-r942",
+      "summary": "css-what: Deeply nested selectors overflow the parser call stack",
+      "type": "reviewed",
+      "publishedAt": "2026-12-10T00:04:17Z",
+      "updatedAt": "2026-12-10T00:04:21Z",
+      "reviewedAt": "2026-12-10T00:04:17Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/fb55/css-what",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "score": 5.3
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "score": 5.3
+        },
+        "cvss_v4": {
+          "vector_string": null,
+          "score": 0
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-674",
+          "name": "Uncontrolled Recursion"
+        }
+      ],
+      "severity": "medium",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "css-what"
+          },
+          "vulnerable_version_range": ">= 2.0.0, < 8.1.0",
+          "first_patched_version": "8.1.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/fb55/css-what/security/advisories/GHSA-2xp8-p559-r942",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-141400",
+        "https://github.com/fb55/css-what/issues/1712",
+        "https://github.com/fb55/css-what/pull/1884",
+        "https://github.com/fb55/css-what/commit/bcb0bdb6f01e33b84d19ec02e7ca1a5dd28650a1",
+        "https://github.com/fb55/css-what/releases/tag/v8.1.0",
+        "https://github.com/advisories/GHSA-2xp8-p559-r942"
+      ]
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "cve": "CVE-2026-141399",
+      "url": "https://github.com/advisories/GHSA-9j36-46c5-8qff",
+      "summary": "css-what: Serializing deeply nested selector ASTs exhausts the call stack",
+      "type": "reviewed",
+      "publishedAt": "2026-12-10T00:04:02Z",
+      "updatedAt": "2026-12-10T00:04:05Z",
+      "reviewedAt": "2026-12-10T00:04:02Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/fb55/css-what",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "score": 5.3
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "score": 5.3
+        },
+        "cvss_v4": {
+          "vector_string": null,
+          "score": 0
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-674",
+          "name": "Uncontrolled Recursion"
+        }
+      ],
+      "severity": "medium",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "css-what"
+          },
+          "vulnerable_version_range": ">= 3.0.0, < 8.1.0",
+          "first_patched_version": "8.1.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/fb55/css-what/security/advisories/GHSA-9j36-46c5-8qff",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-141399",
+        "https://github.com/fb55/css-what/pull/1885",
+        "https://github.com/fb55/css-what/commit/f65a6cbdff1adecf999d808c1ce81d991f77d769",
+        "https://github.com/fb55/css-what/releases/tag/v8.1.0",
+        "https://github.com/advisories/GHSA-9j36-46c5-8qff"
+      ]
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "cve": "CVE-2026-144291",
+      "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+      "summary": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+      "type": "reviewed",
+      "publishedAt": "2026-12-04T21:47:55Z",
+      "updatedAt": "2026-12-04T21:47:58Z",
+      "reviewedAt": "2026-12-04T21:47:55Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-glob",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+          "score": 6.3
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-20",
+          "name": "Improper Input Validation"
+        },
+        {
+          "cwe_id": "CWE-693",
+          "name": "Protection Mechanism Failure"
+        }
+      ],
+      "severity": "medium",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "glob"
+          },
+          "vulnerable_version_range": "<= 14.0.5",
+          "first_patched_version": "14.0.6",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-glob/security/advisories/GHSA-c6wh-w8c3-cv3g",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-144291",
+        "https://github.com/isaacs/node-glob/commit/17cb20749bc65a64ec44d40de2736cc587564866",
+        "https://github.com/isaacs/node-glob/releases/tag/v14.0.6",
+        "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g"
+      ]
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "cve": "CVE-2026-118764",
+      "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+      "summary": "minimatch has potential denial of service via globparts amplification",
+      "type": "reviewed",
+      "publishedAt": "2026-10-30T23:09:55Z",
+      "updatedAt": "2026-11-04T16:50:04Z",
+      "reviewedAt": "2026-10-30T23:09:55Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/minimatch",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+          "score": 6.9
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-405",
+          "name": "Asymmetric Resource Consumption (Amplification)"
+        }
+      ],
+      "severity": "medium",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "minimatch"
+          },
+          "vulnerable_version_range": ">= 7.0.0, < 11.0.1",
+          "first_patched_version": "11.0.1",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/minimatch/security/advisories/GHSA-g3hv-75wg-m249",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-118764",
+        "https://github.com/isaacs/minimatch/commit/77a0f5c4b80bdc641c3c930a1d9edf5ad2db57f8",
+        "https://github.com/isaacs/minimatch/releases/tag/v11.0.1",
+        "https://github.com/isaacs/minimatch/commit/297b6c1a01f2410b3ba1ebed14ba222d0c3c1033",
+        "https://github.com/isaacs/minimatch/commit/fd0b3ab9cbc5bf1aff1c99f1f46e413c2b3340da",
+        "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+      ]
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "cve": "CVE-2026-140006",
+      "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+      "summary": "minimatch: minimatch.escape() output matches more or less than the literal input",
+      "type": "reviewed",
+      "publishedAt": "2026-12-01T18:06:47Z",
+      "updatedAt": "2026-12-01T18:06:48Z",
+      "reviewedAt": "2026-12-01T18:06:47Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/minimatch",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+        "score": 5.4
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+          "score": 5.4
+        },
+        "cvss_v4": {
+          "vector_string": null,
+          "score": 0
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-116",
+          "name": "Improper Encoding or Escaping of Output"
+        }
+      ],
+      "severity": "medium",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "minimatch"
+          },
+          "vulnerable_version_range": ">= 7.4.0, <= 11.0.7",
+          "first_patched_version": "11.0.8",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/minimatch/security/advisories/GHSA-c859-jr93-m5j4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140006",
+        "https://github.com/isaacs/minimatch/commit/784603e09641970d2ba2caf8c73a95d1015cc67d",
+        "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+      ]
+    },
+    {
+      "id": "GHSA-25mm-r35j-6hgm",
+      "cve": "CVE-2026-140252",
+      "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+      "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+      "type": "reviewed",
+      "publishedAt": "2026-12-01T19:27:34Z",
+      "updatedAt": "2026-12-01T19:27:35Z",
+      "reviewedAt": "2026-12-01T19:27:34Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+          "score": 7.1
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-667",
+          "name": "Improper Locking"
+        },
+        {
+          "cwe_id": "CWE-696",
+          "name": "Incorrect Behavior Order"
+        },
+        {
+          "cwe_id": "CWE-911",
+          "name": "Improper Update of Reference Count"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.22, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-25mm-r35j-6hgm",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-25mm-r35j-6hgm"
+      ]
+    },
+    {
+      "id": "GHSA-mhqm-9wj8-w7r4",
+      "cve": "CVE-2026-140244",
+      "url": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4",
+      "summary": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T01:10:55Z",
+      "updatedAt": "2026-12-02T01:10:57Z",
+      "reviewedAt": "2026-12-02T01:10:55Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N",
+          "score": 7.2
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-22",
+          "name": "Improper Limitation of a Pathname to a Restricted Directory"
+        },
+        {
+          "cwe_id": "CWE-59",
+          "name": "Improper Link Resolution Before File Access"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-mhqm-9wj8-w7r4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140244",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4"
+      ]
+    },
+    {
+      "id": "GHSA-jmj2-9c5q-vw73",
+      "cve": "CVE-2026-140245",
+      "url": "https://github.com/advisories/GHSA-jmj2-9c5q-vw73",
+      "summary": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T01:09:38Z",
+      "updatedAt": "2026-12-02T01:09:39Z",
+      "reviewedAt": "2026-12-02T01:09:38Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N",
+          "score": 7.2
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-22",
+          "name": "Improper Limitation of a Pathname to a Restricted Directory"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.5, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-jmj2-9c5q-vw73",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140245",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-jmj2-9c5q-vw73"
+      ]
+    },
+    {
+      "id": "GHSA-hqgx-p3r3-2cfg",
+      "cve": "CVE-2026-140246",
+      "url": "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg",
+      "summary": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T01:09:07Z",
+      "updatedAt": "2026-12-02T01:09:08Z",
+      "reviewedAt": "2026-12-02T01:09:07Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N",
+          "score": 7.2
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-22",
+          "name": "Improper Limitation of a Pathname to a Restricted Directory"
+        },
+        {
+          "cwe_id": "CWE-59",
+          "name": "Improper Link Resolution Before File Access"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-hqgx-p3r3-2cfg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140246",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg"
+      ]
+    },
+    {
+      "id": "GHSA-gvrf-jx37-rjv5",
+      "cve": "CVE-2026-140247",
+      "url": "https://github.com/advisories/GHSA-gvrf-jx37-rjv5",
+      "summary": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T01:01:59Z",
+      "updatedAt": "2026-12-02T01:02:00Z",
+      "reviewedAt": "2026-12-02T01:01:59Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N",
+          "score": 7.2
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-22",
+          "name": "Improper Limitation of a Pathname to a Restricted Directory"
+        },
+        {
+          "cwe_id": "CWE-59",
+          "name": "Improper Link Resolution Before File Access"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-gvrf-jx37-rjv5",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140247",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-gvrf-jx37-rjv5"
+      ]
+    },
+    {
+      "id": "GHSA-6wwr-g865-f46r",
+      "cve": "CVE-2026-140248",
+      "url": "https://github.com/advisories/GHSA-6wwr-g865-f46r",
+      "summary": "node-tar: Nested symlink target can escape node-tar extraction root",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T00:58:18Z",
+      "updatedAt": "2026-12-02T00:58:20Z",
+      "reviewedAt": "2026-12-02T00:58:18Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N",
+          "score": 7.2
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-59",
+          "name": "Improper Link Resolution Before File Access"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.22, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-6wwr-g865-f46r",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140248",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-6wwr-g865-f46r"
+      ]
+    },
+    {
+      "id": "GHSA-4pf9-5fpx-xmr6",
+      "cve": "CVE-2026-140249",
+      "url": "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6",
+      "summary": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T00:57:44Z",
+      "updatedAt": "2026-12-02T00:57:45Z",
+      "reviewedAt": "2026-12-02T00:57:44Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N",
+          "score": 7.2
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-22",
+          "name": "Improper Limitation of a Pathname to a Restricted Directory"
+        },
+        {
+          "cwe_id": "CWE-59",
+          "name": "Improper Link Resolution Before File Access"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.5, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-4pf9-5fpx-xmr6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140249",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6"
+      ]
+    },
+    {
+      "id": "GHSA-3wwj-8j6r-q339",
+      "cve": "CVE-2026-140250",
+      "url": "https://github.com/advisories/GHSA-3wwj-8j6r-q339",
+      "summary": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T00:54:08Z",
+      "updatedAt": "2026-12-02T00:54:09Z",
+      "reviewedAt": "2026-12-02T00:54:08Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N",
+          "score": 7.2
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-22",
+          "name": "Improper Limitation of a Pathname to a Restricted Directory"
+        },
+        {
+          "cwe_id": "CWE-59",
+          "name": "Improper Link Resolution Before File Access"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.5, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-3wwj-8j6r-q339",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140250",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-3wwj-8j6r-q339"
+      ]
+    },
+    {
+      "id": "GHSA-98v3-7xjr-fg83",
+      "cve": "CVE-2026-140251",
+      "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
+      "summary": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T00:50:20Z",
+      "updatedAt": "2026-12-02T00:50:22Z",
+      "reviewedAt": "2026-12-02T00:50:20Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+          "score": 7.1
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-667",
+          "name": "Improper Locking"
+        },
+        {
+          "cwe_id": "CWE-833",
+          "name": "Deadlock"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.22, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-98v3-7xjr-fg83",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140251",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-98v3-7xjr-fg83"
+      ]
+    },
+    {
+      "id": "GHSA-wpwg-r92p-fjjh",
+      "cve": "CVE-2026-140234",
+      "url": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
+      "summary": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T01:45:20Z",
+      "updatedAt": "2026-12-02T01:45:21Z",
+      "reviewedAt": "2026-12-02T01:45:20Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N",
+          "score": 7.1
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-158",
+          "name": "Improper Neutralization of Null Byte or NUL Character"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-wpwg-r92p-fjjh",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140234",
+        "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-wpwg-r92p-fjjh"
+      ]
+    },
+    {
+      "id": "GHSA-rgjp-p5j7-w36x",
+      "cve": "CVE-2026-140235",
+      "url": "https://github.com/advisories/GHSA-rgjp-p5j7-w36x",
+      "summary": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T01:38:49Z",
+      "updatedAt": "2026-12-02T01:38:50Z",
+      "reviewedAt": "2026-12-02T01:38:49Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N",
+          "score": 7.2
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-20",
+          "name": "Improper Input Validation"
+        },
+        {
+          "cwe_id": "CWE-436",
+          "name": "Interpretation Conflict"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.0, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-rgjp-p5j7-w36x",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140235",
+        "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-rgjp-p5j7-w36x"
+      ]
+    },
+    {
+      "id": "GHSA-qv2w-fc3h-pm27",
+      "cve": "CVE-2026-140236",
+      "url": "https://github.com/advisories/GHSA-qv2w-fc3h-pm27",
+      "summary": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T01:38:09Z",
+      "updatedAt": "2026-12-02T01:38:10Z",
+      "reviewedAt": "2026-12-02T01:38:09Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N",
+          "score": 7.2
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-436",
+          "name": "Interpretation Conflict"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-qv2w-fc3h-pm27",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140236",
+        "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-qv2w-fc3h-pm27"
+      ]
+    },
+    {
+      "id": "GHSA-p96f-8xj2-g85p",
+      "cve": "CVE-2026-140237",
+      "url": "https://github.com/advisories/GHSA-p96f-8xj2-g85p",
+      "summary": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling ",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T01:33:14Z",
+      "updatedAt": "2026-12-02T01:33:15Z",
+      "reviewedAt": "2026-12-02T01:33:14Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+          "score": 6.9
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-436",
+          "name": "Interpretation Conflict"
+        }
+      ],
+      "severity": "medium",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.0.0, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-p96f-8xj2-g85p",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140237",
+        "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-p96f-8xj2-g85p"
+      ]
+    },
+    {
+      "id": "GHSA-mpg7-vg3p-wc3m",
+      "cve": "CVE-2026-140238",
+      "url": "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m",
+      "summary": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T01:26:18Z",
+      "updatedAt": "2026-12-02T01:26:18Z",
+      "reviewedAt": "2026-12-02T01:26:18Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N",
+          "score": 7.2
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-22",
+          "name": "Improper Limitation of a Pathname to a Restricted Directory"
+        },
+        {
+          "cwe_id": "CWE-93",
+          "name": "Improper Neutralization of CRLF Sequences"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-mpg7-vg3p-wc3m",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140238",
+        "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m"
+      ]
+    },
+    {
+      "id": "GHSA-ffhw-4r4q-5cwv",
+      "cve": "CVE-2026-140239",
+      "url": "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv",
+      "summary": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T01:25:07Z",
+      "updatedAt": "2026-12-02T01:25:08Z",
+      "reviewedAt": "2026-12-02T01:25:07Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N",
+          "score": 7.2
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-20",
+          "name": "Improper Input Validation"
+        },
+        {
+          "cwe_id": "CWE-345",
+          "name": "Insufficient Verification of Data Authenticity"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-ffhw-4r4q-5cwv",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140239",
+        "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv"
+      ]
+    },
+    {
+      "id": "GHSA-7c32-79xj-j3jp",
+      "cve": "CVE-2026-140240",
+      "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+      "summary": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T01:23:10Z",
+      "updatedAt": "2026-12-02T01:23:11Z",
+      "reviewedAt": "2026-12-02T01:23:10Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+          "score": 7.1
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-401",
+          "name": "Missing Release of Memory after Effective Lifetime"
+        },
+        {
+          "cwe_id": "CWE-407",
+          "name": "Inefficient Algorithmic Complexity"
+        },
+        {
+          "cwe_id": "CWE-770",
+          "name": "Allocation of Resources Without Limits or Throttling"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.2",
+          "first_patched_version": "8.0.2",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-7c32-79xj-j3jp",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140240",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/commit/de87900752566867b422de0ebfe6592b30fa9786",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.2",
+        "https://github.com/advisories/GHSA-7c32-79xj-j3jp"
+      ]
+    },
+    {
+      "id": "GHSA-72fp-85cc-g945",
+      "cve": "CVE-2026-140241",
+      "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
+      "summary": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T01:15:55Z",
+      "updatedAt": "2026-12-02T01:15:57Z",
+      "reviewedAt": "2026-12-02T01:15:55Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+          "score": 7.1
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-248",
+          "name": "Uncaught Exception"
+        },
+        {
+          "cwe_id": "CWE-755",
+          "name": "Improper Handling of Exceptional Conditions"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.22, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-72fp-85cc-g945",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140241",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-72fp-85cc-g945"
+      ]
+    },
+    {
+      "id": "GHSA-ph3c-p786-j4rp",
+      "cve": "CVE-2026-140242",
+      "url": "https://github.com/advisories/GHSA-ph3c-p786-j4rp",
+      "summary": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T01:14:32Z",
+      "updatedAt": "2026-12-02T01:14:33Z",
+      "reviewedAt": "2026-12-02T01:14:32Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N",
+          "score": 7.1
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-1284",
+          "name": "Improper Validation of Specified Quantity in Input"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.0.0, < 7.5.24",
+          "first_patched_version": "7.5.24",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-ph3c-p786-j4rp",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140242",
+        "https://github.com/isaacs/node-tar/commit/6b815b7c10be504a01af2369a270add7099542d8",
+        "https://github.com/isaacs/node-tar/releases/tag/v7.5.24",
+        "https://github.com/advisories/GHSA-ph3c-p786-j4rp"
+      ]
+    },
+    {
+      "id": "GHSA-xm6h-2993-3ch9",
+      "cve": "CVE-2026-140230",
+      "url": "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
+      "summary": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T18:33:13Z",
+      "updatedAt": "2026-12-02T18:33:15Z",
+      "reviewedAt": "2026-12-02T18:33:13Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+          "score": 7.1
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-400",
+          "name": "Uncontrolled Resource Consumption"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-xm6h-2993-3ch9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140230",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-xm6h-2993-3ch9"
+      ]
+    },
+    {
+      "id": "GHSA-9hmx-4f52-v64x",
+      "cve": "CVE-2026-140231",
+      "url": "https://github.com/advisories/GHSA-9hmx-4f52-v64x",
+      "summary": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound",
+      "type": "reviewed",
+      "publishedAt": "2026-12-02T18:28:28Z",
+      "updatedAt": "2026-12-02T18:28:31Z",
+      "reviewedAt": "2026-12-02T18:28:28Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+          "score": 7.1
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-409",
+          "name": "Improper Handling of Highly Compressed Data (Data Amplification)"
+        },
+        {
+          "cwe_id": "CWE-770",
+          "name": "Allocation of Resources Without Limits or Throttling"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-9hmx-4f52-v64x",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140231",
+        "https://github.com/isaacs/node-tar/commit/da66090c7a44b2140bd4a6343c478a8e411e1aa7",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-9hmx-4f52-v64x"
+      ]
+    },
+    {
+      "id": "GHSA-9239-v992-p74f",
+      "cve": "CVE-2026-140229",
+      "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
+      "summary": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+      "type": "reviewed",
+      "publishedAt": "2026-12-05T00:16:01Z",
+      "updatedAt": "2026-12-05T00:16:04Z",
+      "reviewedAt": "2026-12-05T00:16:01Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+          "score": 7.1
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-770",
+          "name": "Allocation of Resources Without Limits or Throttling"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-9239-v992-p74f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140229",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/commit/da66090c7a44b2140bd4a6343c478a8e411e1aa7",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-9239-v992-p74f"
+      ]
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
+      "cve": "CVE-2026-140119",
+      "url": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r",
+      "summary": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
+      "type": "reviewed",
+      "publishedAt": "2026-12-07T15:34:40Z",
+      "updatedAt": "2026-12-07T15:34:42Z",
+      "reviewedAt": "2026-12-07T15:34:40Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+          "score": 7.1
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-400",
+          "name": "Uncontrolled Resource Consumption"
+        },
+        {
+          "cwe_id": "CWE-407",
+          "name": "Inefficient Algorithmic Complexity"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-5qxq-cgm8-6j7r",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140119",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r"
+      ]
+    },
+    {
+      "id": "GHSA-343g-5v7x-x325",
+      "cve": "CVE-2026-140118",
+      "url": "https://github.com/advisories/GHSA-343g-5v7x-x325",
+      "summary": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
+      "type": "reviewed",
+      "publishedAt": "2026-12-07T15:34:18Z",
+      "updatedAt": "2026-12-07T15:34:21Z",
+      "reviewedAt": "2026-12-07T15:34:18Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/isaacs/node-tar",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": null,
+          "score": 0
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+          "score": 7.1
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-400",
+          "name": "Uncontrolled Resource Consumption"
+        },
+        {
+          "cwe_id": "CWE-407",
+          "name": "Inefficient Algorithmic Complexity"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-343g-5v7x-x325",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140118",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-343g-5v7x-x325"
+      ]
+    },
+    {
+      "id": "GHSA-2756-j7rr-9464",
+      "cve": "CVE-2026-59972",
+      "url": "https://github.com/advisories/GHSA-2756-j7rr-9464",
+      "summary": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass",
+      "type": "reviewed",
+      "publishedAt": "2026-12-07T22:12:24Z",
+      "updatedAt": "2026-12-11T23:33:40Z",
+      "reviewedAt": "2026-12-07T22:12:24Z",
+      "withdrawnAt": null,
+      "source": "https://github.com/ZJONSSON/node-unzipper",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
+        "score": 8.1
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
+          "score": 8.1
+        },
+        "cvss_v4": {
+          "vector_string": null,
+          "score": 0
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-22",
+          "name": "Improper Limitation of a Pathname to a Restricted Directory"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "unzipper"
+          },
+          "vulnerable_version_range": "<= 0.12.4",
+          "first_patched_version": "0.12.5",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/ZJONSSON/node-unzipper/security/advisories/GHSA-2756-j7rr-9464",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-59972",
+        "https://github.com/ZJONSSON/node-unzipper/commit/dd164d828787396d3b657ec08291dac885c11c87",
+        "https://github.com/advisories/GHSA-2756-j7rr-9464"
+      ]
+    },
+    {
+      "id": "GHSA-5pwm-xv7w-v3cm",
+      "cve": "CVE-2026-128339",
+      "url": "https://github.com/advisories/GHSA-5pwm-xv7w-v3cm",
+      "summary": "ExcelJS through 4.4.0 contains a memory exhaustion vulnerability in Worksheet._parseMergeCells th...",
+      "type": "unreviewed",
+      "publishedAt": "2026-11-13T12:31:41Z",
+      "updatedAt": "2026-11-13T12:31:48Z",
+      "reviewedAt": null,
+      "withdrawnAt": null,
+      "source": "",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "score": 7.5
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "score": 8.7
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-770",
+          "name": "Allocation of Resources Without Limits or Throttling"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [],
+      "references": [
+        "https://github.com/mateocallec/exceljs-hardened/security/advisories/GHSA-wh3v-83h4-rwwq",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-128339",
+        "https://github.com/exceljs/exceljs/issues/3107",
+        "https://github.com/exceljs/exceljs/pull/3114",
+        "https://github.com/exceljs/exceljs",
+        "https://github.com/exceljs/exceljs/blob/v4.4.0/lib/doc/worksheet.js#L613-L632",
+        "https://github.com/exceljs/exceljs/blob/v4.4.0/lib/doc/worksheet.js#L895-L901",
+        "https://www.vulncheck.com/advisories/exceljs-through-4.4.0-memory-exhaustion-via-oversized-merged-cell-range",
+        "https://github.com/advisories/GHSA-5pwm-xv7w-v3cm"
+      ]
+    },
+    {
+      "id": "GHSA-h6w2-rfp5-4jxx",
+      "cve": "CVE-2026-128340",
+      "url": "https://github.com/advisories/GHSA-h6w2-rfp5-4jxx",
+      "summary": "ExcelJS through 4.4.0 contains a memory exhaustion vulnerability that allows attackers to crash a...",
+      "type": "unreviewed",
+      "publishedAt": "2026-11-13T12:31:42Z",
+      "updatedAt": "2026-11-13T12:31:48Z",
+      "reviewedAt": null,
+      "withdrawnAt": null,
+      "source": "",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "score": 7.5
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "score": 8.7
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-770",
+          "name": "Allocation of Resources Without Limits or Throttling"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [],
+      "references": [
+        "https://github.com/mateocallec/exceljs-hardened/security/advisories/GHSA-qvh4-wwpm-ggc8",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-128340",
+        "https://github.com/exceljs/exceljs",
+        "https://github.com/exceljs/exceljs/blob/v4.4.0/lib/doc/defined-names.js#L182-L193",
+        "https://github.com/exceljs/exceljs/blob/v4.4.0/lib/utils/cell-matrix.js#L28-L37",
+        "https://www.vulncheck.com/advisories/exceljs-through-4.4.0-memory-exhaustion-via-oversized-defined-name-range",
+        "https://github.com/advisories/GHSA-h6w2-rfp5-4jxx"
+      ]
+    },
+    {
+      "id": "GHSA-6jvr-mc45-ggjp",
+      "cve": "CVE-2026-128341",
+      "url": "https://github.com/advisories/GHSA-6jvr-mc45-ggjp",
+      "summary": "ExcelJS through 4.4.0 contains a resource exhaustion vulnerability in data-validations-xform.js t...",
+      "type": "unreviewed",
+      "publishedAt": "2026-11-13T12:31:42Z",
+      "updatedAt": "2026-11-13T12:31:48Z",
+      "reviewedAt": null,
+      "withdrawnAt": null,
+      "source": "",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "score": 7.5
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "score": 8.7
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-770",
+          "name": "Allocation of Resources Without Limits or Throttling"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [],
+      "references": [
+        "https://github.com/mateocallec/exceljs-hardened/security/advisories/GHSA-f689-fh93-2pm2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-128341",
+        "https://github.com/exceljs/exceljs/issues/3093",
+        "https://github.com/exceljs/exceljs",
+        "https://github.com/exceljs/exceljs/blob/v4.4.0/lib/xlsx/xform/sheet/data-validations-xform.js#L216-L227",
+        "https://www.vulncheck.com/advisories/exceljs-through-4.4.0-denial-of-service-via-oversized-data-validation-sqref",
+        "https://github.com/advisories/GHSA-6jvr-mc45-ggjp"
+      ]
+    },
+    {
+      "id": "GHSA-5cr4-rg98-rm82",
+      "cve": "CVE-2026-128344",
+      "url": "https://github.com/advisories/GHSA-5cr4-rg98-rm82",
+      "summary": "ExcelJS through 4.4.0 contains a memory exhaustion vulnerability that allows attackers to crash a...",
+      "type": "unreviewed",
+      "publishedAt": "2026-11-13T12:31:42Z",
+      "updatedAt": "2026-11-13T12:31:48Z",
+      "reviewedAt": null,
+      "withdrawnAt": null,
+      "source": "",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "score": 7.5
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "score": 8.7
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-770",
+          "name": "Allocation of Resources Without Limits or Throttling"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [],
+      "references": [
+        "https://github.com/mateocallec/exceljs-hardened/security/advisories/GHSA-cqmf-h7c5-g7xx",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-128344",
+        "https://github.com/exceljs/exceljs",
+        "https://github.com/exceljs/exceljs/blob/v4.4.0/lib/doc/anchor.js#L40-L64",
+        "https://github.com/exceljs/exceljs/blob/v4.4.0/lib/doc/worksheet.js#L243-L261",
+        "https://www.vulncheck.com/advisories/exceljs-through-4.4.0-memory-exhaustion-via-oversized-image-anchor-column",
+        "https://github.com/advisories/GHSA-5cr4-rg98-rm82"
+      ]
+    },
+    {
+      "id": "GHSA-66pw-fcw9-5qqq",
+      "cve": "CVE-2026-128346",
+      "url": "https://github.com/advisories/GHSA-66pw-fcw9-5qqq",
+      "summary": "ExcelJS through 4.4.0 contains a resource leak vulnerability in the streaming WorkbookReader.pars...",
+      "type": "unreviewed",
+      "publishedAt": "2026-11-13T12:31:43Z",
+      "updatedAt": "2026-11-13T12:31:49Z",
+      "reviewedAt": null,
+      "withdrawnAt": null,
+      "source": "",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "score": 7.5
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "score": 8.7
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-459",
+          "name": "Incomplete Cleanup"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [],
+      "references": [
+        "https://github.com/mateocallec/exceljs-hardened/security/advisories/GHSA-mp7v-gxhv-42h2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-128346",
+        "https://github.com/exceljs/exceljs",
+        "https://github.com/exceljs/exceljs/blob/v4.4.0/lib/stream/xlsx/workbook-reader.js#L111-L128",
+        "https://github.com/exceljs/exceljs/blob/v4.4.0/lib/stream/xlsx/workbook-reader.js#L140-L149",
+        "https://www.vulncheck.com/advisories/exceljs-through-4.4.0-resource-exhaustion-via-streaming-workbookreader-temporary-files",
+        "https://github.com/advisories/GHSA-66pw-fcw9-5qqq"
+      ]
+    },
+    {
+      "id": "GHSA-jf4h-9vf8-6gmp",
+      "cve": "CVE-2026-128347",
+      "url": "https://github.com/advisories/GHSA-jf4h-9vf8-6gmp",
+      "summary": "ExcelJS through 4.4.0 contains an arbitrary file read vulnerability in the streaming WorkbookWrit...",
+      "type": "unreviewed",
+      "publishedAt": "2026-11-13T12:31:43Z",
+      "updatedAt": "2026-11-13T12:31:43Z",
+      "reviewedAt": null,
+      "withdrawnAt": null,
+      "source": "",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "score": 7.5
+      },
+      "cvssSeverities": {
+        "cvss_v3": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "score": 7.5
+        },
+        "cvss_v4": {
+          "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "score": 8.7
+        }
+      },
+      "cwes": [
+        {
+          "cwe_id": "CWE-73",
+          "name": "External Control of File Name or Path"
+        }
+      ],
+      "severity": "high",
+      "vulnerabilities": [],
+      "references": [
+        "https://github.com/mateocallec/exceljs-hardened/security/advisories/GHSA-f9m8-8qmf-qq29",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-128347",
+        "https://github.com/exceljs/exceljs",
+        "https://github.com/exceljs/exceljs/blob/v4.4.0/lib/stream/xlsx/workbook-writer.js#L124-L130",
+        "https://github.com/exceljs/exceljs/blob/v4.4.0/lib/stream/xlsx/workbook-writer.js#L230-L237",
+        "https://www.vulncheck.com/advisories/exceljs-through-4.4.0-arbitrary-file-read-via-workbookwriter-addimage-filename",
+        "https://github.com/advisories/GHSA-jf4h-9vf8-6gmp"
+      ]
+    },
+    {
+      "id": "GHSA-7cvf-3r55-r39q",
+      "error": "404 https://api.github.com/advisories/GHSA-7cvf-3r55-r39q"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "contract": "MNR-CATALOGO-V1",
+  "commercialColumnsChanged": false,
+  "formulaExecution": false,
+  "officialSheets": ["Produtos", "Instruções", "Valores permitidos"],
+  "names": [
+    {
+      "name": "MNR_Unidades",
+      "reference": "'Valores permitidos'!$A$2:$A$7",
+      "presence": "always"
+    },
+    {
+      "name": "MNR_Status",
+      "reference": "'Valores permitidos'!$D$2:$D$3",
+      "presence": "always"
+    },
+    {
+      "name": "MNR_Categorias",
+      "reference": "'Valores permitidos'!$B$2:$B$(N+1)",
+      "presence": "when N>0"
+    },
+    {
+      "name": "MNR_Marcas",
+      "reference": "'Valores permitidos'!$C$2:$C$(N+1)",
+      "presence": "when N>0"
+    }
+  ],
+  "generatedCases": [
+    {
+      "file": ".local-data/test/e56a-compat-WoWT5f/official-0-empty.xlsx",
+      "count": 0,
+      "filled": false,
+      "sha256": "3b6e554e1d4660daec79cc9d798eb15634b3c23d5c7d7fbdfd1292e5d00982bb",
+      "names": [
+        {
+          "name": "MNR_Unidades",
+          "text": "'Valores permitidos'!$A$2:$A$7"
+        },
+        {
+          "name": "MNR_Status",
+          "text": "'Valores permitidos'!$D$2:$D$3"
+        }
+      ],
+      "rows": 0
+    },
+    {
+      "file": ".local-data/test/e56a-compat-WoWT5f/official-0-filled.xlsx",
+      "count": 0,
+      "filled": true,
+      "sha256": "f246a4e5e4d62446b6ad66c6ed48376345037be8c888be3dea0ec691fbd4224f",
+      "names": [
+        {
+          "name": "MNR_Unidades",
+          "text": "'Valores permitidos'!$A$2:$A$7"
+        },
+        {
+          "name": "MNR_Status",
+          "text": "'Valores permitidos'!$D$2:$D$3"
+        }
+      ],
+      "rows": 1
+    },
+    {
+      "file": ".local-data/test/e56a-compat-WoWT5f/official-1-empty.xlsx",
+      "count": 1,
+      "filled": false,
+      "sha256": "dc2a926c17e2cde89168bfbb1baf70da23e6fbb997472d8a8cf47975b175fb78",
+      "names": [
+        {
+          "name": "MNR_Unidades",
+          "text": "'Valores permitidos'!$A$2:$A$7"
+        },
+        {
+          "name": "MNR_Categorias",
+          "text": "'Valores permitidos'!$B$2"
+        },
+        {
+          "name": "MNR_Marcas",
+          "text": "'Valores permitidos'!$C$2"
+        },
+        {
+          "name": "MNR_Status",
+          "text": "'Valores permitidos'!$D$2:$D$3"
+        }
+      ],
+      "rows": 0
+    },
+    {
+      "file": ".local-data/test/e56a-compat-WoWT5f/official-1-filled.xlsx",
+      "count": 1,
+      "filled": true,
+      "sha256": "b5e06c3ffbc1180cecf916842ccddc0b9beb3c971b84245f24d70be067771190",
+      "names": [
+        {
+          "name": "MNR_Unidades",
+          "text": "'Valores permitidos'!$A$2:$A$7"
+        },
+        {
+          "name": "MNR_Categorias",
+          "text": "'Valores permitidos'!$B$2"
+        },
+        {
+          "name": "MNR_Marcas",
+          "text": "'Valores permitidos'!$C$2"
+        },
+        {
+          "name": "MNR_Status",
+          "text": "'Valores permitidos'!$D$2:$D$3"
+        }
+      ],
+      "rows": 1
+    },
+    {
+      "file": ".local-data/test/e56a-compat-WoWT5f/official-350-empty.xlsx",
+      "count": 350,
+      "filled": false,
+      "sha256": "51bd9f2737273d3e13247d99771af398897f330e86a518b4612a9c4143a62f6d",
+      "names": [
+        {
+          "name": "MNR_Unidades",
+          "text": "'Valores permitidos'!$A$2:$A$7"
+        },
+        {
+          "name": "MNR_Categorias",
+          "text": "'Valores permitidos'!$B$2:$B$351"
+        },
+        {
+          "name": "MNR_Marcas",
+          "text": "'Valores permitidos'!$C$2:$C$351"
+        },
+        {
+          "name": "MNR_Status",
+          "text": "'Valores permitidos'!$D$2:$D$3"
+        }
+      ],
+      "rows": 0
+    },
+    {
+      "file": ".local-data/test/e56a-compat-WoWT5f/official-350-filled.xlsx",
+      "count": 350,
+      "filled": true,
+      "sha256": "bbb8d4ea151810d41974494d056331598d5372ede6b02e48fd8dded633d14461",
+      "names": [
+        {
+          "name": "MNR_Unidades",
+          "text": "'Valores permitidos'!$A$2:$A$7"
+        },
+        {
+          "name": "MNR_Categorias",
+          "text": "'Valores permitidos'!$B$2:$B$351"
+        },
+        {
+          "name": "MNR_Marcas",
+          "text": "'Valores permitidos'!$C$2:$C$351"
+        },
+        {
+          "name": "MNR_Status",
+          "text": "'Valores permitidos'!$D$2:$D$3"
+        }
+      ],
+      "rows": 1
+    }
+  ],
+  "legitimateExtraMetadataTested": [
+    "_xlnm._FilterDatabase",
+    "_xlnm.Print_Area",
+    "localSheetId",
+    "namespaces",
+    "entities",
+    "quoted labels"
+  ],
+  "reservedKeyTests": "Pure identifier policy only; no reserved-key XLSX is constructed or loaded."
+}

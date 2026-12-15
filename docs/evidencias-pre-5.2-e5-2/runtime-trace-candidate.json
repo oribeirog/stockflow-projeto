@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-12T14:11:48.208Z",
+  "label": "candidate",
+  "loadedPackages": ["archiver", "archiver-utils", "glob", "jszip", "unzipper"],
+  "calls": {
+    "archiver": 0,
+    "unzipperParse": 0,
+    "unzipperExtract": 0
+  },
+  "documentWorkbookRoundTrip": true,
+  "csvRoundTrip": true,
+  "observedData": "synthetic only; no row contents logged"
+}

@@ -1,0 +1,100 @@
+{
+  "at": "2026-12-14T10:45:22.993Z",
+  "head": "14ac589533f39edeab6c2ff457776a04dcd53946",
+  "headUnchanged": true,
+  "staged": "",
+  "baselineFiles": 818,
+  "unchangedFiles": 813,
+  "changed": [
+    {
+      "file": "docs/pre-5.2-e5-homologacao-geral.md",
+      "before": "e47830b5d2459d7aae819e6a679095245a6a48f6e70873c581c1255006bf25f0",
+      "after": "020f84f1413963a4328360ef13ea8fc02dfc14482fe80bda86a7a144195f0692",
+      "authorized": true
+    },
+    {
+      "file": "scripts/diagnostics/README.md",
+      "before": "bab9489180d096524ff33f4c599d57ade03f9b20411edb6dc462a98d855f2127",
+      "after": "36031f339e142eff451763bf24b9a3625bed093f43333ed4bbe0056f13b242de",
+      "authorized": true
+    },
+    {
+      "file": "scripts/diagnostics/financeiro-cli.cjs",
+      "before": "9c5fbc2054a754f0369398b03ebe1571312da3e3c9489ef0f8cd9297058ca521",
+      "after": "4db4b062a71c3ff844bba39314f74ea69b126945641aae2a23d3eb8be9fe3b14",
+      "authorized": true
+    },
+    {
+      "file": "scripts/diagnostics/financeiro-worker.cjs",
+      "before": "6aecf3c6dcc5cae26f0a64929947f101f26c1b428248b2919cb5d12a2507757f",
+      "after": "278419252a5ecc7e61748fba427e457a34b0df8ee52b12b869c376be3d6868a7",
+      "authorized": true
+    },
+    {
+      "file": "scripts/diagnostics/supervise.ps1",
+      "before": "029e0e1f89f463e45a932258a696c7ccac005a5a4861184a1c1a784674d6b118",
+      "after": "f461fafe4f3a50bda89966732b37142b46800d1e9538478342eabcfe85924c55",
+      "authorized": true
+    }
+  ],
+  "unexpected": [],
+  "prefixPreserved": true,
+  "packageUnchanged": true,
+  "lockUnchanged": true,
+  "archives": [
+    {
+      "file": "release/win-unpacked/resources/app.asar",
+      "previous": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9",
+      "current": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9",
+      "unchanged": true
+    },
+    {
+      "file": "release/licensing-isolated/win-unpacked/resources/app.asar",
+      "previous": "04822abf6a297a4a5a86c4c640ae5e25f8a086c21712ff110cc4831da2c1fb9d",
+      "current": "04822abf6a297a4a5a86c4c640ae5e25f8a086c21712ff110cc4831da2c1fb9d",
+      "unchanged": true
+    },
+    {
+      "file": "release/e52-development/win-unpacked/resources/app.asar",
+      "previous": "712d9f7d304378293c863a4dfab2abb04633fb04cba56e724df1f8cfb37ab285",
+      "current": "712d9f7d304378293c863a4dfab2abb04633fb04cba56e724df1f8cfb37ab285",
+      "unchanged": true
+    }
+  ],
+  "suspectUntrackedFileNames": [],
+  "realCommercialDataAccess": false,
+  "physicalPrintJobs": false,
+  "newHarnessFiles": [
+    {
+      "file": "scripts/diagnostics/sql-profile.cjs",
+      "sha256": "08f776f2698d6cd79313f63dab6d491abb4cc437a7e0e41cf6812ec8f79bb9a9"
+    },
+    {
+      "file": "tests/diagnostic-sql-profile.test.cjs",
+      "sha256": "c61699dfea33352f128e2ee12405e57f72372deecc2b8b9aa10184e4235b345b"
+    }
+  ],
+  "originalHarnessCopies": [
+    {
+      "file": "scripts/diagnostics/financeiro-worker.cjs",
+      "sha256": "6aecf3c6dcc5cae26f0a64929947f101f26c1b428248b2919cb5d12a2507757f",
+      "source": "Preserved E52 isolated copy matching E53 initial hash"
+    },
+    {
+      "file": "scripts/diagnostics/financeiro-cli.cjs",
+      "sha256": "9c5fbc2054a754f0369398b03ebe1571312da3e3c9489ef0f8cd9297058ca521",
+      "source": "Preserved E52 isolated copy matching E53 initial hash"
+    },
+    {
+      "file": "scripts/diagnostics/supervise.ps1",
+      "sha256": "029e0e1f89f463e45a932258a696c7ccac005a5a4861184a1c1a784674d6b118",
+      "source": "Preserved E52 isolated copy matching E53 initial hash"
+    },
+    {
+      "file": "scripts/diagnostics/README.md",
+      "sha256": "bab9489180d096524ff33f4c599d57ade03f9b20411edb6dc462a98d855f2127",
+      "source": "Preserved E52 isolated copy matching E53 initial hash"
+    }
+  ],
+  "protectedE52TestFilesUnchanged": true
+}

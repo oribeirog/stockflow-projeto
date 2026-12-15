@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-15T11:31:55.3545026Z",
+  "checks": [
+    "artifact_190_files_checked_no_start",
+    "kit_has_no_profile",
+    "drive_root_is_ancestor",
+    "case_insensitive_descendant",
+    "ancestor",
+    "prefix_sibling_is_not_overlap",
+    "drive_root_normalization",
+    "commercial_subtree_blocked",
+    "commercial_ancestor_blocked",
+    "foreign_profile_blocked",
+    "network_root_blocked",
+    "no_shell_launch",
+    "no_debug_or_automatic_action_arguments",
+    "child_environment_pinned",
+    "harness_flags_removed",
+    "parent_environment_unchanged",
+    "start_requires_existing_owned_session",
+    "prepare_requires_environment_before_writes",
+    "junction_ancestor_blocked",
+    "junction_root_listing_blocked",
+    "no_profile_created_by_guard_tests"
+  ],
+  "count": 21,
+  "applicationLaunched": false,
+  "physicalTestsApproved": [],
+  "profileCreatedOnClient": false,
+  "negativeTests": "Expected guard rejection only",
+  "fixturesPreserved": ".cache/hf-f01-f16/guards-32d25d72-d560-4b6f-95e3-f05341e1363e"
+}

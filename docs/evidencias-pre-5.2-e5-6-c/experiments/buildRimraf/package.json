@@ -1,0 +1,13 @@
+{
+  "name": "menarss-e56c-buildrimraf",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "temp": "0.9.4"
+  },
+  "overrides": {
+    "temp": {
+      "rimraf": "6.1.5"
+    }
+  }
+}

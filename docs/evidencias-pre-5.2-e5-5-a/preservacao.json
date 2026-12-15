@@ -1,0 +1,83 @@
+{
+  "at": "2026-12-14T16:25:29.638Z",
+  "head": "14ac589533f39edeab6c2ff457776a04dcd53946",
+  "headUnchanged": true,
+  "staged": "",
+  "baselineFiles": 853,
+  "unchangedFiles": 852,
+  "changed": [
+    {
+      "file": "docs/pre-5.2-e5-homologacao-geral.md",
+      "before": "c19d828902054feac609ac7d9fb41dd2e0c03afd19dba8b63468e5474cdeae34",
+      "after": "aa7b467fcc2b0ae049bcc783eb224220436493b2138e0a67fe88c113dba66dd3"
+    }
+  ],
+  "reportPrefixPreserved": true,
+  "productUnchanged": true,
+  "dependenciesAndLockUnchanged": true,
+  "compiledFinancialFiles": [
+    {
+      "file": "dist/electron/services/financeiro-read-scope.js",
+      "sha256": "5c9f55ae8079332b435be844541f8343c883b0732736d5edd63ef550cdb488b0",
+      "unchanged": true
+    },
+    {
+      "file": "dist/electron/services/financeiro.js",
+      "sha256": "6387505dec5d0bbc660b84d5e66c666e9a4427ab237b5943598117e5237b55ff",
+      "unchanged": true
+    },
+    {
+      "file": "dist/electron/services/financeiro-reconciliation.js",
+      "sha256": "97f91a265dfc90b62409726ce1d08a116b286b7e1eb7d52dc1406d2060286248",
+      "unchanged": true
+    }
+  ],
+  "archives": [
+    {
+      "file": "release/win-unpacked/resources/app.asar",
+      "sha256": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9",
+      "unchanged": true
+    },
+    {
+      "file": "release/licensing-isolated/win-unpacked/resources/app.asar",
+      "sha256": "04822abf6a297a4a5a86c4c640ae5e25f8a086c21712ff110cc4831da2c1fb9d",
+      "unchanged": true
+    },
+    {
+      "file": "release/e52-development/win-unpacked/resources/app.asar",
+      "sha256": "712d9f7d304378293c863a4dfab2abb04633fb04cba56e724df1f8cfb37ab285",
+      "unchanged": true
+    },
+    {
+      "file": "release/e54-development/win-unpacked/resources/app.asar",
+      "sha256": "c6a33c336eef3901b84606ef5868b725fd6bd906f20aa4e622a6f739f7b02215",
+      "unchanged": true
+    }
+  ],
+  "newFiles": [
+    "docs/evidencias-pre-5.2-e5-5-a/README.md",
+    "docs/evidencias-pre-5.2-e5-5-a/baseline.json",
+    "docs/evidencias-pre-5.2-e5-5-a/comparacao-referencia-250.json",
+    "docs/evidencias-pre-5.2-e5-5-a/evidencias-brutas.json",
+    "docs/evidencias-pre-5.2-e5-5-a/execucao.json",
+    "docs/evidencias-pre-5.2-e5-5-a/integridade-projecoes.json",
+    "docs/evidencias-pre-5.2-e5-5-a/memoria-fases.json",
+    "docs/evidencias-pre-5.2-e5-5-a/memoria-windows.json",
+    "docs/evidencias-pre-5.2-e5-5-a/precondicoes.json",
+    "docs/evidencias-pre-5.2-e5-5-a/reaberturas.json",
+    "docs/evidencias-pre-5.2-e5-5-a/sql-profile.json",
+    "docs/evidencias-pre-5.2-e5-5-a/validacoes.json"
+  ],
+  "onlyOneNew500Generation": ["perf-500-cooperative-3fc4db72-fbe3-44e4-9838-bd2c6c903a4c"],
+  "allOtherPriorEvidenceUnchanged": true,
+  "officialProjectionTotalsAgreeWithParcels": true,
+  "expectedSyntheticOperations": {
+    "sales": 500,
+    "returns": 84,
+    "receipts": 50
+  },
+  "commercialDatabaseAccess": false,
+  "privateVaultAccess": false,
+  "physicalPrints": false,
+  "newOptimizations": false
+}

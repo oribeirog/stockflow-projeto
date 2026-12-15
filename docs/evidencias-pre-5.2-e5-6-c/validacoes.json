@@ -1,0 +1,192 @@
+{
+  "at": "2026-12-15T10:02:48.463Z",
+  "commands": [
+    {
+      "name": "typecheck",
+      "command": "npm.cmd run typecheck",
+      "start": "2026-12-15T00:42:10.473Z",
+      "end": "2026-12-15T00:42:18.002Z",
+      "code": 0,
+      "log": ".cache/e5-6-c/typecheck.log",
+      "logSha256": "35fa9ee48f6b2b4d94e89c23e005dcd40856dfdac128904b0d301b810bf0cbf7",
+      "seconds": 7.529
+    },
+    {
+      "name": "lint",
+      "command": "npm.cmd run lint",
+      "start": "2026-12-15T00:42:18.002Z",
+      "end": "2026-12-15T00:42:24.957Z",
+      "code": 0,
+      "log": ".cache/e5-6-c/lint.log",
+      "logSha256": "1b246f8aed74e7cbfe505217d59c37a8b705e6b35c1de70ca838ee96b2fe9287",
+      "seconds": 6.955
+    },
+    {
+      "name": "build",
+      "command": "npm.cmd run build",
+      "start": "2026-12-15T00:42:24.958Z",
+      "end": "2026-12-15T00:42:40.062Z",
+      "code": 0,
+      "log": ".cache/e5-6-c/build.log",
+      "logSha256": "7e7b55a9adb0489cf0cd00030fcd82fe7fe83074dc7e5e4cb1f027b070e38c30",
+      "seconds": 15.104
+    },
+    {
+      "name": "directed",
+      "command": "node --test --test-concurrency=1 tests/build-toolchain.test.cjs tests/xlsx-defined-names.test.cjs tests/dependency-security.test.cjs tests/dependency-package-audit.test.cjs tests/planilhas-catalogo.test.cjs",
+      "start": "2026-12-15T00:42:40.062Z",
+      "end": "2026-12-15T00:43:01.979Z",
+      "code": 0,
+      "log": ".cache/e5-6-c/directed.log",
+      "logSha256": "e421a738c433c71bf9948b909205aa24baa947971bd9574ac86a7634957a08a2",
+      "seconds": 21.917
+    },
+    {
+      "name": "license",
+      "command": "npm.cmd run test:licenciamento",
+      "start": "2026-12-15T00:43:01.980Z",
+      "end": "2026-12-15T00:43:10.357Z",
+      "code": 0,
+      "log": ".cache/e5-6-c/license.log",
+      "logSha256": "097afc3e38e40c131d5f8c20fa93764fc5cbfbb6a1a81a19fc2398939b738ae8",
+      "seconds": 8.377
+    },
+    {
+      "name": "asar-audit",
+      "command": "node scripts/verify-package.mjs release/e56b-development/win-unpacked/resources/app.asar",
+      "start": "2026-12-15T00:43:10.358Z",
+      "end": "2026-12-15T00:43:11.765Z",
+      "code": 0,
+      "log": ".cache/e5-6-c/asar-audit.log",
+      "logSha256": "f269afeab97d2d9a6761c2f0f6035003e480f2ac6bd7bff021ca3217b59cbdd0",
+      "seconds": 1.407
+    },
+    {
+      "name": "asar-deps",
+      "command": "node scripts/dependency-package-audit.mjs release/e56b-development/win-unpacked/resources/app.asar .cache/e5-6-c/asar-current.json --require-patched",
+      "start": "2026-12-15T00:43:11.765Z",
+      "end": "2026-12-15T00:43:12.274Z",
+      "code": 0,
+      "log": ".cache/e5-6-c/asar-deps.log",
+      "logSha256": "d762239f3e9c724b405199197fa5de75d2ecdb8b46d31ead85918ee0ede2d8b2",
+      "seconds": 0.509
+    },
+    {
+      "name": "asar-smoke",
+      "command": "node scripts/backup-restauracao-smoke.mjs --package --package-directory=release/e56b-development --planilhas-catalogo",
+      "start": "2026-12-15T00:43:12.274Z",
+      "end": "2026-12-15T00:44:00.483Z",
+      "code": 0,
+      "log": ".cache/e5-6-c/asar-smoke.log",
+      "logSha256": "48126fe0a562427af2cf1c232bd3270e41c6ea59889481be4a4cdd125dd63ae8",
+      "seconds": 48.209
+    },
+    {
+      "name": "http-smoke",
+      "command": "node scripts/backup-restauracao-smoke.mjs --planilhas-catalogo --supervised-development",
+      "start": "2026-12-15T00:44:00.483Z",
+      "end": "2026-12-15T00:45:31.071Z",
+      "code": 0,
+      "log": ".cache/e5-6-c/http-smoke.log",
+      "logSha256": "eaff7e4d202c88a1db33e9c5ff9abd1890bd11e19bc0dbf5751e939f8531c01b",
+      "seconds": 90.588
+    },
+    {
+      "name": "format",
+      "cwd": ".",
+      "command": "npm.cmd run format:check",
+      "start": "2026-12-15T10:02:48.989Z",
+      "end": "2026-12-15T10:03:27.234Z",
+      "code": 0,
+      "log": ".cache/e5-6-c/format.log",
+      "logSha256": "51be615e73c31910e9b5d4ff77fef62378d92d29b5260636c208026700edc5d0",
+      "seconds": 38.245
+    }
+  ],
+  "auditCommands": [
+    {
+      "command": "npm.cmd audit --json",
+      "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto",
+      "code": 1,
+      "at": "2026-12-15T00:35:51.770Z",
+      "stderr": ""
+    },
+    {
+      "command": "npm.cmd audit --omit=dev --json",
+      "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto",
+      "code": 1,
+      "at": "2026-12-15T00:35:53.722Z",
+      "stderr": ""
+    },
+    {
+      "command": "npm.cmd audit --json",
+      "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto",
+      "code": 1,
+      "at": "2026-12-15T00:45:04.216Z",
+      "stderr": ""
+    },
+    {
+      "command": "npm.cmd audit --omit=dev --json",
+      "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto",
+      "code": 1,
+      "at": "2026-12-15T00:45:06.601Z",
+      "stderr": ""
+    },
+    {
+      "command": "npm.cmd ls --all --json",
+      "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto",
+      "code": 0,
+      "at": "2026-12-15T00:35:55.326Z",
+      "stderr": ""
+    },
+    {
+      "command": "npm.cmd ls --all --json",
+      "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto",
+      "code": 0,
+      "at": "2026-12-15T00:45:09.157Z",
+      "stderr": ""
+    },
+    {
+      "command": "npm.cmd audit --json",
+      "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto\\.cache\\e56c-experiments\\buildPeerOmit",
+      "code": 1,
+      "at": "2026-12-15T00:41:12.288Z",
+      "stderr": ""
+    },
+    {
+      "command": "npm.cmd audit --omit=dev --json",
+      "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto\\.cache\\e56c-experiments\\buildPeerOmit",
+      "code": 1,
+      "at": "2026-12-15T00:41:14.307Z",
+      "stderr": ""
+    },
+    {
+      "command": "npm.cmd ls --all --json",
+      "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto\\.cache\\e56c-experiments\\buildPeerOmit",
+      "code": 1,
+      "at": "2026-12-15T00:41:16.070Z",
+      "stderr": "npm error code ELSPROBLEMS\nnpm error missing: electron-builder-squirrel-windows@26.18.1, required by app-builder-lib@26.18.1\nnpm error missing: @emnapi/core@^1.7.1 || 2.0.0-beta.2, required by @napi-rs/wasm-runtime@1.2.6\nnpm error A complete log of this run can be found in: C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto\\.cache\\npm\\_logs\\2026-12-15T00_41_14_636Z-debug-0.log\n"
+    }
+  ],
+  "countsExecutedThisStage": {
+    "directed": 44,
+    "license": 47,
+    "documentaryEntryCases": 6,
+    "entryModes": 3,
+    "asarManifests": 98,
+    "asarChannels": 119,
+    "rendererBundles": 61,
+    "independentlyReadExportsPerSmoke": 16
+  },
+  "notReexecutedHistorical": {
+    "generalTests": 419,
+    "completeUi": "E.5.6-B",
+    "newPack": false,
+    "reason": "No product code/dependencies/tests/config changed; rejected candidates never promoted"
+  },
+  "formatCheck": "PASS official full format:check; final doc-only wording/JSON checked with same Prettier API",
+  "physicalPrint": false,
+  "benchmark500Sales": false,
+  "newInstaller": false,
+  "sourceCodeChanges": []
+}

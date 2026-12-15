@@ -1,0 +1,8 @@
+{
+  "nativeParameterStoredAs": "REAL",
+  "baselineResult": {
+    "name": "TypeError",
+    "message": "Cannot mix BigInt and other types, use explicit conversions"
+  },
+  "correction": "Use CAST(? AS INTEGER) in the synthetic mode test; production SQL and totals unchanged"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "menarss-e56c-runtimearchiver",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "exceljs": "4.4.0"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "11.1.1",
+      "archiver": "8.0.0"
+    },
+    "unzipper": "0.12.5"
+  }
+}

@@ -1,0 +1,656 @@
+{
+  "inspectedAt": "2026-12-15T00:03:01.199Z",
+  "archive": "release/e56b-development/win-unpacked/resources/app.asar",
+  "archiveSha256": "ee2af9841fd85e7e5489f70e261a992d8a5f1d61b2b1e27a173cc29739e048d3",
+  "manifestCount": 98,
+  "reachableProductionManifests": 98,
+  "unexpectedDirectDevDependencies": [],
+  "records": [
+    {
+      "path": "node_modules/@angular/common/package.json",
+      "name": "@angular/common",
+      "version": "22.2.4",
+      "sha256": "f781bb17bf68bd07068a8c13dd095fa7d2e33866b96fd4f11c90c6fda230766f"
+    },
+    {
+      "path": "node_modules/@angular/compiler/package.json",
+      "name": "@angular/compiler",
+      "version": "22.2.4",
+      "sha256": "debc3c1c673ce1c0489cad3e6e52f29eb38f54a9328c49501fe0c634f7308811"
+    },
+    {
+      "path": "node_modules/@angular/core/package.json",
+      "name": "@angular/core",
+      "version": "22.2.4",
+      "sha256": "f2716a062c081e231b1fbd993be331fdfedddc22967da87c90fe3fedf6682e19"
+    },
+    {
+      "path": "node_modules/@angular/platform-browser/package.json",
+      "name": "@angular/platform-browser",
+      "version": "22.2.4",
+      "sha256": "2293115b539a767f44cf0c633345e2440344a6122e04db69423feb7d3475b81f"
+    },
+    {
+      "path": "node_modules/@angular/router/package.json",
+      "name": "@angular/router",
+      "version": "22.2.4",
+      "sha256": "a7732b5566ffd5bf53a71887b377dade616e470c202b824b6050b52fce8d728f"
+    },
+    {
+      "path": "node_modules/@fast-csv/format/package.json",
+      "name": "@fast-csv/format",
+      "version": "4.3.5",
+      "sha256": "b1da38223af042220269152db66ff6f123197b9b09bff9418aa529a20dc7c6c2"
+    },
+    {
+      "path": "node_modules/@fast-csv/parse/package.json",
+      "name": "@fast-csv/parse",
+      "version": "4.3.6",
+      "sha256": "6817eda8f134b8c2546e70179dad6c06b60fc0693407cdf13ddf4c8fb385ac0d"
+    },
+    {
+      "path": "node_modules/@img/colour/package.json",
+      "name": "@img/colour",
+      "version": "1.1.0",
+      "sha256": "d8de837c60986566ef156246162f79d5ebc90d9dfe515f3207406759962b4b14"
+    },
+    {
+      "path": "node_modules/@img/sharp-win32-x64/package.json",
+      "name": "@img/sharp-win32-x64",
+      "version": "0.35.5",
+      "sha256": "697b3d89590e3b988b51764bd22dfd6f4a1b35cd4eb12c664eca7987e8ee6115"
+    },
+    {
+      "path": "node_modules/@types/node/package.json",
+      "name": "@types/node",
+      "version": "14.18.63",
+      "sha256": "3f04a3d4f770283a31f0d323fdcfa7090e234f4b62e4b4e6b6ccf7c7f8a37dea"
+    },
+    {
+      "path": "node_modules/archiver/package.json",
+      "name": "archiver",
+      "version": "5.3.2",
+      "sha256": "8c44f426f280a051b77df2b8085abe6e56f3accaeb8d70421f0fa4c79a871887"
+    },
+    {
+      "path": "node_modules/archiver-utils/package.json",
+      "name": "archiver-utils",
+      "version": "2.1.0",
+      "sha256": "9734715f4f68f1f877afadb9988a84035d308f9ebba30ef78b6038c51b72da79"
+    },
+    {
+      "path": "node_modules/archiver-utils/node_modules/readable-stream/package.json",
+      "name": "readable-stream",
+      "version": "2.3.8",
+      "sha256": "4fc449dc706ba8988e6e1254be82b7508a23666468adc686709e98cef3096317"
+    },
+    {
+      "path": "node_modules/async/package.json",
+      "name": "async",
+      "version": "3.2.6",
+      "sha256": "51866d4f41b493cea27d9aee31268d4496c8c01a36f9119559274cd876aa40a0"
+    },
+    {
+      "path": "node_modules/balanced-match/package.json",
+      "name": "balanced-match",
+      "version": "1.0.2",
+      "sha256": "b4cfa3b375d23e8e979227e68db4d4ea1e810328458c78390886f2fd1df5740e"
+    },
+    {
+      "path": "node_modules/base64-js/package.json",
+      "name": "base64-js",
+      "version": "1.5.1",
+      "sha256": "99dbc783b6b6ad7c38ad7734fce408f359ecb280f14fef106d20e7ea3dc9d697"
+    },
+    {
+      "path": "node_modules/better-sqlite3/package.json",
+      "name": "better-sqlite3",
+      "version": "13.0.3",
+      "sha256": "ea80d9ecb500dd65c9137567caee6bf5f0d91e65220962187a7cf6816ae458d1"
+    },
+    {
+      "path": "node_modules/bl/package.json",
+      "name": "bl",
+      "version": "4.1.0",
+      "sha256": "11fa3b7ac8caafcc005147e8dcb846bfa1a69fbee0c310ff5713253c47c3b7a0"
+    },
+    {
+      "path": "node_modules/bluebird/package.json",
+      "name": "bluebird",
+      "version": "3.7.2",
+      "sha256": "928a84268fb3c9e44741ae82faf15d33a6d1d3e0b6fa468ec6ba95069b4751b3"
+    },
+    {
+      "path": "node_modules/brace-expansion/package.json",
+      "name": "brace-expansion",
+      "version": "1.1.21",
+      "sha256": "7b604f5b144272ae3e923ce0f3ecd3fe912f7118fb174ed08bb84a468efe8970"
+    },
+    {
+      "path": "node_modules/buffer/package.json",
+      "name": "buffer",
+      "version": "5.7.1",
+      "sha256": "ac70cf1e28576a37baafe0721a8dc829605482c630fee31c6af9429cc3e12c4f"
+    },
+    {
+      "path": "node_modules/buffer-crc32/package.json",
+      "name": "buffer-crc32",
+      "version": "0.2.13",
+      "sha256": "3ca74691c63a10fbe49ebc1533fa5ba539a019eee0e3df0804f0c472be50bc20"
+    },
+    {
+      "path": "node_modules/compress-commons/package.json",
+      "name": "compress-commons",
+      "version": "4.1.2",
+      "sha256": "2c1e3aff75b327a20a0ce6a1c32473e8f56e6671ced45e012cfaf50ba8d383fd"
+    },
+    {
+      "path": "node_modules/concat-map/package.json",
+      "name": "concat-map",
+      "version": "0.0.1",
+      "sha256": "dbcb8dbd0e1a9f16f63b686d3ece232494dd891708de821840deed5f3717f31f"
+    },
+    {
+      "path": "node_modules/core-util-is/package.json",
+      "name": "core-util-is",
+      "version": "1.0.3",
+      "sha256": "9b2a539112d5b3a077a26eb8091454fbc3e00063ef069d97ecbd1fc582ccad0c"
+    },
+    {
+      "path": "node_modules/crc-32/package.json",
+      "name": "crc-32",
+      "version": "1.2.2",
+      "sha256": "9184d1399e063efb09fc7dee26278b56af45f36e7a45a28d40431b87c3d88140"
+    },
+    {
+      "path": "node_modules/crc32-stream/package.json",
+      "name": "crc32-stream",
+      "version": "4.0.3",
+      "sha256": "ff4099a9b5f0e35811fb840b53e892f537ae471497b303161614716d664ef429"
+    },
+    {
+      "path": "node_modules/dayjs/package.json",
+      "name": "dayjs",
+      "version": "1.11.23",
+      "sha256": "a11740d89dab9d2513bff67ddb912092225c614dc05d9ff282eac87cf4f7d3be"
+    },
+    {
+      "path": "node_modules/detect-libc/package.json",
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "sha256": "14eb612003e36897f20862653e538f26afa41f9662c4dd641e75618207b8851e"
+    },
+    {
+      "path": "node_modules/duplexer2/package.json",
+      "name": "duplexer2",
+      "version": "0.1.4",
+      "sha256": "adae3b2ad7f60c8671c6ea356eb47fe47d1ee3a319369884d9dfa1eb98d186c2"
+    },
+    {
+      "path": "node_modules/duplexer2/node_modules/readable-stream/package.json",
+      "name": "readable-stream",
+      "version": "2.3.8",
+      "sha256": "4fc449dc706ba8988e6e1254be82b7508a23666468adc686709e98cef3096317"
+    },
+    {
+      "path": "node_modules/end-of-stream/package.json",
+      "name": "end-of-stream",
+      "version": "1.4.5",
+      "sha256": "290af66e467e128c60d877beb7885cd2687fa8170c61bec6bbc599e9fdb4842a"
+    },
+    {
+      "path": "node_modules/exceljs/package.json",
+      "name": "exceljs",
+      "version": "4.4.0",
+      "sha256": "0dbbd0ed0271aa3199c6cbe922e82785ae99d63b6f07b179d5a6375abf718552"
+    },
+    {
+      "path": "node_modules/exceljs/node_modules/saxes/package.json",
+      "name": "saxes",
+      "version": "5.0.1",
+      "sha256": "096b62f28eeb292f5dbdbe6934dc13420e83278b4ef4bde3a6edb1294fd9a521"
+    },
+    {
+      "path": "node_modules/fast-csv/package.json",
+      "name": "fast-csv",
+      "version": "4.3.6",
+      "sha256": "45db6ce05f1670b97d2c5d6948fbbe7008a77e486c5f958eb6964524920785ef"
+    },
+    {
+      "path": "node_modules/fs-constants/package.json",
+      "name": "fs-constants",
+      "version": "1.0.0",
+      "sha256": "246f3d6743381ee1838e55295556e0bf48c8841c9b841324870699745d524c09"
+    },
+    {
+      "path": "node_modules/fs-extra/package.json",
+      "name": "fs-extra",
+      "version": "11.3.1",
+      "sha256": "f0bb7ab807f75e31989aac02cdaae16379ecfb7372cc46637ff307e21f8c9e56"
+    },
+    {
+      "path": "node_modules/fs.realpath/package.json",
+      "name": "fs.realpath",
+      "version": "1.0.0",
+      "sha256": "2b978f9b3f8dc8d1bb3eb75ee93431cab107e1df550fe033f103a45a734becb2"
+    },
+    {
+      "path": "node_modules/glob/package.json",
+      "name": "glob",
+      "version": "7.2.3",
+      "sha256": "1f1d7bffc62d38e63d0a40fd879030357214c409ee2decb35e3882d8ec0aa9a7"
+    },
+    {
+      "path": "node_modules/graceful-fs/package.json",
+      "name": "graceful-fs",
+      "version": "4.2.11",
+      "sha256": "5f558a45ee1f8ea431e950ab3864f842b9de5325e30a31ba1bd68f6f768457ed"
+    },
+    {
+      "path": "node_modules/ieee754/package.json",
+      "name": "ieee754",
+      "version": "1.2.1",
+      "sha256": "64e599b24b161bb1ac005f901da2f04b7e250bd8831e194ee402c1e72bff7888"
+    },
+    {
+      "path": "node_modules/immediate/package.json",
+      "name": "immediate",
+      "version": "3.0.6",
+      "sha256": "8fd54d65b768a828fe33e84f8a09a09c4ab5525c3c7bb6f37c2ef8b5abeb2e7e"
+    },
+    {
+      "path": "node_modules/inflight/package.json",
+      "name": "inflight",
+      "version": "1.0.6",
+      "sha256": "ba37fd69b7a4c58ef5c6ad3cc32b3717adda6fb7f12a0dfdf2e5eb6421c6052b"
+    },
+    {
+      "path": "node_modules/inherits/package.json",
+      "name": "inherits",
+      "version": "2.0.4",
+      "sha256": "8bde8d8aeedbe677961a91d01b8f6df07253d95b0e03c178e748e44969a8885d"
+    },
+    {
+      "path": "node_modules/isarray/package.json",
+      "name": "isarray",
+      "version": "1.0.0",
+      "sha256": "5062c59991fcf8e16517ed950ae122f3191cd0af1493b2f4d90967e9fe60cf34"
+    },
+    {
+      "path": "node_modules/jsonfile/package.json",
+      "name": "jsonfile",
+      "version": "6.2.1",
+      "sha256": "19b7f70104b503224fc101fc465fb40765b077aa1f996f2d008463689a4fe4e6"
+    },
+    {
+      "path": "node_modules/jszip/package.json",
+      "name": "jszip",
+      "version": "3.10.2",
+      "sha256": "5d1f54162089af9ea01bd587f7fac6c56602ca4050fa774ce0deb591e48264a8"
+    },
+    {
+      "path": "node_modules/jszip/node_modules/readable-stream/package.json",
+      "name": "readable-stream",
+      "version": "2.3.8",
+      "sha256": "4fc449dc706ba8988e6e1254be82b7508a23666468adc686709e98cef3096317"
+    },
+    {
+      "path": "node_modules/lazystream/package.json",
+      "name": "lazystream",
+      "version": "1.0.1",
+      "sha256": "c7c2a8ae340d10516926a144f19e9d4700b44af5f68a9551991196a86a77958f"
+    },
+    {
+      "path": "node_modules/lazystream/node_modules/readable-stream/package.json",
+      "name": "readable-stream",
+      "version": "2.3.8",
+      "sha256": "4fc449dc706ba8988e6e1254be82b7508a23666468adc686709e98cef3096317"
+    },
+    {
+      "path": "node_modules/lie/package.json",
+      "name": "lie",
+      "version": "3.3.0",
+      "sha256": "8dbc067194d02ce9a2e150893b99923fd0c36a3b8385611f960955d8ecfed0df"
+    },
+    {
+      "path": "node_modules/lodash.defaults/package.json",
+      "name": "lodash.defaults",
+      "version": "4.2.0",
+      "sha256": "1255637ef804bdec31e0aad2dcf86f7ed7e3fc77cb30197bed0aff0d894d0e97"
+    },
+    {
+      "path": "node_modules/lodash.difference/package.json",
+      "name": "lodash.difference",
+      "version": "4.5.0",
+      "sha256": "a82cbdfa21a6d983653ca080c71cc1c1ea5c6a6dacaee3cb7017243f82ace857"
+    },
+    {
+      "path": "node_modules/lodash.escaperegexp/package.json",
+      "name": "lodash.escaperegexp",
+      "version": "4.1.2",
+      "sha256": "c71b659d3f3f5dfab55d736b6bd17d97f822b13bcf9b1edbce479f8e691e7892"
+    },
+    {
+      "path": "node_modules/lodash.flatten/package.json",
+      "name": "lodash.flatten",
+      "version": "4.4.0",
+      "sha256": "7e069ce3dc1fb50c8105e61b15c10ed6fa42dda7974b1b7ebd35a1aa98363a21"
+    },
+    {
+      "path": "node_modules/lodash.groupby/package.json",
+      "name": "lodash.groupby",
+      "version": "4.6.0",
+      "sha256": "e6efbf3716d9c63fbfab5660b714a8ab2681c07feae277ff002407477c0a9eda"
+    },
+    {
+      "path": "node_modules/lodash.isboolean/package.json",
+      "name": "lodash.isboolean",
+      "version": "3.0.3",
+      "sha256": "bacd8926748fb52a6ebe7fbe5c7a44e1929a99adfe7f05f09715af3ccbdae4c4"
+    },
+    {
+      "path": "node_modules/lodash.isequal/package.json",
+      "name": "lodash.isequal",
+      "version": "4.5.0",
+      "sha256": "6e84ac44b54c17317d096a280e9d0bd72d736e0a0245095cc7c5d72657890406"
+    },
+    {
+      "path": "node_modules/lodash.isfunction/package.json",
+      "name": "lodash.isfunction",
+      "version": "3.0.9",
+      "sha256": "87349c003450423e6e7e0327cfeeda17d9f4a2381bb0000f85bc9f156f367e77"
+    },
+    {
+      "path": "node_modules/lodash.isnil/package.json",
+      "name": "lodash.isnil",
+      "version": "4.0.0",
+      "sha256": "a7cd19e45e4d20ee7abb71a23e475af71038f8a59680979888ce2d686847d462"
+    },
+    {
+      "path": "node_modules/lodash.isplainobject/package.json",
+      "name": "lodash.isplainobject",
+      "version": "4.0.6",
+      "sha256": "896b7e43aea044efcb976dd37f2dfaafb3995414075a663caa6858d172f86947"
+    },
+    {
+      "path": "node_modules/lodash.isundefined/package.json",
+      "name": "lodash.isundefined",
+      "version": "3.0.1",
+      "sha256": "e7f13d58cc17806957ab036b19fc70d1c732aaec1f21ee8a996ec6c4d6537407"
+    },
+    {
+      "path": "node_modules/lodash.union/package.json",
+      "name": "lodash.union",
+      "version": "4.6.0",
+      "sha256": "c0aad1da9ccb46aad011bf1396765479bc4e51f754951a03143b3ae804769205"
+    },
+    {
+      "path": "node_modules/lodash.uniq/package.json",
+      "name": "lodash.uniq",
+      "version": "4.5.0",
+      "sha256": "dfba19f85675bea3c7d931d2fc2d0b6cd92bce6e786c4f114596963e1d8e9a6a"
+    },
+    {
+      "path": "node_modules/minimatch/package.json",
+      "name": "minimatch",
+      "version": "3.1.5",
+      "sha256": "bbc5cf96779cc5c41f2848ee8c33b6b5c58ab4c74b7c7aa6650cdf85b2840035"
+    },
+    {
+      "path": "node_modules/node-addon-api/package.json",
+      "name": "node-addon-api",
+      "version": "8.9.2",
+      "sha256": "ea1ab8aafd423168a7b8e852c85b9fa3de96919db8a4a2a7c347a293320f2b8b"
+    },
+    {
+      "path": "node_modules/node-int64/package.json",
+      "name": "node-int64",
+      "version": "0.4.0",
+      "sha256": "8b00781383fe9564ccb5e33bc1f69066771631c3b52649f30f757ab1558ab4a1"
+    },
+    {
+      "path": "node_modules/normalize-path/package.json",
+      "name": "normalize-path",
+      "version": "3.0.0",
+      "sha256": "4f6e605aec738b97716dbfb1b2527d8908c1c4dc7f93f74af88eee74765bdde9"
+    },
+    {
+      "path": "node_modules/once/package.json",
+      "name": "once",
+      "version": "1.4.0",
+      "sha256": "fa72703fdfef576c9de9d444f92ee28fc4143580569a1272f4baa55f95c7154c"
+    },
+    {
+      "path": "node_modules/pako/package.json",
+      "name": "pako",
+      "version": "1.0.11",
+      "sha256": "8042236a001820e57d62ef8de5a03d1f3c0bb248d7145cbc8b14e919e3ab2a72"
+    },
+    {
+      "path": "node_modules/path-is-absolute/package.json",
+      "name": "path-is-absolute",
+      "version": "1.0.1",
+      "sha256": "1d0ad40ecaa004d97b4db97bc3462e3c7751aa144bcd161151ea08e4feedfa18"
+    },
+    {
+      "path": "node_modules/pend/package.json",
+      "name": "pend",
+      "version": "1.2.0",
+      "sha256": "3bbc8c48320e1f3fd6cce3417ee48d555b3aa86e50cc795a6c48b1c556aeedd2"
+    },
+    {
+      "path": "node_modules/process-nextick-args/package.json",
+      "name": "process-nextick-args",
+      "version": "2.0.1",
+      "sha256": "6eec2fead2f707d50b32ccaff807c6dfd4429ec08eecc4a797d980f6f4948cee"
+    },
+    {
+      "path": "node_modules/readable-stream/package.json",
+      "name": "readable-stream",
+      "version": "3.6.2",
+      "sha256": "6dbdb1bb224ffd1a4223d77be34faee9bb24e56f1f3526d4ab831fa46e805833"
+    },
+    {
+      "path": "node_modules/readdir-glob/package.json",
+      "name": "readdir-glob",
+      "version": "1.1.3",
+      "sha256": "516a62fa4cecd26fdf4e5792844d5d7f26057fb170fd0e6667a161ad14aac48b"
+    },
+    {
+      "path": "node_modules/readdir-glob/node_modules/brace-expansion/package.json",
+      "name": "brace-expansion",
+      "version": "2.1.7",
+      "sha256": "79068d93f301b267e4758020bb4c647794c42f8df095792dc6f4c6cb1af9db93"
+    },
+    {
+      "path": "node_modules/readdir-glob/node_modules/minimatch/package.json",
+      "name": "minimatch",
+      "version": "5.1.9",
+      "sha256": "0e7a7bba8792d71d864e50690a2d7a0bf7e6e56a87904c3449082a6e24d29b63"
+    },
+    {
+      "path": "node_modules/rxjs/package.json",
+      "name": "rxjs",
+      "version": "7.8.2",
+      "sha256": "b64abe1bd7cfb11b3da2e6a6efbe9fa9f169ce207b8bc3826ac8048abe72776c"
+    },
+    {
+      "path": "node_modules/safe-buffer/package.json",
+      "name": "safe-buffer",
+      "version": "5.1.2",
+      "sha256": "0bb53dcf379ffebc8f8baa2d2a4efc80be25f203509da73cc17864b97cb9556e"
+    },
+    {
+      "path": "node_modules/saxes/package.json",
+      "name": "saxes",
+      "version": "6.0.0",
+      "sha256": "f160b3f82e91b1de57e8e6c96ca102e4f7ba87062fabd5830a46165c4e6f9b39"
+    },
+    {
+      "path": "node_modules/semver/package.json",
+      "name": "semver",
+      "version": "7.8.5",
+      "sha256": "58ad67ac517e1610524a9327efa766de640856fb2ea62244f9fb45aa7f9f3694"
+    },
+    {
+      "path": "node_modules/setimmediate/package.json",
+      "name": "setimmediate",
+      "version": "1.0.5",
+      "sha256": "f72cc42a0a3fbe35b9f7e74cb9c0c480f171adf169d22c15917b34ca87f2bfdf"
+    },
+    {
+      "path": "node_modules/sharp/package.json",
+      "name": "sharp",
+      "version": "0.35.5",
+      "sha256": "0cc09c779da7380aac6a45a51eb50d4cbd7f0da207cac166067b6db0968d3609"
+    },
+    {
+      "path": "node_modules/string_decoder/package.json",
+      "name": "string_decoder",
+      "version": "1.1.1",
+      "sha256": "ffdf79e038970aeb9b6a2c5b2f2779e2e9bcfefe779bfe197b19041d0d7efe86"
+    },
+    {
+      "path": "node_modules/tar-stream/package.json",
+      "name": "tar-stream",
+      "version": "2.2.0",
+      "sha256": "03d0a975daeb3544fe00f25f48fb7e8455eaef2bf0b3c966821a4ced10888666"
+    },
+    {
+      "path": "node_modules/tmp/package.json",
+      "name": "tmp",
+      "version": "0.2.7",
+      "sha256": "12210a951644ca926859913aa6161a385f8ee25f9308c323b0e539b4e91c01de"
+    },
+    {
+      "path": "node_modules/tslib/package.json",
+      "name": "tslib",
+      "version": "2.8.1",
+      "sha256": "adb1084fb5a4f0018e34813933e33432fc004ac6d73847ff4a29c252130c999a"
+    },
+    {
+      "path": "node_modules/universalify/package.json",
+      "name": "universalify",
+      "version": "2.0.1",
+      "sha256": "5b39e9c6305a5ba27c76caf4817244dd1a308b68c7559dfe15471173466cf06e"
+    },
+    {
+      "path": "node_modules/unzipper/package.json",
+      "name": "unzipper",
+      "version": "0.12.5",
+      "sha256": "0e0241b8b1a959d16e4dfb27e62f550615935b917fe517dfe8e5323a1ec4f1e8"
+    },
+    {
+      "path": "node_modules/util-deprecate/package.json",
+      "name": "util-deprecate",
+      "version": "1.0.2",
+      "sha256": "f621593e71540f5fee50dd9e89ee538b76bcefe60030cc6f262189fed4cc094d"
+    },
+    {
+      "path": "node_modules/uuid/package.json",
+      "name": "uuid",
+      "version": "11.1.1",
+      "sha256": "f840fa17ee28789bdbb9e1eb5caaf518dd465116493a9c3ca81b9f7fefc3ad8f"
+    },
+    {
+      "path": "node_modules/wrappy/package.json",
+      "name": "wrappy",
+      "version": "1.0.2",
+      "sha256": "21738eaf963f20de6b530101eb1880d537b9a33025eec7dd9f9168dc4ccfef0e"
+    },
+    {
+      "path": "node_modules/xmlchars/package.json",
+      "name": "xmlchars",
+      "version": "2.2.0",
+      "sha256": "056f4694a9d255031d404d6d2f016fda109acf3f08fa5a62c9d217d272047efe"
+    },
+    {
+      "path": "node_modules/yauzl/package.json",
+      "name": "yauzl",
+      "version": "3.4.0",
+      "sha256": "f48a228f8d22b5f56f97cd19ff953bf0ecb4ea47727c7089cede30510fcd0914"
+    },
+    {
+      "path": "node_modules/yazl/package.json",
+      "name": "yazl",
+      "version": "3.3.1",
+      "sha256": "7f779cb3165c080e539abbf20742c25c6ff1eb2232e94d05e3dab40a3feec8d2"
+    },
+    {
+      "path": "node_modules/yazl/node_modules/buffer-crc32/package.json",
+      "name": "buffer-crc32",
+      "version": "1.0.0",
+      "sha256": "0f2eb831fde0c545164b2a494a98fb151b819cae70d1111d9a392062d4451d4b"
+    },
+    {
+      "path": "node_modules/zip-stream/package.json",
+      "name": "zip-stream",
+      "version": "4.1.1",
+      "sha256": "6019e0dee27aa80f08d94acb98a84d7ccbce2a1b6520d6813af590a33cefd748"
+    },
+    {
+      "path": "node_modules/zip-stream/node_modules/archiver-utils/package.json",
+      "name": "archiver-utils",
+      "version": "3.0.4",
+      "sha256": "d42e2d0a8ee7c0b3eb7cf65a42e1b6eeb2ccc12ab1f34e78141c9236c9588990"
+    }
+  ],
+  "watched": [
+    {
+      "path": "node_modules/archiver/package.json",
+      "name": "archiver",
+      "version": "5.3.2",
+      "sha256": "8c44f426f280a051b77df2b8085abe6e56f3accaeb8d70421f0fa4c79a871887"
+    },
+    {
+      "path": "node_modules/archiver-utils/package.json",
+      "name": "archiver-utils",
+      "version": "2.1.0",
+      "sha256": "9734715f4f68f1f877afadb9988a84035d308f9ebba30ef78b6038c51b72da79"
+    },
+    {
+      "path": "node_modules/exceljs/package.json",
+      "name": "exceljs",
+      "version": "4.4.0",
+      "sha256": "0dbbd0ed0271aa3199c6cbe922e82785ae99d63b6f07b179d5a6375abf718552"
+    },
+    {
+      "path": "node_modules/exceljs/node_modules/saxes/package.json",
+      "name": "saxes",
+      "version": "5.0.1",
+      "sha256": "096b62f28eeb292f5dbdbe6934dc13420e83278b4ef4bde3a6edb1294fd9a521"
+    },
+    {
+      "path": "node_modules/glob/package.json",
+      "name": "glob",
+      "version": "7.2.3",
+      "sha256": "1f1d7bffc62d38e63d0a40fd879030357214c409ee2decb35e3882d8ec0aa9a7"
+    },
+    {
+      "path": "node_modules/saxes/package.json",
+      "name": "saxes",
+      "version": "6.0.0",
+      "sha256": "f160b3f82e91b1de57e8e6c96ca102e4f7ba87062fabd5830a46165c4e6f9b39"
+    },
+    {
+      "path": "node_modules/unzipper/package.json",
+      "name": "unzipper",
+      "version": "0.12.5",
+      "sha256": "0e0241b8b1a959d16e4dfb27e62f550615935b917fe517dfe8e5323a1ec4f1e8"
+    },
+    {
+      "path": "node_modules/zip-stream/package.json",
+      "name": "zip-stream",
+      "version": "4.1.1",
+      "sha256": "6019e0dee27aa80f08d94acb98a84d7ccbce2a1b6520d6813af590a33cefd748"
+    },
+    {
+      "path": "node_modules/zip-stream/node_modules/archiver-utils/package.json",
+      "name": "archiver-utils",
+      "version": "3.0.4",
+      "sha256": "d42e2d0a8ee7c0b3eb7cf65a42e1b6eeb2ccc12ab1f34e78141c9236c9588990"
+    }
+  ],
+  "versionChecksRequired": true,
+  "securityApproval": false
+}

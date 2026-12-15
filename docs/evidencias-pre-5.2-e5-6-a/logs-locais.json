@@ -1,0 +1,124 @@
+{
+  "at": "2026-12-14T22:03:30.565Z",
+  "logs": [
+    {
+      "path": ".cache/e5-6-a/asar-audit.log",
+      "bytes": 175,
+      "sha256": "f269afeab97d2d9a6761c2f0f6035003e480f2ac6bd7bff021ca3217b59cbdd0"
+    },
+    {
+      "path": ".cache/e5-6-a/asar-deps.log",
+      "bytes": 387,
+      "sha256": "d762239f3e9c724b405199197fa5de75d2ecdb8b46d31ead85918ee0ede2d8b2"
+    },
+    {
+      "path": ".cache/e5-6-a/asar-planilhas.log",
+      "bytes": 3699,
+      "sha256": "79844006b2775363a9635c1502c3aa349c16f56f7643f51b79e19b60b9648c02"
+    },
+    {
+      "path": ".cache/e5-6-a/asar-print.log",
+      "bytes": 3383,
+      "sha256": "ecd2570cff34494d586dd2b029026bef786881e22203b5939f5bcfc99334665f"
+    },
+    {
+      "path": ".cache/e5-6-a/asar-semantic-guard.log",
+      "bytes": 35,
+      "sha256": "a83b778acafb20afa23365c4391b1ffd56d32736db8d497ba7d820efe9436a9f"
+    },
+    {
+      "path": ".cache/e5-6-a/build-initial.log",
+      "bytes": 932,
+      "sha256": "aa6a21ea792f012fecf38d8c3f0de0a6339d64649ccdea398c0007d0a9431b82"
+    },
+    {
+      "path": ".cache/e5-6-a/build.log",
+      "bytes": 2055,
+      "sha256": "020c58a139007603fdaba22aa5d6c7077f1c7cfa1a478bb7c455a529ac7c18b5"
+    },
+    {
+      "path": ".cache/e5-6-a/desktop.log",
+      "bytes": 309,
+      "sha256": "876a149e419bb4c1825c85a19c9aa902180843018dc0ad0764b5d33958fa1e5d"
+    },
+    {
+      "path": ".cache/e5-6-a/directed.log",
+      "bytes": 4950,
+      "sha256": "6420dc1e01da9a3dc0a2abfe5f2cd9a4d2b1d49d6465ea455698edcc56ec3d86"
+    },
+    {
+      "path": ".cache/e5-6-a/excel-final.log",
+      "bytes": 181,
+      "sha256": "ca6a980c8eace7d92144daeb5edf62621d802d2115238b05c12d77cc374b515f"
+    },
+    {
+      "path": ".cache/e5-6-a/excel-native.log",
+      "bytes": 481,
+      "sha256": "e873677ed08f821e123a46d74043853bb49a0b68f7d47a167939ba8b288c7c55"
+    },
+    {
+      "path": ".cache/e5-6-a/excel-simple.log",
+      "bytes": 861,
+      "sha256": "636b4b8f3f4bef71c2d2d19eb4ae7ebd853c4e509a15902b70574fbaad1d77a4"
+    },
+    {
+      "path": ".cache/e5-6-a/format-check.log",
+      "bytes": 1132,
+      "sha256": "8973ff08c402a67bee28f15e202e74a820bf43e9a6e2c3a3ae6f3632bc9f0442"
+    },
+    {
+      "path": ".cache/e5-6-a/format-final.log",
+      "bytes": 147,
+      "sha256": "51be615e73c31910e9b5d4ff77fef62378d92d29b5260636c208026700edc5d0"
+    },
+    {
+      "path": ".cache/e5-6-a/general.log",
+      "bytes": 49304,
+      "sha256": "94c5b486a0ffa5c0634cedba95bcb316b598952f830da5c7f1d1f25cba9b99bd"
+    },
+    {
+      "path": ".cache/e5-6-a/http-planilhas.log",
+      "bytes": 5838,
+      "sha256": "82f6989b26cbadce8b017e94a15d0cd274701f1a502f8ad257e149f2560bcefb"
+    },
+    {
+      "path": ".cache/e5-6-a/license.log",
+      "bytes": 5508,
+      "sha256": "7ad4478bfa997e57b9f76231129ba5110bd3f8b87d0bc615a8d968a1333d2a2f"
+    },
+    {
+      "path": ".cache/e5-6-a/lint.log",
+      "bytes": 63,
+      "sha256": "1b246f8aed74e7cbfe505217d59c37a8b705e6b35c1de70ca838ee96b2fe9287"
+    },
+    {
+      "path": ".cache/e5-6-a/local-planilhas.log",
+      "bytes": 3409,
+      "sha256": "96a89c800cd90ea8bcfcce68e0b7fdbcc7754974bc7c319db6bdbf59e4bbe178"
+    },
+    {
+      "path": ".cache/e5-6-a/pack.log",
+      "bytes": 3714,
+      "sha256": "684168280c3e3f0b334bf5fffb005bdca7a3c2285cab6d94f0c9a3e4cf9af4ee"
+    },
+    {
+      "path": ".cache/e5-6-a/targeted-initial.log",
+      "bytes": 9588,
+      "sha256": "fa4d9d5b1bbbcf58b62cc5839509210bb98e8a8a2229b48d96240e479735c4fe"
+    },
+    {
+      "path": ".cache/e5-6-a/typecheck.log",
+      "bytes": 180,
+      "sha256": "35fa9ee48f6b2b4d94e89c23e005dcd40856dfdac128904b0d301b810bf0cbf7"
+    },
+    {
+      "path": ".cache/e5-6-a/ui.log",
+      "bytes": 15111,
+      "sha256": "5e4eac2540c33249baf85b0bc8fdbf03ca2b130d0606fd5c62607929b09b46e1"
+    }
+  ],
+  "containsRawLogContent": false,
+  "nativeHarnessIntermediateFailuresRetained": true,
+  "intermediateFormattingWarningRetained": true,
+  "logsAreIgnoredLocalEvidence": true
+}

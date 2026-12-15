@@ -1,0 +1,108 @@
+{
+  "at": "2026-12-15T10:04:35.758Z",
+  "logs": [
+    {
+      "path": ".cache/e5-6-c/asar-audit.log",
+      "sha256": "f269afeab97d2d9a6761c2f0f6035003e480f2ac6bd7bff021ca3217b59cbdd0",
+      "bytes": 175
+    },
+    {
+      "path": ".cache/e5-6-c/asar-deps.log",
+      "sha256": "d762239f3e9c724b405199197fa5de75d2ecdb8b46d31ead85918ee0ede2d8b2",
+      "bytes": 387
+    },
+    {
+      "path": ".cache/e5-6-c/asar-smoke.log",
+      "sha256": "48126fe0a562427af2cf1c232bd3270e41c6ea59889481be4a4cdd125dd63ae8",
+      "bytes": 3696
+    },
+    {
+      "path": ".cache/e5-6-c/build.log",
+      "sha256": "7e7b55a9adb0489cf0cd00030fcd82fe7fe83074dc7e5e4cb1f027b070e38c30",
+      "bytes": 2055
+    },
+    {
+      "path": ".cache/e5-6-c/ci-buildRimraf.log",
+      "sha256": "690a9bbca08c7b7336c838400a3269dce79e59787abb4cb1a7f5ce61477a2171",
+      "bytes": 25
+    },
+    {
+      "path": ".cache/e5-6-c/ci-peer-omit.log",
+      "sha256": "1036f8692817121c5ae62a0819f9dbaa789586e601af7fce5e84a7cb0f3e45a6",
+      "bytes": 796
+    },
+    {
+      "path": ".cache/e5-6-c/ci-runtimeArchiver.log",
+      "sha256": "1bb601f06b33e8cb4e5421cc35974e764edbbe2fa992746ee06d362c9a4eb4f9",
+      "bytes": 147
+    },
+    {
+      "path": ".cache/e5-6-c/ci-runtimeGlob.log",
+      "sha256": "1bb601f06b33e8cb4e5421cc35974e764edbbe2fa992746ee06d362c9a4eb4f9",
+      "bytes": 147
+    },
+    {
+      "path": ".cache/e5-6-c/directed.log",
+      "sha256": "e421a738c433c71bf9948b909205aa24baa947971bd9574ac86a7634957a08a2",
+      "bytes": 5457
+    },
+    {
+      "path": ".cache/e5-6-c/format.log",
+      "sha256": "51be615e73c31910e9b5d4ff77fef62378d92d29b5260636c208026700edc5d0",
+      "bytes": 147
+    },
+    {
+      "path": ".cache/e5-6-c/http-smoke.log",
+      "sha256": "eaff7e4d202c88a1db33e9c5ff9abd1890bd11e19bc0dbf5751e939f8531c01b",
+      "bytes": 5580
+    },
+    {
+      "path": ".cache/e5-6-c/license.log",
+      "sha256": "097afc3e38e40c131d5f8c20fa93764fc5cbfbb6a1a81a19fc2398939b738ae8",
+      "bytes": 5512
+    },
+    {
+      "path": ".cache/e5-6-c/lint.log",
+      "sha256": "1b246f8aed74e7cbfe505217d59c37a8b705e6b35c1de70ca838ee96b2fe9287",
+      "bytes": 63
+    },
+    {
+      "path": ".cache/e5-6-c/lock-buildRimraf.log",
+      "sha256": "ce7bf91f54adc7390cff6bf1c2572fd00ce9cfbd0611637e273059c4710a80c9",
+      "bytes": 18
+    },
+    {
+      "path": ".cache/e5-6-c/lock-runtimeArchiver.log",
+      "sha256": "96ac9cdcdcf0b44f3777a125563513c77371f535c603331a4cae91ec825d3002",
+      "bytes": 18
+    },
+    {
+      "path": ".cache/e5-6-c/lock-runtimeGlob.log",
+      "sha256": "a909d4d897bcdf41b0ecb9596ab27719db796549a25a093d61df6fba4043b0ba",
+      "bytes": 18
+    },
+    {
+      "path": ".cache/e5-6-c/target-dir.log",
+      "sha256": "a50341ab5e418906c388a19d607b240348280c3ede42e855d4c7a95f419587bb",
+      "bytes": 39
+    },
+    {
+      "path": ".cache/e5-6-c/target-nsis.log",
+      "sha256": "dbfe7c87f119da769b61c0428c7e0486852ea7c76d78e06d645ab495606178f0",
+      "bytes": 40
+    },
+    {
+      "path": ".cache/e5-6-c/target-squirrel.log",
+      "sha256": "e37e7bc8ed046dd122845b3b1a3aff3dc5d094a72edf966e585ae5c0ec1f4e52",
+      "bytes": 42
+    },
+    {
+      "path": ".cache/e5-6-c/typecheck.log",
+      "sha256": "35fa9ee48f6b2b4d94e89c23e005dcd40856dfdac128904b0d301b810bf0cbf7",
+      "bytes": 180
+    }
+  ],
+  "rawLogsIgnored": true,
+  "containsOnlyLogMetadata": true,
+  "initialInternalImportFailure": "Captured in target-dispatch.json, tool trace; corrected harness initialization only"
+}

@@ -1,0 +1,310 @@
+{
+  "command": "node scripts/benchmark-financeiro.cjs --volume=500 --reopen=3fc4db72-fbe3-44e4-9838-bd2c6c903a4c --timeout-seconds=240",
+  "guard": {
+    "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+    "worker": "perf",
+    "batchSize": 1,
+    "profileSql": false,
+    "volume": 500,
+    "variant": "reopen",
+    "pid": 17744,
+    "creationDate": "2026-12-14T16:19:45.1039160Z",
+    "reason": "NATURAL_EXIT",
+    "monitorError": null,
+    "exitCode": 0,
+    "durationMs": 650,
+    "peakWorkingSetBytes": 94773248,
+    "peakPrivateBytes": 74158080,
+    "memorySamples": 3,
+    "workerSha256": "278419252a5ecc7e61748fba427e457a34b0df8ee52b12b869c376be3d6868a7",
+    "limits": {
+      "workingSetMB": 512,
+      "oldSpaceMB": 0,
+      "timeoutSeconds": 240,
+      "privateMB": 768
+    },
+    "commandSha256": "4e14c2dd2aa6d753ab9ff9cf4898a8fda387b1f2f1d6715a6a5eab1d6296dd19",
+    "output": "<repo>\\.cache\\e5-1\\perf-500-reopen-3fe8c577-b115-450b-b65d-0472478cdc19"
+  },
+  "result": {
+    "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+    "previousRunId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+    "volume": 500,
+    "reopened": 2,
+    "snapshotSha256": "d485ca747ca7f9e5f347c4f89720fb4ea191523d2081f2d55a836ccca33d6914",
+    "businessSha256": "8e71ba106c8669dace0607288ffc2a97dce83689c9e50ce376eb89837536a390",
+    "integrity": true
+  },
+  "phases": [
+    {
+      "at": "2026-12-14T16:19:45.182Z",
+      "ms": 29.4909,
+      "pid": 17744,
+      "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+      "phase": "boot",
+      "memory": {
+        "rss": 37593088,
+        "heapTotal": 6950912,
+        "heapUsed": 5735280,
+        "external": 2348196,
+        "arrayBuffers": 144267
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 0,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "volume": 500,
+      "variant": "reopen",
+      "node": "v26.13.0",
+      "revision": "receipts-checkpoints"
+    },
+    {
+      "at": "2026-12-14T16:19:45.247Z",
+      "ms": 93.1701,
+      "pid": 17744,
+      "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+      "phase": "before-reopen",
+      "memory": {
+        "rss": 44298240,
+        "heapTotal": 10096640,
+        "heapUsed": 7852848,
+        "external": 2348236,
+        "arrayBuffers": 144267
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 0,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "opening": 1
+    },
+    {
+      "at": "2026-12-14T16:19:45.470Z",
+      "ms": 315.436,
+      "pid": 17744,
+      "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+      "phase": "reopen-integrity-ok",
+      "memory": {
+        "rss": 82702336,
+        "heapTotal": 36306944,
+        "heapUsed": 23539768,
+        "external": 2380637,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 135,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": [],
+      "opening": 1
+    },
+    {
+      "at": "2026-12-14T16:19:45.470Z",
+      "ms": 315.9307,
+      "pid": 17744,
+      "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+      "phase": "before-close",
+      "memory": {
+        "rss": 82726912,
+        "heapTotal": 36306944,
+        "heapUsed": 23575216,
+        "external": 2380637,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 135,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": [],
+      "opening": 1
+    },
+    {
+      "at": "2026-12-14T16:19:45.473Z",
+      "ms": 318.6406,
+      "pid": 17744,
+      "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+      "phase": "after-close",
+      "memory": {
+        "rss": 75268096,
+        "heapTotal": 36306944,
+        "heapUsed": 23579600,
+        "external": 2380637,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 135,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": [],
+      "opening": 1,
+      "open": false
+    },
+    {
+      "at": "2026-12-14T16:19:45.473Z",
+      "ms": 318.9491,
+      "pid": 17744,
+      "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+      "phase": "before-reopen",
+      "memory": {
+        "rss": 75268096,
+        "heapTotal": 36306944,
+        "heapUsed": 23582760,
+        "external": 2380637,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 135,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": [],
+      "opening": 2
+    },
+    {
+      "at": "2026-12-14T16:19:45.662Z",
+      "ms": 507.9392,
+      "pid": 17744,
+      "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+      "phase": "reopen-integrity-ok",
+      "memory": {
+        "rss": 97382400,
+        "heapTotal": 49688576,
+        "heapUsed": 37442840,
+        "external": 2380637,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 270,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": [],
+      "opening": 2
+    },
+    {
+      "at": "2026-12-14T16:19:45.663Z",
+      "ms": 508.4498,
+      "pid": 17744,
+      "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+      "phase": "before-close",
+      "memory": {
+        "rss": 97382400,
+        "heapTotal": 49688576,
+        "heapUsed": 37445760,
+        "external": 2380637,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 270,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": [],
+      "opening": 2
+    },
+    {
+      "at": "2026-12-14T16:19:45.666Z",
+      "ms": 511.777,
+      "pid": 17744,
+      "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+      "phase": "after-close",
+      "memory": {
+        "rss": 90173440,
+        "heapTotal": 49688576,
+        "heapUsed": 37448672,
+        "external": 2380637,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 270,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": [],
+      "opening": 2,
+      "open": false
+    },
+    {
+      "at": "2026-12-14T16:19:45.667Z",
+      "ms": 512.6533,
+      "pid": 17744,
+      "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+      "phase": "main-end",
+      "memory": {
+        "rss": 90181632,
+        "heapTotal": 49688576,
+        "heapUsed": 37471688,
+        "external": 2380637,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 270,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": []
+    },
+    {
+      "at": "2026-12-14T16:19:45.667Z",
+      "ms": 513.0953,
+      "pid": 17744,
+      "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+      "phase": "main-resolved",
+      "memory": {
+        "rss": 90185728,
+        "heapTotal": 49950720,
+        "heapUsed": 37474816,
+        "external": 2380637,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 270,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": []
+    },
+    {
+      "at": "2026-12-14T16:19:45.669Z",
+      "ms": 514.2103,
+      "pid": 17744,
+      "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+      "phase": "before-exit",
+      "memory": {
+        "rss": 90357760,
+        "heapTotal": 48918528,
+        "heapUsed": 21659120,
+        "external": 2380637,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 270,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "code": 0,
+      "normal": true
+    },
+    {
+      "at": "2026-12-14T16:19:45.669Z",
+      "ms": 514.5674,
+      "pid": 17744,
+      "runId": "3fe8c577-b115-450b-b65d-0472478cdc19",
+      "phase": "exit",
+      "memory": {
+        "rss": 90361856,
+        "heapTotal": 48918528,
+        "heapUsed": 21663488,
+        "external": 2380637,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 270,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "code": 0,
+      "normal": true
+    }
+  ],
+  "originalSnapshotSha256": "d485ca747ca7f9e5f347c4f89720fb4ea191523d2081f2d55a836ccca33d6914",
+  "rawSnapshotMatchesBothOpenings": true,
+  "allTablesIncludingAuditCompared": true,
+  "noNormalizationWithinDatabase": true,
+  "newSales": false
+}

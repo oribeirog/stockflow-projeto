@@ -1,0 +1,198 @@
+{
+  "at": "2026-12-14T22:01:01.063Z",
+  "commands": [
+    {
+      "name": "typecheck",
+      "command": "npm.cmd run typecheck",
+      "start": "2026-12-14T21:38:59.629Z",
+      "end": "2026-12-14T21:39:06.407Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/typecheck.log",
+      "logSha256": "35fa9ee48f6b2b4d94e89c23e005dcd40856dfdac128904b0d301b810bf0cbf7",
+      "elapsedSeconds": 6.778
+    },
+    {
+      "name": "lint",
+      "command": "npm.cmd run lint",
+      "start": "2026-12-14T21:39:06.408Z",
+      "end": "2026-12-14T21:39:15.512Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/lint.log",
+      "logSha256": "1b246f8aed74e7cbfe505217d59c37a8b705e6b35c1de70ca838ee96b2fe9287",
+      "elapsedSeconds": 9.104
+    },
+    {
+      "name": "build",
+      "command": "npm.cmd run build",
+      "start": "2026-12-14T21:39:15.512Z",
+      "end": "2026-12-14T21:39:30.002Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/build.log",
+      "logSha256": "020c58a139007603fdaba22aa5d6c7077f1c7cfa1a478bb7c455a529ac7c18b5",
+      "elapsedSeconds": 14.49
+    },
+    {
+      "name": "directed",
+      "command": "node --test --test-concurrency=1 tests/xlsx-defined-names.test.cjs tests/dependency-security.test.cjs tests/dependency-package-audit.test.cjs tests/planilhas-catalogo.test.cjs",
+      "start": "2026-12-14T21:39:30.003Z",
+      "end": "2026-12-14T21:39:50.711Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/directed.log",
+      "logSha256": "6420dc1e01da9a3dc0a2abfe5f2cd9a4d2b1d49d6465ea455698edcc56ec3d86",
+      "elapsedSeconds": 20.708
+    },
+    {
+      "name": "general",
+      "command": "node --test --test-concurrency=1 tests/*.test.cjs",
+      "start": "2026-12-14T21:39:50.711Z",
+      "end": "2026-12-14T21:46:29.006Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/general.log",
+      "logSha256": "94c5b486a0ffa5c0634cedba95bcb316b598952f830da5c7f1d1f25cba9b99bd",
+      "elapsedSeconds": 398.295
+    },
+    {
+      "name": "license",
+      "command": "npm.cmd run test:licenciamento",
+      "start": "2026-12-14T21:46:58.234Z",
+      "end": "2026-12-14T21:47:05.769Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/license.log",
+      "logSha256": "7ad4478bfa997e57b9f76231129ba5110bd3f8b87d0bc615a8d968a1333d2a2f",
+      "elapsedSeconds": 7.535
+    },
+    {
+      "name": "ui",
+      "command": "npm.cmd run test:ui",
+      "start": "2026-12-14T21:47:05.770Z",
+      "end": "2026-12-14T21:50:48.851Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/ui.log",
+      "logSha256": "5e4eac2540c33249baf85b0bc8fdbf03ca2b130d0606fd5c62607929b09b46e1",
+      "elapsedSeconds": 223.081
+    },
+    {
+      "name": "local-planilhas",
+      "command": "node scripts/backup-restauracao-smoke.mjs --planilhas-catalogo --licenciamento-comercial",
+      "start": "2026-12-14T21:50:48.852Z",
+      "end": "2026-12-14T21:51:42.516Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/local-planilhas.log",
+      "logSha256": "96a89c800cd90ea8bcfcce68e0b7fdbcc7754974bc7c319db6bdbf59e4bbe178",
+      "elapsedSeconds": 53.664
+    },
+    {
+      "name": "http-planilhas",
+      "command": "node scripts/backup-restauracao-smoke.mjs --planilhas-catalogo --supervised-development",
+      "start": "2026-12-14T21:51:42.516Z",
+      "end": "2026-12-14T21:53:01.838Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/http-planilhas.log",
+      "logSha256": "82f6989b26cbadce8b017e94a15d0cd274701f1a502f8ad257e149f2560bcefb",
+      "elapsedSeconds": 79.322
+    },
+    {
+      "name": "desktop",
+      "command": "node scripts/smoke.mjs",
+      "start": "2026-12-14T21:53:01.839Z",
+      "end": "2026-12-14T21:53:05.143Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/desktop.log",
+      "logSha256": "876a149e419bb4c1825c85a19c9aa902180843018dc0ad0764b5d33958fa1e5d",
+      "elapsedSeconds": 3.304
+    },
+    {
+      "name": "pack",
+      "command": "npm.cmd run pack -- --config.directories.output=release/e56a-development",
+      "start": "2026-12-14T21:53:52.580Z",
+      "end": "2026-12-14T21:54:55.021Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/pack.log",
+      "logSha256": "684168280c3e3f0b334bf5fffb005bdca7a3c2285cab6d94f0c9a3e4cf9af4ee",
+      "elapsedSeconds": 62.441
+    },
+    {
+      "name": "asar-audit",
+      "command": "node scripts/verify-package.mjs release/e56a-development/win-unpacked/resources/app.asar",
+      "start": "2026-12-14T21:54:55.022Z",
+      "end": "2026-12-14T21:54:58.169Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/asar-audit.log",
+      "logSha256": "f269afeab97d2d9a6761c2f0f6035003e480f2ac6bd7bff021ca3217b59cbdd0",
+      "elapsedSeconds": 3.147
+    },
+    {
+      "name": "asar-deps",
+      "command": "node scripts/dependency-package-audit.mjs release/e56a-development/win-unpacked/resources/app.asar .cache/e5-6-a/asar-current.json --require-patched",
+      "start": "2026-12-14T21:54:58.170Z",
+      "end": "2026-12-14T21:54:58.658Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/asar-deps.log",
+      "logSha256": "d762239f3e9c724b405199197fa5de75d2ecdb8b46d31ead85918ee0ede2d8b2",
+      "elapsedSeconds": 0.488
+    },
+    {
+      "name": "asar-semantic-guard",
+      "command": "node .cache/e5-6-a/audit-asar.mjs",
+      "start": "2026-12-14T21:54:58.659Z",
+      "end": "2026-12-14T21:54:59.077Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/asar-semantic-guard.log",
+      "logSha256": "a83b778acafb20afa23365c4391b1ffd56d32736db8d497ba7d820efe9436a9f",
+      "elapsedSeconds": 0.418
+    },
+    {
+      "name": "asar-planilhas",
+      "command": "node scripts/backup-restauracao-smoke.mjs --package --package-directory=release/e56a-development --planilhas-catalogo",
+      "start": "2026-12-14T21:54:59.078Z",
+      "end": "2026-12-14T21:55:51.471Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/asar-planilhas.log",
+      "logSha256": "79844006b2775363a9635c1502c3aa349c16f56f7643f51b79e19b60b9648c02",
+      "elapsedSeconds": 52.393
+    },
+    {
+      "name": "asar-print",
+      "command": "node scripts/backup-restauracao-smoke.mjs --package --package-directory=release/e56a-development --impressao",
+      "start": "2026-12-14T21:55:51.472Z",
+      "end": "2026-12-14T21:57:02.164Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/asar-print.log",
+      "logSha256": "ecd2570cff34494d586dd2b029026bef786881e22203b5939f5bcfc99334665f",
+      "elapsedSeconds": 70.692
+    },
+    {
+      "name": "format:check",
+      "command": "npm.cmd run format:check",
+      "start": "2026-12-14T22:02:18.211Z",
+      "end": "2026-12-14T22:02:41.385Z",
+      "code": 0,
+      "log": ".cache/e5-6-a/format-final.log",
+      "logSha256": "51be615e73c31910e9b5d4ff77fef62378d92d29b5260636c208026700edc5d0",
+      "elapsedSeconds": 23.174
+    }
+  ],
+  "counts": {
+    "general": 414,
+    "directed": 39,
+    "newDefinedNameTests": 9,
+    "license": 47,
+    "uiScripts": 10,
+    "nativeExcelSaves": 3,
+    "beforeAfterEquivalentInputs": 9
+  },
+  "libreOffice": {
+    "installed": false,
+    "confirmedByOwner": true,
+    "status": "PENDENTE / NOT EXECUTED"
+  },
+  "isolated": true,
+  "physicalPrintsSent": false,
+  "benchmark500Executed": false,
+  "formatCheck": "PASS official npm.cmd run format:check; doc-only evidence updates checked with same Prettier API",
+  "intermediateDocumentationCheck": {
+    "log": ".cache/e5-6-a/format-check.log",
+    "sha256": "8973ff08c402a67bee28f15e202e74a820bf43e9a6e2c3a3ae6f3632bc9f0442",
+    "result": "One extra blank line between baseline and appended section; corrected without changing baseline prefix. Final full check passed."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-14T16:22:49.762Z",
+  "isolated500": "APROVADO",
+  "perf01": "MITIGADA COM RESSALVAS",
+  "fs01": "PENDENTE",
+  "secProd": "PENDENTE",
+  "secBuild": "PENDENTE",
+  "productionChanges": false,
+  "checks": {
+    "e54HashMatch": true,
+    "preconditionsAndExternalLimits": true,
+    "single500": true,
+    "naturalExit": true,
+    "finallyAndDbClose": true,
+    "twoOfficialReopens": true,
+    "schema7": true,
+    "sqliteIntegrity": true,
+    "foreignKeys": true,
+    "officialFinancialReconciliation": true,
+    "officialCommercialReconciliation": true,
+    "officialStockReconciliation": true,
+    "fullSnapshotUnchanged": true,
+    "allTableDigestsRecorded": true,
+    "readonlyOfficialProjections": true,
+    "zeroSqlErrors": true
+  },
+  "generalSuitesRerun": false,
+  "previousGeneralBaseline": 405,
+  "previousDirectedBaseline": 61,
+  "previousLicensingBaseline": 47,
+  "notExecuted": [
+    "historical cumulative 50→200→500",
+    "real Electron prolonged use",
+    "client notebook benchmark",
+    "physical printer or USB tests",
+    "installer",
+    "new optimizations"
+  ],
+  "releaseAuthorized": false,
+  "documentationChecks": {
+    "format": {
+      "command": "npm.cmd run format:check",
+      "start": "2026-12-14T16:25:30.210Z",
+      "end": "2026-12-14T16:25:57.151Z",
+      "code": 0,
+      "log": ".cache/e5-5-a/format-check.log",
+      "sha256": "51be615e73c31910e9b5d4ff77fef62378d92d29b5260636c208026700edc5d0"
+    },
+    "diff": {
+      "command": "git -c core.safecrlf=false diff --check",
+      "code": 0,
+      "log": ".cache/e5-5-a/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "supplementaryReadOnlyInspection": {
+    "at": "2026-12-14T16:21:35.814Z",
+    "code": 0,
+    "signal": null,
+    "error": null,
+    "timeoutMs": 15000
+  },
+  "officialSummaryAndParcelTotalsCompared": [
+    "valorOriginalCentavos",
+    "recebimentosEfetivosCentavos",
+    "saldoReceberCentavos",
+    "abatimentosDividaCentavos"
+  ]
+}

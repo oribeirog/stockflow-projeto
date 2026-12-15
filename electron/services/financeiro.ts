@@ -7,11 +7,17 @@ import { dinheiro, somar } from '../domain/comercial';
 import { situacaoParcela } from '../domain/correcoes';
 import { ComercialError } from './comercial';
 import { reconciliarFinanceiro } from './financeiro-reconciliation';
+import {
+  financialOne,
+  financialMany,
+  financialIntegerRows,
+  type FinancialReadSource,
+} from './financeiro-read-scope';
 
-export const one = <T>(db: Database.Database, sql: string, ...params: (string | number)[]) =>
-  db.prepare(sql).get(...params) as T | undefined;
-export const many = <T>(db: Database.Database, sql: string, ...params: (string | number)[]) =>
-  db.prepare(sql).all(...params) as T[];
+export const one = <T>(db: FinancialReadSource, sql: string, ...params: (string | number)[]) =>
+  financialOne<T>(db, sql, params);
+export const many = <T>(db: FinancialReadSource, sql: string, ...params: (string | number)[]) =>
+  financialMany<T>(db, sql, params);
 export const reject = (message: string): never => {
   throw new ComercialError('VALIDATION', message);
 };
@@ -31,11 +37,12 @@ export function pagamentos(input: unknown): PagamentoFinanceiro[] {
     .sort(([a], [b]) => a - b)
     .map(([formaPagamentoId, valorCentavos]) => ({ formaPagamentoId, valorCentavos }));
 }
-export function total(db: Database.Database, sql: string, ...params: (string | number)[]): number {
-  const rows = db
-    .prepare(sql)
-    .safeIntegers()
-    .all(...params) as { valor: bigint }[];
+export function total(
+  db: FinancialReadSource,
+  sql: string,
+  ...params: (string | number)[]
+): number {
+  const rows = financialIntegerRows(db, sql, params);
   const sum = rows.reduce((v, r) => v + r.valor, 0n);
   if (sum < 0n || sum > BigInt(Number.MAX_SAFE_INTEGER))
     throw new ComercialError('INTEGRITY', 'Total financeiro fora do limite seguro.');
@@ -183,7 +190,7 @@ export interface ParcelaFinanceira {
   recebimentoParcial: boolean;
 }
 export function parcelasFinanceiras(
-  db: Database.Database,
+  db: FinancialReadSource,
   vendaId: number,
   hoje: string,
 ): ParcelaFinanceira[] {
@@ -217,7 +224,7 @@ export function parcelasFinanceiras(
   });
 }
 export function resumoFinanceiro(
-  db: Database.Database,
+  db: FinancialReadSource,
   id: number,
   efeitos: Partial<
     Pick<
@@ -664,7 +671,7 @@ export function estornarMovimento(
 export function saldoReembolsoApurado(original: number, pagoLiquido: number): number {
   return dinheiro(BigInt(original) - BigInt(pagoLiquido));
 }
-export function saldoReembolso(db: Database.Database, id: number): number {
+export function saldoReembolso(db: FinancialReadSource, id: number): number {
   const r = one<{ valor_centavos: number }>(
     db,
     'SELECT valor_centavos FROM reembolsos_cliente WHERE id=?',

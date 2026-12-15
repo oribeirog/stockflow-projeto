@@ -1,0 +1,117 @@
+{
+  "at": "2026-12-15T00:43:31.724Z",
+  "result": [
+    {
+      "name": "glob",
+      "major": 7,
+      "latestInMajor": "7.2.3",
+      "published": "2022-05-15T14:44:04.854Z",
+      "dependencies": {
+        "once": "^1.3.0",
+        "inflight": "^1.0.4",
+        "inherits": "2",
+        "minimatch": "^3.1.1",
+        "fs.realpath": "^1.0.0",
+        "path-is-absolute": "^1.0.0"
+      }
+    },
+    {
+      "name": "archiver",
+      "major": 5,
+      "latestInMajor": "5.3.2",
+      "published": "2023-08-17T03:30:33.559Z",
+      "dependencies": {
+        "async": "^3.2.4",
+        "tar-stream": "^2.2.0",
+        "zip-stream": "^4.1.0",
+        "buffer-crc32": "^0.2.1",
+        "readdir-glob": "^1.1.2",
+        "archiver-utils": "^2.1.0",
+        "readable-stream": "^3.6.0"
+      }
+    },
+    {
+      "name": "archiver-utils",
+      "major": 2,
+      "latestInMajor": "2.1.0",
+      "published": "2019-07-19T22:51:28.302Z",
+      "dependencies": {
+        "glob": "^7.1.4",
+        "graceful-fs": "^4.2.0",
+        "lazystream": "^1.0.0",
+        "lodash.defaults": "^4.2.0",
+        "lodash.difference": "^4.5.0",
+        "lodash.flatten": "^4.4.0",
+        "lodash.isplainobject": "^4.0.6",
+        "lodash.union": "^4.6.0",
+        "normalize-path": "^3.0.0",
+        "readable-stream": "^2.0.0"
+      }
+    },
+    {
+      "name": "archiver-utils",
+      "major": 3,
+      "latestInMajor": "3.0.4",
+      "published": "2023-09-02T04:07:56.684Z",
+      "dependencies": {
+        "glob": "^7.2.3",
+        "graceful-fs": "^4.2.0",
+        "lazystream": "^1.0.0",
+        "lodash.defaults": "^4.2.0",
+        "lodash.difference": "^4.5.0",
+        "lodash.flatten": "^4.4.0",
+        "lodash.isplainobject": "^4.0.6",
+        "lodash.union": "^4.6.0",
+        "normalize-path": "^3.0.0",
+        "readable-stream": "^3.6.0"
+      }
+    },
+    {
+      "name": "rimraf",
+      "major": 2,
+      "latestInMajor": "2.7.1",
+      "published": "2019-08-14T16:53:32.844Z",
+      "dependencies": {
+        "glob": "^7.1.3"
+      }
+    }
+  ],
+  "extra": [
+    {
+      "name": "archiver",
+      "version": "7.0.1",
+      "status": 200,
+      "dependencies": {
+        "async": "^3.2.4",
+        "tar-stream": "^3.0.0",
+        "zip-stream": "^6.0.1",
+        "buffer-crc32": "^1.0.0",
+        "readdir-glob": "^1.1.2",
+        "archiver-utils": "^5.0.2",
+        "readable-stream": "^4.0.0"
+      },
+      "engines": {
+        "node": ">= 14"
+      }
+    },
+    {
+      "name": "exceljs",
+      "version": "4.4.1-prerelease.0",
+      "status": 200,
+      "dependencies": {
+        "tmp": "^0.2.0",
+        "uuid": "^8.3.0",
+        "dayjs": "^1.8.34",
+        "jszip": "^3.10.1",
+        "saxes": "^5.0.1",
+        "archiver": "^5.0.0",
+        "fast-csv": "^4.3.1",
+        "unzipper": "^0.11.2",
+        "readable-stream": "^3.6.0"
+      },
+      "engines": {
+        "node": ">=8.3.0"
+      }
+    }
+  ]
+}

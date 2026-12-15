@@ -1,0 +1,51 @@
+{
+  "created": "2026-12-14T15:22:52.335Z",
+  "restore": [
+    {
+      "file": "electron/services/financeiro.ts",
+      "original": ".cache/e5-4/source-before/electron/services/financeiro.ts",
+      "baselineSha256": "e365cadf56b92fa49ca98ba5ad8de22e49ed876e73912e922873898e93f9393b",
+      "candidateSha256": "4aad61641bcd499345db4d6bb8015840c863e222e61507b49e338a316363226a"
+    },
+    {
+      "file": "electron/services/financeiro-reconciliation.ts",
+      "original": ".cache/e5-4/source-before/electron/services/financeiro-reconciliation.ts",
+      "baselineSha256": "f38743bbde253c363d3bd1f0321713f9dea3f65896648ef9aa9d21f91bc3cc24",
+      "candidateSha256": "41213df025dd782ce01508b50f307c4a33c4a8f2215765087aba1831011a84dd"
+    }
+  ],
+  "archiveAndRemove": [
+    {
+      "file": "electron/services/financeiro-read-scope.ts",
+      "candidateSha256": "813f17793d7cff56e7e46b1480727e602d3a792a2a6d30494771fad1161ece86"
+    },
+    {
+      "file": "tests/financial-read-scope.test.cjs",
+      "candidateSha256": "7377d0ea89af8cc0918602bcd4f62a20255795bb492068d2b3425f0f90d58f06"
+    },
+    {
+      "file": "tests/financial-read-equivalence.test.cjs",
+      "candidateSha256": "354bb48879b6c2df1c8e372bc5cae378f0a0db5aad648b181a7d7171c83f69f8"
+    },
+    {
+      "file": "tests/helpers/financial-read-equivalence.cjs",
+      "candidateSha256": "8144d12cc86724d3833680385cbc04df7f2b92b23c8c9a4557e7603493018bba"
+    },
+    {
+      "file": "tests/fixtures/financial-read-equivalence.json",
+      "candidateSha256": "264ac459065281576925ca5b520c8f9f2249351612603f88038a7db69ce1f7c7"
+    }
+  ],
+  "generated": [
+    {
+      "file": "dist/electron/services/financeiro-read-scope.js",
+      "candidateSha256": "5c9f55ae8079332b435be844541f8343c883b0732736d5edd63ef550cdb488b0"
+    }
+  ],
+  "preserve": [
+    "all E5/E51/E52/E53 modifications",
+    "E54 report and evidence",
+    "all databases and older ASARs"
+  ],
+  "rebuild": "npm.cmd run build:electron"
+}

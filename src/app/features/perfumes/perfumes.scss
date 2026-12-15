@@ -28,6 +28,9 @@
   :is(th, td) {
     padding-inline: 16px;
   }
+  th[data-column='unidade'] {
+    padding-inline: 2px;
+  }
   :is(th, td):first-child {
     padding-inline: 22px;
   }

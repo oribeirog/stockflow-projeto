@@ -1,0 +1,1998 @@
+[
+  {
+    "id": "1709e28e91b702bb",
+    "sql": "SELECT name FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'",
+    "firstStack": [
+      "    at inspectDatabase (<repo>\\dist\\electron\\infrastructure\\database\\migrate.js:50:24)",
+      "    at openDatabase (<repo>\\dist\\electron\\infrastructure\\database\\index.js:23:39)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:268:20)",
+      "    at Object.<anonymous> (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:433:1)",
+      "    at Module._compile (node:internal/modules/cjs/loader:1968:14)",
+      "    at Object..js (node:internal/modules/cjs/loader:2108:10)",
+      "    at Module.load (node:internal/modules/cjs/loader:1690:32)"
+    ]
+  },
+  {
+    "id": "e8cdcd82ec440ae4",
+    "sql": "INSERT INTO metadados_banco VALUES (1, ?, ?, 'BRL', 'MEDIA_PONDERADA_MOVEL', 1)",
+    "firstStack": [
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\infrastructure\\database\\migrate.js:212:24)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at migrateDatabase (<repo>\\dist\\electron\\infrastructure\\database\\migrate.js:223:12)",
+      "    at openDatabase (<repo>\\dist\\electron\\infrastructure\\database\\index.js:30:45)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:268:20)",
+      "    at Object.<anonymous> (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:433:1)",
+      "    at Module._compile (node:internal/modules/cjs/loader:1968:14)"
+    ]
+  },
+  {
+    "id": "6653800adf9a2fbe",
+    "sql": "INSERT INTO schema_migrations VALUES (?, ?, ?, ?, ?)",
+    "firstStack": [
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\infrastructure\\database\\migrate.js:215:20)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at migrateDatabase (<repo>\\dist\\electron\\infrastructure\\database\\migrate.js:223:12)",
+      "    at openDatabase (<repo>\\dist\\electron\\infrastructure\\database\\index.js:30:45)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:268:20)",
+      "    at Object.<anonymous> (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:433:1)",
+      "    at Module._compile (node:internal/modules/cjs/loader:1968:14)"
+    ]
+  },
+  {
+    "id": "d2ee193de3b2728b",
+    "sql": "SELECT id, quantidade_delta q, valor_delta_centavos v, quantidade_apos qa, valor_apos_centavos va, versao_apos versao FROM movimentacoes_estoque WHERE produto_id = ? ORDER BY id",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\estoque-reconciliation.js:14:14",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarEstoque (<repo>\\dist\\electron\\services\\estoque-reconciliation.js:59:7)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\infrastructure\\database\\migrate.js:219:127)"
+    ]
+  },
+  {
+    "id": "abfc97f3459e70ac",
+    "sql": "SELECT p.id, s.quantidade q, s.valor_total_centavos v, s.versao FROM produtos p LEFT JOIN saldos_estoque s ON s.produto_id = p.id ORDER BY p.id",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\estoque-reconciliation.js:19:14",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarEstoque (<repo>\\dist\\electron\\services\\estoque-reconciliation.js:59:7)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\infrastructure\\database\\migrate.js:219:127)"
+    ]
+  },
+  {
+    "id": "28f768034465a558",
+    "sql": "SELECT 1 FROM operacoes WHERE (tipo LIKE 'COMERCIAL_%' OR tipo LIKE 'FINANCEIRO_%' OR tipo LIKE 'CORRECAO_%') AND resultado_json='null' LIMIT 1",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:60",
+      "    at Array.some (<anonymous>)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:25",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "28d6f02eb869149a",
+    "sql": "SELECT 1 FROM documentos d LEFT JOIN operacoes o ON o.id=d.operacao_confirmacao_id WHERE (d.estado IN ('CONFIRMADO','ESTORNADO') AND (o.id IS NULL OR o.resultado_json='null')) OR (d.estado NOT IN ('CONFIRMADO','ESTORNADO') AND d.operacao_confirmacao_id IS NOT NULL) OR (d.tipo IN ('DEV_VENDA','DEV_COMPRA','ESTORNO') AND NOT EXISTS(SELECT 1 FROM documentos p WHERE p.id=d.documento_origem_id AND p.id<>d.id)) LIMIT 1",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:60",
+      "    at Array.some (<anonymous>)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:25",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "5662a0923f754f3c",
+    "sql": "SELECT 1 FROM movimentos_financeiros m JOIN documentos d ON d.id=m.documento_id JOIN operacoes o ON o.id=m.operacao_id WHERE d.estado NOT IN ('CONFIRMADO','ESTORNADO') OR m.data_efetiva<d.data_comercial OR (m.natureza='RECEBIMENTO_CLIENTE' AND (d.tipo<>'VENDA' OR NOT(m.operacao_id=d.operacao_confirmacao_id OR o.tipo='FINANCEIRO_RECEBER'))) OR (m.natureza='PAGAMENTO_COMPRA' AND (d.tipo<>'COMPRA' OR m.operacao_id<>d.operacao_confirmacao_id)) OR (m.natureza='REEMBOLSO_CLIENTE' AND (d.tipo<>'VENDA' OR o.tipo<>'FINANCEIRO_REEMBOLSAR')) OR (m.natureza='REEMBOLSO_FORNECEDOR' AND d.tipo<>'DEV_COMPRA') LIMIT 1",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:60",
+      "    at Array.some (<anonymous>)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:25",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "380692c687d45cfd",
+    "sql": "SELECT 1 FROM alocacoes_recebimento a JOIN movimentos_financeiros m ON m.id=a.movimento_financeiro_id JOIN parcelas_receber p ON p.id=a.parcela_id WHERE p.venda_id<>m.documento_id OR (a.natureza='APLICACAO' AND (m.natureza<>'RECEBIMENTO_CLIENTE' OR a.estorna_alocacao_id IS NOT NULL)) OR (a.natureza='ESTORNO' AND NOT EXISTS(SELECT 1 FROM alocacoes_recebimento x WHERE x.id=a.estorna_alocacao_id AND x.natureza='APLICACAO' AND x.movimento_financeiro_id=m.estorna_movimento_id AND x.parcela_id=a.parcela_id AND x.valor_centavos=a.valor_centavos)) LIMIT 1",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:60",
+      "    at Array.some (<anonymous>)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:25",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "9de15ad7a978b614",
+    "sql": "SELECT 1 FROM movimentos_financeiros e LEFT JOIN movimentos_financeiros m ON m.id=e.estorna_movimento_id WHERE (e.natureza='ESTORNO_FINANCEIRO' AND (m.id IS NULL OR m.natureza='ESTORNO_FINANCEIRO' OR m.valor_centavos<>e.valor_centavos OR m.sentido=e.sentido OR m.documento_id<>e.documento_id OR m.forma_pagamento_id<>e.forma_pagamento_id OR m.forma_pagamento_historica<>e.forma_pagamento_historica OR e.data_efetiva<m.data_efetiva)) OR (e.natureza<>'ESTORNO_FINANCEIRO' AND e.estorna_movimento_id IS NOT NULL) LIMIT 1",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:60",
+      "    at Array.some (<anonymous>)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:25",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "12e664bfd3e2e6ce",
+    "sql": "SELECT 1 FROM abatimentos_parcela a JOIN documentos d ON d.id=a.documento_correcao_id JOIN parcelas_receber p ON p.id=a.parcela_id WHERE (a.natureza='ABATIMENTO' AND (d.documento_origem_id<>p.venda_id OR d.tipo NOT IN ('DEV_VENDA','ESTORNO') OR a.estorna_abatimento_id IS NOT NULL)) OR (a.natureza='ESTORNO' AND NOT EXISTS(SELECT 1 FROM abatimentos_parcela b WHERE b.id=a.estorna_abatimento_id AND b.natureza='ABATIMENTO' AND b.parcela_id=a.parcela_id AND b.valor_centavos=a.valor_centavos AND d.documento_origem_id=b.documento_correcao_id)) LIMIT 1",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:60",
+      "    at Array.some (<anonymous>)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:25",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "6f4372f5d236dd36",
+    "sql": "SELECT 1 FROM origens_reembolso o JOIN reembolsos_cliente r ON r.id=o.reembolso_id JOIN documentos d ON d.id=r.documento_correcao_id JOIN alocacoes_recebimento a ON a.id=o.alocacao_recebimento_id JOIN parcelas_receber p ON p.id=a.parcela_id WHERE a.natureza<>'APLICACAO' OR p.venda_id<>d.documento_origem_id OR (d.estado='CONFIRMADO' AND EXISTS(SELECT 1 FROM alocacoes_recebimento e WHERE e.estorna_alocacao_id=a.id)) LIMIT 1",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:60",
+      "    at Array.some (<anonymous>)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:25",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "c0af30324e2dcd4d",
+    "sql": "SELECT 1 FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id JOIN reembolsos_cliente r ON r.id=o.reembolso_id JOIN documentos d ON d.id=r.documento_correcao_id JOIN movimentos_financeiros m ON m.id=a.movimento_financeiro_id WHERE m.documento_id<>d.documento_origem_id OR (a.natureza='PAGAMENTO' AND (m.natureza<>'REEMBOLSO_CLIENTE' OR a.estorna_alocacao_id IS NOT NULL)) OR (a.natureza='ESTORNO' AND NOT EXISTS(SELECT 1 FROM alocacoes_reembolso x WHERE x.id=a.estorna_alocacao_id AND x.natureza='PAGAMENTO' AND x.origem_reembolso_id=o.id AND x.valor_centavos=a.valor_centavos AND x.movimento_financeiro_id=m.estorna_movimento_id)) LIMIT 1",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:60",
+      "    at Array.some (<anonymous>)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:25",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "0fb270dc055d320b",
+    "sql": "SELECT 1 FROM movimentacoes_estoque m LEFT JOIN vinculos_estoque_comercial v ON v.movimentacao_id=m.id WHERE m.natureza IN ('COMPRA','VENDA','DEV_VENDA','DEV_COMPRA','PERDA_DEVOLUCAO') AND v.movimentacao_id IS NULL LIMIT 1",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:60",
+      "    at Array.some (<anonymous>)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:25",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "3fda548554384c8d",
+    "sql": "SELECT 1 FROM movimentacoes_estoque m JOIN movimentacoes_estoque p ON p.id=m.movimentacao_origem_id WHERE m.natureza IN ('REVERSAO_ENTRADA','REVERSAO_SAIDA','PERDA_DEVOLUCAO') AND (m.quantidade_delta<>-p.quantidade_delta OR m.valor_delta_centavos<>-p.valor_delta_centavos OR m.produto_id<>p.produto_id OR (m.natureza='PERDA_DEVOLUCAO' AND (p.natureza<>'DEV_VENDA' OR p.operacao_id<>m.operacao_id OR p.versao_apos+1<>m.versao_apos))) LIMIT 1",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:60",
+      "    at Array.some (<anonymous>)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:36:25",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "ce4e989cd9100db4",
+    "sql": "SELECT * FROM documentos WHERE estado IN ('CONFIRMADO','ESTORNADO')",
+    "firstStack": [
+      "    at many (<repo>\\dist\\electron\\services\\financeiro.js:32:41)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:38:51",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "79d6a2bf767c2654",
+    "sql": "SELECT * FROM movimentos_financeiros",
+    "firstStack": [
+      "    at many (<repo>\\dist\\electron\\services\\financeiro.js:32:41)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:79:51",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "e4a6e5c4abe52627",
+    "sql": "SELECT * FROM alocacoes_recebimento WHERE natureza='APLICACAO'",
+    "firstStack": [
+      "    at many (<repo>\\dist\\electron\\services\\financeiro.js:32:41)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:90:51",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "015a3b91327e5002",
+    "sql": "SELECT * FROM origens_reembolso",
+    "firstStack": [
+      "    at many (<repo>\\dist\\electron\\services\\financeiro.js:32:41)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:93:51",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "e8cddd9c069d12bd",
+    "sql": "SELECT 1 FROM vinculos_estoque_comercial v JOIN movimentacoes_estoque m ON m.id=v.movimentacao_id JOIN itens_documento i ON i.id=v.item_documento_id JOIN documentos d ON d.id=i.documento_id WHERE d.estado NOT IN ('CONFIRMADO','ESTORNADO') OR m.operacao_id<>d.operacao_confirmacao_id OR m.produto_id<>i.produto_id LIMIT 1",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:96:38",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "9b9dd35dae71c1d2",
+    "sql": "SELECT * FROM itens_documento WHERE item_origem_id IS NOT NULL",
+    "firstStack": [
+      "    at many (<repo>\\dist\\electron\\services\\financeiro.js:32:41)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:98:51",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "729a88139b66a1c3",
+    "sql": "SELECT 1 FROM itens_documento i JOIN documentos d ON d.id=i.documento_id WHERE d.tipo IN ('COMPRA','VENDA') AND d.estado IN ('CONFIRMADO','ESTORNADO') AND (i.sku_historico IS NULL OR i.descricao_historica IS NULL OR (d.tipo='COMPRA' AND i.valor_custo_estoque_centavos<>i.valor_liquido_centavos+i.frete_rateado_centavos+i.despesas_rateadas_centavos) OR (SELECT count(*) FROM vinculos_estoque_comercial v JOIN movimentacoes_estoque m ON m.id=v.movimentacao_id WHERE v.item_documento_id=i.id AND m.natureza=d.tipo AND m.produto_id=i.produto_id AND m.operacao_id=d.operacao_confirmacao_id AND abs(m.quantidade_delta)=i.quantidade AND abs(m.valor_delta_centavos)=i.valor_custo_estoque_centavos)<>1) LIMIT 1",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:165:38",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "86f5515961ed913d",
+    "sql": "SELECT tipo, hash_entrada, resultado_json FROM operacoes WHERE id = ?",
+    "firstStack": [
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:160:22)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.saveReference (<repo>\\dist\\electron\\services\\catalogos.js:190:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:12:21)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:283:15)"
+    ]
+  },
+  {
+    "id": "4552076473268ad7",
+    "sql": "INSERT INTO operacoes VALUES (?, ?, ?, ?, ?)",
+    "firstStack": [
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:168:20)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.saveReference (<repo>\\dist\\electron\\services\\catalogos.js:190:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:12:21)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:283:15)"
+    ]
+  },
+  {
+    "id": "33356dfb277e243e",
+    "sql": "INSERT INTO marcas (nome, nome_chave, ativo, criado_em, atualizado_em) VALUES (?, ?, ?, ?, ?)",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\catalogos.js:202:22",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:169:43)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.saveReference (<repo>\\dist\\electron\\services\\catalogos.js:190:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:12:21)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:283:15)"
+    ]
+  },
+  {
+    "id": "ff6e89df36ddcc54",
+    "sql": "SELECT id, nome, ativo, criado_em AS criadoEm, atualizado_em AS atualizadoEm FROM marcas WHERE id = ?",
+    "firstStack": [
+      "    at get (<repo>\\dist\\electron\\services\\catalogos.js:89:24)",
+      "    at <repo>\\dist\\electron\\services\\catalogos.js:204:37",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:169:43)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.saveReference (<repo>\\dist\\electron\\services\\catalogos.js:190:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:12:21)"
+    ]
+  },
+  {
+    "id": "c21501230e225b9d",
+    "sql": "INSERT INTO eventos_auditoria (operacao_id, produto_id, cliente_id, fornecedor_id, evento, motivo, antes_json, depois_json, registrado_em, versao_aplicativo) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    "firstStack": [
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:170:20)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.saveReference (<repo>\\dist\\electron\\services\\catalogos.js:190:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:12:21)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:283:15)"
+    ]
+  },
+  {
+    "id": "fb52b913c6c09fd4",
+    "sql": "UPDATE operacoes SET resultado_json = ? WHERE id = ?",
+    "firstStack": [
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:173:20)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.saveReference (<repo>\\dist\\electron\\services\\catalogos.js:190:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:12:21)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:283:15)"
+    ]
+  },
+  {
+    "id": "2a9c93ad4a129489",
+    "sql": "INSERT INTO categorias (nome, nome_chave, ativo, criado_em, atualizado_em) VALUES (?, ?, ?, ?, ?)",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\catalogos.js:202:22",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:169:43)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.saveReference (<repo>\\dist\\electron\\services\\catalogos.js:190:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:13:25)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:283:15)"
+    ]
+  },
+  {
+    "id": "a212b4fa73d05262",
+    "sql": "SELECT id, nome, ativo, criado_em AS criadoEm, atualizado_em AS atualizadoEm FROM categorias WHERE id = ?",
+    "firstStack": [
+      "    at get (<repo>\\dist\\electron\\services\\catalogos.js:89:24)",
+      "    at <repo>\\dist\\electron\\services\\catalogos.js:204:37",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:169:43)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.saveReference (<repo>\\dist\\electron\\services\\catalogos.js:190:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:13:25)"
+    ]
+  },
+  {
+    "id": "6523344dca431559",
+    "sql": "INSERT INTO clientes (nome, nome_chave, tipo_pessoa, documento, telefone, email, endereco, observacoes, data_nascimento, ativo, criado_em, atualizado_em) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\catalogos.js:267:22",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:169:43)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.savePerson (<repo>\\dist\\electron\\services\\catalogos.js:209:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:14:23)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:283:15)"
+    ]
+  },
+  {
+    "id": "e75232af52a8fee1",
+    "sql": "SELECT id, nome, ativo, criado_em AS criadoEm, atualizado_em AS atualizadoEm, tipo_pessoa AS tipoPessoa, documento, telefone, email, endereco, observacoes, data_nascimento AS dataNascimento FROM clientes WHERE id = ?",
+    "firstStack": [
+      "    at get (<repo>\\dist\\electron\\services\\catalogos.js:89:24)",
+      "    at <repo>\\dist\\electron\\services\\catalogos.js:270:37",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:169:43)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.savePerson (<repo>\\dist\\electron\\services\\catalogos.js:209:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:14:23)"
+    ]
+  },
+  {
+    "id": "3c4b0d7a9cffadc0",
+    "sql": "INSERT INTO fornecedores (nome, nome_chave, tipo_pessoa, documento, telefone, email, endereco, observacoes, data_nascimento, ativo, criado_em, atualizado_em) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\catalogos.js:267:22",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:169:43)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.savePerson (<repo>\\dist\\electron\\services\\catalogos.js:209:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:15:26)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:283:15)"
+    ]
+  },
+  {
+    "id": "a5fc77c0f3bdbd0e",
+    "sql": "SELECT id, nome, ativo, criado_em AS criadoEm, atualizado_em AS atualizadoEm, tipo_pessoa AS tipoPessoa, documento, telefone, email, endereco, observacoes, data_nascimento AS dataNascimento FROM fornecedores WHERE id = ?",
+    "firstStack": [
+      "    at get (<repo>\\dist\\electron\\services\\catalogos.js:89:24)",
+      "    at <repo>\\dist\\electron\\services\\catalogos.js:270:37",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:169:43)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.savePerson (<repo>\\dist\\electron\\services\\catalogos.js:209:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:15:26)"
+    ]
+  },
+  {
+    "id": "750a40a1912907c4",
+    "sql": "INSERT INTO formas_pagamento (nome, nome_chave, ativo, criado_em, atualizado_em) VALUES (?, ?, ?, ?, ?)",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\catalogos.js:202:22",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:169:43)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.saveReference (<repo>\\dist\\electron\\services\\catalogos.js:190:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:16:19)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:283:15)"
+    ]
+  },
+  {
+    "id": "1254458222695084",
+    "sql": "SELECT id, nome, ativo, criado_em AS criadoEm, atualizado_em AS atualizadoEm FROM formas_pagamento WHERE id = ?",
+    "firstStack": [
+      "    at get (<repo>\\dist\\electron\\services\\catalogos.js:89:24)",
+      "    at <repo>\\dist\\electron\\services\\catalogos.js:204:37",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:169:43)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.saveReference (<repo>\\dist\\electron\\services\\catalogos.js:190:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:16:19)"
+    ]
+  },
+  {
+    "id": "5d5bd8bc2c1b2ce7",
+    "sql": "SELECT tipo FROM operacoes WHERE id=?",
+    "firstStack": [
+      "    at Object.saveProduct (<repo>\\dist\\electron\\services\\catalogos.js:276:27)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:28:25)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:283:15)"
+    ]
+  },
+  {
+    "id": "e18e7eb5111a952a",
+    "sql": "INSERT INTO produtos (sku, codigo_barras, nome, marca_id, categoria_id, unidade_comercial, descricao, preco_venda_centavos, estoque_minimo, ativo, criado_em, atualizado_em) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\catalogos.js:310:22",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:169:43)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.saveProduct (<repo>\\dist\\electron\\services\\catalogos.js:277:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:28:25)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:283:15)"
+    ]
+  },
+  {
+    "id": "f106d8b089b05e72",
+    "sql": "SELECT id, nome, ativo, criado_em AS criadoEm, atualizado_em AS atualizadoEm, sku, codigo_barras AS codigoBarras, marca_id AS marcaId, categoria_id AS categoriaId, unidade_comercial AS unidadeComercial, descricao, preco_venda_centavos AS precoVendaCentavos, estoque_minimo AS estoqueMinimo FROM produtos WHERE id = ?",
+    "firstStack": [
+      "    at get (<repo>\\dist\\electron\\services\\catalogos.js:89:24)",
+      "    at <repo>\\dist\\electron\\services\\catalogos.js:314:27",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:169:43)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.saveProduct (<repo>\\dist\\electron\\services\\catalogos.js:277:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:28:25)"
+    ]
+  },
+  {
+    "id": "9ba4c11bf9fbee89",
+    "sql": "INSERT INTO historico_precos (produto_id, preco_anterior_centavos, preco_novo_centavos, motivo, registrado_em, operacao_id) VALUES (?, ?, ?, ?, ?, ?)",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\catalogos.js:316:20",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\catalogos.js:169:43)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at write (<repo>\\dist\\electron\\services\\catalogos.js:176:18)",
+      "    at Object.saveProduct (<repo>\\dist\\electron\\services\\catalogos.js:277:16)",
+      "    at cycle (<repo>\\tests\\helpers\\consolidacao-fixture.cjs:28:25)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:283:15)"
+    ]
+  },
+  {
+    "id": "2cc2e0107eb6df8a",
+    "sql": "SELECT tipo,hash_entrada,resultado_json FROM operacoes WHERE id=?",
+    "firstStack": [
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:231:22)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)",
+      "    at Object.salvarRascunho (<repo>\\dist\\electron\\services\\comercial.js:439:38)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "dce28bf2a63a5ba3",
+    "sql": "INSERT INTO operacoes VALUES (?,?,?,?,?)",
+    "firstStack": [
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:240:20)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)",
+      "    at Object.salvarRascunho (<repo>\\dist\\electron\\services\\comercial.js:439:38)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "9f65b6d17f147408",
+    "sql": "SELECT coalesce((SELECT seq FROM sqlite_sequence WHERE name='documentos'),0)+1 AS id",
+    "firstStack": [
+      "    at save (<repo>\\dist\\electron\\services\\comercial.js:297:18)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)",
+      "    at Object.salvarRascunho (<repo>\\dist\\electron\\services\\comercial.js:439:38)"
+    ]
+  },
+  {
+    "id": "ae4c36b352cb63ce",
+    "sql": "INSERT INTO documentos (numero,tipo,estado,versao,cliente_id,fornecedor_id,modalidade_venda,data_comercial, subtotal_centavos,desconto_itens_centavos,desconto_global_centavos,frete_centavos,despesas_diretas_centavos,total_centavos,observacoes,criado_em) VALUES (?,?,'RASCUNHO',1,?,?,?,?,?,?,?,?,?,?,?,?)",
+    "firstStack": [
+      "    at save (<repo>\\dist\\electron\\services\\comercial.js:300:16)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)",
+      "    at Object.salvarRascunho (<repo>\\dist\\electron\\services\\comercial.js:439:38)"
+    ]
+  },
+  {
+    "id": "d7b0fa1a8a39a636",
+    "sql": "INSERT INTO itens_documento (documento_id,sequencia,produto_id,quantidade,valor_unitario_centavos,valor_bruto_centavos, desconto_item_centavos,desconto_global_rateado_centavos,frete_rateado_centavos,despesas_rateadas_centavos,valor_liquido_centavos,valor_custo_estoque_centavos,motivo,unidade_historica) VALUES (?,?,?,?,?,?,?,?,?,?,?,0,?,?)",
+    "firstStack": [
+      "    at save (<repo>\\dist\\electron\\services\\comercial.js:304:27)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)",
+      "    at Object.salvarRascunho (<repo>\\dist\\electron\\services\\comercial.js:439:38)"
+    ]
+  },
+  {
+    "id": "555896da21794b82",
+    "sql": "SELECT id,numero,tipo,estado,versao,cliente_id AS clienteId,fornecedor_id AS fornecedorId, contraparte_nome AS contraparteNome,contraparte_documento AS contraparteDocumento,modalidade_venda AS modalidadeVenda, data_comercial AS dataComercial,subtotal_centavos AS subtotalCentavos,desconto_itens_centavos AS descontoItensCentavos, desconto_global_centavos AS descontoGlobalCentavos,frete_centavos AS freteCentavos,despesas_diretas_centavos AS despesasDiretasCentavos, total_centavos AS totalCentavos,observacoes,criado_em AS criadoEm,confirmado_em AS confirmadoEm,operacao_confirmacao_id AS operacaoConfirmacaoId FROM documentos WHERE id=?",
+    "firstStack": [
+      "    at read (<repo>\\dist\\electron\\services\\comercial.js:168:24)",
+      "    at save (<repo>\\dist\\electron\\services\\comercial.js:308:16)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)"
+    ]
+  },
+  {
+    "id": "22f4d99c7d8a4674",
+    "sql": "SELECT id,sequencia,produto_id AS produtoId,sku_historico AS skuHistorico,unidade_historica AS unidadeHistorica,descricao_historica AS descricaoHistorica, quantidade,valor_unitario_centavos AS valorUnitarioCentavos,valor_bruto_centavos AS valorBrutoCentavos, desconto_item_centavos AS descontoItemCentavos,desconto_global_rateado_centavos AS descontoGlobalRateadoCentavos, frete_rateado_centavos AS freteRateadoCentavos,despesas_rateadas_centavos AS despesasRateadasCentavos, valor_liquido_centavos AS valorLiquidoCentavos,valor_custo_estoque_centavos AS valorCustoEstoqueCentavos,motivo FROM itens_documento WHERE documento_id=? ORDER BY sequencia",
+    "firstStack": [
+      "    at read (<repo>\\dist\\electron\\services\\comercial.js:172:14)",
+      "    at save (<repo>\\dist\\electron\\services\\comercial.js:308:16)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)"
+    ]
+  },
+  {
+    "id": "ee0a38f0d5a56c07",
+    "sql": "SELECT id,numero,valor_original_centavos AS valorOriginalCentavos,vencimento FROM parcelas_receber WHERE venda_id=? ORDER BY numero",
+    "firstStack": [
+      "    at read (<repo>\\dist\\electron\\services\\comercial.js:175:14)",
+      "    at save (<repo>\\dist\\electron\\services\\comercial.js:308:16)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)"
+    ]
+  },
+  {
+    "id": "cbb8cea24318f204",
+    "sql": "SELECT valor_centavos AS valor FROM movimentos_financeiros WHERE documento_id=? AND natureza='RECEBIMENTO_CLIENTE'",
+    "firstStack": [
+      "    at read (<repo>\\dist\\electron\\services\\comercial.js:178:14)",
+      "    at save (<repo>\\dist\\electron\\services\\comercial.js:308:16)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)"
+    ]
+  },
+  {
+    "id": "24893027c2cc5fbb",
+    "sql": "INSERT INTO eventos_auditoria (operacao_id,documento_id,cliente_id,fornecedor_id,evento,motivo,antes_json,depois_json,registrado_em,versao_aplicativo) VALUES (?,?,?,?,?,?,?,?,?,?)",
+    "firstStack": [
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:244:20)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)",
+      "    at Object.salvarRascunho (<repo>\\dist\\electron\\services\\comercial.js:439:38)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "3d3e1e421ce650b3",
+    "sql": "UPDATE operacoes SET resultado_json=? WHERE id=?",
+    "firstStack": [
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:246:20)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)",
+      "    at Object.salvarRascunho (<repo>\\dist\\electron\\services\\comercial.js:439:38)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "38a7561fc650449e",
+    "sql": "UPDATE itens_documento SET sku_historico=?,descricao_historica=?,unidade_historica=?,valor_custo_estoque_centavos=? WHERE id=?",
+    "firstStack": [
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:387:16)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)",
+      "    at Object.confirmar (<repo>\\dist\\electron\\services\\comercial.js:440:33)"
+    ]
+  },
+  {
+    "id": "76d89badec480cd2",
+    "sql": "UPDATE documentos SET operacao_confirmacao_id=?,contraparte_nome=?,contraparte_documento=?,versao=versao+1 WHERE id=?",
+    "firstStack": [
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:390:12)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)",
+      "    at Object.confirmar (<repo>\\dist\\electron\\services\\comercial.js:440:33)"
+    ]
+  },
+  {
+    "id": "04692b3797cccab3",
+    "sql": "SELECT produto_id AS produtoId, quantidade, valor_total_centavos AS valorTotalCentavos, versao FROM saldos_estoque WHERE produto_id = ?",
+    "firstStack": [
+      "    at aplicarMovimentoNaTransacao (<repo>\\dist\\electron\\services\\estoque.js:22:10)",
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:392:65)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)"
+    ]
+  },
+  {
+    "id": "a21a207ca21a26f8",
+    "sql": "INSERT INTO movimentacoes_estoque (produto_id,natureza,quantidade_delta,valor_delta_centavos,quantidade_apos,valor_apos_centavos,versao_apos, motivo,data_efetiva,registrado_em,operacao_id,movimentacao_origem_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+    "firstStack": [
+      "    at aplicarMovimentoNaTransacao (<repo>\\dist\\electron\\services\\estoque.js:46:10)",
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:392:65)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)"
+    ]
+  },
+  {
+    "id": "87d9904b6c9997fc",
+    "sql": "INSERT INTO vinculos_estoque_comercial VALUES (?,?)",
+    "firstStack": [
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:403:16)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)",
+      "    at Object.confirmar (<repo>\\dist\\electron\\services\\comercial.js:440:33)"
+    ]
+  },
+  {
+    "id": "c84f3ca0f32d86d1",
+    "sql": "INSERT INTO movimentos_financeiros (documento_id,natureza,sentido,valor_centavos,forma_pagamento_id,forma_pagamento_historica,data_efetiva,registrado_em,operacao_id) VALUES (?,?,?,?,?,?,?,?,?)",
+    "firstStack": [
+      "    at registerPayment (<repo>\\dist\\electron\\services\\comercial.js:414:14)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:408:36",
+      "    at Array.forEach (<anonymous>)",
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:408:18)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18"
+    ]
+  },
+  {
+    "id": "99f7fcffe33f291c",
+    "sql": "UPDATE documentos SET estado='CONFIRMADO',confirmado_em=?,versao=versao+1 WHERE id=?",
+    "firstStack": [
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:409:12)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)",
+      "    at Object.confirmar (<repo>\\dist\\electron\\services\\comercial.js:440:33)"
+    ]
+  },
+  {
+    "id": "ea5ff02661fba861",
+    "sql": "SELECT * FROM itens_documento WHERE documento_id=?",
+    "firstStack": [
+      "    at many (<repo>\\dist\\electron\\services\\financeiro.js:32:41)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:39:58",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "c782659519c92ccd",
+    "sql": "SELECT valor_centavos valor FROM movimentos_financeiros WHERE documento_id=? AND natureza='PAGAMENTO_COMPRA'",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:67:44",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "fdc67ae73ed08565",
+    "sql": "SELECT quantidade,valor_total_centavos AS valor FROM saldos_estoque WHERE produto_id=?",
+    "firstStack": [
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:377:22)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)",
+      "    at write (<repo>\\dist\\electron\\services\\comercial.js:219:16)",
+      "    at Object.confirmar (<repo>\\dist\\electron\\services\\comercial.js:440:33)"
+    ]
+  },
+  {
+    "id": "b357508c9ad47e10",
+    "sql": "INSERT INTO parcelas_receber (venda_id,numero,valor_original_centavos,vencimento,criado_em) VALUES (?,?,?,?,?)",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\comercial.js:406:14",
+      "    at Array.map (<anonymous>)",
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:405:35)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18",
+      "    at handle (<repo>\\dist\\electron\\services\\comercial.js:197:20)"
+    ]
+  },
+  {
+    "id": "5570330cb2cc9dde",
+    "sql": "INSERT INTO alocacoes_recebimento (movimento_financeiro_id,parcela_id,valor_centavos) VALUES (?,?,?)",
+    "firstStack": [
+      "    at registerPayment (<repo>\\dist\\electron\\services\\comercial.js:418:16)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:408:36",
+      "    at Array.forEach (<anonymous>)",
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:408:18)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18"
+    ]
+  },
+  {
+    "id": "f9fed85eff5ea712",
+    "sql": "SELECT total_centavos,tipo FROM documentos WHERE id=?",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at resumoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:153:31)",
+      "    at read (<repo>\\dist\\electron\\services\\comercial.js:189:53)",
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:410:16)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18"
+    ]
+  },
+  {
+    "id": "522551a0517facba",
+    "sql": "SELECT CASE a.natureza WHEN 'ABATIMENTO' THEN a.valor_centavos ELSE -a.valor_centavos END AS valor FROM abatimentos_parcela a JOIN parcelas_receber p ON p.id=a.parcela_id WHERE p.venda_id=?",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at resumoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:160:47)",
+      "    at read (<repo>\\dist\\electron\\services\\comercial.js:189:53)",
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:410:16)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18"
+    ]
+  },
+  {
+    "id": "93d6f2dad666eb76",
+    "sql": "SELECT valor_centavos AS valor FROM movimentos_financeiros WHERE documento_id=? AND natureza=?",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at query (<repo>\\dist\\electron\\services\\financeiro.js:158:33)",
+      "    at resumoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:161:42)",
+      "    at read (<repo>\\dist\\electron\\services\\comercial.js:189:53)",
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:410:16)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)"
+    ]
+  },
+  {
+    "id": "baef0dd9b4fe2fe6",
+    "sql": "SELECT e.valor_centavos AS valor FROM movimentos_financeiros e JOIN movimentos_financeiros m ON m.id=e.estorna_movimento_id WHERE m.documento_id=? AND m.natureza=?",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at reversed (<repo>\\dist\\electron\\services\\financeiro.js:159:36)",
+      "    at resumoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:161:110)",
+      "    at read (<repo>\\dist\\electron\\services\\comercial.js:189:53)",
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:410:16)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)"
+    ]
+  },
+  {
+    "id": "25f34b65a7e81422",
+    "sql": "SELECT id,numero,valor_original_centavos AS valorOriginalCentavos,vencimento,tipo FROM parcelas_receber WHERE venda_id=? ORDER BY vencimento,numero,id",
+    "firstStack": [
+      "    at many (<repo>\\dist\\electron\\services\\financeiro.js:32:41)",
+      "    at parcelasFinanceiras (<repo>\\dist\\electron\\services\\financeiro.js:135:29)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:49:69",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)"
+    ]
+  },
+  {
+    "id": "85e45f12eb7c5cf7",
+    "sql": "SELECT CASE natureza WHEN 'APLICACAO' THEN valor_centavos ELSE -valor_centavos END AS valor FROM alocacoes_recebimento WHERE parcela_id=?",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at <repo>\\dist\\electron\\services\\financeiro.js:136:38",
+      "    at Array.map (<anonymous>)",
+      "    at parcelasFinanceiras (<repo>\\dist\\electron\\services\\financeiro.js:135:197)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:49:69",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)"
+    ]
+  },
+  {
+    "id": "3dafcd3d932cfaac",
+    "sql": "SELECT CASE natureza WHEN 'ABATIMENTO' THEN valor_centavos ELSE -valor_centavos END AS valor FROM abatimentos_parcela WHERE parcela_id=?",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at <repo>\\dist\\electron\\services\\financeiro.js:137:37",
+      "    at Array.map (<anonymous>)",
+      "    at parcelasFinanceiras (<repo>\\dist\\electron\\services\\financeiro.js:135:197)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:49:69",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)"
+    ]
+  },
+  {
+    "id": "728fb8be706bf570",
+    "sql": "SELECT r.* FROM reembolsos_cliente r JOIN documentos c ON c.id=r.documento_correcao_id WHERE c.documento_origem_id=? AND c.estado='CONFIRMADO'",
+    "firstStack": [
+      "    at many (<repo>\\dist\\electron\\services\\financeiro.js:32:41)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:58:59",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "5f729841759f022d",
+    "sql": "SELECT valor_centavos valor FROM alocacoes_recebimento WHERE movimento_financeiro_id=?",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:84:44",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "45103f90ec7d29cf",
+    "sql": "SELECT o.valor_centavos valor FROM origens_reembolso o JOIN reembolsos_cliente r ON r.id=o.reembolso_id JOIN documentos d ON d.id=r.documento_correcao_id WHERE o.alocacao_recebimento_id=? AND d.estado='CONFIRMADO'",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:91:44",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "12bbc7cd52a2aea0",
+    "sql": "SELECT * FROM operacoes WHERE id=?",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:77:41)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at correction (<repo>\\dist\\electron\\services\\correcoes.js:323:51)",
+      "    at Object.devolverVenda (<repo>\\dist\\electron\\services\\correcoes.js:444:35)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "61ef2bf0738bacea",
+    "sql": "SELECT * FROM documentos WHERE id=?",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:99:35)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at correction (<repo>\\dist\\electron\\services\\correcoes.js:323:51)",
+      "    at Object.devolverVenda (<repo>\\dist\\electron\\services\\correcoes.js:444:35)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "08baf90c5f965d79",
+    "sql": "SELECT * FROM itens_documento WHERE documento_id=? ORDER BY sequencia",
+    "firstStack": [
+      "    at many (<repo>\\dist\\electron\\services\\financeiro.js:32:41)",
+      "    at itens (<repo>\\dist\\electron\\services\\correcoes.js:19:49)",
+      "    at prepararVenda (<repo>\\dist\\electron\\services\\correcoes.js:159:27)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:326:37",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)"
+    ]
+  },
+  {
+    "id": "feb1ff086863ff04",
+    "sql": "SELECT i.quantidade valor FROM itens_documento i JOIN documentos d ON d.id=i.documento_id WHERE i.item_origem_id=? AND d.estado='CONFIRMADO'",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:170:53",
+      "    at Array.map (<anonymous>)",
+      "    at prepararVenda (<repo>\\dist\\electron\\services\\correcoes.js:164:29)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:326:37",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)"
+    ]
+  },
+  {
+    "id": "e1a13018fa0b39f0",
+    "sql": "SELECT * FROM saldos_estoque WHERE produto_id=?",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at prepararVenda (<repo>\\dist\\electron\\services\\correcoes.js:209:48)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:326:37",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at correction (<repo>\\dist\\electron\\services\\correcoes.js:323:51)"
+    ]
+  },
+  {
+    "id": "a197c289b989b347",
+    "sql": "SELECT o.valor_centavos valor FROM origens_reembolso o JOIN alocacoes_recebimento a ON a.id=o.alocacao_recebimento_id JOIN reembolsos_cliente r ON r.id=o.reembolso_id JOIN documentos d ON d.id=r.documento_correcao_id WHERE a.parcela_id=? AND d.estado='CONFIRMADO'",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at prepararAbatimento (<repo>\\dist\\electron\\services\\correcoes.js:120:40)",
+      "    at prepararVenda (<repo>\\dist\\electron\\services\\correcoes.js:229:25)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:326:37",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)"
+    ]
+  },
+  {
+    "id": "14fbc38573f007bc",
+    "sql": "SELECT a.* FROM alocacoes_recebimento a WHERE a.parcela_id=? AND a.natureza='APLICACAO' AND NOT EXISTS(SELECT 1 FROM alocacoes_recebimento e WHERE e.estorna_alocacao_id=a.id) ORDER BY a.id",
+    "firstStack": [
+      "    at many (<repo>\\dist\\electron\\services\\financeiro.js:32:41)",
+      "    at prepararAbatimento (<repo>\\dist\\electron\\services\\correcoes.js:121:51)",
+      "    at prepararVenda (<repo>\\dist\\electron\\services\\correcoes.js:229:25)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:326:37",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)"
+    ]
+  },
+  {
+    "id": "4ae8e918f0c87342",
+    "sql": "SELECT coalesce((SELECT seq FROM sqlite_sequence WHERE name='documentos'),0)+1 id",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at createDocument (<repo>\\dist\\electron\\services\\correcoes.js:45:43)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:342:25",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at correction (<repo>\\dist\\electron\\services\\correcoes.js:323:51)"
+    ]
+  },
+  {
+    "id": "6baddbb1067d7f2b",
+    "sql": "INSERT INTO documentos(numero,tipo,estado,versao,cliente_id,fornecedor_id,contraparte_nome,contraparte_documento,modalidade_venda,data_comercial,subtotal_centavos,desconto_itens_centavos,desconto_global_centavos,frete_centavos,despesas_diretas_centavos,total_centavos,observacoes,criado_em,documento_origem_id) VALUES (?,?,'RASCUNHO',1,?,?,?,?,?,?,0,0,0,0,0,0,?,?,?)",
+    "firstStack": [
+      "    at createDocument (<repo>\\dist\\electron\\services\\correcoes.js:47:14)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:342:25",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at correction (<repo>\\dist\\electron\\services\\correcoes.js:323:51)",
+      "    at Object.devolverVenda (<repo>\\dist\\electron\\services\\correcoes.js:444:35)"
+    ]
+  },
+  {
+    "id": "c72a31c2a8f07c37",
+    "sql": "UPDATE documentos SET operacao_confirmacao_id=?,versao=versao+1 WHERE id=?",
+    "firstStack": [
+      "    at prepareDocument (<repo>\\dist\\electron\\services\\correcoes.js:51:12)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:343:13",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at correction (<repo>\\dist\\electron\\services\\correcoes.js:323:51)",
+      "    at Object.devolverVenda (<repo>\\dist\\electron\\services\\correcoes.js:444:35)"
+    ]
+  },
+  {
+    "id": "d2991605a1d001ce",
+    "sql": "INSERT INTO itens_documento(documento_id,sequencia,produto_id,sku_historico,descricao_historica,quantidade,valor_unitario_centavos,valor_bruto_centavos,desconto_item_centavos,desconto_global_rateado_centavos,frete_rateado_centavos,despesas_rateadas_centavos,valor_liquido_centavos,valor_custo_estoque_centavos,motivo,item_origem_id,quantidade_perda,unidade_historica) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+    "firstStack": [
+      "    at insertItem (<repo>\\dist\\electron\\services\\correcoes.js:94:14)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:355:29",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at correction (<repo>\\dist\\electron\\services\\correcoes.js:323:51)",
+      "    at Object.devolverVenda (<repo>\\dist\\electron\\services\\correcoes.js:444:35)"
+    ]
+  },
+  {
+    "id": "52cb6b8b05ecee53",
+    "sql": "SELECT m.* FROM movimentacoes_estoque m JOIN vinculos_estoque_comercial v ON v.movimentacao_id=m.id WHERE v.item_documento_id=? ORDER BY m.id",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:356:53",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at correction (<repo>\\dist\\electron\\services\\correcoes.js:323:51)",
+      "    at Object.devolverVenda (<repo>\\dist\\electron\\services\\correcoes.js:444:35)"
+    ]
+  },
+  {
+    "id": "e7593cc73d096192",
+    "sql": "SELECT * FROM movimentacoes_estoque WHERE id=?",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at stock (<repo>\\dist\\electron\\services\\correcoes.js:75:37)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:366:42",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at correction (<repo>\\dist\\electron\\services\\correcoes.js:323:51)"
+    ]
+  },
+  {
+    "id": "12e95df4110a3c56",
+    "sql": "INSERT INTO abatimentos_parcela(documento_correcao_id,parcela_id,valor_centavos,natureza) VALUES (?,?,?,'ABATIMENTO')",
+    "firstStack": [
+      "    at abatimento (<repo>\\dist\\electron\\services\\correcoes.js:139:20)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:374:17",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at correction (<repo>\\dist\\electron\\services\\correcoes.js:323:51)",
+      "    at Object.devolverVenda (<repo>\\dist\\electron\\services\\correcoes.js:444:35)"
+    ]
+  },
+  {
+    "id": "34eee509adbeff01",
+    "sql": "INSERT INTO reembolsos_cliente(documento_correcao_id,valor_centavos) VALUES (?,?)",
+    "firstStack": [
+      "    at abatimento (<repo>\\dist\\electron\\services\\correcoes.js:143:14)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:374:17",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at correction (<repo>\\dist\\electron\\services\\correcoes.js:323:51)",
+      "    at Object.devolverVenda (<repo>\\dist\\electron\\services\\correcoes.js:444:35)"
+    ]
+  },
+  {
+    "id": "0ac62d1e61e4d4c7",
+    "sql": "INSERT INTO origens_reembolso(reembolso_id,alocacao_recebimento_id,valor_centavos) VALUES (?,?,?)",
+    "firstStack": [
+      "    at abatimento (<repo>\\dist\\electron\\services\\correcoes.js:146:16)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:374:17",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at correction (<repo>\\dist\\electron\\services\\correcoes.js:323:51)",
+      "    at Object.devolverVenda (<repo>\\dist\\electron\\services\\correcoes.js:444:35)"
+    ]
+  },
+  {
+    "id": "84007cd2472ee527",
+    "sql": "UPDATE documentos SET subtotal_centavos=?,desconto_itens_centavos=?,desconto_global_centavos=?,frete_centavos=?,despesas_diretas_centavos=?,total_centavos=?,versao=versao+1 WHERE id=?",
+    "firstStack": [
+      "    at finish (<repo>\\dist\\electron\\services\\correcoes.js:55:12)",
+      "    at <repo>\\dist\\electron\\services\\correcoes.js:386:13",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at correction (<repo>\\dist\\electron\\services\\correcoes.js:323:51)",
+      "    at Object.devolverVenda (<repo>\\dist\\electron\\services\\correcoes.js:444:35)"
+    ]
+  },
+  {
+    "id": "e4ca3af16392f29e",
+    "sql": "INSERT INTO eventos_auditoria(operacao_id,documento_id,produto_id,evento,motivo,antes_json,depois_json,registrado_em,versao_aplicativo) VALUES (?,?,?,?,?,?,?,?,?)",
+    "firstStack": [
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:115:16)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at correction (<repo>\\dist\\electron\\services\\correcoes.js:323:51)",
+      "    at Object.devolverVenda (<repo>\\dist\\electron\\services\\correcoes.js:444:35)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)"
+    ]
+  },
+  {
+    "id": "7827872616ecc552",
+    "sql": "SELECT valor_centavos valor FROM origens_reembolso WHERE reembolso_id=?",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:59:52",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "f5a403c7165311cd",
+    "sql": "SELECT valor_centavos FROM reembolsos_cliente WHERE id=?",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at saldoReembolso (<repo>\\dist\\electron\\services\\financeiro.js:368:31)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:61:75",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)"
+    ]
+  },
+  {
+    "id": "5e8347d55917977e",
+    "sql": "SELECT CASE a.natureza WHEN 'PAGAMENTO' THEN a.valor_centavos ELSE -a.valor_centavos END valor FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id WHERE o.reembolso_id=?",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at saldoReembolso (<repo>\\dist\\electron\\services\\financeiro.js:371:52)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:61:75",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)"
+    ]
+  },
+  {
+    "id": "13c115f083667fa6",
+    "sql": "SELECT valor_centavos valor FROM abatimentos_parcela WHERE documento_correcao_id=? AND natureza='ABATIMENTO'",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:75:48",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "55c72f0d0ac78b65",
+    "sql": "SELECT CASE natureza WHEN 'PAGAMENTO' THEN valor_centavos ELSE -valor_centavos END valor FROM alocacoes_reembolso WHERE origem_reembolso_id=?",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:94:44",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "98dd00ac4a54d7ac",
+    "sql": "SELECT * FROM itens_documento WHERE id=?",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:100:50",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "8915b03d6f1ab9f9",
+    "sql": "SELECT x.quantidade valor FROM itens_documento x JOIN documentos c ON c.id=x.documento_id WHERE x.item_origem_id=? AND c.id<? AND c.tipo IN ('DEV_VENDA','DEV_COMPRA') AND NOT EXISTS(SELECT 1 FROM documentos e WHERE e.documento_origem_id=c.id AND e.tipo='ESTORNO' AND e.id<?)",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:108:54",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "5ab9a756092fc846",
+    "sql": "SELECT 1 FROM vinculos_estoque_comercial WHERE movimentacao_id=? AND item_documento_id=?",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-reconciliation.js:144:51",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at reconciliarFinanceiro (<repo>\\dist\\electron\\services\\financeiro-reconciliation.js:170:11)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "f3e6bacee70a2630",
+    "sql": "SELECT d.id AS vendaId,d.numero AS vendaNumero,d.estado AS vendaEstado,d.cliente_id AS clienteId,d.contraparte_nome AS clienteNomeHistorico,c.ativo AS clienteAtivo,d.data_comercial AS dataComercial,d.modalidade_venda AS modalidadeVenda FROM documentos d LEFT JOIN clientes c ON c.id=d.cliente_id WHERE d.id=? AND d.tipo='VENDA' AND d.estado IN ('CONFIRMADO','ESTORNADO')",
+    "firstStack": [
+      "    at get (<repo>\\dist\\electron\\services\\financeiro-consulta.js:42:38)",
+      "    at sale (<repo>\\dist\\electron\\services\\financeiro-consulta.js:45:19)",
+      "    at correction (<repo>\\dist\\electron\\services\\financeiro-consulta.js:86:9)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:312:161",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterDocumento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:311:20)"
+    ]
+  },
+  {
+    "id": "0f7662f0edec7cd3",
+    "sql": "SELECT x.id,x.numero,x.documento_origem_id AS origemId,x.tipo,x.estado,x.data_comercial AS dataEfetiva,x.total_centavos AS totalCentavos,x.observacoes AS motivo,d.id AS vendaId,d.numero AS vendaNumero,d.estado AS vendaEstado,d.cliente_id AS clienteId,d.contraparte_nome AS clienteNomeHistorico,c.ativo AS clienteAtivo,(SELECT e.id FROM documentos e WHERE e.documento_origem_id=x.id AND e.tipo='ESTORNO' AND e.estado='CONFIRMADO') AS estornadoPorId FROM documentos x JOIN documentos origem ON origem.id=x.documento_origem_id JOIN documentos d ON d.id=CASE WHEN origem.tipo='VENDA' THEN origem.id ELSE origem.documento_origem_id END LEFT JOIN clientes c ON c.id=d.cliente_id WHERE d.tipo='VENDA' AND d.estado IN ('CONFIRMADO','ESTORNADO') AND x.estado IN ('CONFIRMADO','ESTORNADO') AND (x.tipo='DEV_VENDA' AND origem.tipo='VENDA' OR x.tipo='ESTORNO' AND origem.tipo IN ('VENDA','DEV_VENDA')) AND x.id=? AND d.id=?",
+    "firstStack": [
+      "    at get (<repo>\\dist\\electron\\services\\financeiro-consulta.js:42:38)",
+      "    at correction (<repo>\\dist\\electron\\services\\financeiro-consulta.js:87:19)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:312:161",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterDocumento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:311:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "20e988c3a2257a68",
+    "sql": "SELECT DISTINCT m.id FROM movimentos_financeiros m JOIN alocacoes_reembolso a ON a.movimento_financeiro_id=m.id JOIN origens_reembolso o ON o.id=a.origem_reembolso_id JOIN reembolsos_cliente r ON r.id=o.reembolso_id WHERE r.documento_correcao_id=? AND m.natureza='REEMBOLSO_CLIENTE' AND NOT EXISTS(SELECT 1 FROM movimentos_financeiros e WHERE e.estorna_movimento_id=m.id)",
+    "firstStack": [
+      "    at many (<repo>\\dist\\electron\\services\\financeiro.js:32:41)",
+      "    at inspecionarEstorno (<repo>\\dist\\electron\\services\\estornos-elegibilidade.js:18:38)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:315:91",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterDocumento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:311:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "205f9f283f4fd367",
+    "sql": "SELECT m.id,m.produto_id AS produtoId FROM movimentacoes_estoque m WHERE EXISTS(SELECT 1 FROM movimentacoes_estoque x JOIN vinculos_estoque_comercial v ON v.movimentacao_id=x.id JOIN itens_documento i ON i.id=v.item_documento_id WHERE i.documento_id=? AND x.produto_id=m.produto_id) AND m.id>(SELECT max(x.id) FROM movimentacoes_estoque x JOIN vinculos_estoque_comercial v ON v.movimentacao_id=x.id JOIN itens_documento i ON i.id=v.item_documento_id WHERE i.documento_id=? AND x.produto_id=m.produto_id) ORDER BY m.id",
+    "firstStack": [
+      "    at many (<repo>\\dist\\electron\\services\\financeiro.js:32:41)",
+      "    at inspecionarEstorno (<repo>\\dist\\electron\\services\\estornos-elegibilidade.js:19:38)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:315:91",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterDocumento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:311:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "96971b99a26fb6cf",
+    "sql": "SELECT tipo,documento_origem_id FROM documentos WHERE id=?",
+    "firstStack": [
+      "    at inspecionarEstorno (<repo>\\dist\\electron\\services\\estornos-elegibilidade.js:24:26)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:315:91",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterDocumento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:311:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)"
+    ]
+  },
+  {
+    "id": "0054ecb6be2b5984",
+    "sql": "SELECT * FROM movimentacoes_estoque WHERE operacao_id=? ORDER BY id",
+    "firstStack": [
+      "    at many (<repo>\\dist\\electron\\services\\financeiro.js:32:41)",
+      "    at movements (<repo>\\dist\\electron\\services\\correcoes.js:78:38)",
+      "    at noLater (<repo>\\dist\\electron\\services\\correcoes.js:81:20)",
+      "    at Object.prepararEstornoDevolucao (<repo>\\dist\\electron\\services\\correcoes.js:303:9)",
+      "    at inspecionarEstorno (<repo>\\dist\\electron\\services\\estornos-elegibilidade.js:27:67)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:315:91",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)"
+    ]
+  },
+  {
+    "id": "c7d919f47ecc905f",
+    "sql": "SELECT 1 FROM movimentacoes_estoque WHERE produto_id=? AND id>? LIMIT 1",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at noLater (<repo>\\dist\\electron\\services\\correcoes.js:86:38)",
+      "    at Object.prepararEstornoDevolucao (<repo>\\dist\\electron\\services\\correcoes.js:303:9)",
+      "    at inspecionarEstorno (<repo>\\dist\\electron\\services\\estornos-elegibilidade.js:27:67)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:315:91",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)"
+    ]
+  },
+  {
+    "id": "91f36ff62ef0d056",
+    "sql": "SELECT CASE a.natureza WHEN 'PAGAMENTO' THEN a.valor_centavos ELSE -a.valor_centavos END valor FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id JOIN reembolsos_cliente r ON r.id=o.reembolso_id WHERE r.documento_correcao_id=?",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at Object.prepararEstornoDevolucao (<repo>\\dist\\electron\\services\\correcoes.js:304:36)",
+      "    at inspecionarEstorno (<repo>\\dist\\electron\\services\\estornos-elegibilidade.js:27:67)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:315:91",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterDocumento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:311:20)"
+    ]
+  },
+  {
+    "id": "87d34302a250874b",
+    "sql": "SELECT id,item_origem_id AS itemOrigemId,produto_id AS produtoId,descricao_historica AS descricaoHistorica,sku_historico AS skuHistorico,quantidade,quantidade_perda AS quantidadePerda,valor_liquido_centavos AS valorLiquidoCentavos,valor_custo_estoque_centavos AS custoHistoricoCentavos FROM itens_documento WHERE documento_id=? ORDER BY sequencia",
+    "firstStack": [
+      "    at all (<repo>\\dist\\electron\\services\\financeiro-consulta.js:41:38)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:316:28",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterDocumento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:311:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)"
+    ]
+  },
+  {
+    "id": "95dccd32b1dca184",
+    "sql": "SELECT m.id,m.produto_id AS produtoId,m.natureza,m.quantidade_delta AS quantidadeDelta,m.valor_delta_centavos AS valorDeltaCentavos,m.movimentacao_origem_id AS origemId FROM movimentacoes_estoque m JOIN vinculos_estoque_comercial v ON v.movimentacao_id=m.id JOIN itens_documento i ON i.id=v.item_documento_id WHERE i.documento_id=? ORDER BY m.id",
+    "firstStack": [
+      "    at all (<repo>\\dist\\electron\\services\\financeiro-consulta.js:41:38)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:317:40",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterDocumento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:311:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)"
+    ]
+  },
+  {
+    "id": "f7ef0a548ad90a61",
+    "sql": "SELECT parcela_id AS parcelaId,natureza,valor_centavos AS valorCentavos FROM abatimentos_parcela WHERE documento_correcao_id=? ORDER BY id",
+    "firstStack": [
+      "    at all (<repo>\\dist\\electron\\services\\financeiro-consulta.js:41:38)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:318:34",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterDocumento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:311:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)"
+    ]
+  },
+  {
+    "id": "ac6b5649de18c245",
+    "sql": "SELECT id FROM reembolsos_cliente WHERE documento_correcao_id=? ORDER BY id",
+    "firstStack": [
+      "    at all (<repo>\\dist\\electron\\services\\financeiro-consulta.js:41:38)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:319:35",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterDocumento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:311:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)"
+    ]
+  },
+  {
+    "id": "b0b25506ad6b6036",
+    "sql": "INSERT INTO parcelas_receber (venda_id,numero,valor_original_centavos,vencimento,criado_em,tipo) VALUES (?,?,?,?,?,'ENTRADA')",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\comercial.js:406:14",
+      "    at Array.map (<anonymous>)",
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:405:35)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:441:139",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18"
+    ]
+  },
+  {
+    "id": "ceb5184a7d78f284",
+    "sql": "INSERT INTO parcelas_receber (venda_id,numero,valor_original_centavos,vencimento,criado_em,tipo) VALUES (?,?,?,?,?,'REGULAR')",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\comercial.js:406:14",
+      "    at Array.map (<anonymous>)",
+      "    at confirm (<repo>\\dist\\electron\\services\\comercial.js:405:35)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:441:139",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\comercial.js:243:32)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at <repo>\\dist\\electron\\services\\comercial.js:252:18"
+    ]
+  },
+  {
+    "id": "d645251c034cdf44",
+    "sql": "SELECT nome,ativo FROM formas_pagamento WHERE id=?",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at validarFormaAtiva (<repo>\\dist\\electron\\services\\financeiro.js:187:34)",
+      "    at inserirDinheiro (<repo>\\dist\\electron\\services\\financeiro.js:193:18)",
+      "    at <repo>\\dist\\electron\\services\\financeiro.js:319:27",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)"
+    ]
+  },
+  {
+    "id": "6464a42e7629b31a",
+    "sql": "INSERT INTO movimentos_financeiros(documento_id,natureza,sentido,valor_centavos,forma_pagamento_id,forma_pagamento_historica,data_efetiva,registrado_em,operacao_id) VALUES (?,?,?,?,?,?,?,?,?)",
+    "firstStack": [
+      "    at inserirDinheiro (<repo>\\dist\\electron\\services\\financeiro.js:195:10)",
+      "    at <repo>\\dist\\electron\\services\\financeiro.js:319:27",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at write (<repo>\\dist\\electron\\services\\financeiro.js:299:55)",
+      "    at Object.registrarRecebimento (<repo>\\dist\\electron\\services\\financeiro.js:315:42)"
+    ]
+  },
+  {
+    "id": "ce3de206ee3d13f6",
+    "sql": "INSERT INTO alocacoes_recebimento(movimento_financeiro_id,parcela_id,valor_centavos) VALUES (?,?,?)",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\financeiro.js:325:28",
+      "    at sqliteTransaction.<anonymous> (<repo>\\dist\\electron\\services\\financeiro.js:113:28)",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at comandoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:121:14)",
+      "    at write (<repo>\\dist\\electron\\services\\financeiro.js:299:55)",
+      "    at Object.registrarRecebimento (<repo>\\dist\\electron\\services\\financeiro.js:315:42)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "99eca0e8cb2db0f0",
+    "sql": "SELECT count(*) n FROM movimentos_financeiros",
+    "firstStack": ["    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:360:22)"]
+  },
+  {
+    "id": "b5eb0f789fde5e73",
+    "sql": "SELECT count(*) n FROM parcelas_receber",
+    "firstStack": ["    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:361:20)"]
+  },
+  {
+    "id": "aa6649d0a3a85df8",
+    "sql": "SELECT count(*) n FROM documentos WHERE tipo='DEV_VENDA'",
+    "firstStack": ["    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:362:21)"]
+  },
+  {
+    "id": "eaefdc1dc584009f",
+    "sql": "SELECT documento_origem_id id FROM documentos WHERE id=?",
+    "firstStack": ["    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:365:8)"]
+  },
+  {
+    "id": "2a387cd1451a74fd",
+    "sql": "WITH base AS (SELECT p.*,d.numero AS vendaNumero,d.contraparte_nome AS clienteNome,d.modalidade_venda AS modalidade,coalesce((SELECT sum(CASE natureza WHEN 'APLICACAO' THEN valor_centavos ELSE -valor_centavos END) FROM alocacoes_recebimento WHERE parcela_id=p.id),0) AS recebido,coalesce((SELECT sum(CASE natureza WHEN 'ABATIMENTO' THEN valor_centavos ELSE -valor_centavos END) FROM abatimentos_parcela WHERE parcela_id=p.id),0) AS abatido FROM parcelas_receber p JOIN documentos d ON d.id=p.venda_id LEFT JOIN clientes c ON c.id=d.cliente_id WHERE d.tipo='VENDA' AND d.estado IN ('CONFIRMADO','ESTORNADO') AND (@cliente IS NULL OR d.cliente_id=@cliente) AND (@venda IS NULL OR d.id=@venda) AND (@de IS NULL OR p.vencimento>=@de) AND (@ate IS NULL OR p.vencimento<=@ate)), balances AS (SELECT *,max(valor_original_centavos-recebido-abatido,0) AS saldo FROM base) SELECT id FROM balances WHERE (1=1) ORDER BY vencimento,venda_id,numero,id LIMIT @limite OFFSET @offset",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:143:22",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.listarParcelas (<repo>\\dist\\electron\\services\\financeiro-consulta.js:108:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> [as listarParcelas] (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "a5f8d3ed734f601d",
+    "sql": "SELECT venda_id AS vendaId FROM parcelas_receber WHERE id=?",
+    "firstStack": [
+      "    at get (<repo>\\dist\\electron\\services\\financeiro-consulta.js:42:38)",
+      "    at parcela (<repo>\\dist\\electron\\services\\financeiro-consulta.js:52:19)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:155:46",
+      "    at Array.map (<anonymous>)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:155:35",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)"
+    ]
+  },
+  {
+    "id": "66fd72f4b4eb127c",
+    "sql": "WITH base AS (SELECT p.*,d.numero AS vendaNumero,d.contraparte_nome AS clienteNome,d.modalidade_venda AS modalidade,coalesce((SELECT sum(CASE natureza WHEN 'APLICACAO' THEN valor_centavos ELSE -valor_centavos END) FROM alocacoes_recebimento WHERE parcela_id=p.id),0) AS recebido,coalesce((SELECT sum(CASE natureza WHEN 'ABATIMENTO' THEN valor_centavos ELSE -valor_centavos END) FROM abatimentos_parcela WHERE parcela_id=p.id),0) AS abatido FROM parcelas_receber p JOIN documentos d ON d.id=p.venda_id LEFT JOIN clientes c ON c.id=d.cliente_id WHERE d.tipo='VENDA' AND d.estado IN ('CONFIRMADO','ESTORNADO') AND (@cliente IS NULL OR d.cliente_id=@cliente) AND (@venda IS NULL OR d.id=@venda) AND (@de IS NULL OR p.vencimento>=@de) AND (@ate IS NULL OR p.vencimento<=@ate)), balances AS (SELECT *,max(valor_original_centavos-recebido-abatido,0) AS saldo FROM base) SELECT id FROM balances WHERE (saldo>0) ORDER BY vencimento,venda_id,numero,id LIMIT @limite OFFSET @offset",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:143:22",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.listarParcelas (<repo>\\dist\\electron\\services\\financeiro-consulta.js:108:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> [as listarParcelas] (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "74651543732ea06d",
+    "sql": "SELECT r.valor_centavos AS valor FROM reembolsos_cliente r JOIN documentos x ON x.id=r.documento_correcao_id WHERE x.documento_origem_id=? AND x.estado='CONFIRMADO'",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:171:73",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterVenda (<repo>\\dist\\electron\\services\\financeiro-consulta.js:169:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)"
+    ]
+  },
+  {
+    "id": "4f0870a5b6918b69",
+    "sql": "SELECT m.id,m.documento_id AS vendaId,m.natureza,m.sentido,m.valor_centavos AS valorCentavos,m.forma_pagamento_id AS formaPagamentoId,m.forma_pagamento_historica AS formaHistorica,m.data_efetiva AS dataEfetiva,m.registrado_em AS registradoEm,m.operacao_id AS operacaoId,(SELECT a.motivo FROM eventos_auditoria a WHERE a.operacao_id=m.operacao_id ORDER BY a.id LIMIT 1) AS motivo,m.estorna_movimento_id AS estornaMovimentoId,(SELECT e.id FROM movimentos_financeiros e WHERE e.estorna_movimento_id=m.id) AS estornadoPorId FROM movimentos_financeiros m WHERE m.documento_id=? AND m.id>? AND (? IS NULL OR EXISTS(SELECT 1 FROM alocacoes_recebimento a WHERE a.movimento_financeiro_id=m.id AND a.parcela_id=?)) AND (? IS NULL OR EXISTS(SELECT 1 FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id WHERE a.movimento_financeiro_id=m.id AND o.reembolso_id=?)) ORDER BY m.id LIMIT ? OFFSET ?",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:218:22",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.listarMovimentos (<repo>\\dist\\electron\\services\\financeiro-consulta.js:185:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> [as listarMovimentos] (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "30f15066b87dd090",
+    "sql": "SELECT m.id,m.documento_id AS vendaId,m.natureza,m.sentido,m.valor_centavos AS valorCentavos,m.forma_pagamento_id AS formaPagamentoId,m.forma_pagamento_historica AS formaHistorica,m.data_efetiva AS dataEfetiva,m.registrado_em AS registradoEm,m.operacao_id AS operacaoId,(SELECT a.motivo FROM eventos_auditoria a WHERE a.operacao_id=m.operacao_id ORDER BY a.id LIMIT 1) AS motivo,m.estorna_movimento_id AS estornaMovimentoId,(SELECT e.id FROM movimentos_financeiros e WHERE e.estorna_movimento_id=m.id) AS estornadoPorId FROM movimentos_financeiros m WHERE m.id=? AND m.documento_id=?",
+    "firstStack": [
+      "    at get (<repo>\\dist\\electron\\services\\financeiro-consulta.js:42:38)",
+      "    at movement (<repo>\\dist\\electron\\services\\financeiro-consulta.js:82:17)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:226:27",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterMovimento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:224:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "66cd7752ee0919d9",
+    "sql": "SELECT DISTINCT d.id FROM documentos d WHERE d.estado='CONFIRMADO' AND (EXISTS(SELECT 1 FROM abatimentos_parcela b JOIN alocacoes_recebimento a ON a.parcela_id=b.parcela_id WHERE b.documento_correcao_id=d.id AND b.natureza='ABATIMENTO' AND a.movimento_financeiro_id=?) OR EXISTS(SELECT 1 FROM reembolsos_cliente r JOIN origens_reembolso o ON o.reembolso_id=r.id JOIN alocacoes_recebimento a ON a.id=o.alocacao_recebimento_id WHERE r.documento_correcao_id=d.id AND a.movimento_financeiro_id=?)) ORDER BY d.id",
+    "firstStack": [
+      "    at many (<repo>\\dist\\electron\\services\\financeiro.js:32:41)",
+      "    at inspecionarEstorno (<repo>\\dist\\electron\\services\\estornos-elegibilidade.js:21:33)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:229:91",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterMovimento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:224:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58"
+    ]
+  },
+  {
+    "id": "b1817eca1eea6894",
+    "sql": "SELECT natureza FROM movimentos_financeiros WHERE id=? AND documento_id=?",
+    "firstStack": [
+      "    at inspecionarEstorno (<repo>\\dist\\electron\\services\\estornos-elegibilidade.js:34:18)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:229:91",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterMovimento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:224:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)"
+    ]
+  },
+  {
+    "id": "2b58ba0a931033c0",
+    "sql": "SELECT * FROM movimentos_financeiros WHERE id=?",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at prepararEstornoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:286:31)",
+      "    at inspecionarEstorno (<repo>\\dist\\electron\\services\\estornos-elegibilidade.js:37:56)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:229:91",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterMovimento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:224:20)"
+    ]
+  },
+  {
+    "id": "d09d06e774d45f64",
+    "sql": "SELECT id FROM movimentos_financeiros WHERE estorna_movimento_id=?",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at prepararEstornoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:289:25)",
+      "    at inspecionarEstorno (<repo>\\dist\\electron\\services\\estornos-elegibilidade.js:37:56)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:229:91",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterMovimento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:224:20)"
+    ]
+  },
+  {
+    "id": "4ecb082bb0bae05a",
+    "sql": "SELECT 1 FROM alocacoes_recebimento a JOIN parcelas_receber p ON p.id=a.parcela_id WHERE a.movimento_financeiro_id=? AND (EXISTS(SELECT 1 FROM origens_reembolso o JOIN reembolsos_cliente r ON r.id=o.reembolso_id JOIN documentos d ON d.id=r.documento_correcao_id WHERE o.alocacao_recebimento_id=a.id AND d.estado='CONFIRMADO') OR EXISTS(SELECT 1 FROM abatimentos_parcela b JOIN documentos d ON d.id=b.documento_correcao_id WHERE b.parcela_id=p.id AND b.natureza='ABATIMENTO' AND d.estado='CONFIRMADO')) LIMIT 1",
+    "firstStack": [
+      "    at one (<repo>\\dist\\electron\\services\\financeiro.js:30:40)",
+      "    at prepararEstornoFinanceiro (<repo>\\dist\\electron\\services\\financeiro.js:294:25)",
+      "    at inspecionarEstorno (<repo>\\dist\\electron\\services\\estornos-elegibilidade.js:37:56)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:229:91",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterMovimento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:224:20)"
+    ]
+  },
+  {
+    "id": "45c54c6a30bc52f9",
+    "sql": "SELECT id,natureza,valor_centavos AS valorCentavos,parcela_id AS parcelaId,NULL AS reembolsoId,estorna_alocacao_id AS estornaAlocacaoId FROM alocacoes_recebimento WHERE movimento_financeiro_id=? UNION ALL SELECT a.id,a.natureza,a.valor_centavos,NULL,o.reembolso_id,a.estorna_alocacao_id FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id WHERE a.movimento_financeiro_id=? ORDER BY id",
+    "firstStack": [
+      "    at all (<repo>\\dist\\electron\\services\\financeiro-consulta.js:41:38)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:230:32",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterMovimento (<repo>\\dist\\electron\\services\\financeiro-consulta.js:224:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)"
+    ]
+  },
+  {
+    "id": "44fdd3249dcf3f88",
+    "sql": "WITH base AS (SELECT r.id,x.estado,x.data_comercial,d.numero AS vendaNumero,d.contraparte_nome AS clienteNome,r.valor_centavos AS original, coalesce((SELECT sum(a.valor_centavos) FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id WHERE o.reembolso_id=r.id AND a.natureza='PAGAMENTO'),0) AS pagamentos, coalesce((SELECT sum(a.valor_centavos) FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id WHERE o.reembolso_id=r.id AND a.natureza='ESTORNO'),0) AS estornos, r.valor_centavos-coalesce((SELECT sum(CASE a.natureza WHEN 'PAGAMENTO' THEN a.valor_centavos ELSE -a.valor_centavos END) FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id WHERE o.reembolso_id=r.id),0) AS saldo FROM reembolsos_cliente r JOIN documentos x ON x.id=r.documento_correcao_id JOIN documentos d ON d.id=x.documento_origem_id WHERE d.tipo='VENDA' AND d.estado IN ('CONFIRMADO','ESTORNADO') AND (@cliente IS NULL OR d.cliente_id=@cliente) AND (@venda IS NULL OR d.id=@venda)) SELECT id FROM base WHERE (estado='CONFIRMADO' AND saldo>0) ORDER BY data_comercial,id LIMIT @limite OFFSET @offset",
+    "firstStack": [
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:261:22",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.listarReembolsos (<repo>\\dist\\electron\\services\\financeiro-consulta.js:235:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)",
+      "    at object.<computed> [as listarReembolsos] (<repo>\\scripts\\diagnostics\\sql-profile.cjs:124:16)"
+    ]
+  },
+  {
+    "id": "54de2e4a548e8167",
+    "sql": "SELECT r.id,x.documento_origem_id AS vendaId,x.id AS correcaoId,x.numero AS correcaoNumero,x.data_comercial AS dataEfetiva,x.estado,r.valor_centavos AS valorOriginalCentavos FROM reembolsos_cliente r JOIN documentos x ON x.id=r.documento_correcao_id WHERE r.id=? AND x.tipo IN ('DEV_VENDA','ESTORNO')",
+    "firstStack": [
+      "    at get (<repo>\\dist\\electron\\services\\financeiro-consulta.js:42:38)",
+      "    at refund (<repo>\\dist\\electron\\services\\financeiro-consulta.js:61:19)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:266:46",
+      "    at Array.map (<anonymous>)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:266:35",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)"
+    ]
+  },
+  {
+    "id": "2e789055ba3dcae9",
+    "sql": "SELECT a.valor_centavos AS valor FROM alocacoes_reembolso a JOIN origens_reembolso o ON o.id=a.origem_reembolso_id WHERE o.reembolso_id=? AND a.natureza=?",
+    "firstStack": [
+      "    at total (<repo>\\dist\\electron\\services\\financeiro.js:57:10)",
+      "    at amount (<repo>\\dist\\electron\\services\\financeiro-consulta.js:63:57)",
+      "    at refund (<repo>\\dist\\electron\\services\\financeiro-consulta.js:64:31)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:266:46",
+      "    at Array.map (<anonymous>)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:266:35",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)"
+    ]
+  },
+  {
+    "id": "da85063f58701f36",
+    "sql": "SELECT a.movimento_financeiro_id AS movimentoId,a.parcela_id AS parcelaId,o.valor_centavos AS valorCentavos FROM origens_reembolso o JOIN alocacoes_recebimento a ON a.id=o.alocacao_recebimento_id WHERE o.reembolso_id=? ORDER BY o.id",
+    "firstStack": [
+      "    at all (<repo>\\dist\\electron\\services\\financeiro-consulta.js:41:38)",
+      "    at <repo>\\dist\\electron\\services\\financeiro-consulta.js:277:30",
+      "    at sqliteTransaction (<repo>\\node_modules\\better-sqlite3\\lib\\methods\\transaction.js:65:24)",
+      "    at read (<repo>\\dist\\electron\\services\\financeiro-consulta.js:105:44)",
+      "    at Object.obterReembolso (<repo>\\dist\\electron\\services\\financeiro-consulta.js:270:20)",
+      "    at <repo>\\scripts\\diagnostics\\sql-profile.cjs:124:58",
+      "    at scope (<repo>\\scripts\\diagnostics\\sql-profile.cjs:108:14)"
+    ]
+  },
+  {
+    "id": "ca577df5b603e506",
+    "sql": "SELECT name FROM sqlite_schema WHERE type='table' ORDER BY name",
+    "firstStack": [
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:162:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "60c8da6c91848d2b",
+    "sql": "SELECT * FROM \"abatimentos_parcela\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "e6cc1b10a544c0e2",
+    "sql": "SELECT * FROM \"alocacoes_recebimento\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "ca9f041c62a9d91f",
+    "sql": "SELECT * FROM \"alocacoes_reembolso\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "db8c4176ccb42c66",
+    "sql": "SELECT * FROM \"categorias\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "16fcd52e9b384244",
+    "sql": "SELECT * FROM \"clientes\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "e792f6c8ead1309f",
+    "sql": "SELECT * FROM \"documentos\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "e55da4e449d2bda3",
+    "sql": "SELECT * FROM \"eventos_auditoria\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "8eb5414824087c0d",
+    "sql": "SELECT * FROM \"formas_pagamento\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "2c77e56a2ef0840d",
+    "sql": "SELECT * FROM \"fornecedores\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "627f36b552441454",
+    "sql": "SELECT * FROM \"foto_arquivos\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "d2f95931477f6540",
+    "sql": "SELECT * FROM \"historico_precos\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "759ba542652c94d4",
+    "sql": "SELECT * FROM \"itens_documento\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "dcabb7ef9edc5bc5",
+    "sql": "SELECT * FROM \"marcas\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "fb9807a4dad4e93a",
+    "sql": "SELECT * FROM \"metadados_banco\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "cd7ec009aec843da",
+    "sql": "SELECT * FROM \"movimentacoes_estoque\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "434089bfcdd55272",
+    "sql": "SELECT * FROM \"movimentos_financeiros\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "ed14adeb59c7a913",
+    "sql": "SELECT * FROM \"operacoes\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "cdc477d06aa2094a",
+    "sql": "SELECT * FROM \"origens_reembolso\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "ffa324ec88395193",
+    "sql": "SELECT * FROM \"parcelas_receber\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "aeee65dce04146d3",
+    "sql": "SELECT * FROM \"produto_fotos\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "44cb62c368ee3124",
+    "sql": "SELECT * FROM \"produtos\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "27f80ac8790e1a49",
+    "sql": "SELECT * FROM \"reembolsos_cliente\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "821629af4e22578b",
+    "sql": "SELECT * FROM \"saldos_estoque\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "1e701db540eddc80",
+    "sql": "SELECT * FROM \"schema_migrations\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "1d3ac60524ae8170",
+    "sql": "SELECT * FROM \"sqlite_sequence\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  },
+  {
+    "id": "ba470008768064cb",
+    "sql": "SELECT * FROM \"vinculos_estoque_comercial\" ORDER BY 1",
+    "firstStack": [
+      "    at <repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:36",
+      "    at Array.map (<anonymous>)",
+      "    at snapshot (<repo>\\tests\\helpers\\financeiro-consulta-fixture.cjs:164:8)",
+      "    at main (<repo>\\scripts\\diagnostics\\financeiro-worker.cjs:415:17)"
+    ]
+  }
+]

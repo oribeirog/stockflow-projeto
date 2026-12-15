@@ -1,0 +1,136 @@
+{
+  "archive": "release/win-unpacked/resources/app.asar",
+  "sha256": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9",
+  "inspectedAt": "2026-12-11T01:58:54.744Z",
+  "mode": "Read-only installed metadata; no exploitation or foreign input processing",
+  "records": [
+    {
+      "package": "archiver",
+      "node": "node_modules/archiver",
+      "severity": "moderate",
+      "exactDeveloperPathPresent": true,
+      "present": true,
+      "locations": [
+        {
+          "path": "node_modules/archiver/package.json",
+          "version": "5.3.2"
+        }
+      ]
+    },
+    {
+      "package": "archiver-utils",
+      "node": "node_modules/archiver-utils",
+      "severity": "moderate",
+      "exactDeveloperPathPresent": true,
+      "present": true,
+      "locations": [
+        {
+          "path": "node_modules/archiver-utils/package.json",
+          "version": "2.1.0"
+        },
+        {
+          "path": "node_modules/zip-stream/node_modules/archiver-utils/package.json",
+          "version": "3.0.4"
+        }
+      ]
+    },
+    {
+      "package": "archiver-utils",
+      "node": "node_modules/zip-stream/node_modules/archiver-utils",
+      "severity": "moderate",
+      "exactDeveloperPathPresent": true,
+      "present": true,
+      "locations": [
+        {
+          "path": "node_modules/archiver-utils/package.json",
+          "version": "2.1.0"
+        },
+        {
+          "path": "node_modules/zip-stream/node_modules/archiver-utils/package.json",
+          "version": "3.0.4"
+        }
+      ]
+    },
+    {
+      "package": "exceljs",
+      "node": "node_modules/exceljs",
+      "severity": "high",
+      "exactDeveloperPathPresent": true,
+      "present": true,
+      "locations": [
+        {
+          "path": "node_modules/exceljs/package.json",
+          "version": "4.4.0"
+        }
+      ]
+    },
+    {
+      "package": "glob",
+      "node": "node_modules/glob",
+      "severity": "moderate",
+      "exactDeveloperPathPresent": true,
+      "present": true,
+      "locations": [
+        {
+          "path": "node_modules/glob/package.json",
+          "version": "7.2.3"
+        }
+      ]
+    },
+    {
+      "package": "rimraf",
+      "node": "node_modules/rimraf",
+      "severity": "moderate",
+      "exactDeveloperPathPresent": true,
+      "present": true,
+      "locations": [
+        {
+          "path": "node_modules/rimraf/package.json",
+          "version": "2.6.3"
+        }
+      ]
+    },
+    {
+      "package": "unzipper",
+      "node": "node_modules/exceljs/node_modules/unzipper",
+      "severity": "high",
+      "exactDeveloperPathPresent": false,
+      "present": true,
+      "locations": [
+        {
+          "path": "node_modules/unzipper/package.json",
+          "version": "0.10.14"
+        }
+      ]
+    },
+    {
+      "package": "zip-stream",
+      "node": "node_modules/zip-stream",
+      "severity": "moderate",
+      "exactDeveloperPathPresent": true,
+      "present": true,
+      "locations": [
+        {
+          "path": "node_modules/zip-stream/package.json",
+          "version": "4.1.1"
+        }
+      ]
+    },
+    {
+      "package": "cross-spawn",
+      "node": "node_modules/cross-spawn",
+      "severity": "toolchain",
+      "exactDeveloperPathPresent": false,
+      "present": false,
+      "locations": []
+    },
+    {
+      "package": "tar",
+      "node": "node_modules/tar",
+      "severity": "toolchain",
+      "exactDeveloperPathPresent": false,
+      "present": false,
+      "locations": []
+    }
+  ]
+}

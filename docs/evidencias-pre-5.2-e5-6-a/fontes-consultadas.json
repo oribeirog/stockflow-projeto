@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-14T21:46:24.281Z",
+  "sources": [
+    {
+      "title": "Microsoft: Names in formulas",
+      "url": "https://support.microsoft.com/en-us/excel/names-in-formulas",
+      "use": "255-character names, case-insensitive naming, no spaces."
+    },
+    {
+      "title": "Microsoft: OOXML definedName",
+      "url": "https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oe376/ddfb7406-8921-4540-a4ed-8516b3d7d583",
+      "use": "Built-in _xlnm names and localSheetId."
+    },
+    {
+      "title": "LibreOffice: Naming Cells",
+      "url": "https://help.libreoffice.org/latest/en-GB/text/scalc/guide/value_with_name.html",
+      "use": "Documentation only, no native LibreOffice execution."
+    },
+    {
+      "title": "CNA CVE-2026-128336",
+      "url": "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/128xxx/CVE-2026-128336.json",
+      "use": "Previously collected official metadata E55B; no exploit test."
+    }
+  ]
+}

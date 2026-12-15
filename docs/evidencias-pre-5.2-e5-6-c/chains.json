@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-15T00:45:01.571Z",
+  "runtime": [
+    ["MENARSS", "exceljs@4.4.0", "Workbook.xlsx.load/writeBuffer; two TypeScript consumers"],
+    ["exceljs", "archiver@5.3.2", "declared runtime; eagerly loaded through WorkbookWriter"],
+    ["archiver", "archiver-utils@2.1.0", "requires util.file; glob.sync used by expand"],
+    ["archiver", "zip-stream@4.1.1", "nested archiver-utils 3.0.4 -> same glob 7"],
+    ["archiver-utils 2/3", "glob@7.2.3", "file.expand synchronous pattern processing"]
+  ],
+  "build": [
+    ["electron-builder@26.18.1", "app-builder-lib@26.18.1", "direct"],
+    [
+      "app-builder-lib@26.18.1",
+      "electron-builder-squirrel-windows@26.18.1",
+      "required peer, not marked optional"
+    ],
+    ["electron-builder-squirrel-windows", "electron-winstaller@5.4.0", "dependency"],
+    ["electron-winstaller", "temp@0.9.4", "temp-utils promisifies temp.mkdir and enables tracking"],
+    ["temp", "rimraf@2.6.3", "callback + sync; maxBusyTries option"],
+    ["rimraf", "glob@7.2.3", "dependency"]
+  ],
+  "otherGlob": {
+    "version": "14.0.9",
+    "consumer": "@electron/asar@4.3.4",
+    "scope": "build",
+    "status": "Outside both collected affected ranges; unrelated to legacy copies"
+  },
+  "sources": [
+    {
+      "file": "node_modules/exceljs/lib/exceljs.nodejs.js",
+      "sha256": "aa268d279ed709e8d29efcd98cd003ae91d8b502af9aba0eb9c8ad8e8b8def11"
+    },
+    {
+      "file": "node_modules/exceljs/lib/stream/xlsx/workbook-writer.js",
+      "sha256": "d255ad6d111cb1010c7c9b9aff01c1440ea7388202b7c242319c22dcf0fe60b3"
+    },
+    {
+      "file": "node_modules/archiver/lib/core.js",
+      "sha256": "a8b28e116fef412d7503f7cc4a64b01d3d2f747a493b3d83dd97bd732ffc8b92"
+    },
+    {
+      "file": "node_modules/archiver-utils/file.js",
+      "sha256": "84082352090dcc46d24a67dd7c4b783cb59a31fb407e924052d433d99fe83b1d"
+    },
+    {
+      "file": "node_modules/zip-stream/node_modules/archiver-utils/file.js",
+      "sha256": "6b482c445944752096525b9853b293617866deeab0545e59b4b421214904ca41"
+    },
+    {
+      "file": "node_modules/app-builder-lib/out/winPackager.js",
+      "sha256": "ac4ae48193db71cc50be3eeb6017d4e35f934637eac0ae7ef4e0c62fbd9db552"
+    },
+    {
+      "file": "node_modules/app-builder-lib/package.json",
+      "sha256": "c317f5603bf94521c4e21c53533b02c94528b6f582379ff5b140d99cbb54bb4b"
+    },
+    {
+      "file": "node_modules/electron-winstaller/lib/temp-utils.js",
+      "sha256": "b5e0c74a54d7ad23fda2bb709533e4976dd359d872188ba223876ea25a2ab541"
+    },
+    {
+      "file": "node_modules/temp/lib/temp.js",
+      "sha256": "ab00e9972ccbd639a4558519f40ad6839cb2c616b3da6cb9c12dea2828c6c9c9"
+    }
+  ],
+  "officialTargets": {
+    "configured": "nsis x64",
+    "executedPackInE56B": "--dir --win --x64",
+    "installerExecutedThisStage": false
+  },
+  "currentEntryPoints": [
+    "electron/services/planilhas-catalogo/formato.ts",
+    "electron/services/exportacoes/xlsx.ts"
+  ],
+  "csv": "Own parser; it does not invoke Workbook.xlsx.load. Loading the common formatter module still imports the ExcelJS namespace.",
+  "noGlobalUnreachabilityClaim": true
+}

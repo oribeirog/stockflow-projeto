@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-14T21:42:05.564Z",
+  "formatoSourceUnchanged": true,
+  "firstImportStatement": "await verificarZip(bytes);",
+  "loadOccursLater": true,
+  "preflightModule": "xml-limits.ts",
+  "financialE54SourcesUnchanged": true,
+  "spyAndControllerTests": "tests/xlsx-defined-names.test.cjs",
+  "hostileWorkbookBuilt": false
+}

@@ -1,0 +1,102 @@
+{
+  "profileRun": "7a19f544-d990-4de7-95e1-db41fd6b407f",
+  "readOnly": true,
+  "plans": [
+    {
+      "sql": "SELECT CASE natureza WHEN 'APLICACAO' THEN valor_centavos ELSE -valor_centavos END AS valor FROM alocacoes_recebimento WHERE parcela_id=?",
+      "prepares": 152021,
+      "plan": [
+        {
+          "id": 3,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH alocacoes_recebimento USING INDEX alocacoes_parcela (parcela_id=?)"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT CASE natureza WHEN 'ABATIMENTO' THEN valor_centavos ELSE -valor_centavos END AS valor FROM abatimentos_parcela WHERE parcela_id=?",
+      "prepares": 152021,
+      "plan": [
+        {
+          "id": 3,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH abatimentos_parcela USING INDEX abatimentos_por_parcela (parcela_id=?)"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT valor_centavos AS valor FROM movimentos_financeiros WHERE documento_id=? AND natureza=?",
+      "prepares": 149226,
+      "plan": [
+        {
+          "id": 3,
+          "parent": 0,
+          "notused": 62,
+          "detail": "SEARCH movimentos_financeiros USING INDEX financeiro_documento (documento_id=?)"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT e.valor_centavos AS valor FROM movimentos_financeiros e JOIN movimentos_financeiros m ON m.id=e.estorna_movimento_id WHERE m.documento_id=? AND m.natureza=?",
+      "prepares": 149226,
+      "plan": [
+        {
+          "id": 5,
+          "parent": 0,
+          "notused": 62,
+          "detail": "SEARCH m USING INDEX financeiro_documento (documento_id=?)"
+        },
+        {
+          "id": 14,
+          "parent": 0,
+          "notused": 46,
+          "detail": "SEARCH e USING INDEX sqlite_autoindex_movimentos_financeiros_1 (estorna_movimento_id=?)"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT * FROM itens_documento WHERE documento_id=?",
+      "prepares": 87356,
+      "plan": [
+        {
+          "id": 3,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH itens_documento USING INDEX sqlite_autoindex_itens_documento_2 (documento_id=?)"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT id,numero,valor_original_centavos AS valorOriginalCentavos,vencimento,tipo FROM parcelas_receber WHERE venda_id=? ORDER BY vencimento,numero,id",
+      "prepares": 76001,
+      "plan": [
+        {
+          "id": 4,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH parcelas_receber USING INDEX sqlite_autoindex_parcelas_receber_1 (venda_id=?)"
+        },
+        {
+          "id": 19,
+          "parent": 0,
+          "notused": 0,
+          "detail": "USE TEMP B-TREE FOR ORDER BY"
+        }
+      ]
+    },
+    {
+      "sql": "SELECT total_centavos,tipo FROM documentos WHERE id=?",
+      "prepares": 74613,
+      "plan": [
+        {
+          "id": 2,
+          "parent": 0,
+          "notused": 33,
+          "detail": "SEARCH documentos USING INTEGER PRIMARY KEY (rowid=?)"
+        }
+      ]
+    }
+  ]
+}

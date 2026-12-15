@@ -1,0 +1,87 @@
+{
+  "at": "2026-12-14T23:41:56.072Z",
+  "packages": [
+    {
+      "name": "tar",
+      "major": 7,
+      "latestInMajor": "7.5.24",
+      "published": "2026-11-26T17:40:05.380Z",
+      "engines": {
+        "node": ">=18"
+      },
+      "dependencies": {
+        "chownr": "^3.0.0",
+        "yallist": "^5.0.0",
+        "minipass": "^7.1.2",
+        "minizlib": "^3.1.0",
+        "@isaacs/fs-minipass": "^4.0.0"
+      }
+    },
+    {
+      "name": "minimatch",
+      "major": 9,
+      "latestInMajor": "9.0.9",
+      "published": "2026-02-26T19:32:47.083Z",
+      "engines": {
+        "node": ">=16 || 14 >=14.17"
+      },
+      "dependencies": {
+        "brace-expansion": "^2.0.2"
+      }
+    },
+    {
+      "name": "minimatch",
+      "major": 10,
+      "latestInMajor": "10.2.6",
+      "published": "2026-07-27T19:00:09.469Z",
+      "engines": {
+        "node": "18 || 20 || >=22"
+      },
+      "dependencies": {
+        "brace-expansion": "^5.0.8"
+      }
+    },
+    {
+      "name": "node-gyp",
+      "major": 12,
+      "latestInMajor": "12.4.0",
+      "published": "2026-06-05T07:05:03.680Z",
+      "engines": {
+        "node": "^20.17.0 || >=22.9.0"
+      },
+      "dependencies": {
+        "tar": "^7.5.4",
+        "nopt": "^9.0.0",
+        "which": "^6.0.0",
+        "semver": "^7.3.5",
+        "undici": "^6.25.0",
+        "proc-log": "^6.0.0",
+        "env-paths": "^2.2.0",
+        "tinyglobby": "^0.2.12",
+        "graceful-fs": "^4.2.6",
+        "exponential-backoff": "^3.1.1"
+      }
+    },
+    {
+      "name": "electron-builder",
+      "major": 26,
+      "latestInMajor": "26.18.1",
+      "published": "2026-10-26T12:34:16.990Z",
+      "engines": {
+        "node": ">=14.0.0"
+      },
+      "dependencies": {
+        "chalk": "^4.1.2",
+        "yargs": "^17.6.2",
+        "ci-info": "^4.2.0",
+        "fs-extra": "^10.1.0",
+        "lazy-val": "^1.0.5",
+        "dmg-builder": "26.18.1",
+        "builder-util": "26.18.1",
+        "app-builder-lib": "26.18.1",
+        "builder-util-runtime": "9.7.1",
+        "simple-update-notifier": "2.0.0"
+      }
+    }
+  ]
+}

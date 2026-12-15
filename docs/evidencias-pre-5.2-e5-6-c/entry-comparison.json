@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-15T00:42:47.819Z",
+  "modes": [
+    {
+      "mode": "official",
+      "accepted": true,
+      "cases": 6,
+      "loadedGlob": true,
+      "globSyncCallsObserved": 0
+    },
+    {
+      "mode": "document-internal",
+      "accepted": true,
+      "cases": 6,
+      "loadedGlob": false,
+      "globSyncCallsObserved": 0
+    },
+    {
+      "mode": "browser-bundle",
+      "accepted": true,
+      "cases": 6,
+      "loadedGlob": false,
+      "globSyncCallsObserved": 0
+    }
+  ],
+  "allRowsEquivalent": true,
+  "notProofOfUnreachability": true,
+  "packageDependenciesWouldRemain": true,
+  "productionPromotion": false,
+  "reason": "Passing six documentary cases does not remove declared npm/ASAR dependencies or establish supported internal/browser API for the full Node contract."
+}

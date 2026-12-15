@@ -1,0 +1,17 @@
+{
+  "name": "menarss-e56c-runtimeglob",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "exceljs": "4.4.0"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "11.1.1"
+    },
+    "unzipper": "0.12.5",
+    "archiver-utils": {
+      "glob": "15.0.5"
+    }
+  }
+}

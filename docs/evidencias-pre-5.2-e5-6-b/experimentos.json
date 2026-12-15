@@ -1,0 +1,275 @@
+{
+  "at": "2026-12-14T23:51:50.343Z",
+  "allIntermediateEvidencePreserved": true,
+  "proofOfExploit": false,
+  "entries": [
+    {
+      "file": ".cache/e5-6-b/experiment-install-result.json",
+      "result": {
+        "name": "experiment-install",
+        "cwd": ".cache/e56b-experiment",
+        "command": "npm.cmd install --ignore-scripts --no-fund --no-audit",
+        "start": "2026-12-14T23:33:08.127Z",
+        "end": "2026-12-14T23:34:27.648Z",
+        "code": 0,
+        "log": ".cache/e5-6-b/experiment-install.log"
+      },
+      "interpretation": "Initial broad override; API exploration succeeded, npm ls invalid due inherited minimatch 3 policy; rejected"
+    },
+    {
+      "file": ".cache/e5-6-b/experiment-native-result.json",
+      "result": {
+        "name": "experiment-native",
+        "cwd": ".",
+        "command": "node .cache/e5-6-b/native.cjs",
+        "start": "2026-12-14T23:35:32.696Z",
+        "end": "2026-12-14T23:35:33.088Z",
+        "code": 1,
+        "log": ".cache/e5-6-b/experiment-native.log"
+      },
+      "interpretation": "Harness TEMP directory did not yet exist; no product change"
+    },
+    {
+      "file": ".cache/e5-6-b/experiment-native-final-result.json",
+      "result": {
+        "name": "experiment-native-final",
+        "cwd": ".",
+        "command": "node .cache/e5-6-b/native.cjs",
+        "start": "2026-12-14T23:35:44.805Z",
+        "end": "2026-12-14T23:35:53.136Z",
+        "code": 0,
+        "log": ".cache/e5-6-b/experiment-native-final.log"
+      },
+      "interpretation": "Prepared owned TEMP; Electron and Node-API SQLite passed"
+    },
+    {
+      "file": ".cache/e5-6-b/experiment-checks-result.json",
+      "result": {
+        "name": "experiment-checks",
+        "cwd": ".cache/e56b-experiment",
+        "command": "npm.cmd run typecheck && npm.cmd run lint && npm.cmd run build && npm.cmd run pack -- --config.directories.output=release/e56b-experiment",
+        "start": "2026-12-14T23:37:10.585Z",
+        "end": "2026-12-14T23:37:10.846Z",
+        "code": 1,
+        "log": ".cache/e5-6-b/experiment-checks.log"
+      },
+      "interpretation": "PowerShell 5 rejected && grouping before commands ran; replaced by individual commands"
+    },
+    {
+      "file": ".cache/e5-6-b/experiment-results.json",
+      "result": [
+        {
+          "name": "experiment-typecheck",
+          "cwd": ".cache/e56b-experiment",
+          "command": "npm.cmd run typecheck",
+          "start": "2026-12-14T23:37:26.606Z",
+          "end": "2026-12-14T23:37:34.191Z",
+          "code": 0,
+          "log": ".cache/e5-6-b/experiment-typecheck.log"
+        },
+        {
+          "name": "experiment-lint",
+          "cwd": ".cache/e56b-experiment",
+          "command": "npm.cmd run lint",
+          "start": "2026-12-14T23:37:34.192Z",
+          "end": "2026-12-14T23:37:41.600Z",
+          "code": 0,
+          "log": ".cache/e5-6-b/experiment-lint.log"
+        },
+        {
+          "name": "experiment-build",
+          "cwd": ".cache/e56b-experiment",
+          "command": "npm.cmd run build",
+          "start": "2026-12-14T23:37:41.600Z",
+          "end": "2026-12-14T23:37:56.755Z",
+          "code": 0,
+          "log": ".cache/e5-6-b/experiment-build.log"
+        },
+        {
+          "name": "experiment-pack",
+          "cwd": ".cache/e56b-experiment",
+          "command": "npm.cmd run pack -- --config.directories.output=release/e56b-experiment",
+          "start": "2026-12-14T23:37:56.755Z",
+          "end": "2026-12-14T23:38:11.040Z",
+          "code": 1,
+          "log": ".cache/e5-6-b/experiment-pack.log"
+        }
+      ],
+      "interpretation": "Initial type/lint/build passed; pack missed public-only validator required by unchanged auditor"
+    },
+    {
+      "file": ".cache/e5-6-b/experiment-lock-restricted-result.json",
+      "result": {
+        "name": "experiment-lock-restricted",
+        "cwd": ".cache/e56b-experiment",
+        "command": "npm.cmd install --package-lock-only --ignore-scripts --no-fund --no-audit",
+        "start": "2026-12-14T23:38:46.532Z",
+        "end": "2026-12-14T23:38:49.475Z",
+        "code": 0,
+        "log": ".cache/e5-6-b/experiment-lock-restricted.log"
+      },
+      "interpretation": "Recomputed from baseline lock with version-restricted minimatch selectors"
+    },
+    {
+      "file": ".cache/e5-6-b/experiment-ci-result.json",
+      "result": {
+        "name": "experiment-ci",
+        "cwd": ".cache/e56b-experiment",
+        "command": "npm.cmd ci --ignore-scripts --no-audit --no-fund",
+        "start": "2026-12-14T23:39:07.614Z",
+        "end": "2026-12-14T23:40:02.332Z",
+        "code": 0,
+        "log": ".cache/e5-6-b/experiment-ci.log"
+      },
+      "interpretation": "Clean deterministic npm ci"
+    },
+    {
+      "file": ".cache/e5-6-b/experiment-final-results.json",
+      "result": [
+        {
+          "name": "experiment-native-clean",
+          "cwd": ".",
+          "command": "node .cache/e5-6-b/native.cjs",
+          "start": "2026-12-14T23:40:23.264Z",
+          "end": "2026-12-14T23:40:31.214Z",
+          "code": 0,
+          "log": ".cache/e5-6-b/experiment-native-clean.log"
+        },
+        {
+          "name": "experiment-protocol-clean",
+          "cwd": ".",
+          "command": "$env:MENARSS_BUILD_TEST_ROOT = (Resolve-Path .cache/e56b-experiment).Path; node --test --test-concurrency=1 .cache/e5-6-b/build-toolchain.test.cjs",
+          "start": "2026-12-14T23:40:31.215Z",
+          "end": "2026-12-14T23:40:33.056Z",
+          "code": 0,
+          "log": ".cache/e5-6-b/experiment-protocol-clean.log"
+        },
+        {
+          "name": "experiment-typecheck-final",
+          "cwd": ".cache/e56b-experiment",
+          "command": "npm.cmd run typecheck",
+          "start": "2026-12-14T23:40:33.056Z",
+          "end": "2026-12-14T23:40:41.107Z",
+          "code": 0,
+          "log": ".cache/e5-6-b/experiment-typecheck-final.log"
+        },
+        {
+          "name": "experiment-lint-final",
+          "cwd": ".cache/e56b-experiment",
+          "command": "npm.cmd run lint",
+          "start": "2026-12-14T23:40:41.108Z",
+          "end": "2026-12-14T23:40:48.010Z",
+          "code": 0,
+          "log": ".cache/e5-6-b/experiment-lint-final.log"
+        },
+        {
+          "name": "experiment-build-final",
+          "cwd": ".cache/e56b-experiment",
+          "command": "npm.cmd run build",
+          "start": "2026-12-14T23:40:48.010Z",
+          "end": "2026-12-14T23:41:03.072Z",
+          "code": 0,
+          "log": ".cache/e5-6-b/experiment-build-final.log"
+        },
+        {
+          "name": "experiment-pack-final",
+          "cwd": ".cache/e56b-experiment",
+          "command": "npm.cmd run pack -- --config.directories.output=release/e56b-experiment",
+          "start": "2026-12-14T23:41:03.073Z",
+          "end": "2026-12-14T23:42:05.158Z",
+          "code": 0,
+          "log": ".cache/e5-6-b/experiment-pack-final.log"
+        },
+        {
+          "name": "experiment-asar-audit",
+          "cwd": ".cache/e56b-experiment",
+          "command": "node scripts/verify-package.mjs release/e56b-experiment/win-unpacked/resources/app.asar",
+          "start": "2026-12-14T23:42:05.158Z",
+          "end": "2026-12-14T23:42:08.733Z",
+          "code": 0,
+          "log": ".cache/e5-6-b/experiment-asar-audit.log"
+        },
+        {
+          "name": "experiment-asar-run",
+          "cwd": ".",
+          "command": "node scripts/backup-restauracao-smoke.mjs --package --package-directory=.cache/e56b-experiment/release/e56b-experiment --planilhas-catalogo",
+          "start": "2026-12-14T23:42:08.734Z",
+          "end": "2026-12-14T23:42:11.059Z",
+          "code": 1,
+          "log": ".cache/e5-6-b/experiment-asar-run.log"
+        }
+      ],
+      "interpretation": "Native/type/lint/build/pack/audit passed; first smoke path outside release refused by unchanged guard"
+    },
+    {
+      "file": ".cache/e5-6-b/experiment-protocol-bounded-result.json",
+      "result": {
+        "name": "experiment-protocol-bounded",
+        "cwd": ".",
+        "command": " = (Resolve-Path .cache/e56b-experiment).Path; node --test --test-concurrency=1 .cache/e5-6-b/build-toolchain.test.cjs",
+        "start": "2026-12-14T23:42:17.405Z",
+        "end": "2026-12-14T23:42:19.830Z",
+        "code": 1,
+        "log": ".cache/e5-6-b/experiment-protocol-bounded.log"
+      },
+      "interpretation": "Harness environment variable forwarding error exercised baseline dependencies in synthetic profiles; version assertion failed as expected for baseline"
+    },
+    {
+      "file": ".cache/e5-6-b/experiment-protocol-bounded-final-result.json",
+      "result": {
+        "name": "experiment-protocol-bounded-final",
+        "cwd": ".",
+        "command": "node --test --test-concurrency=1 .cache/e5-6-b/build-toolchain.test.cjs",
+        "start": "2026-12-14T23:42:32.418Z",
+        "end": "2026-12-14T23:42:34.304Z",
+        "code": 0,
+        "log": ".cache/e5-6-b/experiment-protocol-bounded-final.log"
+      },
+      "interpretation": "Correct isolated root and bounded worker; five protocols passed"
+    },
+    {
+      "file": ".cache/e5-6-b/experiment-directed-result.json",
+      "result": {
+        "name": "experiment-directed",
+        "cwd": ".cache/e56b-experiment",
+        "command": "node --test --test-concurrency=1 tests/planilhas-catalogo.test.cjs tests/xlsx-defined-names.test.cjs tests/dependency-security.test.cjs tests/dependency-package-audit.test.cjs",
+        "start": "2026-12-14T23:43:48.988Z",
+        "end": "2026-12-14T23:44:15.925Z",
+        "code": 0,
+        "log": ".cache/e5-6-b/experiment-directed.log"
+      },
+      "interpretation": "39 E52/E56A spreadsheet and package tests passed in isolated candidate"
+    },
+    {
+      "file": ".cache/e5-6-b/experiment-asar-run-final-result.json",
+      "result": {
+        "name": "experiment-asar-run-final",
+        "cwd": ".",
+        "command": "node scripts/backup-restauracao-smoke.mjs --package --package-directory=release/e56b-experiment --planilhas-catalogo",
+        "start": "2026-12-14T23:43:04.705Z",
+        "end": "2026-12-14T23:43:58.372Z",
+        "code": 0,
+        "log": ".cache/e5-6-b/experiment-asar-run-final.log"
+      },
+      "interpretation": "Complete staged package under release; real executable, XLSX/CSV, 16 exports, restore/relaunch/two reopens passed"
+    },
+    {
+      "file": ".cache/e5-6-b/main-ci-result.json",
+      "result": {
+        "name": "main-ci",
+        "cwd": ".",
+        "command": "npm.cmd ci --ignore-scripts --no-audit --no-fund",
+        "start": "2026-12-14T23:44:46.555Z",
+        "end": "2026-12-14T23:45:27.126Z",
+        "code": 0,
+        "log": ".cache/e5-6-b/main-ci.log"
+      },
+      "interpretation": "Main installed only after successful promotion prerequisites"
+    }
+  ],
+  "asarInspectionHarness": {
+    "failure": "Initial path representation passed slash-separated or leading-root paths to statFile on Windows",
+    "correction": "Normalize archive-relative paths with path.normalize; no production or audit guard change",
+    "result": "8007 files compared, only package.json changed"
+  }
+}

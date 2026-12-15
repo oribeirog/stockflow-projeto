@@ -1,0 +1,1585 @@
+{
+  "at": "2026-12-14T23:31:57.124Z",
+  "packages": [
+    {
+      "name": "tar",
+      "tags": {
+        "v3-legacy": "3.2.3",
+        "v5-legacy": "5.0.11",
+        "v4-legacy": "4.4.19",
+        "latest": "8.1.8"
+      },
+      "versions": [
+        {
+          "version": "8.1.8",
+          "published": "2026-12-12T18:01:50.878Z",
+          "engines": {
+            "node": ">=22"
+          },
+          "type": "module",
+          "main": "./dist/commonjs/server/index.min.js",
+          "exports": {
+            ".": {
+              "import": {
+                "types": "./dist/esm/server/index.d.ts",
+                "default": "./dist/esm/server/index.min.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/server/index.d.ts",
+                "default": "./dist/commonjs/server/index.min.js"
+              }
+            },
+            "./raw": {
+              "import": {
+                "types": "./dist/esm/server/index.d.ts",
+                "default": "./dist/esm/server/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/server/index.d.ts",
+                "default": "./dist/commonjs/server/index.js"
+              }
+            },
+            "./core": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.min.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.min.js"
+              }
+            },
+            "./core/raw": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.js"
+              }
+            },
+            "./package.json": "./package.json"
+          },
+          "dist": {
+            "integrity": "sha512-VXHSeNtzzt82VTI7WeGKcCtH1KiYYYcGk6aghfJpVlIlqxzM6TV9oI7cgJede3gEOkUMDHXBQZ8vnvr7ztvSLw==",
+            "tarball": "https://registry.npmjs.org/tar/-/tar-8.1.8.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/isaacs/node-tar.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "8.1.4",
+          "published": "2026-12-06T22:04:59.919Z",
+          "engines": {
+            "node": ">=22"
+          },
+          "type": "module",
+          "main": "./dist/commonjs/server/index.min.js",
+          "exports": {
+            ".": {
+              "import": {
+                "types": "./dist/esm/server/index.d.ts",
+                "default": "./dist/esm/server/index.min.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/server/index.d.ts",
+                "default": "./dist/commonjs/server/index.min.js"
+              }
+            },
+            "./raw": {
+              "import": {
+                "types": "./dist/esm/server/index.d.ts",
+                "default": "./dist/esm/server/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/server/index.d.ts",
+                "default": "./dist/commonjs/server/index.js"
+              }
+            },
+            "./core": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.min.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.min.js"
+              }
+            },
+            "./core/raw": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.js"
+              }
+            },
+            "./package.json": "./package.json"
+          },
+          "dist": {
+            "integrity": "sha512-ECla8hXoVFtWxeDk4vZe7841EcAwLBP+W6YqKHZ95O+GEiyw5xI94UF6fKe4jTg+fa+njyf2iaBLtpn3zzPx/g==",
+            "tarball": "https://registry.npmjs.org/tar/-/tar-8.1.4.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/isaacs/node-tar.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "8.1.5",
+          "published": "2026-12-07T17:57:13.492Z",
+          "engines": {
+            "node": ">=22"
+          },
+          "type": "module",
+          "main": "./dist/commonjs/server/index.min.js",
+          "exports": {
+            ".": {
+              "import": {
+                "types": "./dist/esm/server/index.d.ts",
+                "default": "./dist/esm/server/index.min.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/server/index.d.ts",
+                "default": "./dist/commonjs/server/index.min.js"
+              }
+            },
+            "./raw": {
+              "import": {
+                "types": "./dist/esm/server/index.d.ts",
+                "default": "./dist/esm/server/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/server/index.d.ts",
+                "default": "./dist/commonjs/server/index.js"
+              }
+            },
+            "./core": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.min.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.min.js"
+              }
+            },
+            "./core/raw": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.js"
+              }
+            },
+            "./package.json": "./package.json"
+          },
+          "dist": {
+            "integrity": "sha512-59kJNNa8gqGzB/R+qFijxZx6HY0ItDoEutkEG9BY00b4vbJ9F3QdP4jLg9LkP6sG0fPSBL9wVSCrEhFRHEbjaA==",
+            "tarball": "https://registry.npmjs.org/tar/-/tar-8.1.5.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/isaacs/node-tar.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "8.1.6",
+          "published": "2026-12-09T15:46:23.379Z",
+          "engines": {
+            "node": ">=22"
+          },
+          "type": "module",
+          "main": "./dist/commonjs/server/index.min.js",
+          "exports": {
+            ".": {
+              "import": {
+                "types": "./dist/esm/server/index.d.ts",
+                "default": "./dist/esm/server/index.min.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/server/index.d.ts",
+                "default": "./dist/commonjs/server/index.min.js"
+              }
+            },
+            "./raw": {
+              "import": {
+                "types": "./dist/esm/server/index.d.ts",
+                "default": "./dist/esm/server/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/server/index.d.ts",
+                "default": "./dist/commonjs/server/index.js"
+              }
+            },
+            "./core": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.min.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.min.js"
+              }
+            },
+            "./core/raw": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.js"
+              }
+            },
+            "./package.json": "./package.json"
+          },
+          "dist": {
+            "integrity": "sha512-OVLuLW96E2xmF6Ch6ej2wp8l0weK3i/fqilEyzsk59B3lCIOEXo4UvM4nTJ/Im2n9f+7MnJTzDY3BItdNkt/+Q==",
+            "tarball": "https://registry.npmjs.org/tar/-/tar-8.1.6.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/isaacs/node-tar.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "8.1.7",
+          "published": "2026-12-10T03:27:25.183Z",
+          "engines": {
+            "node": ">=22"
+          },
+          "type": "module",
+          "main": "./dist/commonjs/server/index.min.js",
+          "exports": {
+            ".": {
+              "import": {
+                "types": "./dist/esm/server/index.d.ts",
+                "default": "./dist/esm/server/index.min.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/server/index.d.ts",
+                "default": "./dist/commonjs/server/index.min.js"
+              }
+            },
+            "./raw": {
+              "import": {
+                "types": "./dist/esm/server/index.d.ts",
+                "default": "./dist/esm/server/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/server/index.d.ts",
+                "default": "./dist/commonjs/server/index.js"
+              }
+            },
+            "./core": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.min.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.min.js"
+              }
+            },
+            "./core/raw": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.js"
+              }
+            },
+            "./package.json": "./package.json"
+          },
+          "dist": {
+            "integrity": "sha512-3UV/00hTZUoslA2syKZQlFlQwxNwy40Qcy3YCKBV3dOCkhbseSsF3GtTRXoFAoJXFtfm7QrBM0nkfj0CQED+AQ==",
+            "tarball": "https://registry.npmjs.org/tar/-/tar-8.1.7.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/isaacs/node-tar.git",
+            "type": "git"
+          }
+        }
+      ]
+    },
+    {
+      "name": "minimatch",
+      "tags": {
+        "legacy-v8": "8.0.7",
+        "legacy-v7": "7.4.9",
+        "legacy-v6": "6.2.3",
+        "legacy-v5": "5.1.9",
+        "legacy-v4": "4.2.6",
+        "legacy-v3": "3.1.5",
+        "legacy-v9": "9.0.9",
+        "latest": "11.0.13"
+      },
+      "versions": [
+        {
+          "version": "11.0.13",
+          "published": "2026-12-12T22:12:50.942Z",
+          "engines": {
+            "node": "20 || >=22"
+          },
+          "type": "module",
+          "main": "./dist/commonjs/index.js",
+          "exports": {
+            ".": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.js"
+              }
+            },
+            "./package.json": "./package.json"
+          },
+          "dependencies": {
+            "brace-expansion": "^5.0.12",
+            "@isaacs/nonrecursive-glob-match": "^1.1.0"
+          },
+          "dist": {
+            "integrity": "sha512-TWcAlkmh2ownNpGJH476QHAIPg4OOf/tp1RsGS6xsvdc9xmrhRvImOZamqTrcW6z22e/DAuMnGwGPS0loIE88w==",
+            "tarball": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.13.tgz"
+          },
+          "repository": {
+            "url": "git+ssh://git@github.com/isaacs/minimatch.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "11.0.9",
+          "published": "2026-11-16T21:52:08.927Z",
+          "engines": {
+            "node": "20 || >=22"
+          },
+          "type": "module",
+          "main": "./dist/commonjs/index.js",
+          "exports": {
+            ".": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.js"
+              }
+            },
+            "./package.json": "./package.json"
+          },
+          "dependencies": {
+            "brace-expansion": "^5.0.12",
+            "@isaacs/nonrecursive-glob-match": "^1.1.0"
+          },
+          "dist": {
+            "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
+            "tarball": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz"
+          },
+          "repository": {
+            "url": "git+ssh://git@github.com/isaacs/minimatch.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "11.0.10",
+          "published": "2026-11-30T19:39:15.988Z",
+          "engines": {
+            "node": "20 || >=22"
+          },
+          "type": "module",
+          "main": "./dist/commonjs/index.js",
+          "exports": {
+            ".": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.js"
+              }
+            },
+            "./package.json": "./package.json"
+          },
+          "dependencies": {
+            "brace-expansion": "^5.0.12",
+            "@isaacs/nonrecursive-glob-match": "^1.1.0"
+          },
+          "dist": {
+            "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+            "tarball": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz"
+          },
+          "repository": {
+            "url": "git+ssh://git@github.com/isaacs/minimatch.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "11.0.11",
+          "published": "2026-12-07T18:05:48.731Z",
+          "engines": {
+            "node": "20 || >=22"
+          },
+          "type": "module",
+          "main": "./dist/commonjs/index.js",
+          "exports": {
+            ".": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.js"
+              }
+            },
+            "./package.json": "./package.json"
+          },
+          "dependencies": {
+            "brace-expansion": "^5.0.12",
+            "@isaacs/nonrecursive-glob-match": "^1.1.0"
+          },
+          "dist": {
+            "integrity": "sha512-GGZfWn3zoRfFgA8C/jQuw2NYC9NRF8T9NpQARab2t1QDZg5zTnfOMtq/1RzIVv0/L5AAdtEZOguGVfQYCws6bQ==",
+            "tarball": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.11.tgz"
+          },
+          "repository": {
+            "url": "git+ssh://git@github.com/isaacs/minimatch.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "11.0.12",
+          "published": "2026-12-08T18:07:54.116Z",
+          "engines": {
+            "node": "20 || >=22"
+          },
+          "type": "module",
+          "main": "./dist/commonjs/index.js",
+          "exports": {
+            ".": {
+              "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.js"
+              },
+              "require": {
+                "types": "./dist/commonjs/index.d.ts",
+                "default": "./dist/commonjs/index.js"
+              }
+            },
+            "./package.json": "./package.json"
+          },
+          "dependencies": {
+            "brace-expansion": "^5.0.12",
+            "@isaacs/nonrecursive-glob-match": "^1.1.0"
+          },
+          "dist": {
+            "integrity": "sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==",
+            "tarball": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.12.tgz"
+          },
+          "repository": {
+            "url": "git+ssh://git@github.com/isaacs/minimatch.git",
+            "type": "git"
+          }
+        }
+      ]
+    },
+    {
+      "name": "node-gyp",
+      "tags": {
+        "latest": "13.2.0"
+      },
+      "versions": [
+        {
+          "version": "13.2.0",
+          "published": "2026-12-09T06:56:18.131Z",
+          "engines": {
+            "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+          },
+          "main": "./lib/node-gyp.js",
+          "dependencies": {
+            "tar": "^8.0.2",
+            "nopt": "^10.0.0",
+            "which": "^7.0.0",
+            "semver": "^7.3.5",
+            "undici": "^8.4.1",
+            "proc-log": "^7.0.0",
+            "env-paths": "^2.2.0",
+            "tinyglobby": "^0.2.12",
+            "graceful-fs": "^4.2.6",
+            "exponential-backoff": "^3.1.1"
+          },
+          "dist": {
+            "integrity": "sha512-hRNGzgl+ikdZourc5ci/X+xs4bsIi3XspJtdTTpUDWO4k9S5vJAFh/QH6PffFt229Gyl+YlO+U5pGK4ujkY/GA==",
+            "tarball": "https://registry.npmjs.org/node-gyp/-/node-gyp-13.2.0.tgz"
+          },
+          "repository": {
+            "url": "git://github.com/nodejs/node-gyp.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "13.0.0",
+          "published": "2026-06-12T12:46:35.421Z",
+          "engines": {
+            "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+          },
+          "main": "./lib/node-gyp.js",
+          "dependencies": {
+            "tar": "^7.5.4",
+            "nopt": "^10.0.0",
+            "which": "^7.0.0",
+            "semver": "^7.3.5",
+            "undici": "^6.25.0",
+            "proc-log": "^7.0.0",
+            "env-paths": "^2.2.0",
+            "tinyglobby": "^0.2.12",
+            "graceful-fs": "^4.2.6",
+            "exponential-backoff": "^3.1.1"
+          },
+          "dist": {
+            "integrity": "sha512-FYYyBDWdc+kzoyPd5PqHUgM9DGs1C/Z4jxBZAOnA2GRUVXPivKRREq5q+VVPXVr9aGVqGMaMqyFHbviy/yb7Hg==",
+            "tarball": "https://registry.npmjs.org/node-gyp/-/node-gyp-13.0.0.tgz"
+          },
+          "repository": {
+            "url": "git://github.com/nodejs/node-gyp.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "13.0.1",
+          "published": "2026-07-02T23:09:29.805Z",
+          "engines": {
+            "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+          },
+          "main": "./lib/node-gyp.js",
+          "dependencies": {
+            "tar": "^7.5.4",
+            "nopt": "^10.0.0",
+            "which": "^7.0.0",
+            "semver": "^7.3.5",
+            "undici": "^8.4.1",
+            "proc-log": "^7.0.0",
+            "env-paths": "^2.2.0",
+            "tinyglobby": "^0.2.12",
+            "graceful-fs": "^4.2.6",
+            "exponential-backoff": "^3.1.1"
+          },
+          "dist": {
+            "integrity": "sha512-piOr0S10qy5THB+q5BdqkoOx65XL/tjTMUAit3vciPNp+snTOBnGunWH1Rz7XZUxf2T9uFrfT/Ty4+aC3yPeyg==",
+            "tarball": "https://registry.npmjs.org/node-gyp/-/node-gyp-13.0.1.tgz"
+          },
+          "repository": {
+            "url": "git://github.com/nodejs/node-gyp.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "13.0.2",
+          "published": "2026-08-26T14:03:12.104Z",
+          "engines": {
+            "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+          },
+          "main": "./lib/node-gyp.js",
+          "dependencies": {
+            "tar": "^7.5.4",
+            "nopt": "^10.0.0",
+            "which": "^7.0.0",
+            "semver": "^7.3.5",
+            "undici": "^8.4.1",
+            "proc-log": "^7.0.0",
+            "env-paths": "^2.2.0",
+            "tinyglobby": "^0.2.12",
+            "graceful-fs": "^4.2.6",
+            "exponential-backoff": "^3.1.1"
+          },
+          "dist": {
+            "integrity": "sha512-SXTvw3PxznpowYhJSOD9mVQBgDaCTWXffX+wQZsQ7PbcTV86TsXCUcSZhHnskFQvrvn/OdSzJPMsptT2pIj9ww==",
+            "tarball": "https://registry.npmjs.org/node-gyp/-/node-gyp-13.0.2.tgz"
+          },
+          "repository": {
+            "url": "git://github.com/nodejs/node-gyp.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "13.1.0",
+          "published": "2026-10-02T06:39:21.849Z",
+          "engines": {
+            "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+          },
+          "main": "./lib/node-gyp.js",
+          "dependencies": {
+            "tar": "^7.5.7",
+            "nopt": "^10.0.0",
+            "which": "^7.0.0",
+            "semver": "^7.3.5",
+            "undici": "^8.4.1",
+            "proc-log": "^7.0.0",
+            "env-paths": "^2.2.0",
+            "tinyglobby": "^0.2.12",
+            "graceful-fs": "^4.2.6",
+            "exponential-backoff": "^3.1.1"
+          },
+          "dist": {
+            "integrity": "sha512-FpNzOLFACKG0oRBYbZ5WOeWD1EqRTIWX90MaRIWTO18lVYPx8fqIjrdS3pihjnCkSmgop6zVGkSqg1vXZLksuw==",
+            "tarball": "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz"
+          },
+          "repository": {
+            "url": "git://github.com/nodejs/node-gyp.git",
+            "type": "git"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@electron/rebuild",
+      "tags": {
+        "latest": "4.2.1"
+      },
+      "versions": [
+        {
+          "version": "4.2.1",
+          "published": "2026-10-06T22:35:19.105Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "exports": "./lib/main.js",
+          "dependencies": {
+            "debug": "^4.1.1",
+            "node-abi": "^4.2.0",
+            "node-gyp": "^12.2.0",
+            "node-api-version": "^0.2.1",
+            "read-binary-file-arch": "^1.0.6",
+            "@malept/cross-spawn-promise": "^2.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-IS4pG3BysRrCLJ8xTAfvg+IQDbiUoAzdJy2SfjcYKnLDy5DpCdjnPdhS5Zf5UMfrkB24xu0KC+TqcOxg+eG+6w==",
+            "tarball": "https://registry.npmjs.org/@electron/rebuild/-/rebuild-4.2.1.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron/rebuild.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "4.0.5",
+          "published": "2026-06-27T23:42:08.618Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "exports": "./lib/main.js",
+          "dependencies": {
+            "debug": "^4.1.1",
+            "node-abi": "^4.2.0",
+            "node-gyp": "^12.2.0",
+            "node-api-version": "^0.2.1",
+            "read-binary-file-arch": "^1.0.6",
+            "@malept/cross-spawn-promise": "^2.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-VKM5HP/+dnogW7QdcY7y3egfvzTDusCCoT/UycOCLq4WvnIygt0Kl6fAxWkhJfiSb55zaewFH1bfGcYlEm/drg==",
+            "tarball": "https://registry.npmjs.org/@electron/rebuild/-/rebuild-4.0.5.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron/rebuild.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "4.0.6",
+          "published": "2026-06-28T04:11:20.961Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "exports": "./lib/main.js",
+          "dependencies": {
+            "debug": "^4.1.1",
+            "node-abi": "^4.2.0",
+            "node-gyp": "^12.2.0",
+            "node-api-version": "^0.2.1",
+            "read-binary-file-arch": "^1.0.6",
+            "@malept/cross-spawn-promise": "^2.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-323ygp5Lz4DP2nVu54NLCx4n0TKsQ3OMDG3PPeOFjOTMDtSxGbCi7mQfWBc5C80pp+9awEsiHx9HR9DfAM/IEQ==",
+            "tarball": "https://registry.npmjs.org/@electron/rebuild/-/rebuild-4.0.6.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron/rebuild.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "4.1.0",
+          "published": "2026-07-01T05:21:37.180Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "exports": "./lib/main.js",
+          "dependencies": {
+            "debug": "^4.1.1",
+            "node-abi": "^4.2.0",
+            "node-gyp": "^12.2.0",
+            "node-api-version": "^0.2.1",
+            "read-binary-file-arch": "^1.0.6",
+            "@malept/cross-spawn-promise": "^2.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-GFky+1JeO8fpSqtZCh+2wFRN/MVbAhm7tXI2M7BA1Os79OR8LEoxRtAbRPyxvmKWhEMF/p10rNJkkgP1klI13g==",
+            "tarball": "https://registry.npmjs.org/@electron/rebuild/-/rebuild-4.1.0.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron/rebuild.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "4.2.0",
+          "published": "2026-07-07T21:16:06.075Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "exports": "./lib/main.js",
+          "dependencies": {
+            "debug": "^4.1.1",
+            "node-abi": "^4.2.0",
+            "node-gyp": "^12.2.0",
+            "node-api-version": "^0.2.1",
+            "read-binary-file-arch": "^1.0.6",
+            "@malept/cross-spawn-promise": "^2.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-RKL/O+jGoXJMxrx/5771y1n0xTKmFuOYGO3gMmwypBM6rsH0kou0mswwdXA2JrhIkE4xyC7v9vGk0n6NPzgOxQ==",
+            "tarball": "https://registry.npmjs.org/@electron/rebuild/-/rebuild-4.2.0.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron/rebuild.git",
+            "type": "git"
+          }
+        }
+      ]
+    },
+    {
+      "name": "electron-builder",
+      "tags": {
+        "latest": "26.18.0",
+        "v26": "26.18.1",
+        "next": "27.0.0-alpha.17"
+      },
+      "versions": [
+        {
+          "version": "26.18.0",
+          "published": "2026-10-20T21:24:08.041Z",
+          "engines": {
+            "node": ">=14.0.0"
+          },
+          "main": "out/index.js",
+          "dependencies": {
+            "chalk": "^4.1.2",
+            "yargs": "^17.6.2",
+            "ci-info": "^4.2.0",
+            "fs-extra": "^10.1.0",
+            "lazy-val": "^1.0.5",
+            "dmg-builder": "26.18.0",
+            "builder-util": "26.16.0",
+            "app-builder-lib": "26.18.0",
+            "builder-util-runtime": "9.7.0",
+            "simple-update-notifier": "2.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-ASgIuQnOq4RuD8jMhS9hI0LS3EMRT1I/M5R6utqifB/BHN80IcCjBdt+DED+NmNPvmBgEtrlExXZitNdA7kXOg==",
+            "tarball": "https://registry.npmjs.org/electron-builder/-/electron-builder-26.18.0.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron-userland/electron-builder.git",
+            "type": "git",
+            "directory": "packages/electron-builder"
+          }
+        },
+        {
+          "version": "27.0.0-alpha.17",
+          "published": "2026-12-06T16:27:18.745Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "main": "./dist/index.js",
+          "exports": {
+            ".": {
+              "types": "./dist/index.d.ts",
+              "import": "./dist/index.js",
+              "require": "./dist/index.js"
+            },
+            "./internal": {
+              "types": "./dist/indexInternal.d.ts",
+              "import": "./dist/indexInternal.js",
+              "require": "./dist/indexInternal.js"
+            }
+          },
+          "dependencies": {
+            "chalk": "^4.1.2",
+            "yargs": "^17.6.2",
+            "ci-info": "^4.2.0",
+            "fs-extra": "^11.3.0",
+            "dmg-builder": "27.0.0-alpha.17",
+            "builder-util": "27.0.0-alpha.17",
+            "app-builder-lib": "27.0.0-alpha.17",
+            "electron-publish": "27.0.0-alpha.17",
+            "builder-util-runtime": "10.0.0-alpha.16",
+            "simple-update-notifier": "2.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-kSIJccuubCyeQLXno+DyShMTMHFgnTEKcY5TQIaxBfD2JDr0pjjzWP9Ay/1KgCbXIq2IitlJYfsSdbT+5pvWDA==",
+            "tarball": "https://registry.npmjs.org/electron-builder/-/electron-builder-27.0.0-alpha.17.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron-userland/electron-builder.git",
+            "type": "git",
+            "directory": "packages/electron-builder"
+          }
+        },
+        {
+          "version": "27.0.0-alpha.13",
+          "published": "2026-10-26T12:39:22.040Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "main": "./dist/index.js",
+          "exports": {
+            ".": {
+              "types": "./dist/index.d.ts",
+              "import": "./dist/index.js",
+              "require": "./dist/index.js"
+            },
+            "./internal": {
+              "types": "./dist/indexInternal.d.ts",
+              "import": "./dist/indexInternal.js",
+              "require": "./dist/indexInternal.js"
+            }
+          },
+          "dependencies": {
+            "chalk": "^4.1.2",
+            "yargs": "^17.6.2",
+            "ci-info": "^4.2.0",
+            "fs-extra": "^11.3.0",
+            "dmg-builder": "27.0.0-alpha.13",
+            "builder-util": "27.0.0-alpha.13",
+            "app-builder-lib": "27.0.0-alpha.13",
+            "electron-publish": "27.0.0-alpha.13",
+            "builder-util-runtime": "10.0.0-alpha.12",
+            "simple-update-notifier": "2.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-0iiJMB4qGhJ7mcASAHkCsT91Jp/hfORkEFgh0H05lAiK5aVOHLTQWn3oiV2HfLpXVr3/iK3j1mmuitp9QGJFgw==",
+            "tarball": "https://registry.npmjs.org/electron-builder/-/electron-builder-27.0.0-alpha.13.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron-userland/electron-builder.git",
+            "type": "git",
+            "directory": "packages/electron-builder"
+          }
+        },
+        {
+          "version": "27.0.0-alpha.14",
+          "published": "2026-10-29T01:19:45.584Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "main": "./dist/index.js",
+          "exports": {
+            ".": {
+              "types": "./dist/index.d.ts",
+              "import": "./dist/index.js",
+              "require": "./dist/index.js"
+            },
+            "./internal": {
+              "types": "./dist/indexInternal.d.ts",
+              "import": "./dist/indexInternal.js",
+              "require": "./dist/indexInternal.js"
+            }
+          },
+          "dependencies": {
+            "chalk": "^4.1.2",
+            "yargs": "^17.6.2",
+            "ci-info": "^4.2.0",
+            "fs-extra": "^11.3.0",
+            "dmg-builder": "27.0.0-alpha.14",
+            "builder-util": "27.0.0-alpha.14",
+            "app-builder-lib": "27.0.0-alpha.14",
+            "electron-publish": "27.0.0-alpha.14",
+            "builder-util-runtime": "10.0.0-alpha.13",
+            "simple-update-notifier": "2.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-wQPyIJV3xTZlTkbi37bVsqbXQIykHdDNPi45RpnkisfyBYS51eRlMmyZBLhBONAEiad865rbnJZIfkslyNkATg==",
+            "tarball": "https://registry.npmjs.org/electron-builder/-/electron-builder-27.0.0-alpha.14.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron-userland/electron-builder.git",
+            "type": "git",
+            "directory": "packages/electron-builder"
+          }
+        },
+        {
+          "version": "27.0.0-alpha.15",
+          "published": "2026-11-21T01:23:07.873Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "main": "./dist/index.js",
+          "exports": {
+            ".": {
+              "types": "./dist/index.d.ts",
+              "import": "./dist/index.js",
+              "require": "./dist/index.js"
+            },
+            "./internal": {
+              "types": "./dist/indexInternal.d.ts",
+              "import": "./dist/indexInternal.js",
+              "require": "./dist/indexInternal.js"
+            }
+          },
+          "dependencies": {
+            "chalk": "^4.1.2",
+            "yargs": "^17.6.2",
+            "ci-info": "^4.2.0",
+            "fs-extra": "^11.3.0",
+            "dmg-builder": "27.0.0-alpha.15",
+            "builder-util": "27.0.0-alpha.15",
+            "app-builder-lib": "27.0.0-alpha.15",
+            "electron-publish": "27.0.0-alpha.15",
+            "builder-util-runtime": "10.0.0-alpha.14",
+            "simple-update-notifier": "2.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-ZVxOt3VigfCAeFdZ1E+ZlIPGSPeSduKRPFQz+a390VnJd3+qi9BuE96ZFO5BHUtthUvNCyT7qF3yCT5HDITLpw==",
+            "tarball": "https://registry.npmjs.org/electron-builder/-/electron-builder-27.0.0-alpha.15.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron-userland/electron-builder.git",
+            "type": "git",
+            "directory": "packages/electron-builder"
+          }
+        },
+        {
+          "version": "27.0.0-alpha.16",
+          "published": "2026-12-03T16:11:00.766Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "main": "./dist/index.js",
+          "exports": {
+            ".": {
+              "types": "./dist/index.d.ts",
+              "import": "./dist/index.js",
+              "require": "./dist/index.js"
+            },
+            "./internal": {
+              "types": "./dist/indexInternal.d.ts",
+              "import": "./dist/indexInternal.js",
+              "require": "./dist/indexInternal.js"
+            }
+          },
+          "dependencies": {
+            "chalk": "^4.1.2",
+            "yargs": "^17.6.2",
+            "ci-info": "^4.2.0",
+            "fs-extra": "^11.3.0",
+            "dmg-builder": "27.0.0-alpha.16",
+            "builder-util": "27.0.0-alpha.16",
+            "app-builder-lib": "27.0.0-alpha.16",
+            "electron-publish": "27.0.0-alpha.16",
+            "builder-util-runtime": "10.0.0-alpha.15",
+            "simple-update-notifier": "2.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-+gWk0m9pi1g//35Y+597ytatyp0wLHLd7L5X/Ti44w6NgOXHCDYrJEBsee6UyFPiBoAUoY+0vCdB4LoNvIRYuA==",
+            "tarball": "https://registry.npmjs.org/electron-builder/-/electron-builder-27.0.0-alpha.16.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron-userland/electron-builder.git",
+            "type": "git",
+            "directory": "packages/electron-builder"
+          }
+        }
+      ]
+    },
+    {
+      "name": "app-builder-lib",
+      "tags": {
+        "latest": "26.18.0",
+        "v26": "26.18.1",
+        "next": "27.0.0-alpha.17"
+      },
+      "versions": [
+        {
+          "version": "26.18.0",
+          "published": "2026-10-20T21:24:37.290Z",
+          "engines": {
+            "node": ">=14.0.0"
+          },
+          "main": "out/index.js",
+          "dependencies": {
+            "ajv": "^8.18.0",
+            "ejs": "^3.1.8",
+            "tar": "^7.5.7",
+            "jiti": "^2.4.2",
+            "debug": "^4.3.4",
+            "json5": "^2.2.3",
+            "pkijs": "^3.4.0",
+            "plist": "3.1.0",
+            "which": "^5.0.0",
+            "asn1js": "^3.0.10",
+            "dotenv": "^16.4.5",
+            "semver": "~7.7.3",
+            "ci-info": "4.3.1",
+            "js-yaml": "^4.1.0",
+            "resedit": "^1.7.0",
+            "fs-extra": "^10.1.0",
+            "lazy-val": "^1.0.5",
+            "unzipper": "^0.12.3",
+            "minimatch": "^10.2.5",
+            "temp-file": "^3.4.0",
+            "builder-util": "26.16.0",
+            "isbinaryfile": "^5.0.0",
+            "@electron/get": "^3.0.0",
+            "@noble/hashes": "^1.8.0",
+            "dotenv-expand": "^11.0.6",
+            "@electron/asar": "3.4.1",
+            "@electron/fuses": "^1.8.0",
+            "@types/fs-extra": "9.0.13",
+            "async-exit-hook": "^2.0.1",
+            "hosted-git-info": "^4.1.0",
+            "proper-lockfile": "^4.1.2",
+            "tiny-async-pool": "1.3.0",
+            "electron-publish": "26.18.0",
+            "@electron/rebuild": "^4.2.1",
+            "@electron/notarize": "2.5.0",
+            "@electron/osx-sign": "1.3.3",
+            "chromium-pickle-js": "^0.2.0",
+            "@electron/universal": "2.0.3",
+            "@peculiar/webcrypto": "^1.7.1",
+            "builder-util-runtime": "9.7.0",
+            "@malept/flatpak-bundler": "^0.4.0"
+          },
+          "dist": {
+            "integrity": "sha512-lx+KkuCSZHcbECf4R3IAcC9VOFk0+cMUwljO63s5y8yqS1Lw0sRGmjPaWsPwP3zv3ohZYbMhUvjXeiQXXZhJXA==",
+            "tarball": "https://registry.npmjs.org/app-builder-lib/-/app-builder-lib-26.18.0.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron-userland/electron-builder.git",
+            "type": "git",
+            "directory": "packages/app-builder-lib"
+          }
+        },
+        {
+          "version": "27.0.0-alpha.17",
+          "published": "2026-12-06T16:27:11.820Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "main": "./dist/index.js",
+          "exports": {
+            ".": {
+              "types": "./dist/index.d.ts",
+              "import": "./dist/index.js",
+              "require": "./dist/index.js"
+            },
+            "./internal": {
+              "types": "./dist/indexInternal.d.ts",
+              "import": "./dist/indexInternal.js",
+              "require": "./dist/indexInternal.js"
+            }
+          },
+          "dependencies": {
+            "ajv": "^8.18.0",
+            "ejs": "^7.0.2",
+            "tar": "^8.0.0",
+            "jiti": "^2.4.2",
+            "debug": "^4.3.4",
+            "json5": "^2.2.3",
+            "pkijs": "^3.4.0",
+            "plist": "3.1.0",
+            "which": "^5.0.0",
+            "asn1js": "^3.0.10",
+            "dotenv": "^17.4.2",
+            "semver": "~7.7.3",
+            "undici": "^7.30.1",
+            "ci-info": "4.3.1",
+            "js-yaml": "^4.1.0",
+            "resedit": "^3.1.0",
+            "fs-extra": "^11.3.0",
+            "lazy-val": "^1.0.5",
+            "unzipper": "^0.12.3",
+            "minimatch": "^11.0.1",
+            "temp-file": "^3.4.0",
+            "builder-util": "27.0.0-alpha.17",
+            "isbinaryfile": "^5.0.0",
+            "@electron/get": "^5.1.0",
+            "@noble/hashes": "^2.2.0",
+            "dotenv-expand": "^13.0.0",
+            "@electron/asar": "^4.3.2",
+            "@electron/fuses": "^2.1.3",
+            "@types/fs-extra": "9.0.13",
+            "hosted-git-info": "^4.1.0",
+            "proper-lockfile": "^4.1.2",
+            "tiny-async-pool": "1.3.0",
+            "electron-publish": "27.0.0-alpha.17",
+            "@electron/rebuild": "^4.2.1",
+            "@electron/notarize": "^3.1.1",
+            "@electron/osx-sign": "^2.7.0",
+            "chromium-pickle-js": "^0.2.0",
+            "@electron/universal": "^3.0.6",
+            "@peculiar/webcrypto": "^1.7.1",
+            "builder-util-runtime": "10.0.0-alpha.16"
+          },
+          "dist": {
+            "integrity": "sha512-rZsDUxSbcodx+cxf8dNV98GU4dW110GuX8Cpb9T8IHfmu3IGlXc4VPyc9lNdUnAFi+aWFbQ7Jxqx7dWcf2Vh1g==",
+            "tarball": "https://registry.npmjs.org/app-builder-lib/-/app-builder-lib-27.0.0-alpha.17.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron-userland/electron-builder.git",
+            "type": "git",
+            "directory": "packages/app-builder-lib"
+          }
+        },
+        {
+          "version": "27.0.0-alpha.13",
+          "published": "2026-10-26T12:41:12.101Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "main": "./dist/index.js",
+          "exports": {
+            ".": {
+              "types": "./dist/index.d.ts",
+              "import": "./dist/index.js",
+              "require": "./dist/index.js"
+            },
+            "./internal": {
+              "types": "./dist/indexInternal.d.ts",
+              "import": "./dist/indexInternal.js",
+              "require": "./dist/indexInternal.js"
+            }
+          },
+          "dependencies": {
+            "ajv": "^8.18.0",
+            "ejs": "^3.1.8",
+            "tar": "^7.5.7",
+            "jiti": "^2.4.2",
+            "debug": "^4.3.4",
+            "json5": "^2.2.3",
+            "pkijs": "^3.4.0",
+            "plist": "3.1.0",
+            "which": "^5.0.0",
+            "asn1js": "^3.0.10",
+            "dotenv": "^17.4.2",
+            "semver": "~7.7.3",
+            "undici": "^7.30.1",
+            "ci-info": "4.3.1",
+            "js-yaml": "^4.1.0",
+            "resedit": "^3.1.0",
+            "fs-extra": "^11.3.0",
+            "lazy-val": "^1.0.5",
+            "unzipper": "^0.12.3",
+            "minimatch": "^10.2.5",
+            "temp-file": "^3.4.0",
+            "builder-util": "27.0.0-alpha.13",
+            "isbinaryfile": "^5.0.0",
+            "@electron/get": "^5.1.0",
+            "@noble/hashes": "^2.2.0",
+            "dotenv-expand": "^13.0.0",
+            "@electron/asar": "^4.3.1",
+            "@electron/fuses": "^2.1.3",
+            "@types/fs-extra": "9.0.13",
+            "hosted-git-info": "^4.1.0",
+            "proper-lockfile": "^4.1.2",
+            "tiny-async-pool": "1.3.0",
+            "electron-publish": "27.0.0-alpha.13",
+            "@electron/rebuild": "^4.2.1",
+            "@electron/notarize": "^3.1.1",
+            "@electron/osx-sign": "^2.7.0",
+            "chromium-pickle-js": "^0.2.0",
+            "@electron/universal": "^3.0.6",
+            "@peculiar/webcrypto": "^1.7.1",
+            "builder-util-runtime": "10.0.0-alpha.12"
+          },
+          "dist": {
+            "integrity": "sha512-LRsFx6IMTzFBnSTGr9y4oY2GCr2sFGLzDX4501SoHgh4tjkZy3zbe6m88I8Tsa54z7y5Sek57CSh2XEM9M/jwg==",
+            "tarball": "https://registry.npmjs.org/app-builder-lib/-/app-builder-lib-27.0.0-alpha.13.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron-userland/electron-builder.git",
+            "type": "git",
+            "directory": "packages/app-builder-lib"
+          }
+        },
+        {
+          "version": "27.0.0-alpha.14",
+          "published": "2026-10-29T01:15:24.021Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "main": "./dist/index.js",
+          "exports": {
+            ".": {
+              "types": "./dist/index.d.ts",
+              "import": "./dist/index.js",
+              "require": "./dist/index.js"
+            },
+            "./internal": {
+              "types": "./dist/indexInternal.d.ts",
+              "import": "./dist/indexInternal.js",
+              "require": "./dist/indexInternal.js"
+            }
+          },
+          "dependencies": {
+            "ajv": "^8.18.0",
+            "ejs": "^3.1.8",
+            "tar": "^7.5.7",
+            "jiti": "^2.4.2",
+            "debug": "^4.3.4",
+            "json5": "^2.2.3",
+            "pkijs": "^3.4.0",
+            "plist": "3.1.0",
+            "which": "^5.0.0",
+            "asn1js": "^3.0.10",
+            "dotenv": "^17.4.2",
+            "semver": "~7.7.3",
+            "undici": "^7.30.1",
+            "ci-info": "4.3.1",
+            "js-yaml": "^4.1.0",
+            "resedit": "^3.1.0",
+            "fs-extra": "^11.3.0",
+            "lazy-val": "^1.0.5",
+            "unzipper": "^0.12.3",
+            "minimatch": "^10.2.5",
+            "temp-file": "^3.4.0",
+            "builder-util": "27.0.0-alpha.14",
+            "isbinaryfile": "^5.0.0",
+            "@electron/get": "^5.1.0",
+            "@noble/hashes": "^2.2.0",
+            "dotenv-expand": "^13.0.0",
+            "@electron/asar": "^4.3.1",
+            "@electron/fuses": "^2.1.3",
+            "@types/fs-extra": "9.0.13",
+            "hosted-git-info": "^4.1.0",
+            "proper-lockfile": "^4.1.2",
+            "tiny-async-pool": "1.3.0",
+            "electron-publish": "27.0.0-alpha.14",
+            "@electron/rebuild": "^4.2.1",
+            "@electron/notarize": "^3.1.1",
+            "@electron/osx-sign": "^2.7.0",
+            "chromium-pickle-js": "^0.2.0",
+            "@electron/universal": "^3.0.6",
+            "@peculiar/webcrypto": "^1.7.1",
+            "builder-util-runtime": "10.0.0-alpha.13"
+          },
+          "dist": {
+            "integrity": "sha512-N6LQKOe+JFavyJlo+bwevRgOB5Gy4yXmuY4y/ngMfqfHN5Eif1McY2xQ3RpVFhbQHT31dF1gI+0EzkZtULRF3g==",
+            "tarball": "https://registry.npmjs.org/app-builder-lib/-/app-builder-lib-27.0.0-alpha.14.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron-userland/electron-builder.git",
+            "type": "git",
+            "directory": "packages/app-builder-lib"
+          }
+        },
+        {
+          "version": "27.0.0-alpha.15",
+          "published": "2026-11-21T01:31:35.107Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "main": "./dist/index.js",
+          "exports": {
+            ".": {
+              "types": "./dist/index.d.ts",
+              "import": "./dist/index.js",
+              "require": "./dist/index.js"
+            },
+            "./internal": {
+              "types": "./dist/indexInternal.d.ts",
+              "import": "./dist/indexInternal.js",
+              "require": "./dist/indexInternal.js"
+            }
+          },
+          "dependencies": {
+            "ajv": "^8.18.0",
+            "ejs": "^3.1.8",
+            "tar": "^7.5.7",
+            "jiti": "^2.4.2",
+            "debug": "^4.3.4",
+            "json5": "^2.2.3",
+            "pkijs": "^3.4.0",
+            "plist": "3.1.0",
+            "which": "^5.0.0",
+            "asn1js": "^3.0.10",
+            "dotenv": "^17.4.2",
+            "semver": "~7.7.3",
+            "undici": "^7.30.1",
+            "ci-info": "4.3.1",
+            "js-yaml": "^4.1.0",
+            "resedit": "^3.1.0",
+            "fs-extra": "^11.3.0",
+            "lazy-val": "^1.0.5",
+            "unzipper": "^0.12.3",
+            "minimatch": "^10.2.5",
+            "temp-file": "^3.4.0",
+            "builder-util": "27.0.0-alpha.15",
+            "isbinaryfile": "^5.0.0",
+            "@electron/get": "^5.1.0",
+            "@noble/hashes": "^2.2.0",
+            "dotenv-expand": "^13.0.0",
+            "@electron/asar": "^4.3.1",
+            "@electron/fuses": "^2.1.3",
+            "@types/fs-extra": "9.0.13",
+            "hosted-git-info": "^4.1.0",
+            "proper-lockfile": "^4.1.2",
+            "tiny-async-pool": "1.3.0",
+            "electron-publish": "27.0.0-alpha.15",
+            "@electron/rebuild": "^4.2.1",
+            "@electron/notarize": "^3.1.1",
+            "@electron/osx-sign": "^2.7.0",
+            "chromium-pickle-js": "^0.2.0",
+            "@electron/universal": "^3.0.6",
+            "@peculiar/webcrypto": "^1.7.1",
+            "builder-util-runtime": "10.0.0-alpha.14"
+          },
+          "dist": {
+            "integrity": "sha512-S3I18FbK6qXAwJp8LwHzKbxmig//MDayLwRXo1qbOCen5DQEoYIcFqExN0fec4PCDGa8bN8MabmXHtl+mK3qyg==",
+            "tarball": "https://registry.npmjs.org/app-builder-lib/-/app-builder-lib-27.0.0-alpha.15.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron-userland/electron-builder.git",
+            "type": "git",
+            "directory": "packages/app-builder-lib"
+          }
+        },
+        {
+          "version": "27.0.0-alpha.16",
+          "published": "2026-12-03T16:13:45.943Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "main": "./dist/index.js",
+          "exports": {
+            ".": {
+              "types": "./dist/index.d.ts",
+              "import": "./dist/index.js",
+              "require": "./dist/index.js"
+            },
+            "./internal": {
+              "types": "./dist/indexInternal.d.ts",
+              "import": "./dist/indexInternal.js",
+              "require": "./dist/indexInternal.js"
+            }
+          },
+          "dependencies": {
+            "ajv": "^8.18.0",
+            "ejs": "^7.0.2",
+            "tar": "^7.5.7",
+            "jiti": "^2.4.2",
+            "debug": "^4.3.4",
+            "json5": "^2.2.3",
+            "pkijs": "^3.4.0",
+            "plist": "3.1.0",
+            "which": "^5.0.0",
+            "asn1js": "^3.0.10",
+            "dotenv": "^17.4.2",
+            "semver": "~7.7.3",
+            "undici": "^7.30.1",
+            "ci-info": "4.3.1",
+            "js-yaml": "^4.1.0",
+            "resedit": "^3.1.0",
+            "fs-extra": "^11.3.0",
+            "lazy-val": "^1.0.5",
+            "unzipper": "^0.12.3",
+            "minimatch": "^11.0.1",
+            "temp-file": "^3.4.0",
+            "builder-util": "27.0.0-alpha.16",
+            "isbinaryfile": "^5.0.0",
+            "@electron/get": "^5.1.0",
+            "@noble/hashes": "^2.2.0",
+            "dotenv-expand": "^13.0.0",
+            "@electron/asar": "^4.3.2",
+            "@electron/fuses": "^2.1.3",
+            "@types/fs-extra": "9.0.13",
+            "hosted-git-info": "^4.1.0",
+            "proper-lockfile": "^4.1.2",
+            "tiny-async-pool": "1.3.0",
+            "electron-publish": "27.0.0-alpha.16",
+            "@electron/rebuild": "^4.2.1",
+            "@electron/notarize": "^3.1.1",
+            "@electron/osx-sign": "^2.7.0",
+            "chromium-pickle-js": "^0.2.0",
+            "@electron/universal": "^3.0.6",
+            "@peculiar/webcrypto": "^1.7.1",
+            "builder-util-runtime": "10.0.0-alpha.15"
+          },
+          "dist": {
+            "integrity": "sha512-YJZEZaarH7btNAFUUchODOtrQSecWemDkDVyKd3RS07MWCuYUbkeIOWgyFSV4EgWe9l3rHQgHfLdYBE2Av92nQ==",
+            "tarball": "https://registry.npmjs.org/app-builder-lib/-/app-builder-lib-27.0.0-alpha.16.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron-userland/electron-builder.git",
+            "type": "git",
+            "directory": "packages/app-builder-lib"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@electron/universal",
+      "tags": {
+        "latest": "3.0.6"
+      },
+      "versions": [
+        {
+          "version": "3.0.6",
+          "published": "2026-07-02T21:13:04.361Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "exports": "./dist/index.js",
+          "dependencies": {
+            "@electron/asar": "^4.0.0",
+            "debug": "^4.3.1",
+            "plist": "^3.1.0"
+          },
+          "dist": {
+            "integrity": "sha512-MonS1kfkZdSEkLZI0pdR/TCx8ecxwRSFm7sORfwIkDI9UaIbHnk4Mgeqq+Ob9qDQRV8LZ9+hHCmimpA9BRcNxw==",
+            "tarball": "https://registry.npmjs.org/@electron/universal/-/universal-3.0.6.tgz"
+          },
+          "repository": {
+            "type": "git",
+            "url": "git+https://github.com/electron/universal.git"
+          }
+        },
+        {
+          "version": "3.0.2",
+          "published": "2025-10-29T17:07:01.912Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "exports": "./dist/index.js",
+          "dependencies": {
+            "debug": "^4.3.1",
+            "plist": "^3.1.0",
+            "minimatch": "^9.0.3",
+            "dir-compare": "^4.2.0",
+            "@electron/asar": "^4.0.0",
+            "@malept/cross-spawn-promise": "^2.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-2/NBjJhw/VXQayIIj8Mu3ZeZ+lRjx90l2aKqkQiVrA2HiFTc/KHKN8Fjj3Ta7xMAxn45mAKJCatR8xeJ/eW7Tg==",
+            "tarball": "https://registry.npmjs.org/@electron/universal/-/universal-3.0.2.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron/universal.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "3.0.3",
+          "published": "2026-03-16T18:22:50.463Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "exports": "./dist/index.js",
+          "dependencies": {
+            "debug": "^4.3.1",
+            "plist": "^3.1.0",
+            "minimatch": "^9.0.3",
+            "dir-compare": "^4.2.0",
+            "@electron/asar": "^4.0.0",
+            "@malept/cross-spawn-promise": "^2.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-Do5YzO0lxpK6fDArgxiYT7TPHwQljwQ1jA6WZSYSlUNPjpVCehLnU78tdqGYAC7Zt6mc2bY/leuPpMxxN6TAVg==",
+            "tarball": "https://registry.npmjs.org/@electron/universal/-/universal-3.0.3.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron/universal.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "3.0.4",
+          "published": "2026-04-22T01:02:31.831Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "exports": "./dist/index.js",
+          "dependencies": {
+            "debug": "^4.3.1",
+            "plist": "^3.1.0",
+            "@electron/asar": "^4.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-G7mNdfZIdPbx54dTorGlV7SN7nHAKlbJU1NjjeuEo7RzEMYBG62+tKpA2VrzocGcvFLxqJI5XYIknca9EijwOw==",
+            "tarball": "https://registry.npmjs.org/@electron/universal/-/universal-3.0.4.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron/universal.git",
+            "type": "git"
+          }
+        },
+        {
+          "version": "3.0.5",
+          "published": "2026-06-28T16:17:17.662Z",
+          "engines": {
+            "node": ">=22.12.0"
+          },
+          "type": "module",
+          "exports": "./dist/index.js",
+          "dependencies": {
+            "debug": "^4.3.1",
+            "plist": "^3.1.0",
+            "@electron/asar": "^4.0.0"
+          },
+          "dist": {
+            "integrity": "sha512-LCGZyQOW2ZCAOQPCVIXv8QxxGNdsAOArgOEFivjgA3T+qqG96qKPTfcFEK7FTtLINxpkx0kmcSwliU9k1XWN2g==",
+            "tarball": "https://registry.npmjs.org/@electron/universal/-/universal-3.0.5.tgz"
+          },
+          "repository": {
+            "url": "git+https://github.com/electron/universal.git",
+            "type": "git"
+          }
+        }
+      ]
+    }
+  ]
+}

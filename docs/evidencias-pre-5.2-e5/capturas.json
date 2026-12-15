@@ -1,0 +1,101 @@
+[
+  {
+    "file": "produtos-light-125.png",
+    "source": ".cache/table-query/local/produtos-unidade-light-1920-z1.25.png",
+    "generatedAt": "2026-12-11T02:11:00.019Z",
+    "sha256": "1bfb886c87e137ebb4820623e08850bdaec0f66fef9a904e4de1afc75035e4c9",
+    "description": "Cabeçalho Unidade: renderer real, tema light, desktop1920 e zoom125%; dados sintéticos.",
+    "physical": false,
+    "synthetic": true
+  },
+  {
+    "file": "produtos-dark-125.png",
+    "source": ".cache/table-query/local/produtos-unidade-dark-1920-z1.25.png",
+    "generatedAt": "2026-12-11T02:11:00.617Z",
+    "sha256": "71a67fa7637f17f21b6af729e1601d62b5eb9e167989c4f033c1c77d07d72ece",
+    "description": "Cabeçalho Unidade: renderer real, tema dark, desktop1920 e zoom125%; dados sintéticos.",
+    "physical": false,
+    "synthetic": true
+  },
+  {
+    "file": "produtos-unidade-antes.png",
+    "source": ".cache/e5/header-before.png",
+    "generatedAt": "2026-12-11T01:17:39.920Z",
+    "sha256": "8a6e8129e8a753b4ac7f60b43237a2230ab4a08ef90d446e18c7dffd0fd80193",
+    "description": "Ocorrência inicial: cabeçalho comprimido; captura E.5 anterior à correção.",
+    "physical": false,
+    "synthetic": true
+  },
+  {
+    "file": "produtos-stress-640-200.png",
+    "source": ".cache/themes/dark/after/local/produtos-640x480-z2.png",
+    "generatedAt": "2026-12-11T01:41:15.267Z",
+    "sha256": "e305638a698ed0fcfac75dc16973c03cc70a96c41268275e0679d495aaddb100",
+    "description": "Falha registrada: área main24px no viewport CSS320×240. Não é cenário aprovado.",
+    "physical": false,
+    "synthetic": true
+  },
+  {
+    "file": "nova-compra-asar-light.png",
+    "source": ".cache/barcode/package/nova-compra-light-1366.png",
+    "generatedAt": "2026-12-11T01:59:38.465Z",
+    "sha256": "eac2903223894395a8ebc00ef8b9dce0d108ea896ea9845fe7cb36a29132262d",
+    "description": "Nova Compra/HID com teclado automatizado no ASAR; não comprova hardware.",
+    "physical": false,
+    "synthetic": true
+  },
+  {
+    "file": "nova-compra-asar-dark.png",
+    "source": ".cache/barcode/package/nova-compra-dark-1366.png",
+    "generatedAt": "2026-12-11T01:59:35.144Z",
+    "sha256": "3ef19c6f83894ee712c06bc3f533d8d2fb680e99666370d3e3cbd373e823801b",
+    "description": "Nova Compra/HID com teclado automatizado no ASAR; não comprova hardware.",
+    "physical": false,
+    "synthetic": true
+  },
+  {
+    "file": "impressao-asar-settings-light-1366-1.25.png",
+    "source": ".cache\\thermal\\package\\settings-light-1366-1.25.png",
+    "generatedAt": "2026-12-11T01:59:42.884Z",
+    "sha256": "2280a7590af66780634d70960f91dcb6bfc2b08cd86cf0e3a648000a59f91b1e",
+    "description": "Impressão/prévia em perfil sintético ASAR; spool simulado, sem envio físico.",
+    "physical": false,
+    "synthetic": true
+  },
+  {
+    "file": "impressao-asar-preview-light-1366-1.25.png",
+    "source": ".cache\\thermal\\package\\preview-light-1366-1.25.png",
+    "generatedAt": "2026-12-11T01:59:44.514Z",
+    "sha256": "53afec5e06d3a79fabb5a9337591266c43445147b5ef7f7882a6da8205173016",
+    "description": "Impressão/prévia em perfil sintético ASAR; spool simulado, sem envio físico.",
+    "physical": false,
+    "synthetic": true
+  },
+  {
+    "file": "impressao-asar-settings-dark-1366-1.25.png",
+    "source": ".cache\\thermal\\package\\settings-dark-1366-1.25.png",
+    "generatedAt": "2026-12-11T01:59:39.916Z",
+    "sha256": "af18c79c0b3ae981a3d52cb06e815930e53f0617bae171a8b7ae162c0ac817c2",
+    "description": "Impressão/prévia em perfil sintético ASAR; spool simulado, sem envio físico.",
+    "physical": false,
+    "synthetic": true
+  },
+  {
+    "file": "impressao-asar-preview-dark-1366-1.25.png",
+    "source": ".cache\\thermal\\package\\preview-dark-1366-1.25.png",
+    "generatedAt": "2026-12-11T01:59:41.542Z",
+    "sha256": "e1f1fde3e159d579c13b11377c3e0348c6a19ba1f06673aff5d55050c4f953e0",
+    "description": "Impressão/prévia em perfil sintético ASAR; spool simulado, sem envio físico.",
+    "physical": false,
+    "synthetic": true
+  },
+  {
+    "file": "comprovante-sintetico.png",
+    "source": ".cache\\thermal\\package\\receipt-cash.png",
+    "generatedAt": "2026-12-11T01:59:46.607Z",
+    "sha256": "30f280c9065186510caae3e6ef4ad24540ac1943af9f2455e9dc058a2959c748",
+    "description": "Renderização nativa do template oficial para venda sintética; não é fotografia de papel.",
+    "physical": false,
+    "synthetic": true
+  }
+]

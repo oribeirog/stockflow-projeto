@@ -1,0 +1,92 @@
+{
+  "recordedAt": "2026-12-12T00:37:31.701Z",
+  "perfStatus": "BLOQUEADA",
+  "filesystemStatus": "PENDENTE",
+  "newWorkloadsExecuted": 0,
+  "head": "14ac589533f39edeab6c2ff457776a04dcd53946",
+  "baselineFileCount": 776,
+  "staticFindings": [
+    "Benchmark financeiro chama apenas Node/SQLite e serviços oficiais. Não há timer, worker, subprocesso ou Electron em seu corpo. As funções de fixture/consulta examinadas não criam filas/timers.",
+    "O script original retém último documento, última correção e relatório de três amostras; cada medição retém somente20 durações. Não há prova estática de retenção causadora dos8,34GB.",
+    "close() chama implementação nativa, que finaliza statements e backups registrados antes de sqlite3_close. A conclusão efetiva e a fase do incidente histórico precisam de instrumentação dinâmica.",
+    "Statement/RowBuilder têm recursos nativos e referências N-API; process.memoryUsage.external não representa toda a memória SQLite. Não foi comprovado vazamento.",
+    "createMediaSnapshot fecha descritores em finally e fecha as conexões readonly antes do rename; backup() da biblioteca fecha o objeto de backup antes de resolver sua Promise.",
+    "Migração só começa depois de snapshot de fotos, backup SQLite e manifesto. Se o rename falha, a Promise rejeita e openDatabase fecha a conexão, sem recriar o banco.",
+    "Destinos são staging UUID exclusivos. O erro histórico não demonstra colisão de destino nem identifica o processo que bloqueou o rename.",
+    "Cache legado existente é compartilhado somente como fonte fechada; cada migrated(t) copia para raiz exclusiva. A inicialização concorrente desse cache tem condições distintas, sem prova de ligação ao EPERM histórico."
+  ],
+  "instrumentation": {
+    "worker": ".cache/e5-1/perf-worker.cjs",
+    "guard": ".cache/e5-1/perf-guard.ps1",
+    "filesystemWorker": ".cache/e5-1/fs-probe.cjs",
+    "syntaxChecked": true,
+    "dynamicallyValidated": false,
+    "phases": [
+      "boot",
+      "before-open",
+      "after-open",
+      "generation-start/end/progress",
+      "query-start/end",
+      "integrity-start/end",
+      "report-write-start/end",
+      "finally-enter",
+      "before-close",
+      "after-close",
+      "main-end",
+      "main-resolved",
+      "before-exit",
+      "exit"
+    ],
+    "metrics": [
+      "rss",
+      "heapTotal",
+      "heapUsed",
+      "external",
+      "arrayBuffers",
+      "heapLimit",
+      "prepareCalls(lower bound)",
+      "activeResources",
+      "handle/request constructor names",
+      "Windows working set",
+      "Windows private bytes"
+    ],
+    "limits": {
+      "smallProbeWorkingSetMiB": 128,
+      "smallProbePrivateMiB": 192,
+      "timeoutSeconds": 45,
+      "minimumFreeMiB": 768,
+      "systemPressureStopMiB": 512
+    },
+    "notes": "Sem process.exit forçado para obter sucesso; sem timers no worker. Supervisor encerra só o filho validado por PID/comando/runId/CreationDate. Nenhuma série automática. Volumes250/500 não executados."
+  },
+  "guards": [
+    {
+      "directory": "perf-10-reference-3fdc26c2-a704-4730-ab38-f9fbc4d9c216",
+      "at": "2026-12-12T00:34:08.9278007Z",
+      "freeBytes": 681234432,
+      "runId": "3fdc26c2-a704-4730-ab38-f9fbc4d9c216",
+      "minimumFreeBytes": 805306368,
+      "childStarted": false,
+      "reason": "INSUFFICIENT_FREE_MEMORY"
+    },
+    {
+      "directory": "perf-10-reference-7ec8c436-83d4-489b-8527-57576351d5ec",
+      "at": "2026-12-12T00:35:08.9125482Z",
+      "freeBytes": 422203392,
+      "runId": "7ec8c436-83d4-489b-8527-57576351d5ec",
+      "minimumFreeBytes": 805306368,
+      "childStarted": false,
+      "reason": "INSUFFICIENT_FREE_MEMORY"
+    }
+  ],
+  "safety": {
+    "dependencyChanges": false,
+    "lockfileChanged": false,
+    "commercialDataAccess": false,
+    "sourceProductChanges": false
+  },
+  "memoryAtRecording": {
+    "freeBytes": 1564446720,
+    "totalBytes": 17134968832
+  }
+}

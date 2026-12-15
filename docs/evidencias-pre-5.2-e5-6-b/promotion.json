@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-14T23:44:46.485Z",
+  "prerequisites": [
+    "experiment-ci-result.json",
+    "experiment-protocol-bounded-final-result.json",
+    "experiment-directed-result.json",
+    "experiment-asar-run-final-result.json"
+  ],
+  "baselineFilesPreservedBeforePromotion": 902,
+  "experimentalAsarEquivalent": true,
+  "changed": ["package.json", "package-lock.json", "tests/dependency-security.test.cjs"],
+  "added": ["tests/build-toolchain.test.cjs"],
+  "productionCodeChanges": [],
+  "ownerIssuerCopied": false,
+  "publicVerifierOnlyInExperiment": "owner-tools/licensing/public.cjs",
+  "issuerOrKeyMaterialCopied": false
+}

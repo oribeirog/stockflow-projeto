@@ -1,0 +1,82 @@
+{
+  "at": "2026-12-15T00:38:42.351Z",
+  "root": ".local-data\\test\\e56c-contract-hmko4G",
+  "runtimeGlob": [
+    {
+      "name": "baseline",
+      "consumer": "archiver-utils",
+      "expand": ["itens/um.txt"],
+      "mapping": [
+        {
+          "src": [
+            "C:/Users/guilh/OneDrive/Documentos/Workspace/stockflow-projeto/.local-data/test/e56c-contract-hmko4G/Produtos açúcar/itens/um.txt"
+          ],
+          "dest": "dest/itens/um.txt"
+        }
+      ],
+      "expectedForwardSlash": ["itens/um.txt"],
+      "compatible": true
+    },
+    {
+      "name": "baseline",
+      "consumer": "zip-stream/archiver-utils",
+      "expand": ["itens/um.txt"],
+      "mapping": [
+        {
+          "src": [
+            "C:/Users/guilh/OneDrive/Documentos/Workspace/stockflow-projeto/.local-data/test/e56c-contract-hmko4G/Produtos açúcar/itens/um.txt"
+          ],
+          "dest": "dest/itens/um.txt"
+        }
+      ],
+      "expectedForwardSlash": ["itens/um.txt"],
+      "compatible": true
+    },
+    {
+      "name": "glob15",
+      "consumer": "archiver-utils",
+      "expand": ["itens\\um.txt"],
+      "mapping": [
+        {
+          "src": [
+            "C:/Users/guilh/OneDrive/Documentos/Workspace/stockflow-projeto/.local-data/test/e56c-contract-hmko4G/Produtos açúcar/itens/um.txt"
+          ],
+          "dest": "dest/itens/um.txt"
+        }
+      ],
+      "expectedForwardSlash": ["itens/um.txt"],
+      "compatible": false
+    },
+    {
+      "name": "glob15",
+      "consumer": "zip-stream/archiver-utils",
+      "expand": ["itens\\um.txt"],
+      "mapping": [
+        {
+          "src": [
+            "C:/Users/guilh/OneDrive/Documentos/Workspace/stockflow-projeto/.local-data/test/e56c-contract-hmko4G/Produtos açúcar/itens/um.txt"
+          ],
+          "dest": "dest/itens/um.txt"
+        }
+      ],
+      "expectedForwardSlash": ["itens/um.txt"],
+      "compatible": false
+    }
+  ],
+  "runtimeArchiver": {
+    "compatible": false,
+    "code": null,
+    "message": "Archiver is not a function"
+  },
+  "buildRimraf": {
+    "compatible": false,
+    "code": null,
+    "message": "rimraf is not a function"
+  },
+  "emptyTempCleanup": {
+    "compatible": true
+  },
+  "ownedDirectoryPreserved": true,
+  "exploitAttempt": false,
+  "mainTreeChanged": false
+}

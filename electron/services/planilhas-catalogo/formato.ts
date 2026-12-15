@@ -1,5 +1,6 @@
 import ExcelJS from 'exceljs';
 import * as yauzl from 'yauzl';
+import { validarXmlPlanilha, XmlPlanilhaError } from './xml-limits';
 import { crc32 } from 'node:zlib';
 import { COLUNAS_CATALOGO, MODELO_CATALOGO } from '../../../shared/planilhas-catalogo';
 import { UNIDADES_COMERCIAIS } from '../../../shared/catalogos';
@@ -147,6 +148,7 @@ export async function verificarZip(bytes: Uint8Array) {
         if (error || !zip)
           return reject(new PlanilhaError('PLANILHA_INVALIDA', 'XLSX corrompido ou inválido.'));
         const seen = new Set<string>();
+        const xmlBudget = { elements: 0, cells: 0 };
         let declared = 0,
           actual = 0,
           settled = false;
@@ -175,6 +177,7 @@ export async function verificarZip(bytes: Uint8Array) {
               !/^[A-Za-z0-9_.\-[\] /]+$/.test(name) ||
               (!name.endsWith('/') && !/\.(xml|rels)$/i.test(name)) ||
               /vba|externalLinks|connections|embeddings|activeX|macrosheets/i.test(name) ||
+              /^xl\/(?:drawings|charts|media)\//i.test(name) ||
               entry.generalPurposeBitFlag & 1 ||
               ![0, 8].includes(entry.compressionMethod) ||
               ((entry.externalFileAttributes >>> 16) & 0xf000) === 0xa000
@@ -211,6 +214,17 @@ export async function verificarZip(bytes: Uint8Array) {
                   );
                   if (xml.includes('\0') || /encoding\s*=\s*["'](?!utf-8|utf8|us-ascii)/i.test(xml))
                     falha('XML deve usar UTF-8 sem conteúdo binário.');
+                  if (!name.endsWith('/')) {
+                    try {
+                      validarXmlPlanilha(xml, name, xmlBudget);
+                    } catch (error) {
+                      falha(
+                        error instanceof XmlPlanilhaError
+                          ? error.message
+                          : 'XML ou intervalos XLSX inválidos ou acima dos limites de processamento.',
+                      );
+                    }
+                  }
                   if (
                     /<!DOCTYPE|<!ENTITY|<(?:\w+:)?f(?:\s|>)|<hyperlink\b|<externalReference\b|TargetMode\s*=\s*["']External/i.test(
                       xml,

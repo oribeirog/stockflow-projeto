@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-14T21:42:05.120Z",
+  "restore": [
+    {
+      "file": "electron/services/planilhas-catalogo/xml-limits.ts",
+      "original": ".cache/e5-6-a/before/electron/services/planilhas-catalogo/xml-limits.ts",
+      "baselineSha256": "aaac7242883e1015746397ca1f71ff50f2ca400bfb2d17f76fb7c1d9223d436f",
+      "candidateSha256": "bc6f4e4b06d0d2b6b42b31545ed5b28224f8937f5039a7a5798ea0a7eae8d95d"
+    }
+  ],
+  "archiveAndRemove": [
+    {
+      "file": "tests/xlsx-defined-names.test.cjs",
+      "candidateSha256": "1079226c73d572da32263644e442bafdcbb2fb571458f2749c791fc6709f4433"
+    },
+    {
+      "file": "tests/fixtures/xlsx-excel-defined-names.json",
+      "candidateSha256": "7a7d72c141e6e8c6fddb51958756740169a422e6d96a3a1af652cd0d9b4d8a7c"
+    }
+  ],
+  "preserve": [
+    "all E5?E55B prior changes",
+    "formato.ts unchanged",
+    "dependencies and lockfile",
+    "financial E54 optimization",
+    "all databases, licenses, earlier ASARs",
+    "report and evidence"
+  ],
+  "rebuild": "npm.cmd run build:electron",
+  "cveMitigationWouldBeRemoved": true,
+  "automaticRollback": false
+}

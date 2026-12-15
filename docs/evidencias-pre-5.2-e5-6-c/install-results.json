@@ -1,0 +1,56 @@
+[
+  {
+    "name": "lock-runtimeGlob",
+    "cwd": ".cache/e56c-experiments/runtimeGlob",
+    "command": "npm.cmd install --package-lock-only --ignore-scripts --no-audit --no-fund",
+    "start": "2026-12-15T00:37:11.019Z",
+    "end": "2026-12-15T00:37:18.950Z",
+    "code": 0,
+    "log": ".cache/e5-6-c/lock-runtimeGlob.log"
+  },
+  {
+    "name": "ci-runtimeGlob",
+    "cwd": ".cache/e56c-experiments/runtimeGlob",
+    "command": "npm.cmd ci --ignore-scripts --no-audit --no-fund",
+    "start": "2026-12-15T00:37:18.951Z",
+    "end": "2026-12-15T00:37:23.654Z",
+    "code": 0,
+    "log": ".cache/e5-6-c/ci-runtimeGlob.log"
+  },
+  {
+    "name": "lock-runtimeArchiver",
+    "cwd": ".cache/e56c-experiments/runtimeArchiver",
+    "command": "npm.cmd install --package-lock-only --ignore-scripts --no-audit --no-fund",
+    "start": "2026-12-15T00:37:23.655Z",
+    "end": "2026-12-15T00:37:29.738Z",
+    "code": 0,
+    "log": ".cache/e5-6-c/lock-runtimeArchiver.log"
+  },
+  {
+    "name": "ci-runtimeArchiver",
+    "cwd": ".cache/e56c-experiments/runtimeArchiver",
+    "command": "npm.cmd ci --ignore-scripts --no-audit --no-fund",
+    "start": "2026-12-15T00:37:29.739Z",
+    "end": "2026-12-15T00:37:34.130Z",
+    "code": 0,
+    "log": ".cache/e5-6-c/ci-runtimeArchiver.log"
+  },
+  {
+    "name": "lock-buildRimraf",
+    "cwd": ".cache/e56c-experiments/buildRimraf",
+    "command": "npm.cmd install --package-lock-only --ignore-scripts --no-audit --no-fund",
+    "start": "2026-12-15T00:37:34.130Z",
+    "end": "2026-12-15T00:37:37.131Z",
+    "code": 0,
+    "log": ".cache/e5-6-c/lock-buildRimraf.log"
+  },
+  {
+    "name": "ci-buildRimraf",
+    "cwd": ".cache/e56c-experiments/buildRimraf",
+    "command": "npm.cmd ci --ignore-scripts --no-audit --no-fund",
+    "start": "2026-12-15T00:37:37.131Z",
+    "end": "2026-12-15T00:37:39.420Z",
+    "code": 0,
+    "log": ".cache/e5-6-c/ci-buildRimraf.log"
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "source": "npm ls --omit=dev --all --json; selected dependency names",
+  "routes": [
+    {
+      "pacote": "exceljs",
+      "versao": "4.4.0",
+      "caminho": ["exceljs@4.4.0"]
+    },
+    {
+      "pacote": "archiver",
+      "versao": "5.3.2",
+      "caminho": ["exceljs@4.4.0", "archiver@5.3.2"]
+    },
+    {
+      "pacote": "archiver-utils",
+      "versao": "2.1.0",
+      "caminho": ["exceljs@4.4.0", "archiver@5.3.2", "archiver-utils@2.1.0"]
+    },
+    {
+      "pacote": "glob",
+      "versao": "7.2.3",
+      "caminho": ["exceljs@4.4.0", "archiver@5.3.2", "archiver-utils@2.1.0", "glob@7.2.3"]
+    },
+    {
+      "pacote": "zip-stream",
+      "versao": "4.1.1",
+      "caminho": ["exceljs@4.4.0", "archiver@5.3.2", "zip-stream@4.1.1"]
+    },
+    {
+      "pacote": "archiver-utils",
+      "versao": "3.0.4",
+      "caminho": ["exceljs@4.4.0", "archiver@5.3.2", "zip-stream@4.1.1", "archiver-utils@3.0.4"]
+    },
+    {
+      "pacote": "glob",
+      "versao": "7.2.3",
+      "caminho": [
+        "exceljs@4.4.0",
+        "archiver@5.3.2",
+        "zip-stream@4.1.1",
+        "archiver-utils@3.0.4",
+        "glob@7.2.3"
+      ]
+    },
+    {
+      "pacote": "unzipper",
+      "versao": "0.10.14",
+      "caminho": ["exceljs@4.4.0", "unzipper@0.10.14"]
+    },
+    {
+      "pacote": "rimraf",
+      "versao": "2.6.3",
+      "caminho": ["exceljs@4.4.0", "unzipper@0.10.14", "fstream@1.0.12", "rimraf@2.6.3"]
+    },
+    {
+      "pacote": "glob",
+      "versao": "7.2.3",
+      "caminho": [
+        "exceljs@4.4.0",
+        "unzipper@0.10.14",
+        "fstream@1.0.12",
+        "rimraf@2.6.3",
+        "glob@7.2.3"
+      ]
+    }
+  ]
+}

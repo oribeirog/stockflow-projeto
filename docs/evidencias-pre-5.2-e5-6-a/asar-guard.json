@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-14T21:54:58.917Z",
+  "archive": "release/e56a-development/win-unpacked/resources/app.asar",
+  "archiveSha256": "b9155d0b15c613bd900196a2d8d400146cf547d827defa9f99eec9a5034e11d8",
+  "compiledFiles": [
+    {
+      "file": "dist/electron/services/planilhas-catalogo/xml-limits.js",
+      "sha256": "016b6e328f33b6778ec64354bf35d2d04b3e3ef4334c2002b64e79f1be7e7fc6",
+      "matchesTestedBuild": true
+    },
+    {
+      "file": "dist/electron/services/planilhas-catalogo/formato.js",
+      "sha256": "04f141bb6dbffc339e40ffbb28be9633f7a83406b917f2d06e0f1ad1ceef625f",
+      "matchesTestedBuild": true
+    },
+    {
+      "file": "dist/electron/services/financeiro.js",
+      "sha256": "6387505dec5d0bbc660b84d5e66c666e9a4427ab237b5943598117e5237b55ff",
+      "matchesTestedBuild": true
+    },
+    {
+      "file": "dist/electron/services/financeiro-reconciliation.js",
+      "sha256": "97f91a265dfc90b62409726ce1d08a116b286b7e1eb7d52dc1406d2060286248",
+      "matchesTestedBuild": true
+    },
+    {
+      "file": "dist/electron/services/financeiro-read-scope.js",
+      "sha256": "5c9f55ae8079332b435be844541f8343c883b0732736d5edd63ef550cdb488b0",
+      "matchesTestedBuild": true
+    }
+  ],
+  "semanticGuardPresent": true,
+  "financialE54CompiledUnchanged": true,
+  "upstreamExcelJsChanged": false,
+  "newIpcChannels": false,
+  "archivedCodeExecutedByAudit": false
+}

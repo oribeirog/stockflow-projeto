@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-14T23:46:48.563Z",
+  "restore": [
+    {
+      "file": "package.json",
+      "original": ".cache/e5-6-b/before/package.json",
+      "baselineSha256": "03b86b1800ecf9f1289ae6c9934208e4d8e3176527470aa08dc20cd33a1552fa",
+      "candidateSha256": "8196711b82e91ca80d5d642d1b07fabc4be339e649a4a6444a2066805069988e"
+    },
+    {
+      "file": "package-lock.json",
+      "original": ".cache/e5-6-b/before/package-lock.json",
+      "baselineSha256": "4e4f2b1d0e986c2cc7c684ab04d419c5ca922b41d08ec1fccba839c81c30e37c",
+      "candidateSha256": "b0bf59eae5ebf0b7069b51ed7ea70f1244209022a1e6f793b754d6809cc98d94"
+    },
+    {
+      "file": "tests/dependency-security.test.cjs",
+      "original": ".cache/e5-6-b/before/dependency-security.test.cjs",
+      "baselineSha256": "f15ba8f75603321fd9ef9881cb237810ca10083ac29065ef99e1d04031b52e46",
+      "candidateSha256": "4a9503f2e72cd5a056be2e0ed6254e8b80404040c54cbb71598dd22fd8ee344b"
+    }
+  ],
+  "archiveOnly": [
+    {
+      "file": "tests/build-toolchain.test.cjs",
+      "candidateSha256": "32c745c3b31d3e4b028b4c767db8a10dc6294109513e3bae24f80b4416d062f7"
+    }
+  ],
+  "reinstall": [
+    "npm.cmd ci --ignore-scripts --no-audit --no-fund",
+    "node scripts/native.mjs",
+    "npm.cmd run build"
+  ],
+  "preserve": [
+    "E5.2 production security changes",
+    "E5.4 financial optimization",
+    "E5.6-A semantic preflight",
+    "all databases/licenses/backups/evidence/prior ASARs"
+  ],
+  "automaticRollback": false,
+  "reintroducesKnownTarAndMinimatchBuildRisks": true
+}

@@ -1,0 +1,173 @@
+{
+  "data": "2026-12-11T01:45:24.812Z",
+  "os": "Windows_NT 10.0.19045 x64",
+  "cpu": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz",
+  "node": "v26.13.0",
+  "sqlite": "3.53.4",
+  "directory": "<perfil sintético isolado>",
+  "samples": [
+    {
+      "vendas": 50,
+      "generationMs": 1898.6678000000002,
+      "movimentos": 39,
+      "parcelas": 99,
+      "correcoes": 9,
+      "queries": {
+        "listagem": {
+          "medianaMs": 5.277,
+          "p95Ms": 8.188,
+          "maxMs": 12.912
+        },
+        "filtro": {
+          "medianaMs": 5.712,
+          "p95Ms": 8.231,
+          "maxMs": 33.659
+        },
+        "paginacaoFinal": {
+          "medianaMs": 5.11,
+          "p95Ms": 6.303,
+          "maxMs": 6.933
+        },
+        "resumo": {
+          "medianaMs": 0.226,
+          "p95Ms": 0.258,
+          "maxMs": 0.262
+        },
+        "movimentos": {
+          "medianaMs": 0.256,
+          "p95Ms": 0.302,
+          "maxMs": 0.305
+        },
+        "detalheMovimento": {
+          "medianaMs": 0.697,
+          "p95Ms": 0.819,
+          "maxMs": 0.955
+        },
+        "reembolsos": {
+          "medianaMs": 2,
+          "p95Ms": 3.613,
+          "maxMs": 5.924
+        },
+        "detalheReembolso": {
+          "medianaMs": 0.241,
+          "p95Ms": 0.34,
+          "maxMs": 0.359
+        },
+        "detalheCorrecao": {
+          "medianaMs": 1.092,
+          "p95Ms": 2.154,
+          "maxMs": 2.26
+        }
+      }
+    },
+    {
+      "vendas": 200,
+      "generationMs": 22085.234500000002,
+      "movimentos": 159,
+      "parcelas": 399,
+      "correcoes": 34,
+      "queries": {
+        "listagem": {
+          "medianaMs": 4.992,
+          "p95Ms": 5.216,
+          "maxMs": 5.228
+        },
+        "filtro": {
+          "medianaMs": 5.586,
+          "p95Ms": 5.87,
+          "maxMs": 5.931
+        },
+        "paginacaoFinal": {
+          "medianaMs": 5.45,
+          "p95Ms": 6.227,
+          "maxMs": 6.769
+        },
+        "resumo": {
+          "medianaMs": 0.231,
+          "p95Ms": 0.289,
+          "maxMs": 0.37
+        },
+        "movimentos": {
+          "medianaMs": 0.309,
+          "p95Ms": 0.415,
+          "maxMs": 0.487
+        },
+        "detalheMovimento": {
+          "medianaMs": 0.822,
+          "p95Ms": 1.16,
+          "maxMs": 10.928
+        },
+        "reembolsos": {
+          "medianaMs": 4.849,
+          "p95Ms": 5.122,
+          "maxMs": 5.126
+        },
+        "detalheReembolso": {
+          "medianaMs": 0.23,
+          "p95Ms": 0.248,
+          "maxMs": 0.256
+        },
+        "detalheCorrecao": {
+          "medianaMs": 6.53,
+          "p95Ms": 6.729,
+          "maxMs": 6.939
+        }
+      }
+    },
+    {
+      "vendas": 500,
+      "generationMs": 214900.0328,
+      "movimentos": 409,
+      "parcelas": 999,
+      "correcoes": 84,
+      "queries": {
+        "listagem": {
+          "medianaMs": 5.686,
+          "p95Ms": 5.897,
+          "maxMs": 6.36
+        },
+        "filtro": {
+          "medianaMs": 6.426,
+          "p95Ms": 6.818,
+          "maxMs": 6.918
+        },
+        "paginacaoFinal": {
+          "medianaMs": 5.922,
+          "p95Ms": 6.236,
+          "maxMs": 6.273
+        },
+        "resumo": {
+          "medianaMs": 0.239,
+          "p95Ms": 0.322,
+          "maxMs": 0.429
+        },
+        "movimentos": {
+          "medianaMs": 0.344,
+          "p95Ms": 0.446,
+          "maxMs": 0.475
+        },
+        "detalheMovimento": {
+          "medianaMs": 1.163,
+          "p95Ms": 180.08,
+          "maxMs": 919.199
+        },
+        "reembolsos": {
+          "medianaMs": 43.975,
+          "p95Ms": 154.609,
+          "maxMs": 2047.41
+        },
+        "detalheReembolso": {
+          "medianaMs": 0.224,
+          "p95Ms": 0.325,
+          "maxMs": 0.402
+        },
+        "detalheCorrecao": {
+          "medianaMs": 36.334,
+          "p95Ms": 37.088,
+          "maxMs": 37.101
+        }
+      }
+    }
+  ],
+  "notes": "Warm OS cache; fixture generation excluded. Synchronous main-process services, not renderer or startup timings. 20 calls per query after one warmup."
+}

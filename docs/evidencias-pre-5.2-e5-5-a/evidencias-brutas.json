@@ -1,0 +1,118 @@
+{
+  "benchmarkAndReopen": [
+    {
+      "folder": ".cache/e5-1/perf-500-cooperative-3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "files": [
+        {
+          "name": "guard.json",
+          "sha256": "122c655f2236e7610826473fd80ec1eb26655bfd7357923ff1887302eea7aa7f"
+        },
+        {
+          "name": "phases.jsonl",
+          "sha256": "5bd8ecdd93714b4450d2c04b6d83bfe7dc01ab210ba4d5a0e07535af51605cf9"
+        },
+        {
+          "name": "profile.json",
+          "sha256": "ed167d9881a2b4e58ce1bfe96bf7ef5f2139276f7d5c0cfcd0b77990e003742e"
+        },
+        {
+          "name": "result.json",
+          "sha256": "69b74455fc35275c35b460ae7a09ff369f9a7ee6657c01a9f2e05b2495ce5680"
+        },
+        {
+          "name": "sql-profile.json",
+          "sha256": "dd667a58ada5ef31530737ca352a31d14e02f9baed72b6fa44008b6e242bf000"
+        },
+        {
+          "name": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "windows-memory.jsonl",
+          "sha256": "4a63525e9e0ae3051084b4cfd0ee514d7c16edc5bc1d07afc8ad8aa927c21a87"
+        }
+      ]
+    },
+    {
+      "folder": ".cache/e5-1/perf-500-reopen-3fe8c577-b115-450b-b65d-0472478cdc19",
+      "files": [
+        {
+          "name": "guard.json",
+          "sha256": "ff65d40f7b2e18ee83ae4fa20a8992822e84255d2eef23fd0078562059df49ee"
+        },
+        {
+          "name": "phases.jsonl",
+          "sha256": "40df89370098a4e5d3eed12a3191f6bd5aaad6966e073e5efd9e9bfda40da8d6"
+        },
+        {
+          "name": "result.json",
+          "sha256": "e0fdf4877bbafcb3d030e58521f3c4dacbca6d3d23d85f4a25a463345f07bc98"
+        },
+        {
+          "name": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "windows-memory.jsonl",
+          "sha256": "af002a99685f0c5ea1fa62591ca24c65263ee11cb8bfd5805e556f3f9353e533"
+        }
+      ]
+    }
+  ],
+  "localLogs": [
+    {
+      "file": ".cache/e5-5-a/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": ".cache/e5-5-a/format-check.log",
+      "sha256": "51be615e73c31910e9b5d4ff77fef62378d92d29b5260636c208026700edc5d0"
+    },
+    {
+      "file": ".cache/e5-5-a/inventory.log",
+      "sha256": "8e8405295473f83541d61b9ca831b2b32e4c699dd81f88cebb78dee85cdda726"
+    },
+    {
+      "file": ".cache/e5-5-a/reopen.log",
+      "sha256": "d49dc5a14cba565eb8090d8cd40481cead80854b0a9240aed174cf26050ecf25"
+    },
+    {
+      "file": ".cache/e5-5-a/run.log",
+      "sha256": "4b90e31b4a07f6f9f2ba0b530c613f55419fbb5216cd1826a269bab1a52a35ac"
+    }
+  ],
+  "localControlFiles": [
+    {
+      "file": ".cache/e5-5-a/attempt.json",
+      "sha256": "5c9f921703f9237c345bac098f59a1f017662da97e58412caa6b6e2e1fba177e"
+    },
+    {
+      "file": ".cache/e5-5-a/completion.json",
+      "sha256": "01cf8e5a6b9eca98f1cc850fd3eb0eecf1f01fed356a7fe09e52cc45abcefc5d"
+    },
+    {
+      "file": ".cache/e5-5-a/reopen-attempt.json",
+      "sha256": "0dc98182d9498d267dc81d36aa5442fd8268a06a0a4de145305f1aeb56459083"
+    },
+    {
+      "file": ".cache/e5-5-a/reopen-completion.json",
+      "sha256": "87ae9cab7502d96378ffec35c611b970276fe3c926a40ea1c9de4ad87d2ed2c2"
+    },
+    {
+      "file": ".cache/e5-5-a/inventory-exit.json",
+      "sha256": "5efb7edb2021d30675f108c3a6df274ffb97db67d16d4a7a85672afbdc87594e"
+    },
+    {
+      "file": ".cache/e5-5-a/format-result.json",
+      "sha256": "ac625080fbc71f2a8b57a98457c16d08eccadc1096cf395c8d17984c6ca64682"
+    }
+  ]
+}

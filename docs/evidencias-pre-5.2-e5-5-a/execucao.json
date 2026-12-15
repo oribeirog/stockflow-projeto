@@ -1,0 +1,127 @@
+{
+  "folder": ".cache/e5-1/perf-500-cooperative-3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+  "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+  "identityVerified": true,
+  "allPhasePidsMatch": true,
+  "creationDate": "2026-12-14T16:18:19.8173400Z",
+  "commandSha256": "61c5763affe174fa1103b21e6d0429885d828ff827ebda161a2decbca234fa3a",
+  "naturalExit": true,
+  "finallyEntered": true,
+  "closed": true,
+  "reportWrittenBeforeCloseAndNotUsedAlone": true,
+  "postCloseNaturalExit": true,
+  "durationMs": 29797,
+  "peakWorkingSetBytes": 175865856,
+  "peakPrivateBytes": 155045888,
+  "prepares": 92412,
+  "executions": 4869036,
+  "prepareMs": 4163.69379999979,
+  "executionMs": 15279.722600000438,
+  "sqlTemplates": 163,
+  "financialReconciliation": {
+    "calls": 1138,
+    "inclusiveMs": 20723.390800000012,
+    "exclusiveMs": 20723.390800000012,
+    "prepares": 44266,
+    "executions": 4812724
+  },
+  "snapshotSha256": "d485ca747ca7f9e5f347c4f89720fb4ea191523d2081f2d55a836ccca33d6914",
+  "sample": {
+    "vendas": 500,
+    "queries": {
+      "listagem": {
+        "medianaMs": 5.806799999998475,
+        "p95Ms": 6.321399999997084,
+        "maxMs": 7.940500000000611
+      },
+      "filtro": {
+        "medianaMs": 7.486000000000786,
+        "p95Ms": 10.30739999999787,
+        "maxMs": 12.757000000001426
+      },
+      "paginacaoFinal": {
+        "medianaMs": 6.078000000001339,
+        "p95Ms": 8.120200000001205,
+        "maxMs": 9.446099999997386
+      },
+      "resumo": {
+        "medianaMs": 0.31630000000222935,
+        "p95Ms": 0.3922999999995227,
+        "maxMs": 0.4720999999990454
+      },
+      "movimentos": {
+        "medianaMs": 0.3367999999973108,
+        "p95Ms": 0.4017000000021653,
+        "maxMs": 0.413300000000163
+      },
+      "detalheMovimento": {
+        "medianaMs": 1.08889999999883,
+        "p95Ms": 1.2128000000011525,
+        "maxMs": 1.2708999999995285
+      },
+      "reembolsos": {
+        "medianaMs": 5.624100000000908,
+        "p95Ms": 5.980100000000675,
+        "maxMs": 8.700200000002951
+      },
+      "detalheReembolso": {
+        "medianaMs": 0.45309999999881256,
+        "p95Ms": 0.49690000000191503,
+        "maxMs": 0.5226000000002387
+      },
+      "detalheCorrecao": {
+        "medianaMs": 40.26049999999668,
+        "p95Ms": 44.747299999999086,
+        "maxMs": 45.00730000000112
+      }
+    },
+    "movimentos": 384,
+    "parcelas": 999,
+    "correcoes": 84
+  },
+  "guard": {
+    "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+    "worker": "perf",
+    "batchSize": 1,
+    "profileSql": true,
+    "volume": 500,
+    "variant": "cooperative",
+    "pid": 11816,
+    "creationDate": "2026-12-14T16:18:19.8173400Z",
+    "reason": "NATURAL_EXIT",
+    "monitorError": null,
+    "exitCode": 0,
+    "durationMs": 29797,
+    "peakWorkingSetBytes": 175865856,
+    "peakPrivateBytes": 155045888,
+    "memorySamples": 186,
+    "workerSha256": "278419252a5ecc7e61748fba427e457a34b0df8ee52b12b869c376be3d6868a7",
+    "limits": {
+      "workingSetMB": 512,
+      "oldSpaceMB": 0,
+      "timeoutSeconds": 240,
+      "privateMB": 768
+    },
+    "commandSha256": "61c5763affe174fa1103b21e6d0429885d828ff827ebda161a2decbca234fa3a",
+    "output": "<repo>\\.cache\\e5-1\\perf-500-cooperative-3fc4db72-fbe3-44e4-9838-bd2c6c903a4c"
+  },
+  "command": "node scripts/benchmark-financeiro.cjs --volume=500 --permit-large --profile-sql --timeout-seconds=240",
+  "singleAttempt": 1,
+  "automaticRetries": 0,
+  "cumulativeScenario": false,
+  "phases": {
+    "generationMs": 27786.398699999998,
+    "queriesMs": 1527.3603000000003,
+    "integrityMs": 104.2980000000025,
+    "reportWriteMs": 0.6765999999988708,
+    "finallyToClosedMs": 17.79820000000109,
+    "closeMs": 7.48660000000018
+  },
+  "schema": 7,
+  "revision": "receipts-checkpoints",
+  "batchSize": 1,
+  "profileSql": true,
+  "businessSha256": "8e71ba106c8669dace0607288ffc2a97dce83689c9e50ce376eb89837536a390",
+  "sameSqlTemplatesAs250": true,
+  "sqlErrors": 0
+}

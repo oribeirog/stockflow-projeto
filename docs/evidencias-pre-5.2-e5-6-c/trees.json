@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-15T10:00:50.230Z",
+  "before": {
+    "file": ".cache/e5-6-c/tree-before.json",
+    "sha256": "b1c9b947ec36f9d8c5ef27587f016b07a8e921b873c0545886f34906560caa69",
+    "command": {
+      "command": "npm.cmd ls --all --json",
+      "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto",
+      "code": 0,
+      "at": "2026-12-15T00:35:55.326Z",
+      "stderr": ""
+    }
+  },
+  "after": {
+    "file": ".cache/e5-6-c/tree-final.json",
+    "sha256": "b1c9b947ec36f9d8c5ef27587f016b07a8e921b873c0545886f34906560caa69",
+    "command": {
+      "command": "npm.cmd ls --all --json",
+      "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto",
+      "code": 0,
+      "at": "2026-12-15T00:45:09.157Z",
+      "stderr": ""
+    }
+  },
+  "fullTreesIdentical": true,
+  "mainNpmLsExit": 0,
+  "mainDependencyVersionsUnchanged": true,
+  "peerOmit": {
+    "tree": {
+      "file": ".cache/e5-6-c/tree-peer-omit.json",
+      "sha256": "547b0b70c993137ac29c8bacfa7d816548158b77a8f5d6d8058730202fc89ef2",
+      "command": {
+        "command": "npm.cmd ls --all --json",
+        "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto\\.cache\\e56c-experiments\\buildPeerOmit",
+        "code": 1,
+        "at": "2026-12-15T00:41:16.070Z",
+        "stderr": "npm error code ELSPROBLEMS\nnpm error missing: electron-builder-squirrel-windows@26.18.1, required by app-builder-lib@26.18.1\nnpm error missing: @emnapi/core@^1.7.1 || 2.0.0-beta.2, required by @napi-rs/wasm-runtime@1.2.6\nnpm error A complete log of this run can be found in: C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto\\.cache\\npm\\_logs\\2026-12-15T00_41_14_636Z-debug-0.log\n"
+      }
+    },
+    "problems": [
+      "missing: electron-builder-squirrel-windows@26.18.1, required by app-builder-lib@26.18.1",
+      "missing: @emnapi/core@^1.7.1 || 2.0.0-beta.2, required by @napi-rs/wasm-runtime@1.2.6"
+    ],
+    "mainApplied": false
+  },
+  "graphs": "chains.json"
+}

@@ -1,0 +1,1234 @@
+{
+  "at": "2026-12-14T17:20:53.026Z",
+  "staged": "",
+  "notStagedAutomatically": true,
+  "trackedChanges": 13,
+  "untrackedFiles": 138,
+  "categories": {
+    "documentacao-evidencia": 119,
+    "producao": 7,
+    "dependencias-E52": 2,
+    "harness-auditoria": 14,
+    "teste-fixture-sintetica": 9
+  },
+  "findings": [],
+  "files": [
+    {
+      "file": "docs/evidencias-pre-5.2-e5-1/README.md",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 2121,
+      "sha256": "5ca6bab39aed64b0ae8a95e60605f03c170f10b2eb4979391cc1c2e4b9d44c43",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-1/baseline.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 91260,
+      "sha256": "ece803932486d9ef9b0190b03b3041f4952423646107387331106295ac57f1a5",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-1/diagnostico-parcial.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3967,
+      "sha256": "4a1fb352e010037d52067d60c6bf2007be6d748f1b788426c88bc4c0f27e4b0d",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-1/execucoes.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 1022781,
+      "sha256": "e804fd0181eb884d947fbe7c0342c6269ee154e642f046bddac87f3ff8bbb237",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-1/preservacao.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3099,
+      "sha256": "d8457b5f68d3ee4556250dde3654f2e127bcaae1143cabd2ed1751577deb3fa4",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-1/validacoes.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 6594,
+      "sha256": "36588468a640952556795737a7820643a8452c122e10068ec4f2999e291af509",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/README.md",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3729,
+      "sha256": "19c03a61bd7291eb7d7f4122a8dc5dd1c379ad0c99b3316b2d14d6dbd7a715c4",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/advisories-current.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 72135,
+      "sha256": "f72a04ee55e1cd778f3b37ccb7cb3e36313a1d3b73362c06cfbbaa4edd32c2a8",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/alternativas.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3648,
+      "sha256": "db052fab104404bf2c28708c03affa470c65597ab5a35a1fded7d0272638a616",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/asar-after-development.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 22657,
+      "sha256": "a3d8b45de1734833a282bc61d2335f7083ccb4f6bbb5103f16b18a75e4b07948",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/asar-before-development.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 44752,
+      "sha256": "1954aaf361d002e5aa06fc6ea0cbde5458f9142b27ed729a433efe3bbb87ba11",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/asar-before-isolated.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 44771,
+      "sha256": "bd944a48bfb7fce8d86443f4452f10816497cfbed74254d60c236767d15f21fd",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/audit-all-after.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 19562,
+      "sha256": "cd61282f0dd37a966ada0f8751a290b4adddb3d15583b564fc4ca24889e2d991",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/audit-all-before.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 29165,
+      "sha256": "8f5848636d939916638f49e5dee8f7a4b3aa892b40ba91374450fee45a4cebf5",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/audit-production-after.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 2725,
+      "sha256": "4d7864f554036294f98ef6435fead6edb5fa7f4b7cd732c2698a339082068087",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/audit-production-before.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3880,
+      "sha256": "1627cda5cbd46f0f0dc2dd1f2992c9e597cee52ed33f3aac801b541aaf5e2d88",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/baseline.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 405096,
+      "sha256": "647a84a791021bb3c551908d9f9766b857b8cf96c42f41e8bc0d099a1cc5dd35",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/build-consumer-current.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 2940,
+      "sha256": "e4fd5d09cd784d83328c522dcedfe4f517a6221908317384205cb8434fdb4672",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/candidate-environment.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 574,
+      "sha256": "925704e79fc7eb53f241d97862c5aa51e2ef9a9d9c905eb2d842c603c4b75d07",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/cve-records.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 38050,
+      "sha256": "904927b72fa1f65815eb5c988790f5e42509450f0ed5f39d95155c1c6151df8d",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/experiment-log-index.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 12987,
+      "sha256": "043c0262ad8baed242d608c267c15bdcf6ba17323501ee5683e4d9cdadf59eb6",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/harness-http.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 869,
+      "sha256": "e0c33ccc79c815e2289376060eb8258091f1163b65b132a8312532d26c35b92a",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/installed-after.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 186440,
+      "sha256": "bac28f664455e12cc9ae79fc16c8bb1dff0482b8031407edeecb274844db600d",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/lock-comparison.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 9456,
+      "sha256": "501304c764ed55194de9ca8d046aedea39155f386f6aa918362fb7b569b89047",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/preservacao.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3000,
+      "sha256": "f1151c28b2b5480a383f5155d0c331a34675cc6904f2d2a2ff1bbf9d25cc99cf",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/promotion.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 1878,
+      "sha256": "77a5f15712d4209fea37bea4096d1632ae9af9c86f92be82c12e91c698bd4fa9",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/registry-current.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 11712,
+      "sha256": "1fdc2c0f030014f9625e07b0cd862c452a4d76c64040f3f33b01aa08245d9dd0",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/runtime-trace-before.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 358,
+      "sha256": "944a2e887fba30ff17d7840906569534df26378c6b2440b92fca0f5f5c521dd3",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/runtime-trace-candidate.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 351,
+      "sha256": "5ea8a3f6fd98a97b03e69759b1e713983cd396ef0610567b8563bc966e59ddfb",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-2/validacoes.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 20194,
+      "sha256": "5d9230ac8a75dcb2d8ada2c37281821e7b008ffb9a7a1fe5559a17d9ba012420",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-3/README.md",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 2438,
+      "sha256": "b9777230c26d6df389c6238c2bcc307c30c38209d30f216169a34249673a5595",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-3/baseline.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 95611,
+      "sha256": "da3d721cedb970ddfda463cad30104684e5085091cc1aa7a2666531dbd1ebb97",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-3/comparacoes.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 1311,
+      "sha256": "8e244a9849f649fba9c77235ea7e84555b3201aaeff36c361b3f5b5ef5174d7f",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-3/execucoes.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 185159,
+      "sha256": "958de2ac2ca0600c42453e2a4b52b6fb8dc7309361994ac606e1a0e0d9d45c65",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-3/preservacao.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3837,
+      "sha256": "86afb0a8ddf7987825936faead45e3f0798ed5ce1a110dc5aad0e629f24ecec5",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-3/query-plans.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3054,
+      "sha256": "818f5f61953c184ce0b53d62b878eed161408f794dd34573bc41e1efe55dd882",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-3/sql-100.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 203642,
+      "sha256": "3bbe2fa8e1fc102eb2b3a57da21cb96fa210b9e34992930e4a96b288cc834083",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-3/sql-25.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 189015,
+      "sha256": "8780e5d7de87bdb2c7e75258934aa5ca845c7193121c9f09befe3210c3879729",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-3/sql-250.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 232882,
+      "sha256": "4066e061fd9110d880fdcb237f1f544a2582026eb616a43e3ae795e0a448e5c8",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-3/sql-50.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 193855,
+      "sha256": "5e457707ff0598bef13648347c049f59f02c903fa3934275029f2bed2779cb14",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-3/validacoes.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 5001,
+      "sha256": "f31cd3ab2e465f1f63d6236c58abacb3ea780df3dcefd61fe654c60aca46ad66",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/README.md",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3102,
+      "sha256": "716b217557460a41f8ab748dc77065facac6e5e8c9cc7b36d3e132d36e630655",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/asar-financeiro.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 258,
+      "sha256": "e2328ec4ef6be44772169dc0a9b01bd28d8f9b4f6cddc8baaa832dff3a6f66ef",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/asar-inventario.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 22657,
+      "sha256": "49dec8ca06b38fea205868a586cc3a348c08da72608513d585d077a5d8da9751",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/baseline.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 96956,
+      "sha256": "edaca76a3b56e6e29501491e1a90038303587729902127251724d05eff2d7645",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/controles-sem-profiler.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 982,
+      "sha256": "cb688d1cb71802002dbdb8ec12946352c03cb4cd258e0fae05008671153eeefc",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/corpo-reconciliacao.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 252,
+      "sha256": "d27ac642c43498ca968e31569c14cbbdd02e9f1fbd86ecd71575f9622de3349e",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/diferencas-relogio-inicial.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 10659,
+      "sha256": "7288f1d548d09bb23fee77ad1e51854d031fd5543322f887d1c6e8a245953926",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/equivalencia-cenarios.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 645,
+      "sha256": "5d53470559fc140b5d3d21886c9367632e34809676ba8b9b6a40e4dc99163152",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/equivalencia-desempenho.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 802,
+      "sha256": "1142581975cada5ce9079240b681200d3415b3203d7a14fff8bf2a4b716ce0bb",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/fixture-inicial.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 275,
+      "sha256": "535dc43124188b2acece4384d957d3e2d9d4711cac651e74f0fa8827da3d382c",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/limites-escrita.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 127,
+      "sha256": "7417f25b925be7a5ff3d98a8a5f41d58c1f72118ccf0f6a4923be17fe8a086b6",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/logs-locais.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 6055,
+      "sha256": "4c3412b4a8346f6e63359b9cca762f79807ea7a34dc73add28b8b5998a971591",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/medicoes.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 363975,
+      "sha256": "47518cd80e459212c034f14cf7cf10bd3250507eb7774a9149e4959532d3d18a",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/preservacao.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 2850,
+      "sha256": "abca980a6112ad44ee2a2b4ebab701c11864a2f0aae5c5f9348f998d1db5c38f",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/rollback.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 1956,
+      "sha256": "f11af0123f8fe2d1ed48c9ab382f1343379fb086ee6d39f731a49b113cf6028f",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/sql-templates.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 131271,
+      "sha256": "27e6fb98d624a9fac15aedff9bcce2d66d7680b7c010bf2e81f8ee0f362ba261",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-4/validacoes.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 15795,
+      "sha256": "5ccd73ec0a3791e54416b3977f932d8f8a65fc4873a79ea46440fb88c7c56371",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-a/README.md",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 2093,
+      "sha256": "1e661b3163b7284e90cb9840d06183f3668d133fb305188e29c8f1293b19b29b",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-a/baseline.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 100837,
+      "sha256": "06f0389eb9d191532f797005a6a12e580ae07ad0748404108d83c3678b903ca6",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-a/comparacao-referencia-250.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 571,
+      "sha256": "7345417239687abffe29bf22528bc457daa9351bfc8ebfc6ffa2610d563a3d60",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-a/evidencias-brutas.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3897,
+      "sha256": "0d2e4a45c2fef9fe2867bf73054de95884dac2bf94ce7e39e768b9c09f9db538",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-a/execucao.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3944,
+      "sha256": "6f99c71066af7615bb70367ba77f73d0df1608f5d4a5bcaf4ef23307cf2d6fc0",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-a/integridade-projecoes.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 5676,
+      "sha256": "b4507b031d614e5adc67352c3d681620de697b31764a202388be8acf02638c8c",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-a/memoria-fases.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 23909,
+      "sha256": "e04b153a6766aa2617840fce34d95185ef315279d3ece2b3d149c46db9cb194b",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-a/memoria-windows.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 38801,
+      "sha256": "7b62c95fd7c3c20de53d3503704429cb0b83de5b50362b37213fdbd0274de5bf",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-a/precondicoes.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3106,
+      "sha256": "540469508e1897adb175c3a691948dff925f6b3861ca5f8ffe3d3d8c5e9c9b46",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-a/preservacao.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3013,
+      "sha256": "4d2abbac4d01cfbbb7232ebe1df3969373548bbbee5c637eceff82dc3171f662",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-a/reaberturas.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 8367,
+      "sha256": "d74453ab433348e27a0a2753f4d1dad12b4a9b5dae98624ec018b0ad5f096537",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-a/sql-profile.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 282695,
+      "sha256": "5a89f077d3cdb53a64a874a11f5cd2d25edd5c24c462fd5a03cdbcd6a666e00b",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-a/validacoes.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 2024,
+      "sha256": "505707a9f2f9824acf868952ad5a82060a7c455138b0ffc82b2cecba017a391f",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/README.md",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 2735,
+      "sha256": "ee963705f1e9ff1274f43a798b6aac0f6c071b55894736f6c01b7e432177edfe",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/advisories-current.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 47097,
+      "sha256": "86661337d1b518aa2791272b36960a7d8ee72e2caa92636b2985c6c9905c5c8c",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/asar-current.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 22657,
+      "sha256": "011b3d8226203dee6897ed80518851f3eb4369373fe602529bdf12260976374e",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/audit-all.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 19562,
+      "sha256": "cd61282f0dd37a966ada0f8751a290b4adddb3d15583b564fc4ca24889e2d991",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/audit-production.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 2725,
+      "sha256": "4d7864f554036294f98ef6435fead6edb5fa7f4b7cd732c2698a339082068087",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/baseline.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 102090,
+      "sha256": "d2e6c07a0363522d990301128338da68d15a55c3d76121c62746acac3395700f",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/checklist-fisico.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 11685,
+      "sha256": "2c95d49a81a8a2ee4e7f240c849dedfe879fc47598379f5275612a436aeae5ab",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/checklist-fisico.md",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 18806,
+      "sha256": "2ec471a1bb3aecc4f4f760daf300110375a7a21959b411901c42e423dc75d0b1",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/comparacao-auditoria.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 681,
+      "sha256": "68d6a753960bc96d8cda0daaf8e86ba791951a937e035a1a2dc3af6e29d0dd7e",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/cve-current.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 72400,
+      "sha256": "d714597c3b52ea266f109b9506626b6a05440115b900a44f7a78e4c7bc364d4b",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/evidencias-brutas.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 1925,
+      "sha256": "f154696823b2179d599b34250885474ed3f9dba35485fa6d0ac63e6e878a1e12",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/glob-additional.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 978,
+      "sha256": "535db7641d44f0a398bc349a3eed561b6b3c8c086ba68045fddd76e498980ff1",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/installed-current.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 10432,
+      "sha256": "1d4e60ff9ec2e5fff87c1423a4f76b5ca5bfcdffeaf0c3d32a3d2a58c1ea37ea",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/inventario-commit.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": null,
+      "sha256": null,
+      "issues": [],
+      "manifestSelf": true
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/matriz-liberacao.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 6326,
+      "sha256": "f66c9d2ce97a003d1cd173a118d86a986e164f2edf166bc38c9475a864a318c1",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/matriz-seguranca.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 91734,
+      "sha256": "9b0c4223c4014680a72230a8800e4fc85bd1dc270bdcf5d606021ed8afef1084",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/preservacao.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 2349,
+      "sha256": "f548c429b18731839b5f86636620a6328bec2dbcfafbac1b117141205904c319",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/registry-current.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 7219,
+      "sha256": "d7fccba8f49923dd8c5535afd7bca8de3d1170922664a5993f8d63e58ebeebee",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/validacoes-somente-leitura.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 655,
+      "sha256": "d952801d78e7420a1d6074453c2c43bd2afc6a2dbae948055cc216fd59110367",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/validacoes.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 2493,
+      "sha256": "e0fcca8c0925fe40b70230e52fb4c941cd900ff8bffb38962094d65c2fa490f9",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/README.md",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 602,
+      "sha256": "2abbbaf31eec7d353bd65bf255a6ba948c22d776e80b9fc3dd9bf1499e389ade",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/arvore-producao.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 1635,
+      "sha256": "636b1df59aba1dd1804281120d3fa9ae159aac584cfaa476eeadc85834f16ce1",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/audit-producao.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3880,
+      "sha256": "544f4775816f56eeebcdd4de47f7ba103872add18a58ce23539188e4a04f4eb2",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/benchmark-financeiro.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 4075,
+      "sha256": "b3769949275fba6ef237fd1a7314e645c87647f145da29920e72f0f63d176f65",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/benchmark-resource-observation.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 588,
+      "sha256": "dc99acfb173746aefc64cc8629dc7f7ca926caeceef62492436c1108de17ec4e",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/capturas.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 4437,
+      "sha256": "1ff408ae74aa8fa5214fdabbfb14d071e5f3c6ded7fe7fde6132a14562e79510",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/comprovante-sintetico.png",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 15974,
+      "sha256": "30f280c9065186510caae3e6ef4ad24540ac1943af9f2455e9dc058a2959c748",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/dependencias-asar-development.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3491,
+      "sha256": "984a4b68fc13a069cbb12f625548e832578bab0dc567c023a32ce39854654e3c",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/dependencias-asar.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3510,
+      "sha256": "de6e7ce56197c3262042fa9b6b09780e586ce66799560eddbb98453f562db588",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/dependencias.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 18992,
+      "sha256": "5a918a2abc7363ea4fa7b00fc71ecd6b4635e153d10a63a75e44777a5c45d450",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/filesystem-observation.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 462,
+      "sha256": "0369b01af448f64aef79e070ccb57b2e633696e3fd4db678fe3d5ebff6084da1",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/impressao-asar-preview-dark-1366-1.25.png",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 118188,
+      "sha256": "e1f1fde3e159d579c13b11377c3e0348c6a19ba1f06673aff5d55050c4f953e0",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/impressao-asar-preview-light-1366-1.25.png",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 126343,
+      "sha256": "53afec5e06d3a79fabb5a9337591266c43445147b5ef7f7882a6da8205173016",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/impressao-asar-settings-dark-1366-1.25.png",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 89387,
+      "sha256": "af18c79c0b3ae981a3d52cb06e815930e53f0617bae171a8b7ae162c0ac817c2",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/impressao-asar-settings-light-1366-1.25.png",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 91807,
+      "sha256": "2280a7590af66780634d70960f91dcb6bfc2b08cd86cf0e3a648000a59f91b1e",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/integridade.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 3212,
+      "sha256": "84c7626ef272c22ceea69989c17b69478ddffcdda1278d70e017eb795ba82d91",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/matriz-cenarios.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 112623,
+      "sha256": "5165078ccd54ddfdf9ce6949acf2679a0b634148d125e3d72e9b242688ee9b0f",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/metadados-candidatos.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 336,
+      "sha256": "0c723739daf8ab91cb93c13216e8d711afc44a1085588cc41ad82e9c6fdd81eb",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/nova-compra-asar-dark.png",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 102049,
+      "sha256": "3ef19c6f83894ee712c06bc3f533d8d2fb680e99666370d3e3cbd373e823801b",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/nova-compra-asar-light.png",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 105948,
+      "sha256": "eac2903223894395a8ebc00ef8b9dce0d108ea896ea9845fe7cb36a29132262d",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/product-header.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 8173,
+      "sha256": "763af0f8d4eea2c5d415cfc9e1c7d960165b4d14b7fb147b0c0d3b27035a3c35",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/produtos-dark-125.png",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 106062,
+      "sha256": "71a67fa7637f17f21b6af729e1601d62b5eb9e167989c4f033c1c77d07d72ece",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/produtos-light-125.png",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 110716,
+      "sha256": "1bfb886c87e137ebb4820623e08850bdaec0f66fef9a904e4de1afc75035e4c9",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/produtos-stress-640-200.png",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 13911,
+      "sha256": "e305638a698ed0fcfac75dc16973c03cc70a96c41268275e0679d495aaddb100",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/produtos-unidade-antes.png",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 115939,
+      "sha256": "8a6e8129e8a753b4ac7f60b43237a2230ab4a08ef90d446e18c7dffd0fd80193",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/resultados-automatizados.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 86463,
+      "sha256": "89680417c561f774bc3b17f048eedc00cf2a42d3a5c39abcefe6d61321ee320f",
+      "issues": []
+    },
+    {
+      "file": "docs/evidencias-pre-5.2-e5/visual-finding.json",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 56067,
+      "sha256": "02ba70d0d3a37b297ef6b1732b0905f0f6bf40372f2bef4eee4ca1aaf91a8c5b",
+      "issues": []
+    },
+    {
+      "file": "docs/pre-5.2-e5-homologacao-geral.md",
+      "status": "untracked",
+      "category": "documentacao-evidencia",
+      "bytes": 203598,
+      "sha256": "6284b5c0f7d04de5c805d698b6e7f98dee2fd103ce4274cf407314d0e51e347f",
+      "issues": []
+    },
+    {
+      "file": "electron/services/financeiro-read-scope.ts",
+      "status": "untracked",
+      "category": "producao",
+      "bytes": 2858,
+      "sha256": "813f17793d7cff56e7e46b1480727e602d3a792a2a6d30494771fad1161ece86",
+      "issues": []
+    },
+    {
+      "file": "electron/services/financeiro-reconciliation.ts",
+      "status": "modified",
+      "category": "producao",
+      "bytes": 18420,
+      "sha256": "41213df025dd782ce01508b50f307c4a33c4a8f2215765087aba1831011a84dd",
+      "issues": []
+    },
+    {
+      "file": "electron/services/financeiro.ts",
+      "status": "modified",
+      "category": "producao",
+      "bytes": 25592,
+      "sha256": "4aad61641bcd499345db4d6bb8015840c863e222e61507b49e338a316363226a",
+      "issues": []
+    },
+    {
+      "file": "electron/services/planilhas-catalogo/formato.ts",
+      "status": "modified",
+      "category": "producao",
+      "bytes": 18612,
+      "sha256": "5e5ba414ef4389a5a094f81c5cafa2d1d4d11681f3c21a76d3b0e4c87dd280d8",
+      "issues": []
+    },
+    {
+      "file": "electron/services/planilhas-catalogo/xml-limits.ts",
+      "status": "untracked",
+      "category": "producao",
+      "bytes": 5395,
+      "sha256": "aaac7242883e1015746397ca1f71ff50f2ca400bfb2d17f76fb7c1d9223d436f",
+      "issues": []
+    },
+    {
+      "file": "package-lock.json",
+      "status": "modified",
+      "category": "dependencias-E52",
+      "bytes": 430978,
+      "sha256": "4e4f2b1d0e986c2cc7c684ab04d419c5ca922b41d08ec1fccba839c81c30e37c",
+      "issues": []
+    },
+    {
+      "file": "package.json",
+      "status": "modified",
+      "category": "dependencias-E52",
+      "bytes": 8188,
+      "sha256": "03b86b1800ecf9f1289ae6c9934208e4d8e3176527470aa08dc20cd33a1552fa",
+      "issues": []
+    },
+    {
+      "file": "scripts/backup-restauracao-smoke.mjs",
+      "status": "modified",
+      "category": "harness-auditoria",
+      "bytes": 43210,
+      "sha256": "0eb3eb308d92b6e951b68e3dbe3345da3d6d820952dccbc024f15b74eedf4980",
+      "issues": []
+    },
+    {
+      "file": "scripts/benchmark-financeiro.cjs",
+      "status": "modified",
+      "category": "harness-auditoria",
+      "bytes": 161,
+      "sha256": "db217cb9d719ed37a578339290e40ac695d3693db9802c88a166d677ad90c4f7",
+      "issues": []
+    },
+    {
+      "file": "scripts/dependency-package-audit.mjs",
+      "status": "untracked",
+      "category": "harness-auditoria",
+      "bytes": 4870,
+      "sha256": "364708b91569ceb80c532b0f5ffb1cf00308554f3e4037f8edc49b37a8ede848",
+      "issues": []
+    },
+    {
+      "file": "scripts/diagnostics/README.md",
+      "status": "untracked",
+      "category": "harness-auditoria",
+      "bytes": 6293,
+      "sha256": "36031f339e142eff451763bf24b9a3625bed093f43333ed4bbe0056f13b242de",
+      "issues": []
+    },
+    {
+      "file": "scripts/diagnostics/filesystem-worker.cjs",
+      "status": "untracked",
+      "category": "harness-auditoria",
+      "bytes": 10604,
+      "sha256": "97044406569964c91bd0015623e263f17c439869682952b271b0bd6151653965",
+      "issues": []
+    },
+    {
+      "file": "scripts/diagnostics/financeiro-cli.cjs",
+      "status": "untracked",
+      "category": "harness-auditoria",
+      "bytes": 5822,
+      "sha256": "4db4b062a71c3ff844bba39314f74ea69b126945641aae2a23d3eb8be9fe3b14",
+      "issues": []
+    },
+    {
+      "file": "scripts/diagnostics/financeiro-worker.cjs",
+      "status": "untracked",
+      "category": "harness-auditoria",
+      "bytes": 16523,
+      "sha256": "278419252a5ecc7e61748fba427e457a34b0df8ee52b12b869c376be3d6868a7",
+      "issues": []
+    },
+    {
+      "file": "scripts/diagnostics/hold-file.ps1",
+      "status": "untracked",
+      "category": "harness-auditoria",
+      "bytes": 1431,
+      "sha256": "8b9ade879707d50e65e3d6712b2505bce911e4fe06d20bcbcc0c7cdde0f2e7ac",
+      "issues": []
+    },
+    {
+      "file": "scripts/diagnostics/sql-profile.cjs",
+      "status": "untracked",
+      "category": "harness-auditoria",
+      "bytes": 5628,
+      "sha256": "08f776f2698d6cd79313f63dab6d491abb4cc437a7e0e41cf6812ec8f79bb9a9",
+      "issues": []
+    },
+    {
+      "file": "scripts/diagnostics/supervise.ps1",
+      "status": "untracked",
+      "category": "harness-auditoria",
+      "bytes": 6494,
+      "sha256": "f461fafe4f3a50bda89966732b37142b46800d1e9538478342eabcfe85924c55",
+      "issues": []
+    },
+    {
+      "file": "scripts/planilhas-catalogo-scenario.mjs",
+      "status": "modified",
+      "category": "harness-auditoria",
+      "bytes": 12838,
+      "sha256": "317c15816bc2408db6db5ec4abed437549558c1b07fb2891a297af9509e3b2eb",
+      "issues": []
+    },
+    {
+      "file": "scripts/redesign-geometry.mjs",
+      "status": "modified",
+      "category": "harness-auditoria",
+      "bytes": 10463,
+      "sha256": "1bf84f047a20c3972902685537de47b014f622eaa26af550b904cab801c37206",
+      "issues": []
+    },
+    {
+      "file": "scripts/table-query-scenario.mjs",
+      "status": "modified",
+      "category": "harness-auditoria",
+      "bytes": 13995,
+      "sha256": "5415106285c1f41c9e5f535a508156fec6b387bf89f96b5c19c36bb7b9f8b921",
+      "issues": []
+    },
+    {
+      "file": "scripts/verify-package.mjs",
+      "status": "modified",
+      "category": "harness-auditoria",
+      "bytes": 9424,
+      "sha256": "897ac676fbcf9722ac325b0fdb6e07ece34f26a0208fe46f42a8c2528d220d56",
+      "issues": []
+    },
+    {
+      "file": "src/app/features/perfumes/perfumes.scss",
+      "status": "modified",
+      "category": "producao",
+      "bytes": 824,
+      "sha256": "5e8ebb8f80b20fe207a94a3eeeea30ef01eb4e2e73fcb28a50dfd5d31d3ae63b",
+      "issues": []
+    },
+    {
+      "file": "src/app/shared/ui/column-header.ts",
+      "status": "modified",
+      "category": "producao",
+      "bytes": 14710,
+      "sha256": "335bd1439c4921672e2e1594fd3ca6a114bbf21e730179d829a013019a588be5",
+      "issues": []
+    },
+    {
+      "file": "tests/dependency-package-audit.test.cjs",
+      "status": "untracked",
+      "category": "teste-fixture-sintetica",
+      "bytes": 1752,
+      "sha256": "97ec027e1ff1e5350e8df5817f649e2723b3ee024b1bdb8115bb0c9e00333d1b",
+      "issues": []
+    },
+    {
+      "file": "tests/dependency-security.test.cjs",
+      "status": "untracked",
+      "category": "teste-fixture-sintetica",
+      "bytes": 11892,
+      "sha256": "f15ba8f75603321fd9ef9881cb237810ca10083ac29065ef99e1d04031b52e46",
+      "issues": []
+    },
+    {
+      "file": "tests/diagnostic-lifecycle.test.cjs",
+      "status": "untracked",
+      "category": "teste-fixture-sintetica",
+      "bytes": 6967,
+      "sha256": "2f2d3668666a214c4d3fe48099bff639ca556b633595e94e375da40a2d97f942",
+      "issues": []
+    },
+    {
+      "file": "tests/diagnostic-sql-profile.test.cjs",
+      "status": "untracked",
+      "category": "teste-fixture-sintetica",
+      "bytes": 3092,
+      "sha256": "c61699dfea33352f128e2ee12405e57f72372deecc2b8b9aa10184e4235b345b",
+      "issues": []
+    },
+    {
+      "file": "tests/financial-read-equivalence.test.cjs",
+      "status": "untracked",
+      "category": "teste-fixture-sintetica",
+      "bytes": 657,
+      "sha256": "354bb48879b6c2df1c8e372bc5cae378f0a0db5aad648b181a7d7171c83f69f8",
+      "issues": []
+    },
+    {
+      "file": "tests/financial-read-scope.test.cjs",
+      "status": "untracked",
+      "category": "teste-fixture-sintetica",
+      "bytes": 6939,
+      "sha256": "7377d0ea89af8cc0918602bcd4f62a20255795bb492068d2b3425f0f90d58f06",
+      "issues": []
+    },
+    {
+      "file": "tests/fixtures/financial-read-equivalence.json",
+      "status": "untracked",
+      "category": "teste-fixture-sintetica",
+      "bytes": 238457,
+      "sha256": "264ac459065281576925ca5b520c8f9f2249351612603f88038a7db69ce1f7c7",
+      "issues": []
+    },
+    {
+      "file": "tests/helpers/diagnostic-wait.cjs",
+      "status": "untracked",
+      "category": "teste-fixture-sintetica",
+      "bytes": 846,
+      "sha256": "1139be9ddc0e9c9243221f444bfafeebd4d898a2c898cb17a8544a3c3f5a220c",
+      "issues": []
+    },
+    {
+      "file": "tests/helpers/financial-read-equivalence.cjs",
+      "status": "untracked",
+      "category": "teste-fixture-sintetica",
+      "bytes": 11396,
+      "sha256": "8144d12cc86724d3833680385cbc04df7f2b92b23c8c9a4557e7603493018bba",
+      "issues": []
+    }
+  ],
+  "scopeNote": "All current modified/untracked Git candidates. Own manifest hash/size omitted to avoid self-reference. No staging or commit authorization.",
+  "operationalDirectoriesExcluded": [
+    ".cache/",
+    ".local-data/",
+    "release/",
+    "dist/",
+    "node_modules/"
+  ]
+}

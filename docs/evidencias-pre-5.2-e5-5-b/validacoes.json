@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-14T17:17:43.618Z",
+  "readOnlyCommands": [
+    {
+      "name": "asar-audit",
+      "command": "node scripts/verify-package.mjs release/e54-development/win-unpacked/resources/app.asar",
+      "start": "2026-12-14T17:08:46.331Z",
+      "end": "2026-12-14T17:08:47.506Z",
+      "code": 0,
+      "log": ".cache/e5-5-b/asar-audit-confirmed.log"
+    },
+    {
+      "name": "asar-dependencies",
+      "command": "node scripts/dependency-package-audit.mjs release/e54-development/win-unpacked/resources/app.asar .cache/e5-5-b/asar-confirmed.json --require-patched",
+      "start": "2026-12-14T17:08:47.506Z",
+      "end": "2026-12-14T17:08:47.814Z",
+      "code": 0,
+      "log": ".cache/e5-5-b/asar-dependencies-confirmed.log"
+    }
+  ],
+  "npmAudits": [
+    {
+      "at": "2026-12-14T16:58:36.775Z",
+      "code": 1,
+      "stderr": ""
+    },
+    {
+      "at": "2026-12-14T16:58:43.153Z",
+      "code": 1,
+      "stderr": ""
+    }
+  ],
+  "previousGeneral": 405,
+  "previousDirected": 61,
+  "previousLicensing": 47,
+  "generalRerun": false,
+  "buildOrPackRun": false,
+  "benchmarkRun": false,
+  "physicalTestsRun": false,
+  "newFeatures": false,
+  "productionChanges": false,
+  "ownerRiskAccepted": false,
+  "commercialDistribution": "BLOQUEADA",
+  "conclusion": "APTO PARA HOMOLOGAÇÃO FÍSICA, COM RESSALVAS",
+  "documentationChecks": {
+    "initialFormat": {
+      "command": "npm.cmd run format:check",
+      "start": "2026-12-14T17:17:44.060Z",
+      "end": "2026-12-14T17:18:13.331Z",
+      "code": 1,
+      "log": ".cache/e5-5-b/format-check.log",
+      "sha256": "83098ff76304511ce3c07bb0a7078c6e6306dbfc15cf643a11e7a10a32b59eb5",
+      "finding": "Only new checklist markdown formatting; corrected without product/test changes; first failure retained."
+    },
+    "finalFormat": {
+      "command": "npm.cmd run format:check",
+      "start": "2026-12-14T17:19:27.342Z",
+      "end": "2026-12-14T17:19:47.576Z",
+      "code": 0,
+      "log": ".cache/e5-5-b/format-final.log",
+      "sha256": "51be615e73c31910e9b5d4ff77fef62378d92d29b5260636c208026700edc5d0"
+    },
+    "gitDiffCheck": {
+      "command": "git -c core.safecrlf=false diff --check",
+      "code": 0,
+      "log": ".cache/e5-5-b/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "manualPowerShellSnippetParseOnly": {
+      "executed": false,
+      "parseErrors": 0,
+      "appStarted": false,
+      "at": "2026-12-14T17:19:27.2085317Z"
+    }
+  }
+}

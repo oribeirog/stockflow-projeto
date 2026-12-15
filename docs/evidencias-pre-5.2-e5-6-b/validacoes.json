@@ -1,0 +1,254 @@
+{
+  "at": "2026-12-15T00:05:20.222Z",
+  "commands": [
+    {
+      "name": "main-native",
+      "cwd": ".",
+      "command": "node scripts/native.mjs",
+      "start": "2026-12-14T23:45:48.098Z",
+      "end": "2026-12-14T23:45:56.168Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-native.log",
+      "elapsedSeconds": 8.07,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "main-typecheck",
+      "cwd": ".",
+      "command": "npm.cmd run typecheck",
+      "start": "2026-12-14T23:45:56.185Z",
+      "end": "2026-12-14T23:46:06.686Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-typecheck.log",
+      "elapsedSeconds": 10.501,
+      "logSha256": "35fa9ee48f6b2b4d94e89c23e005dcd40856dfdac128904b0d301b810bf0cbf7"
+    },
+    {
+      "name": "main-lint",
+      "cwd": ".",
+      "command": "npm.cmd run lint",
+      "start": "2026-12-14T23:46:06.687Z",
+      "end": "2026-12-14T23:46:18.021Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-lint.log",
+      "elapsedSeconds": 11.334,
+      "logSha256": "1b246f8aed74e7cbfe505217d59c37a8b705e6b35c1de70ca838ee96b2fe9287"
+    },
+    {
+      "name": "main-build",
+      "cwd": ".",
+      "command": "npm.cmd run build",
+      "start": "2026-12-14T23:46:18.021Z",
+      "end": "2026-12-14T23:46:32.182Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-build.log",
+      "elapsedSeconds": 14.161,
+      "logSha256": "3f05e0f9e69a63f64469d1b1b3db1ff7ea792c9eeef5f63ac606c67918e76726"
+    },
+    {
+      "name": "main-directed",
+      "cwd": ".",
+      "command": "node --test --test-concurrency=1 tests/build-toolchain.test.cjs tests/xlsx-defined-names.test.cjs tests/dependency-security.test.cjs tests/dependency-package-audit.test.cjs tests/planilhas-catalogo.test.cjs",
+      "start": "2026-12-14T23:46:32.182Z",
+      "end": "2026-12-14T23:46:57.482Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-directed.log",
+      "elapsedSeconds": 25.3,
+      "logSha256": "b8b55f4b18c44bf0f07105997ea9188fe958d28f01cffb7487775f72b8e9a769"
+    },
+    {
+      "name": "main-general",
+      "cwd": ".",
+      "command": "node --test --test-concurrency=1 tests/*.test.cjs",
+      "start": "2026-12-14T23:46:57.483Z",
+      "end": "2026-12-14T23:54:11.982Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-general.log",
+      "elapsedSeconds": 434.499,
+      "logSha256": "c4993d8de1915bc9bdbced6289ca91d54e72d331019380c61a4c77cda93cdae8"
+    },
+    {
+      "name": "main-license",
+      "cwd": ".",
+      "command": "npm.cmd run test:licenciamento",
+      "start": "2026-12-14T23:55:09.038Z",
+      "end": "2026-12-14T23:55:18.351Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-license.log",
+      "elapsedSeconds": 9.313,
+      "logSha256": "5cb25732047134a827fa1a3943c5e8ea076793a57ef7dfa72f4e82c2c37b0c02"
+    },
+    {
+      "name": "main-ui",
+      "cwd": ".",
+      "command": "npm.cmd run test:ui",
+      "start": "2026-12-14T23:55:18.352Z",
+      "end": "2026-12-14T23:59:09.462Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-ui.log",
+      "elapsedSeconds": 231.11,
+      "logSha256": "f9f2d74cbe7e8208e400f2cac7aad2780fff763e115728c96bb001532ffa204c"
+    },
+    {
+      "name": "main-local",
+      "cwd": ".",
+      "command": "node scripts/backup-restauracao-smoke.mjs --planilhas-catalogo --licenciamento-comercial",
+      "start": "2026-12-14T23:59:09.462Z",
+      "end": "2026-12-15T00:00:05.466Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-local.log",
+      "elapsedSeconds": 56.004,
+      "logSha256": "c54c2dba788a0426ca5f3e246c49ee57e7d1a2ccddcc712b5a369899281c63a5"
+    },
+    {
+      "name": "main-http",
+      "cwd": ".",
+      "command": "node scripts/backup-restauracao-smoke.mjs --planilhas-catalogo --supervised-development",
+      "start": "2026-12-15T00:00:05.467Z",
+      "end": "2026-12-15T00:01:33.701Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-http.log",
+      "elapsedSeconds": 88.234,
+      "logSha256": "7f76344a1f3f9c6edd3f26af6e6151aeb7ac7559c7b3db7bffe3ada8510b7300"
+    },
+    {
+      "name": "main-desktop",
+      "cwd": ".",
+      "command": "node scripts/smoke.mjs",
+      "start": "2026-12-15T00:01:33.702Z",
+      "end": "2026-12-15T00:01:59.040Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-desktop.log",
+      "elapsedSeconds": 25.338,
+      "logSha256": "0372e9079496511a9390e5318d85935a12a29cdaa8adfe30aea2ce900b752f53"
+    },
+    {
+      "name": "main-pack",
+      "cwd": ".",
+      "command": "npm.cmd run pack -- --config.directories.output=release/e56b-development",
+      "start": "2026-12-15T00:01:59.328Z",
+      "end": "2026-12-15T00:02:57.162Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-pack.log",
+      "elapsedSeconds": 57.834,
+      "logSha256": "0c3bc49e3271dafe707fc8f7b9cdd4ecea8545975656e3927cf6fe1a490f50eb"
+    },
+    {
+      "name": "main-asar-audit",
+      "cwd": ".",
+      "command": "node scripts/verify-package.mjs release/e56b-development/win-unpacked/resources/app.asar",
+      "start": "2026-12-15T00:02:57.163Z",
+      "end": "2026-12-15T00:03:00.826Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-asar-audit.log",
+      "elapsedSeconds": 3.663,
+      "logSha256": "f269afeab97d2d9a6761c2f0f6035003e480f2ac6bd7bff021ca3217b59cbdd0"
+    },
+    {
+      "name": "main-asar-deps",
+      "cwd": ".",
+      "command": "node scripts/dependency-package-audit.mjs release/e56b-development/win-unpacked/resources/app.asar .cache/e5-6-b/asar-current.json --require-patched",
+      "start": "2026-12-15T00:03:00.827Z",
+      "end": "2026-12-15T00:03:01.370Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-asar-deps.log",
+      "elapsedSeconds": 0.543,
+      "logSha256": "d762239f3e9c724b405199197fa5de75d2ecdb8b46d31ead85918ee0ede2d8b2"
+    },
+    {
+      "name": "main-asar-comparison",
+      "cwd": ".",
+      "command": "node .cache/e5-6-b/compare-asar.mjs release/e56a-development/win-unpacked/resources/app.asar release/e56b-development/win-unpacked/resources/app.asar .cache/e5-6-b/asar-final-comparison.json",
+      "start": "2026-12-15T00:03:01.371Z",
+      "end": "2026-12-15T00:03:08.637Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-asar-comparison.log",
+      "elapsedSeconds": 7.266,
+      "logSha256": "31bfacbcf8897fd5275367cb5ee27bed876d705d2f1511656534388be380f89b"
+    },
+    {
+      "name": "main-asar-planilhas",
+      "cwd": ".",
+      "command": "node scripts/backup-restauracao-smoke.mjs --package --package-directory=release/e56b-development --planilhas-catalogo",
+      "start": "2026-12-15T00:03:08.638Z",
+      "end": "2026-12-15T00:03:58.181Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-asar-planilhas.log",
+      "elapsedSeconds": 49.543,
+      "logSha256": "0a9feee953032f7983be273ee7ab9ae7f0edcc9803bc3a03539ba6fadfa3beaf"
+    },
+    {
+      "name": "main-asar-print",
+      "cwd": ".",
+      "command": "node scripts/backup-restauracao-smoke.mjs --package --package-directory=release/e56b-development --impressao",
+      "start": "2026-12-15T00:03:58.182Z",
+      "end": "2026-12-15T00:05:13.873Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-asar-print.log",
+      "elapsedSeconds": 75.691,
+      "logSha256": "1b9cd937633f0ed405ddb41da573bb6c17d598c919df8fd5680d1e3645c320c3"
+    },
+    {
+      "name": "main-tar-prefix",
+      "cwd": ".",
+      "command": "node .cache/e5-6-b/prefix-probe.cjs",
+      "start": "2026-12-15T00:02:36.055Z",
+      "end": "2026-12-15T00:02:36.369Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-tar-prefix.log",
+      "elapsedSeconds": 0.314,
+      "logSha256": "c1f02974087c87d0ff893e3971ce7819505012ed54810a46e6020b57af4cc2aa"
+    },
+    {
+      "name": "main-format",
+      "cwd": ".",
+      "command": "npm.cmd run format:check",
+      "start": "2026-12-15T00:05:20.736Z",
+      "end": "2026-12-15T00:06:13.322Z",
+      "code": 0,
+      "log": ".cache/e5-6-b/main-format.log",
+      "logSha256": "51be615e73c31910e9b5d4ff77fef62378d92d29b5260636c208026700edc5d0",
+      "elapsedSeconds": 52.586
+    }
+  ],
+  "auditCommands": [
+    {
+      "command": "npm.cmd audit --json",
+      "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto",
+      "code": 1,
+      "at": "2026-12-14T23:46:15.508Z",
+      "stderr": ""
+    },
+    {
+      "command": "npm.cmd audit --omit=dev --json",
+      "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto",
+      "code": 1,
+      "at": "2026-12-14T23:46:18.004Z",
+      "stderr": ""
+    },
+    {
+      "command": "npm.cmd ls --all --json",
+      "cwd": "C:\\Users\\guilh\\OneDrive\\Documentos\\Workspace\\stockflow-projeto",
+      "code": 0,
+      "at": "2026-12-14T23:46:19.918Z",
+      "stderr": ""
+    }
+  ],
+  "counts": {
+    "general": 419,
+    "directed": 44,
+    "newBuildProtocols": 5,
+    "license": 47,
+    "uiScripts": 10,
+    "packageFiles": 8007,
+    "packageEntries": 8458,
+    "productionManifests": 98,
+    "ipcChannels": 119,
+    "rendererBundles": 61
+  },
+  "physicalPrints": false,
+  "benchmark500Sales": false,
+  "fullCppCompilation": false,
+  "nativeSqliteLoadedInNodeAndPackagedElectron": true,
+  "formatCheck": "PASS official npm.cmd run format:check; final doc-only JSON additions checked with same Prettier API"
+}

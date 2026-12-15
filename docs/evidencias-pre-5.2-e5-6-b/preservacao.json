@@ -1,0 +1,157 @@
+{
+  "at": "2026-12-15T00:06:54.846Z",
+  "head": "14ac589533f39edeab6c2ff457776a04dcd53946",
+  "baselineFiles": 902,
+  "unchangedBaselineFiles": 898,
+  "authorizedChanges": [
+    {
+      "file": "docs/pre-5.2-e5-homologacao-geral.md",
+      "before": "07e55a83514b64be3477719172ca90b02d9f179162204306b1696b5500ec7857",
+      "after": "1bca159c1d6e4b6e6c0bda4eaa4cf4378bbb8bf71e21b21feb704725a4d43609"
+    },
+    {
+      "file": "tests/dependency-security.test.cjs",
+      "before": "f15ba8f75603321fd9ef9881cb237810ca10083ac29065ef99e1d04031b52e46",
+      "after": "4a9503f2e72cd5a056be2e0ed6254e8b80404040c54cbb71598dd22fd8ee344b"
+    },
+    {
+      "file": "package-lock.json",
+      "before": "4e4f2b1d0e986c2cc7c684ab04d419c5ca922b41d08ec1fccba839c81c30e37c",
+      "after": "b0bf59eae5ebf0b7069b51ed7ea70f1244209022a1e6f793b754d6809cc98d94"
+    },
+    {
+      "file": "package.json",
+      "before": "03b86b1800ecf9f1289ae6c9934208e4d8e3176527470aa08dc20cd33a1552fa",
+      "after": "8196711b82e91ca80d5d642d1b07fabc4be339e649a4a6444a2066805069988e"
+    }
+  ],
+  "newFiles": [
+    "docs/evidencias-pre-5.2-e5-6-b/README.md",
+    "docs/evidencias-pre-5.2-e5-6-b/advisories-current.json",
+    "docs/evidencias-pre-5.2-e5-6-b/advisory-decisions.json",
+    "docs/evidencias-pre-5.2-e5-6-b/artefato.md",
+    "docs/evidencias-pre-5.2-e5-6-b/asar-current.json",
+    "docs/evidencias-pre-5.2-e5-6-b/asar-experiment-comparison.json",
+    "docs/evidencias-pre-5.2-e5-6-b/asar-final-comparison.json",
+    "docs/evidencias-pre-5.2-e5-6-b/audit-all-before.json",
+    "docs/evidencias-pre-5.2-e5-6-b/audit-all-final.json",
+    "docs/evidencias-pre-5.2-e5-6-b/audit-prod-before.json",
+    "docs/evidencias-pre-5.2-e5-6-b/audit-prod-final.json",
+    "docs/evidencias-pre-5.2-e5-6-b/baseline.json",
+    "docs/evidencias-pre-5.2-e5-6-b/compatible-lines.json",
+    "docs/evidencias-pre-5.2-e5-6-b/consumer-contracts.json",
+    "docs/evidencias-pre-5.2-e5-6-b/experimentos.json",
+    "docs/evidencias-pre-5.2-e5-6-b/installed-after.json",
+    "docs/evidencias-pre-5.2-e5-6-b/installed.json",
+    "docs/evidencias-pre-5.2-e5-6-b/lock-comparison.json",
+    "docs/evidencias-pre-5.2-e5-6-b/logs-locais.json",
+    "docs/evidencias-pre-5.2-e5-6-b/matcher-equivalence.json",
+    "docs/evidencias-pre-5.2-e5-6-b/preservacao.json",
+    "docs/evidencias-pre-5.2-e5-6-b/promotion.json",
+    "docs/evidencias-pre-5.2-e5-6-b/registry.json",
+    "docs/evidencias-pre-5.2-e5-6-b/releases-current.json",
+    "docs/evidencias-pre-5.2-e5-6-b/reproducibilidade.json",
+    "docs/evidencias-pre-5.2-e5-6-b/residual-build.json",
+    "docs/evidencias-pre-5.2-e5-6-b/rollback.json",
+    "docs/evidencias-pre-5.2-e5-6-b/tar-prefix.json",
+    "docs/evidencias-pre-5.2-e5-6-b/validacoes.json",
+    "tests/build-toolchain.test.cjs"
+  ],
+  "protected": [
+    {
+      "file": "electron/services/financeiro.ts",
+      "sha256": "4aad61641bcd499345db4d6bb8015840c863e222e61507b49e338a316363226a",
+      "matchesBaseline": true
+    },
+    {
+      "file": "electron/services/financeiro-reconciliation.ts",
+      "sha256": "41213df025dd782ce01508b50f307c4a33c4a8f2215765087aba1831011a84dd",
+      "matchesBaseline": true
+    },
+    {
+      "file": "electron/services/financeiro-read-scope.ts",
+      "sha256": "813f17793d7cff56e7e46b1480727e602d3a792a2a6d30494771fad1161ece86",
+      "matchesBaseline": true
+    },
+    {
+      "file": "electron/services/planilhas-catalogo/formato.ts",
+      "sha256": "5e5ba414ef4389a5a094f81c5cafa2d1d4d11681f3c21a76d3b0e4c87dd280d8",
+      "matchesBaseline": true
+    },
+    {
+      "file": "electron/services/planilhas-catalogo/xml-limits.ts",
+      "sha256": "bc6f4e4b06d0d2b6b42b31545ed5b28224f8937f5039a7a5798ea0a7eae8d95d",
+      "matchesBaseline": true
+    },
+    {
+      "file": "electron-builder.yml",
+      "sha256": "f72b82889b05414359831e01391a135b0136b21231b489889413842c7bb122ea",
+      "matchesBaseline": true
+    },
+    {
+      "file": "scripts/native.mjs",
+      "sha256": "b5bff3f4e85dd30d8d93d7c18cc4eb22798e3683c510a59dc10676ea9def797d",
+      "matchesBaseline": true
+    },
+    {
+      "file": "scripts/package.mjs",
+      "sha256": "07e7d89f1d173cd78adf05144ec80b3615f586141871f925b38ec194ec406bc6",
+      "matchesBaseline": true
+    },
+    {
+      "file": "scripts/verify-package.mjs",
+      "sha256": "897ac676fbcf9722ac325b0fdb6e07ece34f26a0208fe46f42a8c2528d220d56",
+      "matchesBaseline": true
+    }
+  ],
+  "previousArchives": [
+    {
+      "file": "release/win-unpacked/resources/app.asar",
+      "before": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9",
+      "after": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9"
+    },
+    {
+      "file": "release/licensing-isolated/win-unpacked/resources/app.asar",
+      "before": "04822abf6a297a4a5a86c4c640ae5e25f8a086c21712ff110cc4831da2c1fb9d",
+      "after": "04822abf6a297a4a5a86c4c640ae5e25f8a086c21712ff110cc4831da2c1fb9d"
+    },
+    {
+      "file": "release/e52-development/win-unpacked/resources/app.asar",
+      "before": "712d9f7d304378293c863a4dfab2abb04633fb04cba56e724df1f8cfb37ab285",
+      "after": "712d9f7d304378293c863a4dfab2abb04633fb04cba56e724df1f8cfb37ab285"
+    },
+    {
+      "file": "release/e54-development/win-unpacked/resources/app.asar",
+      "before": "c6a33c336eef3901b84606ef5868b725fd6bd906f20aa4e622a6f739f7b02215",
+      "after": "c6a33c336eef3901b84606ef5868b725fd6bd906f20aa4e622a6f739f7b02215"
+    },
+    {
+      "file": "release/e56a-development/win-unpacked/resources/app.asar",
+      "before": "b9155d0b15c613bd900196a2d8d400146cf547d827defa9f99eec9a5034e11d8",
+      "after": "b9155d0b15c613bd900196a2d8d400146cf547d827defa9f99eec9a5034e11d8"
+    }
+  ],
+  "reportPrefixBytes": 222453,
+  "reportPrefixIdentical": true,
+  "noInteriorBomInAppend": true,
+  "productionSourceChanges": [],
+  "newDirectRuntimeDependencies": [],
+  "productionLockRecordsUnchanged": true,
+  "secretAndOperationalFileScan": {
+    "files": 33,
+    "passed": true
+  },
+  "staged": [],
+  "diffCheck": "PASS",
+  "benchmark500SalesExecuted": false,
+  "physicalPrintSent": false,
+  "installerCreated": false,
+  "rollback": "Dry-run passed; not applied",
+  "classification": {
+    "SEC_BUILD": "PENDENTE; tar/minimatch corrected by installed version for reviewed advisories, residual glob remains",
+    "SEC_PROD": "PENDENTE; unchanged own assessment",
+    "FS_01": "PENDENTE; no reclassification",
+    "PERF_01": "MITIGADA COM RESSALVAS; no reclassification"
+  },
+  "commercialDistribution": "BLOCKED"
+}

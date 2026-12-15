@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-14T15:42:44.773Z",
+  "baselineFiles": 831,
+  "unchangedFiles": 828,
+  "changed": [
+    {
+      "file": "docs/pre-5.2-e5-homologacao-geral.md",
+      "before": "020f84f1413963a4328360ef13ea8fc02dfc14482fe80bda86a7a144195f0692",
+      "after": "c19d828902054feac609ac7d9fb41dd2e0c03afd19dba8b63468e5474cdeae34",
+      "authorized": true
+    },
+    {
+      "file": "electron/services/financeiro-reconciliation.ts",
+      "before": "f38743bbde253c363d3bd1f0321713f9dea3f65896648ef9aa9d21f91bc3cc24",
+      "after": "41213df025dd782ce01508b50f307c4a33c4a8f2215765087aba1831011a84dd",
+      "authorized": true
+    },
+    {
+      "file": "electron/services/financeiro.ts",
+      "before": "e365cadf56b92fa49ca98ba5ad8de22e49ed876e73912e922873898e93f9393b",
+      "after": "4aad61641bcd499345db4d6bb8015840c863e222e61507b49e338a316363226a",
+      "authorized": true
+    }
+  ],
+  "unexpected": [],
+  "head": "14ac589533f39edeab6c2ff457776a04dcd53946",
+  "headUnchanged": true,
+  "staged": "",
+  "reportPrefixPreserved": true,
+  "dependenciesUnchanged": true,
+  "oldArchives": [
+    {
+      "file": "release/win-unpacked/resources/app.asar",
+      "previous": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9",
+      "current": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9",
+      "unchanged": true
+    },
+    {
+      "file": "release/licensing-isolated/win-unpacked/resources/app.asar",
+      "previous": "04822abf6a297a4a5a86c4c640ae5e25f8a086c21712ff110cc4831da2c1fb9d",
+      "current": "04822abf6a297a4a5a86c4c640ae5e25f8a086c21712ff110cc4831da2c1fb9d",
+      "unchanged": true
+    },
+    {
+      "file": "release/e52-development/win-unpacked/resources/app.asar",
+      "previous": "712d9f7d304378293c863a4dfab2abb04633fb04cba56e724df1f8cfb37ab285",
+      "current": "712d9f7d304378293c863a4dfab2abb04633fb04cba56e724df1f8cfb37ab285",
+      "unchanged": true
+    }
+  ],
+  "suspectUntrackedFileNames": [],
+  "newSourceFiles": [
+    {
+      "file": "electron/services/financeiro-read-scope.ts",
+      "sha256": "813f17793d7cff56e7e46b1480727e602d3a792a2a6d30494771fad1161ece86"
+    },
+    {
+      "file": "tests/financial-read-scope.test.cjs",
+      "sha256": "7377d0ea89af8cc0918602bcd4f62a20255795bb492068d2b3425f0f90d58f06"
+    },
+    {
+      "file": "tests/financial-read-equivalence.test.cjs",
+      "sha256": "354bb48879b6c2df1c8e372bc5cae378f0a0db5aad648b181a7d7171c83f69f8"
+    },
+    {
+      "file": "tests/helpers/financial-read-equivalence.cjs",
+      "sha256": "8144d12cc86724d3833680385cbc04df7f2b92b23c8c9a4557e7603493018bba"
+    },
+    {
+      "file": "tests/fixtures/financial-read-equivalence.json",
+      "sha256": "264ac459065281576925ca5b520c8f9f2249351612603f88038a7db69ce1f7c7"
+    }
+  ],
+  "commercialDatabaseAccess": false,
+  "physicalPrinting": false,
+  "new500Run": false
+}

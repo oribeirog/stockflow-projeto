@@ -1,0 +1,11 @@
+{
+  "observedAt": "2026-12-11T02:08:02.395Z",
+  "mode": "read-only filesystem metadata and SQLite header; database not opened",
+  "profile": ".local-data/test/pre52a-test-EPYAAX",
+  "userVersionHeader": 5,
+  "databaseBytes": 507904,
+  "databaseSha256": "cd0b493d6e669197617f033fb3f46bf168725021c93d0d66a63b553d4fee7637",
+  "backupEntries": [
+    "pre-migration-5-e92bbcdc-8d6d-48d7-a69c-785e0c0cda26.db.assets.partial-338e1d00-a37f-4c58-a4e6-2e48ab9c09c6"
+  ]
+}

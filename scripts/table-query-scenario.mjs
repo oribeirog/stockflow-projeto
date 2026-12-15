@@ -132,6 +132,49 @@ export async function tableQueryScenario(ctx) {
       theme: await e('document.documentElement.dataset.theme'),
     });
   }
+  // Regression: the narrow product unit header must retain separate controls at notebook zoom.
+  const headerEvidence = [];
+  for (const theme of ['light', 'dark']) {
+    await selectTheme(ctx, theme);
+    for (const [width, height] of [
+      [1366, 768],
+      [1920, 1080],
+    ]) {
+      for (const zoom of [1, 1.25]) {
+        await call('Emulation.setDeviceMetricsOverride', {
+          width: Math.round(width / zoom),
+          height: Math.round(height / zoom),
+          deviceScaleFactor: zoom,
+          mobile: false,
+        });
+        await route('produtos', 'mnr-perfumes');
+        const header = await e(`(()=>{
+          const h=document.querySelector('mnr-perfumes th[data-column="unidade"]');
+          const sort=h.querySelector('.column-sort'),filter=h.querySelector('.column-filter');
+          const range=document.createRange();range.selectNodeContents(sort);
+          const text=range.getBoundingClientRect(),s=sort.getBoundingClientRect(),f=filter.getBoundingClientRect(),cell=h.getBoundingClientRect();
+          return {cell:cell.toJSON(),sort:s.toJSON(),filter:f.toJSON(),text:text.toJSON(),centerError:Math.abs((s.left+f.right-cell.left-cell.right)/2)};
+        })()`);
+        assert(header.centerError <= 2, JSON.stringify(header));
+        assert(header.text.right <= header.sort.right + 1, JSON.stringify(header));
+        assert(header.text.right <= header.filter.left + 1, JSON.stringify(header));
+        assert(
+          header.sort.left >= header.cell.left && header.filter.right <= header.cell.right,
+          JSON.stringify(header),
+        );
+        await e(`(()=>{
+          const h=document.querySelector('mnr-perfumes th[data-column="unidade"]'),main=document.querySelector('main');
+          main.scrollTop+=h.getBoundingClientRect().top-main.getBoundingClientRect().top-12;
+        })()`);
+        const file = `produtos-unidade-${theme}-${width}-z${zoom}.png`;
+        const png = await call('Page.captureScreenshot', { format: 'png' });
+        writeFileSync(join(dir, file), Buffer.from(png.data, 'base64'));
+        headerEvidence.push({ theme, width, height, zoom, file, ...header });
+      }
+    }
+  }
+  writeFileSync(join(dir, 'product-header.json'), JSON.stringify(headerEvidence, null, 2));
+  console.log('PRODUCT_UNIT_HEADER_ZOOM_OK', mode, headerEvidence.length);
   for (const [width, height] of [
     [1366, 768],
     [1920, 1080],

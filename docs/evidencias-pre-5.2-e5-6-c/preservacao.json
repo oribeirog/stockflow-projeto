@@ -1,0 +1,159 @@
+{
+  "at": "2026-12-15T10:04:37.609Z",
+  "head": "14ac589533f39edeab6c2ff457776a04dcd53946",
+  "baselineFiles": 932,
+  "unchangedBaselineFiles": 931,
+  "changed": [
+    {
+      "file": "docs/pre-5.2-e5-homologacao-geral.md",
+      "beforeSha256": "1bca159c1d6e4b6e6c0bda4eaa4cf4378bbb8bf71e21b21feb704725a4d43609",
+      "afterSha256": "0cdbb773562e2c391ab1adef10ce6c05853dea5db3d12bd92d3f8c7cb96b3418"
+    }
+  ],
+  "protected": [
+    {
+      "file": "package.json",
+      "sha256": "8196711b82e91ca80d5d642d1b07fabc4be339e649a4a6444a2066805069988e",
+      "matchesBaseline": true
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "b0bf59eae5ebf0b7069b51ed7ea70f1244209022a1e6f793b754d6809cc98d94",
+      "matchesBaseline": true
+    },
+    {
+      "file": "electron/services/financeiro.ts",
+      "sha256": "4aad61641bcd499345db4d6bb8015840c863e222e61507b49e338a316363226a",
+      "matchesBaseline": true
+    },
+    {
+      "file": "electron/services/financeiro-reconciliation.ts",
+      "sha256": "41213df025dd782ce01508b50f307c4a33c4a8f2215765087aba1831011a84dd",
+      "matchesBaseline": true
+    },
+    {
+      "file": "electron/services/financeiro-read-scope.ts",
+      "sha256": "813f17793d7cff56e7e46b1480727e602d3a792a2a6d30494771fad1161ece86",
+      "matchesBaseline": true
+    },
+    {
+      "file": "electron/services/planilhas-catalogo/xml-limits.ts",
+      "sha256": "bc6f4e4b06d0d2b6b42b31545ed5b28224f8937f5039a7a5798ea0a7eae8d95d",
+      "matchesBaseline": true
+    },
+    {
+      "file": "electron/services/planilhas-catalogo/formato.ts",
+      "sha256": "5e5ba414ef4389a5a094f81c5cafa2d1d4d11681f3c21a76d3b0e4c87dd280d8",
+      "matchesBaseline": true
+    },
+    {
+      "file": "electron-builder.yml",
+      "sha256": "f72b82889b05414359831e01391a135b0136b21231b489889413842c7bb122ea",
+      "matchesBaseline": true
+    },
+    {
+      "file": "tests/build-toolchain.test.cjs",
+      "sha256": "32c745c3b31d3e4b028b4c767db8a10dc6294109513e3bae24f80b4416d062f7",
+      "matchesBaseline": true
+    },
+    {
+      "file": "tests/dependency-security.test.cjs",
+      "sha256": "4a9503f2e72cd5a056be2e0ed6254e8b80404040c54cbb71598dd22fd8ee344b",
+      "matchesBaseline": true
+    }
+  ],
+  "archives": [
+    {
+      "file": "release/win-unpacked/resources/app.asar",
+      "before": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9",
+      "after": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9"
+    },
+    {
+      "file": "release/licensing-isolated/win-unpacked/resources/app.asar",
+      "before": "04822abf6a297a4a5a86c4c640ae5e25f8a086c21712ff110cc4831da2c1fb9d",
+      "after": "04822abf6a297a4a5a86c4c640ae5e25f8a086c21712ff110cc4831da2c1fb9d"
+    },
+    {
+      "file": "release/e52-development/win-unpacked/resources/app.asar",
+      "before": "712d9f7d304378293c863a4dfab2abb04633fb04cba56e724df1f8cfb37ab285",
+      "after": "712d9f7d304378293c863a4dfab2abb04633fb04cba56e724df1f8cfb37ab285"
+    },
+    {
+      "file": "release/e54-development/win-unpacked/resources/app.asar",
+      "before": "c6a33c336eef3901b84606ef5868b725fd6bd906f20aa4e622a6f739f7b02215",
+      "after": "c6a33c336eef3901b84606ef5868b725fd6bd906f20aa4e622a6f739f7b02215"
+    },
+    {
+      "file": "release/e56a-development/win-unpacked/resources/app.asar",
+      "before": "b9155d0b15c613bd900196a2d8d400146cf547d827defa9f99eec9a5034e11d8",
+      "after": "b9155d0b15c613bd900196a2d8d400146cf547d827defa9f99eec9a5034e11d8"
+    },
+    {
+      "file": "release/e56b-experiment/win-unpacked/resources/app.asar",
+      "before": "ee2af9841fd85e7e5489f70e261a992d8a5f1d61b2b1e27a173cc29739e048d3",
+      "after": "ee2af9841fd85e7e5489f70e261a992d8a5f1d61b2b1e27a173cc29739e048d3"
+    },
+    {
+      "file": "release/e56b-development/win-unpacked/resources/app.asar",
+      "before": "ee2af9841fd85e7e5489f70e261a992d8a5f1d61b2b1e27a173cc29739e048d3",
+      "after": "ee2af9841fd85e7e5489f70e261a992d8a5f1d61b2b1e27a173cc29739e048d3"
+    }
+  ],
+  "reportPrefixBytes": 245366,
+  "reportPrefixIdentical": true,
+  "newE56cFiles": [
+    "docs/evidencias-pre-5.2-e5-6-c/README.md",
+    "docs/evidencias-pre-5.2-e5-6-c/advisories-current.json",
+    "docs/evidencias-pre-5.2-e5-6-c/asar-current.json",
+    "docs/evidencias-pre-5.2-e5-6-c/asar-preservation.json",
+    "docs/evidencias-pre-5.2-e5-6-c/audit-all-before.json",
+    "docs/evidencias-pre-5.2-e5-6-c/audit-all-final.json",
+    "docs/evidencias-pre-5.2-e5-6-c/audit-prod-before.json",
+    "docs/evidencias-pre-5.2-e5-6-c/audit-prod-final.json",
+    "docs/evidencias-pre-5.2-e5-6-c/baseline.json",
+    "docs/evidencias-pre-5.2-e5-6-c/chains.json",
+    "docs/evidencias-pre-5.2-e5-6-c/compatibility-results.json",
+    "docs/evidencias-pre-5.2-e5-6-c/compatible-lines.json",
+    "docs/evidencias-pre-5.2-e5-6-c/decisao.json",
+    "docs/evidencias-pre-5.2-e5-6-c/entry-comparison.json",
+    "docs/evidencias-pre-5.2-e5-6-c/experiments-specs.json",
+    "docs/evidencias-pre-5.2-e5-6-c/experiments/buildPeerOmit/package-lock.json",
+    "docs/evidencias-pre-5.2-e5-6-c/experiments/buildPeerOmit/package.json",
+    "docs/evidencias-pre-5.2-e5-6-c/experiments/buildRimraf/package-lock.json",
+    "docs/evidencias-pre-5.2-e5-6-c/experiments/buildRimraf/package.json",
+    "docs/evidencias-pre-5.2-e5-6-c/experiments/runtimeArchiver/package-lock.json",
+    "docs/evidencias-pre-5.2-e5-6-c/experiments/runtimeArchiver/package.json",
+    "docs/evidencias-pre-5.2-e5-6-c/experiments/runtimeGlob/package-lock.json",
+    "docs/evidencias-pre-5.2-e5-6-c/experiments/runtimeGlob/package.json",
+    "docs/evidencias-pre-5.2-e5-6-c/install-results.json",
+    "docs/evidencias-pre-5.2-e5-6-c/installed-before.json",
+    "docs/evidencias-pre-5.2-e5-6-c/logs-locais.json",
+    "docs/evidencias-pre-5.2-e5-6-c/preservacao.json",
+    "docs/evidencias-pre-5.2-e5-6-c/registry.json",
+    "docs/evidencias-pre-5.2-e5-6-c/target-dispatch.json",
+    "docs/evidencias-pre-5.2-e5-6-c/trees.json",
+    "docs/evidencias-pre-5.2-e5-6-c/validacoes.json"
+  ],
+  "secretAndOperationalFileScan": {
+    "files": 31,
+    "passed": true
+  },
+  "staged": [],
+  "diffCheck": "PASS",
+  "sourceOrDependencyChanges": [],
+  "mainNpmCiExecuted": false,
+  "productCandidatePromoted": false,
+  "realCommercialDatabaseOrPrivateVaultAccessed": false,
+  "realLicenseFilesReadOrWritten": false,
+  "benchmark500SalesExecuted": false,
+  "physicalPrintSent": false,
+  "newPackOrInstaller": false,
+  "riskAcceptedByOwner": false,
+  "SEC_PROD": "PENDENTE",
+  "SEC_BUILD": "PENDENTE",
+  "FS_01": "PENDENTE, unchanged",
+  "PERF_01": "MITIGADA COM RESSALVAS, unchanged",
+  "commercialDistribution": "BLOCKED",
+  "controlledPhysicalTestReadiness": "Preserved with prior restrictions",
+  "rollback": "Not applicable to product; rejected experiments isolated and retained"
+}

@@ -227,6 +227,8 @@ h1 {
   flex-basis: 26px;
 }
 main {
+  // Keep absolute accessibility labels/captions inside this scroll container.
+  position: relative;
   padding: var(--space-6);
   overflow-y: auto;
   overflow-x: hidden;

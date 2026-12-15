@@ -1,0 +1,213 @@
+{
+  "at": "2026-12-14T21:46:24.275Z",
+  "beforeProductChange": {
+    "at": "2026-12-14T21:31:59.233Z",
+    "editor": {
+      "version": "16.0",
+      "build": 20326
+    },
+    "baselineNativeCasesAccepted": 3,
+    "source": "Native saved safe files were validated before the candidate; no personal workbook properties published."
+  },
+  "candidate": {
+    "at": "2026-12-14T21:38:59.563Z",
+    "editor": {
+      "version": "16.0",
+      "build": 20326
+    },
+    "allRowsEqualToBaseline": true,
+    "cases": [
+      {
+        "file": ".local-data/test/e56a-compat-WoWT5f/official-0-empty.xlsx",
+        "source": "official generator",
+        "sha256": "3b6e554e1d4660daec79cc9d798eb15634b3c23d5c7d7fbdfd1292e5d00982bb",
+        "accepted": true,
+        "rows": 0
+      },
+      {
+        "file": ".local-data/test/e56a-compat-WoWT5f/official-0-filled.xlsx",
+        "source": "official generator",
+        "sha256": "f246a4e5e4d62446b6ad66c6ed48376345037be8c888be3dea0ec691fbd4224f",
+        "accepted": true,
+        "rows": 1
+      },
+      {
+        "file": ".local-data/test/e56a-compat-WoWT5f/official-1-empty.xlsx",
+        "source": "official generator",
+        "sha256": "dc2a926c17e2cde89168bfbb1baf70da23e6fbb997472d8a8cf47975b175fb78",
+        "accepted": true,
+        "rows": 0
+      },
+      {
+        "file": ".local-data/test/e56a-compat-WoWT5f/official-1-filled.xlsx",
+        "source": "official generator",
+        "sha256": "b5e06c3ffbc1180cecf916842ccddc0b9beb3c971b84245f24d70be067771190",
+        "accepted": true,
+        "rows": 1
+      },
+      {
+        "file": ".local-data/test/e56a-compat-WoWT5f/official-350-empty.xlsx",
+        "source": "official generator",
+        "sha256": "51bd9f2737273d3e13247d99771af398897f330e86a518b4612a9c4143a62f6d",
+        "accepted": true,
+        "rows": 0
+      },
+      {
+        "file": ".local-data/test/e56a-compat-WoWT5f/official-350-filled.xlsx",
+        "source": "official generator",
+        "sha256": "bbb8d4ea151810d41974494d056331598d5372ede6b02e48fd8dded633d14461",
+        "accepted": true,
+        "rows": 1
+      },
+      {
+        "file": ".local-data/test/e56a-compat-WoWT5f/excel-final-official-1-empty.xlsx",
+        "source": "native Excel saved",
+        "sha256": "bffdf6b0728b438a2e43db4359c1aed8e3b4c16a17368776d6333f0762a67cab",
+        "accepted": true,
+        "rows": 0
+      },
+      {
+        "file": ".local-data/test/e56a-compat-WoWT5f/excel-final-official-1-filled.xlsx",
+        "source": "native Excel saved",
+        "sha256": "ff387e819cc95972a9665b6a8dc104110043a6efadce69bcd055dbc3f8e4e340",
+        "accepted": true,
+        "rows": 1
+      },
+      {
+        "file": ".local-data/test/e56a-compat-WoWT5f/excel-final-official-350-filled.xlsx",
+        "source": "native Excel saved",
+        "sha256": "2a74529fbe151dd1fa34b249833d56424711aa6e57b62ddca324446740f30f08",
+        "accepted": true,
+        "rows": 1
+      }
+    ],
+    "libreOffice": {
+      "executed": false,
+      "userConfirmedNotInstalled": true
+    }
+  },
+  "realExcelNativeCases": [
+    {
+      "file": ".local-data/test/e56a-compat-WoWT5f/excel-final-official-1-empty.xlsx",
+      "edited": false,
+      "count": 1,
+      "filled": false,
+      "names": [
+        {
+          "attributes": {
+            "name": "MNR_Categorias"
+          },
+          "text": "'Valores permitidos'!$B$2"
+        },
+        {
+          "attributes": {
+            "name": "MNR_Marcas"
+          },
+          "text": "'Valores permitidos'!$C$2"
+        },
+        {
+          "attributes": {
+            "name": "MNR_Status"
+          },
+          "text": "'Valores permitidos'!$D$2:$D$3"
+        },
+        {
+          "attributes": {
+            "name": "MNR_Unidades"
+          },
+          "text": "'Valores permitidos'!$A$2:$A$7"
+        }
+      ],
+      "rows": 0,
+      "baselineAccepted": true,
+      "nativeFileSha256": "bffdf6b0728b438a2e43db4359c1aed8e3b4c16a17368776d6333f0762a67cab"
+    },
+    {
+      "file": ".local-data/test/e56a-compat-WoWT5f/excel-final-official-1-filled.xlsx",
+      "edited": true,
+      "count": 1,
+      "filled": true,
+      "names": [
+        {
+          "attributes": {
+            "name": "MNR_Categorias"
+          },
+          "text": "'Valores permitidos'!$B$2"
+        },
+        {
+          "attributes": {
+            "name": "MNR_Marcas"
+          },
+          "text": "'Valores permitidos'!$C$2"
+        },
+        {
+          "attributes": {
+            "name": "MNR_Status"
+          },
+          "text": "'Valores permitidos'!$D$2:$D$3"
+        },
+        {
+          "attributes": {
+            "name": "MNR_Unidades"
+          },
+          "text": "'Valores permitidos'!$A$2:$A$7"
+        }
+      ],
+      "rows": 1,
+      "baselineAccepted": true,
+      "nativeFileSha256": "ff387e819cc95972a9665b6a8dc104110043a6efadce69bcd055dbc3f8e4e340"
+    },
+    {
+      "file": ".local-data/test/e56a-compat-WoWT5f/excel-final-official-350-filled.xlsx",
+      "edited": false,
+      "count": 350,
+      "filled": true,
+      "names": [
+        {
+          "attributes": {
+            "name": "MNR_Categorias"
+          },
+          "text": "'Valores permitidos'!$B$2:$B$351"
+        },
+        {
+          "attributes": {
+            "name": "MNR_Marcas"
+          },
+          "text": "'Valores permitidos'!$C$2:$C$351"
+        },
+        {
+          "attributes": {
+            "name": "MNR_Status"
+          },
+          "text": "'Valores permitidos'!$D$2:$D$3"
+        },
+        {
+          "attributes": {
+            "name": "MNR_Unidades"
+          },
+          "text": "'Valores permitidos'!$A$2:$A$7"
+        }
+      ],
+      "rows": 1,
+      "baselineAccepted": true,
+      "nativeFileSha256": "2a74529fbe151dd1fa34b249833d56424711aa6e57b62ddca324446740f30f08"
+    }
+  ],
+  "baselineGeneratedCount": 6,
+  "nativeSavedCount": 3,
+  "totalSameInputComparisons": 9,
+  "allRowsEqual": true,
+  "editor": {
+    "version": "16.0",
+    "build": 20326
+  },
+  "libreOffice": {
+    "available": false,
+    "confirmedByOwner": true,
+    "executed": false,
+    "status": "PENDENTE",
+    "installedByCodex": false
+  },
+  "nativeFilesRemainIgnored": true,
+  "noPersonalDocPropsPublished": true
+}

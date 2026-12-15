@@ -1,0 +1,223 @@
+{
+  "at": "2026-12-15T00:06:52.690Z",
+  "logs": [
+    {
+      "path": ".cache/e5-6-b/experiment-asar-audit.log",
+      "bytes": 175,
+      "sha256": "f269afeab97d2d9a6761c2f0f6035003e480f2ac6bd7bff021ca3217b59cbdd0"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-asar-run-final.log",
+      "bytes": 3700,
+      "sha256": "219afbce3942dd05589c7e7b3d1a22581860384ade784bdaa151ebf263d2c0b2"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-asar-run.log",
+      "bytes": 636,
+      "sha256": "039f920fbbf7354d8e71c94024008beda75c273c8d19828a2cbd77a49deec45b"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-build-final.log",
+      "bytes": 2078,
+      "sha256": "29a0fcd81458d218966bee43b998d86f32ca7712a3d3f8107430fc5972b813e9"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-build.log",
+      "bytes": 2078,
+      "sha256": "5d941db2c318188cd38c1ec29d5c292aa4bd6cef8c52f5930d2748e89a426f66"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-checks.log",
+      "bytes": 815,
+      "sha256": "02cea9c8decc4ff41d046eeca8d1733675bc679417494dd1c633fcaefa3086f5"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-ci.log",
+      "bytes": 882,
+      "sha256": "a7b287ab723906369bfa60cd8281a89b20dca4a0cb205fd3cef8587819b3833b"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-directed.log",
+      "bytes": 4955,
+      "sha256": "2a23e68818d42b9f533b410bea506a01ed76cfea1f61a62da77ffb071bca042e"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-install.log",
+      "bytes": 1089,
+      "sha256": "34f7ad2d43492aeb6e8e903b91a2fad0b67e30e6a26642aeb108da59b71b8487"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-lint-final.log",
+      "bytes": 63,
+      "sha256": "1b246f8aed74e7cbfe505217d59c37a8b705e6b35c1de70ca838ee96b2fe9287"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-lint.log",
+      "bytes": 63,
+      "sha256": "1b246f8aed74e7cbfe505217d59c37a8b705e6b35c1de70ca838ee96b2fe9287"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-lock-restricted.log",
+      "bytes": 18,
+      "sha256": "ce7bf91f54adc7390cff6bf1c2572fd00ce9cfbd0611637e273059c4710a80c9"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-native-clean.log",
+      "bytes": 38,
+      "sha256": "049fab903d7f572af01f31cca4c7c20561a590323bae9023f7fb56085782ef93"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-native-final.log",
+      "bytes": 38,
+      "sha256": "049fab903d7f572af01f31cca4c7c20561a590323bae9023f7fb56085782ef93"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-native.log",
+      "bytes": 752,
+      "sha256": "b47a66eb97a19cc9ab77cc48cb8e8d4deaad4ec816f7b0ead9cd205ccdc393fe"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-pack-final.log",
+      "bytes": 3801,
+      "sha256": "c6fdf93e3a698a1981cf8af7b9294f3e8fb3ff1346466f41ad201ceb74ceb021"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-pack.log",
+      "bytes": 3505,
+      "sha256": "37aa51d9c40a538f404d1e58f107209ed1c2d830a37146afada16c9ce7d51dbb"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-protocol-bounded-final.log",
+      "bytes": 616,
+      "sha256": "089c89703cff5534cb210e6d2b65241634e040f2f8dd875f7f34f7236f48b2ce"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-protocol-bounded.log",
+      "bytes": 1939,
+      "sha256": "5003d864d74ba754117b2d656ff14fd3a977a09345e3389051557c97bb7e4c55"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-protocol-clean.log",
+      "bytes": 616,
+      "sha256": "b92abdf89b6f5a5e6780a6e6334cf22d2172a50fdac0adf1b981917f6a1362da"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-protocol.log",
+      "bytes": 613,
+      "sha256": "b4b5200fd409d24d3eed717318adfeab92c33bf9254ee3536ad7f7fd275e6298"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-typecheck-final.log",
+      "bytes": 180,
+      "sha256": "35fa9ee48f6b2b4d94e89c23e005dcd40856dfdac128904b0d301b810bf0cbf7"
+    },
+    {
+      "path": ".cache/e5-6-b/experiment-typecheck.log",
+      "bytes": 180,
+      "sha256": "35fa9ee48f6b2b4d94e89c23e005dcd40856dfdac128904b0d301b810bf0cbf7"
+    },
+    {
+      "path": ".cache/e5-6-b/main-asar-audit.log",
+      "bytes": 175,
+      "sha256": "f269afeab97d2d9a6761c2f0f6035003e480f2ac6bd7bff021ca3217b59cbdd0"
+    },
+    {
+      "path": ".cache/e5-6-b/main-asar-comparison.log",
+      "bytes": 643,
+      "sha256": "31bfacbcf8897fd5275367cb5ee27bed876d705d2f1511656534388be380f89b"
+    },
+    {
+      "path": ".cache/e5-6-b/main-asar-deps.log",
+      "bytes": 387,
+      "sha256": "d762239f3e9c724b405199197fa5de75d2ecdb8b46d31ead85918ee0ede2d8b2"
+    },
+    {
+      "path": ".cache/e5-6-b/main-asar-planilhas.log",
+      "bytes": 3440,
+      "sha256": "0a9feee953032f7983be273ee7ab9ae7f0edcc9803bc3a03539ba6fadfa3beaf"
+    },
+    {
+      "path": ".cache/e5-6-b/main-asar-print.log",
+      "bytes": 3383,
+      "sha256": "1b9cd937633f0ed405ddb41da573bb6c17d598c919df8fd5680d1e3645c320c3"
+    },
+    {
+      "path": ".cache/e5-6-b/main-build.log",
+      "bytes": 2055,
+      "sha256": "3f05e0f9e69a63f64469d1b1b3db1ff7ea792c9eeef5f63ac606c67918e76726"
+    },
+    {
+      "path": ".cache/e5-6-b/main-ci.log",
+      "bytes": 882,
+      "sha256": "158166f9f885a3d7bcf6f92057f649fc997f7823119be1192349e4a61ba87d89"
+    },
+    {
+      "path": ".cache/e5-6-b/main-desktop.log",
+      "bytes": 309,
+      "sha256": "0372e9079496511a9390e5318d85935a12a29cdaa8adfe30aea2ce900b752f53"
+    },
+    {
+      "path": ".cache/e5-6-b/main-directed.log",
+      "bytes": 5453,
+      "sha256": "b8b55f4b18c44bf0f07105997ea9188fe958d28f01cffb7487775f72b8e9a769"
+    },
+    {
+      "path": ".cache/e5-6-b/main-format.log",
+      "bytes": 147,
+      "sha256": "51be615e73c31910e9b5d4ff77fef62378d92d29b5260636c208026700edc5d0"
+    },
+    {
+      "path": ".cache/e5-6-b/main-general.log",
+      "bytes": 49848,
+      "sha256": "c4993d8de1915bc9bdbced6289ca91d54e72d331019380c61a4c77cda93cdae8"
+    },
+    {
+      "path": ".cache/e5-6-b/main-http.log",
+      "bytes": 5836,
+      "sha256": "7f76344a1f3f9c6edd3f26af6e6151aeb7ac7559c7b3db7bffe3ada8510b7300"
+    },
+    {
+      "path": ".cache/e5-6-b/main-license.log",
+      "bytes": 5509,
+      "sha256": "5cb25732047134a827fa1a3943c5e8ea076793a57ef7dfa72f4e82c2c37b0c02"
+    },
+    {
+      "path": ".cache/e5-6-b/main-lint.log",
+      "bytes": 63,
+      "sha256": "1b246f8aed74e7cbfe505217d59c37a8b705e6b35c1de70ca838ee96b2fe9287"
+    },
+    {
+      "path": ".cache/e5-6-b/main-local.log",
+      "bytes": 3408,
+      "sha256": "c54c2dba788a0426ca5f3e246c49ee57e7d1a2ccddcc712b5a369899281c63a5"
+    },
+    {
+      "path": ".cache/e5-6-b/main-native.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/e5-6-b/main-pack.log",
+      "bytes": 3714,
+      "sha256": "0c3bc49e3271dafe707fc8f7b9cdd4ecea8545975656e3927cf6fe1a490f50eb"
+    },
+    {
+      "path": ".cache/e5-6-b/main-tar-prefix.log",
+      "bytes": 42,
+      "sha256": "c1f02974087c87d0ff893e3971ce7819505012ed54810a46e6020b57af4cc2aa"
+    },
+    {
+      "path": ".cache/e5-6-b/main-typecheck.log",
+      "bytes": 180,
+      "sha256": "35fa9ee48f6b2b4d94e89c23e005dcd40856dfdac128904b0d301b810bf0cbf7"
+    },
+    {
+      "path": ".cache/e5-6-b/main-ui.log",
+      "bytes": 14852,
+      "sha256": "f9f2d74cbe7e8208e400f2cac7aad2780fff763e115728c96bb001532ffa204c"
+    }
+  ],
+  "intermediateFailuresRetained": true,
+  "rawLogsIgnored": true,
+  "includesOperationalData": false
+}

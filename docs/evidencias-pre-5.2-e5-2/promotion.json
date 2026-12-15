@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-12T14:34:34.669Z",
+  "files": [
+    {
+      "file": "package.json",
+      "before": "505c1719420223763b756a37aec5eb2f58eb0d266c5f0880abba12857bc88106",
+      "after": "03b86b1800ecf9f1289ae6c9934208e4d8e3176527470aa08dc20cd33a1552fa"
+    },
+    {
+      "file": "package-lock.json",
+      "before": "680a3d03c0f5263783ccbd0ae3444e73c37f4628bb7ce852f5a579fe074d6f12",
+      "after": "4e4f2b1d0e986c2cc7c684ab04d419c5ca922b41d08ec1fccba839c81c30e37c"
+    },
+    {
+      "file": "electron/services/planilhas-catalogo/formato.ts",
+      "before": "3159a69924cf5fb7762890ce789a2305f24a441361de87db3fbb63d1c88d8cd1",
+      "after": "5e5ba414ef4389a5a094f81c5cafa2d1d4d11681f3c21a76d3b0e4c87dd280d8"
+    },
+    {
+      "file": "electron/services/planilhas-catalogo/xml-limits.ts",
+      "before": null,
+      "after": "aaac7242883e1015746397ca1f71ff50f2ca400bfb2d17f76fb7c1d9223d436f"
+    },
+    {
+      "file": "tests/dependency-security.test.cjs",
+      "before": null,
+      "after": "f15ba8f75603321fd9ef9881cb237810ca10083ac29065ef99e1d04031b52e46"
+    },
+    {
+      "file": "tests/dependency-package-audit.test.cjs",
+      "before": null,
+      "after": "97ec027e1ff1e5350e8df5817f649e2723b3ee024b1bdb8115bb0c9e00333d1b"
+    },
+    {
+      "file": "scripts/dependency-package-audit.mjs",
+      "before": null,
+      "after": "364708b91569ceb80c532b0f5ffb1cf00308554f3e4037f8edc49b37a8ede848"
+    },
+    {
+      "file": "scripts/verify-package.mjs",
+      "before": "696d6cdf5c59cac24de89f7dd2b909ce7ae10735255c9c48da45bf7f5c1338cc",
+      "after": "897ac676fbcf9722ac325b0fdb6e07ece34f26a0208fe46f42a8c2528d220d56"
+    },
+    {
+      "file": "scripts/backup-restauracao-smoke.mjs",
+      "before": "af013bd8b9739172336e2364166765e2dbfe9706075f43b304bbf7e9f716e8ce",
+      "after": "0eb3eb308d92b6e951b68e3dbe3345da3d6d820952dccbc024f15b74eedf4980"
+    }
+  ]
+}

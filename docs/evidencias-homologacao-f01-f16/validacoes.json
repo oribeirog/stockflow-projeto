@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-15T11:35:37.967Z",
+  "scope": "Technical preparation only, not client physical validation",
+  "powershellSyntax": "PASS",
+  "guardChecks": 21,
+  "guardSource": {
+    "local": ".cache/hf-f01-f16/test-guards.ps1",
+    "sha256": "98840a85b2311163f5b020207b1be193af5e42c73f52826f48f0c1522b3b6ce2"
+  },
+  "guardResults": "guard-results.json",
+  "commands": [
+    "powershell.exe -NoProfile -File release/homologacao-f01-f16-20261215/Iniciar-Homologacao.ps1 -Modo Verificar",
+    "powershell.exe -NoProfile -File .cache/hf-f01-f16/test-guards.ps1"
+  ],
+  "appStarted": false,
+  "profileCreatedOnClient": false,
+  "commercialWritesPerformed": false,
+  "restoresPerformed": false,
+  "physicalPrintsSent": false,
+  "realLicenseImported": false,
+  "physicalStatuses": {
+    "APROVADO": 0,
+    "FALHOU": 0,
+    "PENDENTE": 15,
+    "BLOQUEADO": 1,
+    "NAO_APLICAVEL": 0
+  },
+  "formatCheck": {
+    "command": "npm.cmd run format:check",
+    "start": "2026-12-15T11:35:38.160Z",
+    "end": "2026-12-15T11:36:15.263Z",
+    "log": ".cache/hf-f01-f16/format.log",
+    "code": 0,
+    "sha256": "51be615e73c31910e9b5d4ff77fef62378d92d29b5260636c208026700edc5d0",
+    "finalEvidenceFormatting": "Checked with same Prettier API after JSON-only additions"
+  },
+  "unchangedProductBaseline": {
+    "general": 419,
+    "origin": "E.5.6-B",
+    "directed": 44,
+    "license": 47,
+    "originDirectedLicense": "E.5.6-C",
+    "newExecution": false
+  }
+}

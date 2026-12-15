@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-15T00:02:36.346Z",
+  "consumer": "app-builder-lib/out/targets/archive.js",
+  "createOptions": {
+    "file": "owned synthetic sample.tar",
+    "portable": true,
+    "cwd": "owned synthetic source",
+    "prefix": "archive-name"
+  },
+  "files": ["."],
+  "extract": {
+    "strip": 1
+  },
+  "contentAndPathPreserved": true,
+  "noExternalInput": true,
+  "physicalPrint": false
+}

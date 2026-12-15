@@ -1,0 +1,108 @@
+{
+  "at": "2026-12-14T22:03:32.512Z",
+  "head": "14ac589533f39edeab6c2ff457776a04dcd53946",
+  "baselineFiles": 886,
+  "unchangedBaselineFiles": 884,
+  "authorizedChangedBaselineFiles": [
+    {
+      "file": "docs/pre-5.2-e5-homologacao-geral.md",
+      "beforeSha256": "6284b5c0f7d04de5c805d698b6e7f98dee2fd103ce4274cf407314d0e51e347f",
+      "afterSha256": "07e55a83514b64be3477719172ca90b02d9f179162204306b1696b5500ec7857"
+    },
+    {
+      "file": "electron/services/planilhas-catalogo/xml-limits.ts",
+      "beforeSha256": "aaac7242883e1015746397ca1f71ff50f2ca400bfb2d17f76fb7c1d9223d436f",
+      "afterSha256": "bc6f4e4b06d0d2b6b42b31545ed5b28224f8937f5039a7a5798ea0a7eae8d95d"
+    }
+  ],
+  "newE56aFiles": [
+    "docs/evidencias-pre-5.2-e5-6-a/README.md",
+    "docs/evidencias-pre-5.2-e5-6-a/asar-current.json",
+    "docs/evidencias-pre-5.2-e5-6-a/asar-guard.json",
+    "docs/evidencias-pre-5.2-e5-6-a/baseline.json",
+    "docs/evidencias-pre-5.2-e5-6-a/compatibilidade.json",
+    "docs/evidencias-pre-5.2-e5-6-a/complemento-homologacao.md",
+    "docs/evidencias-pre-5.2-e5-6-a/contrato-nomes.json",
+    "docs/evidencias-pre-5.2-e5-6-a/fontes-consultadas.json",
+    "docs/evidencias-pre-5.2-e5-6-a/logs-locais.json",
+    "docs/evidencias-pre-5.2-e5-6-a/native-harness-attempts.json",
+    "docs/evidencias-pre-5.2-e5-6-a/preload-proof.json",
+    "docs/evidencias-pre-5.2-e5-6-a/preservacao.json",
+    "docs/evidencias-pre-5.2-e5-6-a/rollback.json",
+    "docs/evidencias-pre-5.2-e5-6-a/validacoes.json",
+    "tests/fixtures/xlsx-excel-defined-names.json",
+    "tests/xlsx-defined-names.test.cjs"
+  ],
+  "allNewFilesWithinScope": true,
+  "reportBaselinePrefixBytes": 203598,
+  "reportBaselinePrefixIdentical": true,
+  "interiorBomInAppend": false,
+  "protectedSources": [
+    {
+      "file": "package.json",
+      "sha256": "03b86b1800ecf9f1289ae6c9934208e4d8e3176527470aa08dc20cd33a1552fa",
+      "baselineIdentical": true
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "4e4f2b1d0e986c2cc7c684ab04d419c5ca922b41d08ec1fccba839c81c30e37c",
+      "baselineIdentical": true
+    },
+    {
+      "file": "electron/services/planilhas-catalogo/formato.ts",
+      "sha256": "5e5ba414ef4389a5a094f81c5cafa2d1d4d11681f3c21a76d3b0e4c87dd280d8",
+      "baselineIdentical": true
+    },
+    {
+      "file": "electron/services/financeiro.ts",
+      "sha256": "4aad61641bcd499345db4d6bb8015840c863e222e61507b49e338a316363226a",
+      "baselineIdentical": true
+    },
+    {
+      "file": "electron/services/financeiro-reconciliation.ts",
+      "sha256": "41213df025dd782ce01508b50f307c4a33c4a8f2215765087aba1831011a84dd",
+      "baselineIdentical": true
+    },
+    {
+      "file": "electron/services/financeiro-read-scope.ts",
+      "sha256": "813f17793d7cff56e7e46b1480727e602d3a792a2a6d30494771fad1161ece86",
+      "baselineIdentical": true
+    }
+  ],
+  "previousArchives": [
+    {
+      "file": "release/win-unpacked/resources/app.asar",
+      "baselineSha256": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9",
+      "currentSha256": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9"
+    },
+    {
+      "file": "release/licensing-isolated/win-unpacked/resources/app.asar",
+      "baselineSha256": "04822abf6a297a4a5a86c4c640ae5e25f8a086c21712ff110cc4831da2c1fb9d",
+      "currentSha256": "04822abf6a297a4a5a86c4c640ae5e25f8a086c21712ff110cc4831da2c1fb9d"
+    },
+    {
+      "file": "release/e52-development/win-unpacked/resources/app.asar",
+      "baselineSha256": "712d9f7d304378293c863a4dfab2abb04633fb04cba56e724df1f8cfb37ab285",
+      "currentSha256": "712d9f7d304378293c863a4dfab2abb04633fb04cba56e724df1f8cfb37ab285"
+    },
+    {
+      "file": "release/e54-development/win-unpacked/resources/app.asar",
+      "baselineSha256": "c6a33c336eef3901b84606ef5868b725fd6bd906f20aa4e622a6f739f7b02215",
+      "currentSha256": "c6a33c336eef3901b84606ef5868b725fd6bd906f20aa4e622a6f739f7b02215"
+    }
+  ],
+  "privateMaterialScan": {
+    "files": 17,
+    "passed": true,
+    "method": "Existing assertNoPrivateMaterial plus operational/binary extension checks; no secret contents copied."
+  },
+  "stagedFiles": [],
+  "diffCheck": "PASS",
+  "noBenchmark500Executed": true,
+  "newNamed500DiagnosticDirectories": [],
+  "runtimeDatabaseOrLicenseFilesAddedToGit": false,
+  "productionFilesChangedThisStage": ["electron/services/planilhas-catalogo/xml-limits.ts"],
+  "dependenciesModifiedThisStage": false,
+  "rollback": "Dry-run passed; not applied",
+  "releaseStatus": "BLOCKED: SEC-PROD / SEC-BUILD pending; LibreOffice native compatibility pending; FS-01 pending, PERF-01 mitigated with reservations"
+}

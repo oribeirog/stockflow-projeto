@@ -147,6 +147,13 @@ export { ColumnState } from '../../../../shared/table-state';
         max-width: 100%;
         gap: 3px;
       }
+      :host(.col-count[data-column='unidade']) .column-controls {
+        gap: 2px;
+      }
+      :host(.col-count[data-column='unidade']) :is(.column-sort, .column-filter) {
+        padding-inline: 0;
+        gap: 2px;
+      }
       .column-sort,
       .column-filter {
         font: inherit;

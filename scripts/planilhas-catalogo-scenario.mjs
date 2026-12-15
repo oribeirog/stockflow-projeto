@@ -8,6 +8,8 @@ const require = createRequire(import.meta.url),
 const { snapshot } = require('../tests/helpers/financeiro-consulta-fixture.cjs');
 const { gerarCsv } = require('../dist/electron/services/planilhas-catalogo/formato');
 export async function planilhasScenario({ e, m, until, click, key, call, db, outputs, mode }) {
+  const windowUrl =
+    mode === 'http' || mode === 'dev-supervisor' ? 'http://127.0.0.1:4200' : 'mnr://app';
   const api = 'window.mnrApi.planilhasCatalogo',
     start = snapshot(db),
     model = join(outputs, 'modelo-catalogo.xlsx'),
@@ -264,7 +266,7 @@ export async function planilhasScenario({ e, m, until, click, key, call, db, out
   ])
     for (const zoom of [1, 1.25, 1.5]) {
       await m(
-        `__e.BrowserWindow.getAllWindows().find(w=>!w.isDestroyed()&&w.webContents.getURL().startsWith(${JSON.stringify(mode === 'http' ? 'http://127.0.0.1:4200' : 'mnr://app')})).setContentSize(${width},${height})`,
+        `__e.BrowserWindow.getAllWindows().find(w=>!w.isDestroyed()&&w.webContents.getURL().startsWith(${JSON.stringify(windowUrl)})).setContentSize(${width},${height})`,
       );
       await call('Emulation.setDeviceMetricsOverride', {
         width: Math.round(width / zoom),
@@ -297,7 +299,7 @@ export async function planilhasScenario({ e, m, until, click, key, call, db, out
   });
   console.log('PLANILHAS_CATALOGO_SCENARIO_OK', mode, actual);
   await m(
-    `__e.BrowserWindow.getAllWindows().find(w=>!w.isDestroyed()&&w.webContents.getURL().startsWith(${JSON.stringify(mode === 'http' ? 'http://127.0.0.1:4200' : 'mnr://app')})).setContentSize(1366,768)`,
+    `__e.BrowserWindow.getAllWindows().find(w=>!w.isDestroyed()&&w.webContents.getURL().startsWith(${JSON.stringify(windowUrl)})).setContentSize(1366,768)`,
   );
   return {
     products: 5,

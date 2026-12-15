@@ -1,0 +1,82 @@
+{
+  "at": "2026-12-12T15:06:04.596Z",
+  "baselineSourceFiles": 790,
+  "unchangedBaselineSourceFiles": 783,
+  "changed": [
+    {
+      "file": "docs/pre-5.2-e5-homologacao-geral.md",
+      "before": "5571e95230ea7406b2bf282267a0b6f01c65d781cc21bd9881604c0fb4d19a6a",
+      "after": "e47830b5d2459d7aae819e6a679095245a6a48f6e70873c581c1255006bf25f0",
+      "authorized": true
+    },
+    {
+      "file": "electron/services/planilhas-catalogo/formato.ts",
+      "before": "3159a69924cf5fb7762890ce789a2305f24a441361de87db3fbb63d1c88d8cd1",
+      "after": "5e5ba414ef4389a5a094f81c5cafa2d1d4d11681f3c21a76d3b0e4c87dd280d8",
+      "authorized": true
+    },
+    {
+      "file": "package-lock.json",
+      "before": "680a3d03c0f5263783ccbd0ae3444e73c37f4628bb7ce852f5a579fe074d6f12",
+      "after": "4e4f2b1d0e986c2cc7c684ab04d419c5ca922b41d08ec1fccba839c81c30e37c",
+      "authorized": true
+    },
+    {
+      "file": "package.json",
+      "before": "505c1719420223763b756a37aec5eb2f58eb0d266c5f0880abba12857bc88106",
+      "after": "03b86b1800ecf9f1289ae6c9934208e4d8e3176527470aa08dc20cd33a1552fa",
+      "authorized": true
+    },
+    {
+      "file": "scripts/backup-restauracao-smoke.mjs",
+      "before": "af013bd8b9739172336e2364166765e2dbfe9706075f43b304bbf7e9f716e8ce",
+      "after": "0eb3eb308d92b6e951b68e3dbe3345da3d6d820952dccbc024f15b74eedf4980",
+      "authorized": true
+    },
+    {
+      "file": "scripts/planilhas-catalogo-scenario.mjs",
+      "before": "d534053a3d6c16401e352efe82aaceabcc59011c7c6ad9ad092869451e65c0bc",
+      "after": "317c15816bc2408db6db5ec4abed437549558c1b07fb2891a297af9509e3b2eb",
+      "authorized": true
+    },
+    {
+      "file": "scripts/verify-package.mjs",
+      "before": "696d6cdf5c59cac24de89f7dd2b909ce7ae10735255c9c48da45bf7f5c1338cc",
+      "after": "897ac676fbcf9722ac325b0fdb6e07ece34f26a0208fe46f42a8c2528d220d56",
+      "authorized": true
+    }
+  ],
+  "unexpected": [],
+  "reportPrefixPreserved": true,
+  "head": "14ac589533f39edeab6c2ff457776a04dcd53946",
+  "headUnchanged": true,
+  "staged": "",
+  "priorArchives": [
+    {
+      "file": "release/win-unpacked/resources/app.asar",
+      "before": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9",
+      "after": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9",
+      "unchanged": true
+    },
+    {
+      "file": "release/licensing-isolated/win-unpacked/resources/app.asar",
+      "before": "04822abf6a297a4a5a86c4c640ae5e25f8a086c21712ff110cc4831da2c1fb9d",
+      "after": "04822abf6a297a4a5a86c4c640ae5e25f8a086c21712ff110cc4831da2c1fb9d",
+      "unchanged": true
+    }
+  ],
+  "lockDeterministic": true,
+  "protectedExamples": [
+    "electron/infrastructure/database",
+    "electron/services/backup",
+    "electron/services/licensing",
+    "shared",
+    "owner-tools",
+    "electron-builder.yml"
+  ],
+  "realCommercialDatabaseAccess": false,
+  "physicalPrintJobs": false,
+  "untrackedFileCount": 70,
+  "suspectUntrackedFileNames": [],
+  "gitDiffCheckExit": 0
+}

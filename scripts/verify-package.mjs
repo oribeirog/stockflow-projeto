@@ -6,11 +6,13 @@ import { readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { listPackage, extractFile } from '@electron/asar';
 import { auditLicensePackage } from './license-package-audit.mjs';
+import { inspectDependencyPackage } from './dependency-package-audit.mjs';
 const archive =
   process.argv.slice(2).find((a) => !a.startsWith('--')) ??
   'release/win-unpacked/resources/app.asar';
 const files = listPackage(archive).map((file) => file.replaceAll('\\', '/'));
 auditLicensePackage(archive, files, extractFile);
+inspectDependencyPackage(archive, true);
 const require = createRequire(import.meta.url),
   channels = [];
 const collect = (value) => {

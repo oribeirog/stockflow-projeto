@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-14T23:47:13.965Z",
+  "node": "v26.13.0",
+  "npm": "12.2.1",
+  "electron": "43.8.6",
+  "files": [
+    {
+      "file": "node_modules/app-builder-lib/out/util/electronGet.js",
+      "sha256": "2996982883a413aae92fa03a62611237a83a576ff602a4f97115d57daee0d87d",
+      "contract": "tar.extract({file,cwd,strip:1}); actual extractArchive roundtrip passed"
+    },
+    {
+      "file": "node_modules/app-builder-lib/out/targets/archive.js",
+      "sha256": "3159c29f0e461bf763e9c82411548b7acddbe4f4a0dd2d94cc29788e19eef25d",
+      "contract": "tar.create({file,cwd,prefix,portable}, files); file-based create API used, unchanged consumer"
+    },
+    {
+      "file": "node_modules/app-builder-lib/out/fileMatcher.js",
+      "sha256": "fb3f2039238d502a84eb1a465c77e14115d79c64d0069a30dc6cd65409e28c10",
+      "contract": "Minimatch constructor, negate/set/match via createFilter; 5466 baseline/candidate decisions identical"
+    },
+    {
+      "file": "node_modules/@electron/universal/dist/cjs/index.js",
+      "sha256": "07b6d65c0ab01794749f105be18c09da50919ae9da9abb50d3d406b70fd1a6f3",
+      "contract": "named minimatch(...,{matchBase:true}), CJS consumer preserved; no macOS universal build claimed"
+    },
+    {
+      "file": "node_modules/@electron/rebuild/lib/module-type/node-gyp/worker.js",
+      "sha256": "7683a01d02eb748f1f1020dbc5087eecf5b09bacfbfc7228d0acb0432c015b60",
+      "contract": "ESM default factory import of node-gyp, parseArgv/todo/commands; real loopback install command passed"
+    },
+    {
+      "file": "node_modules/node-gyp/lib/install.js",
+      "sha256": "bb269714efd45e899fbe57a91bfabbaf90d86052ad40ea4a916cdd0b971a67f9",
+      "contract": "v13.2 async pipeline calls tar.extract({input:source.iterator({destroyOnReturn:false}),strip,cwd,filter,onwarn}); drains checked stream"
+    },
+    {
+      "file": "scripts/native.mjs",
+      "sha256": "b5bff3f4e85dd30d8d93d7c18cc4eb22798e3683c510a59dc10676ea9def797d",
+      "contract": "official pipeline explicitly installs Electron and probes Node-API better-sqlite3"
+    },
+    {
+      "file": "electron-builder.yml",
+      "sha256": "f72b82889b05414359831e01391a135b0136b21231b489889413842c7bb122ea",
+      "contract": "npmRebuild:false; Node-API binaries unpacked; no source compilation disabled or routine removed in this stage"
+    }
+  ],
+  "sourceCompilation": {
+    "attempted": false,
+    "msvcToolsDetected": false,
+    "meaning": "No forced C++ compilation. Current supported pipeline uses Node-API prebuilds. Header/checksum extraction tested with synthetic loopback content only."
+  },
+  "publicValidatorException": {
+    "file": "owner-tools/licensing/public.cjs",
+    "sha256": "5cec2bfc65566f9cb1cb35a5aa784d75f7f3c581b5f1a37f30f1d3ee5898f56d",
+    "role": "Signature/public manifest validator only, no key generation or issuing operation; required by existing pack auditor and copied alone to isolated environment."
+  }
+}

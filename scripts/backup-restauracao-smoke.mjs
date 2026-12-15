@@ -9,7 +9,7 @@ import {
   statSync,
   readdirSync,
 } from 'node:fs';
-import { resolve, join, basename } from 'node:path';
+import { resolve, join, basename, relative, isAbsolute } from 'node:path';
 import { homedir } from 'node:os';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
@@ -128,6 +128,16 @@ const packaged = process.argv.includes('--package'),
   development = supervised || process.argv.includes('--development'),
   mode = supervised ? 'dev-supervisor' : packaged ? 'package' : development ? 'http' : 'local';
 assert(!(packaged && development));
+// Optional owned output directory keeps earlier audit packages intact.
+const packageDirectory = process.argv.find((a) => a.startsWith('--package-directory='))?.slice(20);
+if (packageDirectory) {
+  assert(packaged && !process.argv.includes('--licenciamento-comercial'));
+  const inside = relative(resolve('release'), resolve(packageDirectory));
+  assert(
+    !inside.startsWith('..') && !isAbsolute(inside),
+    'Package must remain under repository release',
+  );
+}
 mkdirSync('.local-data/test', { recursive: true });
 mkdirSync('.cache/ui', { recursive: true });
 const launchRoot = mkdtempSync(resolve('.local-data/test/ui-backup-')),
@@ -248,7 +258,7 @@ const spawnApp = () =>
         ? resolve(
             process.argv.includes('--licenciamento-comercial')
               ? 'release/licensing-isolated/win-unpacked/MENARSS.exe'
-              : 'release/win-unpacked/MENARSS.exe',
+              : join(packageDirectory ?? 'release', 'win-unpacked/MENARSS.exe'),
           )
         : electron,
     [

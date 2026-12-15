@@ -1,0 +1,168 @@
+{
+  "recordedAt": "2026-12-12T01:32:14.587Z",
+  "perfStatus": "PENDENTE",
+  "filesystemStatus": "PENDENTE",
+  "globalE5Approved": false,
+  "dependencySecurityDeferredToE52": true,
+  "results": [
+    {
+      "id": "typecheck",
+      "command": "npm.cmd run typecheck",
+      "exitCode": 0,
+      "log": ".cache/e5-1/typecheck.log",
+      "sha256": "23d55148b1bec1a6ac6b46da8d98178e540f60d3c12883d5008f5457c2508a55"
+    },
+    {
+      "id": "lint",
+      "command": "npm.cmd run lint",
+      "exitCode": 0,
+      "log": ".cache/e5-1/lint.log",
+      "sha256": "be1d4ae18763e0da3ece5748f9a36da1d69e6bb524c175485245e70e8f098338"
+    },
+    {
+      "id": "build",
+      "command": "npm.cmd run build",
+      "exitCode": 0,
+      "log": ".cache/e5-1/build.log",
+      "sha256": "9bec2e1178c807b82b2486dec75e0f43ffaf38c58d11295f4b1c504af29dfdac"
+    },
+    {
+      "id": "format-initial",
+      "command": "npm.cmd run format:check (source was being edited)",
+      "exitCode": 1,
+      "log": ".cache/e5-1/format-initial.log",
+      "sha256": "ff31f60b2d508e91524944dcf5bce36acf4e3cb6890ce375f2523a95480bbf43"
+    },
+    {
+      "id": "new-regressions-before-handshake-fix",
+      "command": "node --test --test-concurrency=1 tests/diagnostic-lifecycle.test.cjs",
+      "exitCode": 0,
+      "log": ".cache/e5-1/diagnostic-tests.log",
+      "sha256": "b308630df5db2867ecb60158cd08c6b975ddc5c494578f07a53f7d0e91c44e4e",
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "directed-migrations-backup-lifecycle",
+      "command": "node --test --test-concurrency=1 tests/catalogo-generalista.test.cjs tests/backup-restauracao.test.cjs tests/startup-lifecycle.test.cjs tests/data-nascimento.test.cjs tests/diagnostic-lifecycle.test.cjs",
+      "exitCode": 0,
+      "log": ".cache/e5-1/directed-tests.log",
+      "sha256": "84bb2f6dda7098023be785229844a62e7e7280f1f3cb6a2e58022a22976e04e1",
+      "counts": {
+        "tests": 46,
+        "pass": 46,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "general-before-handshake-fix",
+      "command": "node --test --test-concurrency=1 tests/*.test.cjs",
+      "exitCode": 1,
+      "log": ".cache/e5-1/general-before-handshake-fix.log",
+      "sha256": "16d0a5a28ff8d4c1f37c231c89cfd1d665a0100c9fa1d23cce6a2b5a518221c1",
+      "counts": {
+        "tests": 381,
+        "pass": 380,
+        "fail": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "new-regressions-after-handshake-fix",
+      "command": "node --test --test-concurrency=1 tests/diagnostic-lifecycle.test.cjs",
+      "exitCode": 0,
+      "log": ".cache/e5-1/diagnostic-after-handshake-fix.log",
+      "sha256": "4d4d32d5b427e053643389fb7c8e4c8d65e3b9a878b177a215246eb177d9f350",
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "general-after-handshake-fix",
+      "command": "node --test --test-concurrency=1 tests/*.test.cjs",
+      "exitCode": 0,
+      "log": ".cache/e5-1/general-after-handshake-fix.log",
+      "sha256": "0416929fb06b5b8f0a3d90d23b13b475ee6a4b14ff010b1ad6268ed9202ae4cb",
+      "counts": {
+        "tests": 381,
+        "pass": 381,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "desktop",
+      "command": "node scripts/smoke.mjs",
+      "exitCode": 0,
+      "log": ".cache/e5-1/desktop-smoke.log",
+      "sha256": "a81f771ef1e352ce177276ec2e09a2aa00e7ef64d96a36b50e3c6f617e53a019"
+    },
+    {
+      "id": "backup-local-schema5",
+      "command": "node scripts/backup-restauracao-smoke.mjs --legacy-schema5",
+      "exitCode": 0,
+      "log": ".cache/e5-1/backup-local.log",
+      "sha256": "b2e9326f8fd27e9be3da31c36a08e7ecd39327da4a429cef72e66dd92d8a0ba7"
+    },
+    {
+      "id": "backup-http-supervisor",
+      "command": "node scripts/backup-restauracao-smoke.mjs --supervised-development",
+      "exitCode": 0,
+      "log": ".cache/e5-1/backup-http.log",
+      "sha256": "d4a508043a21a216c0d4dff5434a719fed3d7ec7d57685edb2a381ab7339cd50"
+    },
+    {
+      "id": "cadastros",
+      "command": "npm.cmd run test:cadastros",
+      "exitCode": 0,
+      "log": ".cache/e5-1/cadastros.log",
+      "sha256": "5fc1a28f6e4f584ed819def10400a08058c9541c4d559916bbec0c94636cd863"
+    },
+    {
+      "id": "final-build",
+      "command": "npm.cmd run build (final verification)",
+      "exitCode": 0,
+      "log": ".cache/e5-1/build-final.log",
+      "sha256": "c60a000480bd89d7843e601dd373aa0c64701afd88e17eaf3693837bc1fc6610"
+    },
+    {
+      "id": "syntax",
+      "command": "node --check CJS and PowerShell Parser for both PS scripts",
+      "exitCode": 0,
+      "log": ".cache/e5-1/syntax.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "id": "format-final",
+      "command": "npm.cmd run format:check",
+      "exitCode": 0,
+      "log": ".cache/e5-1/format-final.log",
+      "sha256": "9e517379b686114fe2aa84952cc2f61f1f89c1ccbbd6aa05736907a7f10e2b4f"
+    }
+  ],
+  "finalSourceSha256": {
+    "scripts/benchmark-financeiro.cjs": "db217cb9d719ed37a578339290e40ac695d3693db9802c88a166d677ad90c4f7",
+    "scripts/diagnostics/financeiro-cli.cjs": "9c5fbc2054a754f0369398b03ebe1571312da3e3c9489ef0f8cd9297058ca521",
+    "scripts/diagnostics/financeiro-worker.cjs": "6aecf3c6dcc5cae26f0a64929947f101f26c1b428248b2919cb5d12a2507757f",
+    "scripts/diagnostics/filesystem-worker.cjs": "97044406569964c91bd0015623e263f17c439869682952b271b0bd6151653965",
+    "scripts/diagnostics/supervise.ps1": "029e0e1f89f463e45a932258a696c7ccac005a5a4861184a1c1a784674d6b118",
+    "scripts/diagnostics/hold-file.ps1": "8b9ade879707d50e65e3d6712b2505bce911e4fe06d20bcbcc0c7cdde0f2e7ac",
+    "tests/diagnostic-lifecycle.test.cjs": "2f2d3668666a214c4d3fe48099bff639ca556b633595e94e375da40a2d97f942",
+    "tests/helpers/diagnostic-wait.cjs": "1139be9ddc0e9c9243221f444bfafeebd4d898a2c898cb17a8544a3c3f5a220c"
+  },
+  "notes": [
+    "General suite serialized by file; npm test decomposed as build + complete general suite + cadastros + desktop smoke.",
+    "375 existing tests plus 6 diagnostic cases; licensing and printing tests retained.",
+    "Initial 380/381 failure was readiness EBUSY in new probe; atomic publication fixed harness only. All three independent lock handshakes must succeed.",
+    "No heavy benchmark ran concurrently with integration suites.",
+    "Physical hardware, real customer datasets and a new ASAR/package were not exercised in E5.1. Prior E5 package/UI evidence remains historical."
+  ]
+}

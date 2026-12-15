@@ -1,0 +1,43 @@
+{
+  "attempts": [
+    {
+      "start": "2026-12-14T21:29:02.736Z",
+      "end": "2026-12-14T21:29:12.207Z",
+      "code": 1,
+      "signal": null,
+      "error": null,
+      "timeoutMs": 60000,
+      "log": ".cache/e5-6-a/excel-native.log",
+      "logSha256": "e873677ed08f821e123a46d74043853bb49a0b68f7d47a167939ba8b288c7c55",
+      "note": "COM optional-argument Open call failed; no product change."
+    },
+    {
+      "start": "2026-12-14T21:30:01.167Z",
+      "end": "2026-12-14T21:30:06.280Z",
+      "code": 1,
+      "signal": null,
+      "error": null,
+      "timeoutMs": 60000,
+      "log": ".cache/e5-6-a/excel-simple.log",
+      "logSha256": "636b4b8f3f4bef71c2d2d19eb4ae7ebd853c4e509a15902b70574fbaad1d77a4",
+      "note": "Open/save succeeded, but hashing before Close encountered the handle still held by this own workbook."
+    },
+    {
+      "start": "2026-12-14T21:30:37.807Z",
+      "end": "2026-12-14T21:30:43.056Z",
+      "code": 0,
+      "signal": null,
+      "error": null,
+      "timeoutMs": 60000,
+      "log": ".cache/e5-6-a/excel-final.log",
+      "logSha256": "ca6a980c8eace7d92144daeb5edf62621d802d2115238b05c12d77cc374b515f",
+      "note": "Three benign files saved successfully using 3-argument Open; hashes after workbook Close."
+    }
+  ],
+  "automaticRetry": false,
+  "allProductSourcesStillBaselineDuringNativeRoundtrip": true,
+  "editorFileContentSynthetic": true,
+  "macroSecurity": "ForceDisable",
+  "externalLinksUpdate": 0,
+  "nativeFilesNotCommitted": true
+}

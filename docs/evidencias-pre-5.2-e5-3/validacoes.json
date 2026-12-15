@@ -1,0 +1,139 @@
+{
+  "at": "2026-12-14T10:44:21.553Z",
+  "runs": [
+    {
+      "name": "typecheck",
+      "command": "npm.cmd run typecheck",
+      "start": "2026-12-14T10:30:53.741Z",
+      "end": "2026-12-14T10:31:00.697Z",
+      "code": 0,
+      "log": ".cache/e5-3/typecheck.log",
+      "sha256": "35fa9ee48f6b2b4d94e89c23e005dcd40856dfdac128904b0d301b810bf0cbf7",
+      "counts": {},
+      "markers": []
+    },
+    {
+      "name": "lint",
+      "command": "npm.cmd run lint",
+      "start": "2026-12-14T10:31:00.698Z",
+      "end": "2026-12-14T10:31:07.555Z",
+      "code": 0,
+      "log": ".cache/e5-3/lint.log",
+      "sha256": "1b246f8aed74e7cbfe505217d59c37a8b705e6b35c1de70ca838ee96b2fe9287",
+      "counts": {},
+      "markers": []
+    },
+    {
+      "name": "build",
+      "command": "npm.cmd run build",
+      "start": "2026-12-14T10:31:07.555Z",
+      "end": "2026-12-14T10:31:22.568Z",
+      "code": 0,
+      "log": ".cache/e5-3/build.log",
+      "sha256": "ff028e54214b4fc2970502bad9156121fb25d58d75d9e92b7b8e56bb942e22f2",
+      "counts": {},
+      "markers": []
+    },
+    {
+      "name": "directed",
+      "command": "node --test --test-concurrency=1 tests/diagnostic-lifecycle.test.cjs tests/diagnostic-sql-profile.test.cjs tests/backup-restauracao.test.cjs tests/startup-lifecycle.test.cjs tests/catalogo-generalista.test.cjs tests/data-nascimento.test.cjs tests/dependency-security.test.cjs tests/dependency-package-audit.test.cjs",
+      "start": "2026-12-14T10:31:22.568Z",
+      "end": "2026-12-14T10:34:41.824Z",
+      "code": 0,
+      "log": ".cache/e5-3/directed.log",
+      "sha256": "ec6bf528b8a1003a6587ecc4e0edaf21315bdc50112549302a748ef797a75d5f",
+      "counts": {
+        "tests": "62",
+        "pass": "62",
+        "fail": "0",
+        "skipped": "0"
+      },
+      "markers": []
+    },
+    {
+      "name": "general",
+      "command": "node --test --test-concurrency=1 tests/*.test.cjs",
+      "start": "2026-12-14T10:34:41.825Z",
+      "end": "2026-12-14T10:41:30.278Z",
+      "code": 0,
+      "log": ".cache/e5-3/general.log",
+      "sha256": "d7f02395cb85ee1809b74417c48f243f2acad81ed5d86ecc309abeef5a4909d1",
+      "counts": {
+        "tests": "397",
+        "pass": "397",
+        "fail": "0",
+        "skipped": "0"
+      },
+      "markers": [
+        "DATABASE_RUNTIME_OK {\"electron\":\"43.8.6\",\"node\":\"24.22.1\",\"sqlite\":\"3.53.4\"}"
+      ]
+    },
+    {
+      "name": "local",
+      "command": "node scripts/backup-restauracao-smoke.mjs --legacy-schema5",
+      "start": "2026-12-14T10:41:30.278Z",
+      "end": "2026-12-14T10:42:19.795Z",
+      "code": 0,
+      "log": ".cache/e5-3/local.log",
+      "sha256": "de9b3a204935acebbd07687167c3bd10c8d6dc328669ee1a523bb213145f3634",
+      "counts": {},
+      "markers": [
+        "CONSOLIDACAO_GERENCIAL_CHECKPOINT_OK restaurado 13",
+        "EXPORT_INDEPENDENT_READERS_OK 16",
+        "BACKUP_RESTORE_RELAUNCH_AND_SECOND_REOPEN_OK local 16 <repo>\\.local-data\\test\\ui-backup-MOKPYp"
+      ]
+    },
+    {
+      "name": "http",
+      "command": "node scripts/backup-restauracao-smoke.mjs --supervised-development",
+      "start": "2026-12-14T10:42:19.796Z",
+      "end": "2026-12-14T10:43:31.521Z",
+      "code": 0,
+      "log": ".cache/e5-3/http.log",
+      "sha256": "817d25764e004f91ab462f97d8a79e0d06460156d1bf7f7071b73fbd86011c91",
+      "counts": {},
+      "markers": [
+        "CONSOLIDACAO_GERENCIAL_CHECKPOINT_OK restaurado 13",
+        "EXPORT_INDEPENDENT_READERS_OK 16",
+        "BACKUP_RESTORE_RELAUNCH_AND_SECOND_REOPEN_OK dev-supervisor 16 <repo>\\.local-data\\test\\ui-backup-SXtWKV"
+      ]
+    },
+    {
+      "name": "finance-ui",
+      "command": "node scripts/financeiro-ui-smoke.mjs",
+      "start": "2026-12-14T10:43:31.522Z",
+      "end": "2026-12-14T10:43:41.392Z",
+      "code": 0,
+      "log": ".cache/e5-3/finance-ui.log",
+      "sha256": "17be8ade03ab0d08a4d429e9b9be695ee2b38eb13178ff9c7baac464002c9b8d",
+      "counts": {},
+      "markers": ["FINANCEIRO_SCENARIO_OK", "FINANCEIRO_READ_ONLY_OK", "FINANCEIRO_UI_OK"]
+    },
+    {
+      "name": "desktop",
+      "command": "node scripts/smoke.mjs",
+      "start": "2026-12-14T10:43:41.393Z",
+      "end": "2026-12-14T10:43:45.530Z",
+      "code": 0,
+      "log": ".cache/e5-3/desktop.log",
+      "sha256": "232dcdfa9e33e2916d7474c88beede9b539678f084f47c3c1ed8885dfcc8e2ac",
+      "counts": {},
+      "markers": [
+        "SMOKE_OK {\"ok\":true,\"data\":{\"database\":\"ready\",\"version\":\"0.1.0\",\"licenseBuild\":{\"kind\":\"development\",\"enforcement\":\"preparation\"}}}",
+        "PERFUMES_OFFLINE_OK",
+        "PESSOAS_OFFLINE_OK",
+        "ESTOQUE_OFFLINE_OK",
+        "PESSOAS_ISOLATED_OK <repo>\\.local-data\\test\\smoke-4c-53MMO2"
+      ]
+    }
+  ],
+  "physicalPrint": false,
+  "new500Benchmark": false,
+  "finalFormat": {
+    "command": "npm.cmd run format:check",
+    "code": 0,
+    "log": ".cache/e5-3/format.log",
+    "sha256": "fbdd37869c73ce85afb11ffefa058e0181874c073fdfee7d7a4b5086b7ea3b1b"
+  },
+  "gitDiffCheckExit": 0
+}

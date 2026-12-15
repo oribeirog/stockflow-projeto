@@ -1,0 +1,21 @@
+{
+  "reference": "E54 contemporaneous baseline/candidate pair; not a new 250 run",
+  "candidate250": {
+    "durationMs": 10138,
+    "workingSetBytes": 129454080,
+    "prepares": 54628,
+    "executions": 1245257,
+    "reconciliationsObserved": 571
+  },
+  "candidate500": {
+    "durationMs": 29797,
+    "workingSetBytes": 175865856,
+    "prepares": 92412,
+    "executions": 4869036,
+    "reconciliationsObserved": 1138
+  },
+  "equalSqlTemplates": true,
+  "differentVolumesAndExecutionTimes": true,
+  "noNewBaseline500": true,
+  "noPercentagePerformanceGainClaimed": true
+}

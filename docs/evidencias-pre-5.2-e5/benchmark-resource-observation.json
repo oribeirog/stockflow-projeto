@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-12-11T01:54:20.4030032Z",
+  "pid": 18004,
+  "command": "node  scripts/benchmark-financeiro.cjs",
+  "creationDate": "2026-12-11T01:45:24.6666410Z",
+  "workingSetBytes": 8342085632,
+  "kernel100ns": 1222343750,
+  "user100ns": 2526250000,
+  "reason": "500-sale synthetic benchmark wrote its report but did not exit; test process terminated to protect audit host. No commercial database or production process targeted.",
+  "isolatedDataFiles": [
+    {
+      "name": "mnr-perfumes.db",
+      "bytes": 5058560,
+      "modifiedAt": "2026-12-11T01:49:24.941Z"
+    }
+  ]
+}

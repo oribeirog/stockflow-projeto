@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-15T11:37:57.496Z",
+  "head": "14ac589533f39edeab6c2ff457776a04dcd53946",
+  "baselineFiles": 963,
+  "unchangedBaselineFiles": 961,
+  "authorizedChanged": [
+    {
+      "file": "docs/evidencias-pre-5.2-e5-5-b/checklist-fisico.md",
+      "beforeSha256": "2ec471a1bb3aecc4f4f760daf300110375a7a21959b411901c42e423dc75d0b1",
+      "afterSha256": "6340c6898da8dd933645da4558ff59511055757eec7f01502b1d4ce0e0b7c983"
+    },
+    {
+      "file": "docs/pre-5.2-e5-homologacao-geral.md",
+      "beforeSha256": "0cdbb773562e2c391ab1adef10ce6c05853dea5db3d12bd92d3f8c7cb96b3418",
+      "afterSha256": "d997459db57e808120091965db07e3c05bc23a6b7e6bf28de08e559a6bf416a5"
+    }
+  ],
+  "newFiles": [
+    "docs/evidencias-homologacao-f01-f16/Iniciar-Homologacao.ps1",
+    "docs/evidencias-homologacao-f01-f16/README.md",
+    "docs/evidencias-homologacao-f01-f16/baseline.json",
+    "docs/evidencias-homologacao-f01-f16/entrega.json",
+    "docs/evidencias-homologacao-f01-f16/guard-results.json",
+    "docs/evidencias-homologacao-f01-f16/manifesto-aplicativo.json",
+    "docs/evidencias-homologacao-f01-f16/preparacao.json",
+    "docs/evidencias-homologacao-f01-f16/preservacao.json",
+    "docs/evidencias-homologacao-f01-f16/validacoes.json"
+  ],
+  "reportPrefixIdentical": true,
+  "reportPrefixBytes": 268843,
+  "productionSourceOrDependencyChanges": [],
+  "permanentProductTestsChanged": false,
+  "artifactSha256": "ee2af9841fd85e7e5489f70e261a992d8a5f1d61b2b1e27a173cc29739e048d3",
+  "kitAppFileCount": 190,
+  "allKitApplicationFilesEqualSource": true,
+  "launcherSha256": "227fed31b35ac501f2d49f43afea839385dbb0a3eca109c4f69c36a8c62e2253",
+  "manifestSha256": "9e678f6083e4df943aadb09e0d39bd3562de0d6c8d1e0935a9efa1f3eccf62a3",
+  "kitHasNoProfile": true,
+  "appNotLaunched": true,
+  "targetClientNotebookIdentified": false,
+  "ownerDestinationConfirmed": "Other client notebook",
+  "clientPhysicalApprovals": [],
+  "cases": {
+    "APROVADO": 0,
+    "FALHOU": 0,
+    "PENDENTE": 15,
+    "BLOQUEADO": 1,
+    "NAO_APLICAVEL": 0
+  },
+  "F02": "BLOQUEADO: development/preparation only",
+  "writeAndRestoreGate": "BLOCKED until F01 root proven on target; F12 additionally F11",
+  "privateMaterialAndOperationalFileScan": "PASS for candidate Git files; kit copied from audited package, no profile/license/data added",
+  "staged": [],
+  "diffCheck": "PASS",
+  "benchmark500Sales": false,
+  "physicalPrints": false,
+  "installer": false,
+  "newBuildOrPack": false,
+  "SEC_PROD": "PENDENTE",
+  "SEC_BUILD": "PENDENTE",
+  "FS_01": "PENDENTE",
+  "PERF_01": "MITIGADA COM RESSALVAS",
+  "commercialDistribution": "BLOCKED",
+  "E5Closed": false
+}

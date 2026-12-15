@@ -1,0 +1,21 @@
+{
+  "exceljs": [
+    {
+      "version": "4.4.0",
+      "dependencies.unzipper": "^0.10.11",
+      "dependencies.archiver": "^5.0.0",
+      "engines": {
+        "node": ">=8.3.0"
+      }
+    }
+  ],
+  "unzipper": ["0.12.5"],
+  "glob": [
+    {
+      "version": "15.0.3",
+      "engines": {
+        "node": "20 || >=22"
+      }
+    }
+  ]
+}

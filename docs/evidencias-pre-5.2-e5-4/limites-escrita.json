@@ -1,0 +1,5 @@
+{
+  "comandoFinanceiroIdentical": true,
+  "comercialTsIdentical": true,
+  "immediateAndAuditAndIdempotencyNotModified": true
+}

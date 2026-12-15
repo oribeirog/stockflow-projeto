@@ -1,0 +1,2457 @@
+[
+  {
+    "id": "CAD-01",
+    "modulo": "Cadastros",
+    "funcionalidade": "Produtos: inclusão, edição, consulta, validação e histórico",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Criar produto",
+      "editar preço e descrição",
+      "consultar",
+      "repetir comando",
+      "reabrir"
+    ],
+    "resultadoEsperado": "Dados e preço exatos; SKU/código únicos inclusive inativos; replay não duplica histórico.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Dados e preço exatos; SKU/código únicos inclusive inativos; replay não duplica histórico.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      }
+    ]
+  },
+  {
+    "id": "CAD-02",
+    "modulo": "Cadastros",
+    "funcionalidade": "Marca, categoria e forma de pagamento",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Cadastrar referências",
+      "editar/inativar",
+      "selecionar nos formulários",
+      "consultar documentos históricos"
+    ],
+    "resultadoEsperado": "Nomes normalizados, duplicidade controlada, referências ativas nas opções e snapshots preservados.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Nomes normalizados, duplicidade controlada, referências ativas nas opções e snapshots preservados.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      }
+    ]
+  },
+  {
+    "id": "CAD-03",
+    "modulo": "Cadastros",
+    "funcionalidade": "Unidades e situações oficiais",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Selecionar unidades suportadas",
+      "tentar enum inválido e troca de unidade",
+      "exportar catálogo"
+    ],
+    "resultadoEsperado": "UN/CX/PCT/KIT/PAR/FR e ATIVO/INATIVO; unidade imutável; não existe CRUD independente de unidades/status no contrato atual.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. UN/CX/PCT/KIT/PAR/FR e ATIVO/INATIVO; unidade imutável; não existe CRUD independente de unidades/status no contrato atual.",
+    "tipoValidacao": "integração",
+    "runs": ["general", "specifics"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      }
+    ]
+  },
+  {
+    "id": "CAD-04",
+    "modulo": "Cadastros",
+    "funcionalidade": "Clientes/fornecedores: campos opcionais, documentos e inativação",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Cadastrar somente nome",
+      "preencher/limpar campos",
+      "duplicar documento",
+      "inativar",
+      "consultar vínculos"
+    ],
+    "resultadoEsperado": "Nome obrigatório; documentos válidos/únicos quando preenchidos; nomes repetidos permitidos; links comerciais preservados.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Nome obrigatório; documentos válidos/únicos quando preenchidos; nomes repetidos permitidos; links comerciais preservados.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      }
+    ]
+  },
+  {
+    "id": "CAD-05",
+    "modulo": "E.2",
+    "funcionalidade": "Nascimento civil e compatibilidade",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Salvar vazio/válido",
+      "editar e limpar",
+      "validar datas futuras/impossíveis/bissextas",
+      "reabrir"
+    ],
+    "resultadoEsperado": "NULL e ISO civil corretos; ausência legada distinta de limpeza; somente datas reais não futuras.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. NULL e ISO civil corretos; ausência legada distinta de limpeza; somente datas reais não futuras.",
+    "tipoValidacao": "integração",
+    "runs": ["general", "specifics"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      }
+    ]
+  },
+  {
+    "id": "CAD-06",
+    "modulo": "E.2",
+    "funcionalidade": "Máscara, calendário, edição e temas",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Digitar números",
+      "colar com/sem barras",
+      "corrigir cursor/seleção",
+      "Backspace/Delete",
+      "usar calendário"
+    ],
+    "resultadoEsperado": "DD/MM/AAAA sem dígitos fictícios; vazio permitido; conversão ISO e demais consumidores preservados.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. DD/MM/AAAA sem dígitos fictícios; vazio permitido; conversão ISO e demais consumidores preservados.",
+    "tipoValidacao": "unitária/UI",
+    "runs": ["specifics", "birth"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      },
+      {
+        "id": "birth",
+        "command": "node scripts/backup-restauracao-smoke.mjs --data-nascimento --licenciamento-comercial",
+        "start": "2026-12-11T01:35:01.643Z",
+        "exitCode": 0,
+        "log": ".cache/e5/birth.log",
+        "logSha256": "37f6ca8246ccf75da09da0c2b9df15e752a42596cfa4739424e26e7398afa3dc"
+      }
+    ]
+  },
+  {
+    "id": "CAD-07",
+    "modulo": "Catálogo",
+    "funcionalidade": "Modelo e exportação XLSX/CSV",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": ["Gerar modelo", "conferir listas", "exportar", "reimportar sem mudanças"],
+    "resultadoEsperado": "Listas ativas de marca/categoria; unidades/status fechados; exportação completa; reimportação inalterada sem escrita.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Listas ativas de marca/categoria; unidades/status fechados; exportação completa; reimportação inalterada sem escrita.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["specifics", "catalog-official"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      },
+      {
+        "id": "catalog-official",
+        "command": "node scripts/backup-restauracao-smoke.mjs --planilhas-catalogo --backup-automatico",
+        "start": "2026-12-11T01:50:23.927Z",
+        "exitCode": 0,
+        "log": ".cache/e5/catalog-official.log",
+        "logSha256": "07d8af9b044d2c599a6f0015b8a653db3a082491b6ab9d73805af8c144274a13"
+      }
+    ]
+  },
+  {
+    "id": "CAD-08",
+    "modulo": "Catálogo",
+    "funcionalidade": "Importação segura e atomicidade",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Revisar arquivo válido",
+      "confirmar auxiliares",
+      "importar",
+      "testar lote inválido e revisão obsoleta"
+    ],
+    "resultadoEsperado": "Um erro bloqueia todo o lote; não altera estoque/foto/documentos; rollback e idempotência completos.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Um erro bloqueia todo o lote; não altera estoque/foto/documentos; rollback e idempotência completos.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["specifics", "catalog-official"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      },
+      {
+        "id": "catalog-official",
+        "command": "node scripts/backup-restauracao-smoke.mjs --planilhas-catalogo --backup-automatico",
+        "start": "2026-12-11T01:50:23.927Z",
+        "exitCode": 0,
+        "log": ".cache/e5/catalog-official.log",
+        "logSha256": "07d8af9b044d2c599a6f0015b8a653db3a082491b6ab9d73805af8c144274a13"
+      }
+    ]
+  },
+  {
+    "id": "CAD-09",
+    "modulo": "Fotografias",
+    "funcionalidade": "Formatos e persistência",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Selecionar JPEG/JFIF/PNG/WebP",
+      "normalizar",
+      "salvar/substituir/limpar",
+      "reabrir/restaurar"
+    ],
+    "resultadoEsperado": "Orientação/alfa preservados, metadados removidos; formatos não suportados/limites recusados; anterior mantida em falha.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Orientação/alfa preservados, metadados removidos; formatos não suportados/limites recusados; anterior mantida em falha.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "photos-official"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "photos-official",
+        "command": "node scripts/backup-restauracao-smoke.mjs --fotos-internet",
+        "start": "2026-12-11T01:41:46.042Z",
+        "exitCode": 0,
+        "log": ".cache/e5/photos-official.log",
+        "logSha256": "180e2356b0d460abf7916dac0cc238269928ca4dee061c6c957116370d2a9d97"
+      }
+    ]
+  },
+  {
+    "id": "TAB-01",
+    "modulo": "E.1",
+    "funcionalidade": "Filtros, datas e paginação completa",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": ["Combinar filtros gerais/coluna", "ordenar", "paginar", "limpar/restaurar ordem"],
+    "resultadoEsperado": "Filtros no SQLite antes do LIMIT; datas DD/MM/AAAA; desempate estável e totais do conjunto completo.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Filtros no SQLite antes do LIMIT; datas DD/MM/AAAA; desempate estável e totais do conjunto completo.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["specifics", "tables-final"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      },
+      {
+        "id": "tables-final",
+        "command": "node scripts/backup-restauracao-smoke.mjs --tabelas --licenciamento-comercial",
+        "start": "2026-12-11T01:52:07.359Z",
+        "exitCode": 0,
+        "log": ".cache/e5/tables-final.log",
+        "logSha256": "b29f3da609511da3bffdd43a06857fc3dc835ea68e7720e0e926b14e9af8c161"
+      }
+    ]
+  },
+  {
+    "id": "PUR-01",
+    "modulo": "Compras",
+    "funcionalidade": "Rascunho, fornecedor, custo e confirmação",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Criar compra",
+      "selecionar fornecedor/produtos",
+      "informar quantidades/descontos/frete",
+      "revisar",
+      "confirmar"
+    ],
+    "resultadoEsperado": "Totais oficiais; entrada única no estoque e financeiro; rascunho não recebe mercadorias.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Totais oficiais; entrada única no estoque e financeiro; rascunho não recebe mercadorias.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      }
+    ]
+  },
+  {
+    "id": "PUR-02",
+    "modulo": "Compras",
+    "funcionalidade": "Custos distintos e custo médio",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": ["Comprar 10×2000 centavos", "comprar 10×4000 centavos", "devolver duas da primeira"],
+    "resultadoEsperado": "20 unidades/60000 centavos; devolução histórica de 4000 retira 6000 do estoque; posição 18/54000.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. 20 unidades/60000 centavos; devolução histórica de 4000 retira 6000 do estoque; posição 18/54000.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "stock-chain"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "stock-chain",
+        "command": "npm.cmd run test:consolidacao-estoque",
+        "start": "2026-12-11T01:42:41.561Z",
+        "exitCode": 0,
+        "log": ".cache/e5/stock-chain.log",
+        "logSha256": "b84a109407be0f83b867a8546f7ea4e0f4626541d248b50d613ff0ca0babd30c"
+      }
+    ]
+  },
+  {
+    "id": "PUR-03",
+    "modulo": "Compras",
+    "funcionalidade": "Correções e idempotência",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Devolver sucessivamente",
+      "cancelar compra elegível",
+      "repetir intenção/perder resposta",
+      "reabrir"
+    ],
+    "resultadoEsperado": "Sem retirada duplicada, sem saldo negativo; regras de reembolso e movimentos posteriores respeitadas.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Sem retirada duplicada, sem saldo negativo; regras de reembolso e movimentos posteriores respeitadas.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui", "stock-chain"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      },
+      {
+        "id": "stock-chain",
+        "command": "npm.cmd run test:consolidacao-estoque",
+        "start": "2026-12-11T01:42:41.561Z",
+        "exitCode": 0,
+        "log": ".cache/e5/stock-chain.log",
+        "logSha256": "b84a109407be0f83b867a8546f7ea4e0f4626541d248b50d613ff0ca0babd30c"
+      }
+    ]
+  },
+  {
+    "id": "STK-01",
+    "modulo": "Estoque",
+    "funcionalidade": "Ledger, saldos, versões e reconciliação",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Percorrer cadeia compra/venda/correção",
+      "somar ledger em BigInt no teste",
+      "comparar saldos e versões"
+    ],
+    "resultadoEsperado": "Reconciliação oficial, integrity_check=ok e foreign_key_check sem violações em cada checkpoint.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Reconciliação oficial, integrity_check=ok e foreign_key_check sem violações em cada checkpoint.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "stock-chain"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "stock-chain",
+        "command": "npm.cmd run test:consolidacao-estoque",
+        "start": "2026-12-11T01:42:41.561Z",
+        "exitCode": 0,
+        "log": ".cache/e5/stock-chain.log",
+        "logSha256": "b84a109407be0f83b867a8546f7ea4e0f4626541d248b50d613ff0ca0babd30c"
+      }
+    ]
+  },
+  {
+    "id": "STK-02",
+    "modulo": "Estoque",
+    "funcionalidade": "Ajustes, contagem, perdas e estornos",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Registrar ajuste positivo/negativo/perda/contagem",
+      "estornar elegíveis",
+      "testar posteriores/incompatíveis"
+    ],
+    "resultadoEsperado": "Inversos históricos exatos, sem dinheiro criado; contagem sem diferença não cria movimento reversível.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Inversos históricos exatos, sem dinheiro criado; contagem sem diferença não cria movimento reversível.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui", "stock-chain"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      },
+      {
+        "id": "stock-chain",
+        "command": "npm.cmd run test:consolidacao-estoque",
+        "start": "2026-12-11T01:42:41.561Z",
+        "exitCode": 0,
+        "log": ".cache/e5/stock-chain.log",
+        "logSha256": "b84a109407be0f83b867a8546f7ea4e0f4626541d248b50d613ff0ca0babd30c"
+      }
+    ]
+  },
+  {
+    "id": "SAL-01",
+    "modulo": "Vendas",
+    "funcionalidade": "Rascunho, busca, itens, descontos e revisão",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Criar venda",
+      "alterar/remover itens",
+      "aplicar descontos",
+      "revisar sem gravar",
+      "salvar/reabrir"
+    ],
+    "resultadoEsperado": "Preço, desconto, quantidade e arredondamentos oficiais; justificativa abaixo do custo quando exigida.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Preço, desconto, quantidade e arredondamentos oficiais; justificativa abaixo do custo quando exigida.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      }
+    ]
+  },
+  {
+    "id": "SAL-02",
+    "modulo": "Vendas",
+    "funcionalidade": "À vista, a prazo e entrada",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": ["Confirmar modalidades por comando oficial", "consultar histórico e financeiro"],
+    "resultadoEsperado": "Estoque baixa uma vez; cliente obrigatório a prazo; recebimentos e parcelas não duplicam dinheiro.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Estoque baixa uma vez; cliente obrigatório a prazo; recebimentos e parcelas não duplicam dinheiro.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      }
+    ]
+  },
+  {
+    "id": "SAL-03",
+    "modulo": "Vendas",
+    "funcionalidade": "Perda de resposta, concorrência e revisões",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Repetir mesma intenção",
+      "mudar payload",
+      "invalidar revisão",
+      "simular resposta perdida"
+    ],
+    "resultadoEsperado": "Replay retorna original; UUID diferente/conflito tratados; nenhuma confirmação adicional.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Replay retorna original; UUID diferente/conflito tratados; nenhuma confirmação adicional.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      }
+    ]
+  },
+  {
+    "id": "SAL-04",
+    "modulo": "Vendas",
+    "funcionalidade": "Cancelamentos/devoluções e snapshots",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Renomear/inativar cadastros",
+      "devolver/cancelar conforme elegibilidade",
+      "reabrir"
+    ],
+    "resultadoEsperado": "Documentos históricos imutáveis; custo histórico mantido; financeiro/estoque vinculados e coerentes.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Documentos históricos imutáveis; custo histórico mantido; financeiro/estoque vinculados e coerentes.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui", "stock-chain"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      },
+      {
+        "id": "stock-chain",
+        "command": "npm.cmd run test:consolidacao-estoque",
+        "start": "2026-12-11T01:42:41.561Z",
+        "exitCode": 0,
+        "log": ".cache/e5/stock-chain.log",
+        "logSha256": "b84a109407be0f83b867a8546f7ea4e0f4626541d248b50d613ff0ca0babd30c"
+      }
+    ]
+  },
+  {
+    "id": "FIN-01",
+    "modulo": "Financeiro",
+    "funcionalidade": "Recebimento parcial, antecipado, múltiplo e quitação",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": ["Confirmar venda de 30000", "receber 5000", "receber 25000", "reabrir"],
+    "resultadoEsperado": "Saldo 25000 após parcial, zero após quitação; total recebido 30000; alocações não criam caixa extra.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Saldo 25000 após parcial, zero após quitação; total recebido 30000; alocações não criam caixa extra.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      }
+    ]
+  },
+  {
+    "id": "FIN-02",
+    "modulo": "Financeiro",
+    "funcionalidade": "Correção e obrigação de reembolso",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Venda 30000 com entrada 10000",
+      "receber 15000",
+      "devolver 20000",
+      "pagar/estornar reembolsos"
+    ],
+    "resultadoEsperado": "Comercial 10000, recebido 25000, exigível zero e reembolso 15000; ciclos pagos/estornados conferidos.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Comercial 10000, recebido 25000, exigível zero e reembolso 15000; ciclos pagos/estornados conferidos.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui", "stock-chain"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      },
+      {
+        "id": "stock-chain",
+        "command": "npm.cmd run test:consolidacao-estoque",
+        "start": "2026-12-11T01:42:41.561Z",
+        "exitCode": 0,
+        "log": ".cache/e5/stock-chain.log",
+        "logSha256": "b84a109407be0f83b867a8546f7ea4e0f4626541d248b50d613ff0ca0babd30c"
+      }
+    ]
+  },
+  {
+    "id": "FIN-03",
+    "modulo": "Financeiro",
+    "funcionalidade": "Estornos individuais e anulação",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Pagar Pix 9000 + dinheiro 6000",
+      "estornar Pix",
+      "estornar dinheiro",
+      "estornar devolução"
+    ],
+    "resultadoEsperado": "Pago/pendente 6000/9000 depois do primeiro estorno; ao final comercial 30000, recebido 25000, saldo 5000 e obrigação anulada.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Pago/pendente 6000/9000 depois do primeiro estorno; ao final comercial 30000, recebido 25000, saldo 5000 e obrigação anulada.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      }
+    ]
+  },
+  {
+    "id": "FIN-04",
+    "modulo": "Financeiro",
+    "funcionalidade": "Vencimentos, filtros e histórico somente leitura",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Consultar períodos/cliente",
+      "paginar",
+      "consultar parcelas e vínculos",
+      "comparar snapshots"
+    ],
+    "resultadoEsperado": "Datas e semântica oficiais; leituras sem escrita; histórico da venda não refeito por receber/estornar.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Datas e semântica oficiais; leituras sem escrita; histórico da venda não refeito por receber/estornar.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui", "tables-final"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      },
+      {
+        "id": "tables-final",
+        "command": "node scripts/backup-restauracao-smoke.mjs --tabelas --licenciamento-comercial",
+        "start": "2026-12-11T01:52:07.359Z",
+        "exitCode": 0,
+        "log": ".cache/e5/tables-final.log",
+        "logSha256": "b29f3da609511da3bffdd43a06857fc3dc835ea68e7720e0e926b14e9af8c161"
+      }
+    ]
+  },
+  {
+    "id": "REP-01",
+    "modulo": "Dashboard/relatórios",
+    "funcionalidade": "Indicadores, vazio, períodos e atualização",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Abrir vazio",
+      "gerar movimentos",
+      "filtrar períodos/cliente",
+      "consultar 13 indicadores e rankings"
+    ],
+    "resultadoEsperado": "Totais dos serviços oficiais; estados vazios/carregamento/erro e coortes distintos do fluxo financeiro.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Totais dos serviços oficiais; estados vazios/carregamento/erro e coortes distintos do fluxo financeiro.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui", "stock-chain"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      },
+      {
+        "id": "stock-chain",
+        "command": "npm.cmd run test:consolidacao-estoque",
+        "start": "2026-12-11T01:42:41.561Z",
+        "exitCode": 0,
+        "log": ".cache/e5/stock-chain.log",
+        "logSha256": "b84a109407be0f83b867a8546f7ea4e0f4626541d248b50d613ff0ca0babd30c"
+      }
+    ]
+  },
+  {
+    "id": "REP-02",
+    "modulo": "Exportações",
+    "funcionalidade": "Sete modelos XLSX/PDF e snapshot",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Exportar modelos",
+      "abrir por leitores independentes",
+      "corrigir movimento",
+      "comparar novo snapshot"
+    ],
+    "resultadoEsperado": "Arquivos válidos, todos os registros/totais presentes; snapshot consistente e sem escrita comercial.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Arquivos válidos, todos os registros/totais presentes; snapshot consistente e sem escrita comercial.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "stock-chain"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "stock-chain",
+        "command": "npm.cmd run test:consolidacao-estoque",
+        "start": "2026-12-11T01:42:41.561Z",
+        "exitCode": 0,
+        "log": ".cache/e5/stock-chain.log",
+        "logSha256": "b84a109407be0f83b867a8546f7ea4e0f4626541d248b50d613ff0ca0babd30c"
+      }
+    ]
+  },
+  {
+    "id": "REP-03",
+    "modulo": "Volume",
+    "funcionalidade": "Bases de 50/200/500 vendas e centenas de produtos",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Gerar volume sintético oficial",
+      "consultar/paginar",
+      "medir latência",
+      "reconciliar"
+    ],
+    "resultadoEsperado": "Sem erro ou mutação de leitura; métricas registradas para esses volumes, sem extrapolar capacidade máxima.",
+    "resultadoObservado": "50/200/500 vendas produziram medições e relatório, mas o processo não encerrou. Observado working set de 8342085632 bytes; PID de benchmark isolado interrompido às 01:54:20Z após aproximadamente9min. Capacidade e encerramento em500 não aprovados; causa pendente, sem alteração do domínio.",
+    "tipoValidacao": "integração",
+    "runs": ["volume", "stock-chain"],
+    "severidade": "Alta",
+    "status": "FALHOU",
+    "evidencia": [
+      {
+        "id": "volume",
+        "command": "npm.cmd run benchmark:financeiro",
+        "start": "2026-12-11T01:45:24.217Z",
+        "exitCode": 4294967295,
+        "log": ".cache/e5/volume.log",
+        "logSha256": "88b05ef5b2f50e7443009bd94c0eb72933fd62596a46c6bacbaa3bf9714dec24"
+      },
+      {
+        "id": "stock-chain",
+        "command": "npm.cmd run test:consolidacao-estoque",
+        "start": "2026-12-11T01:42:41.561Z",
+        "exitCode": 0,
+        "log": ".cache/e5/stock-chain.log",
+        "logSha256": "b84a109407be0f83b867a8546f7ea4e0f4626541d248b50d613ff0ca0babd30c"
+      },
+      "benchmark-resource-observation.json",
+      "benchmark-financeiro.json"
+    ]
+  },
+  {
+    "id": "HID-01",
+    "modulo": "E.3",
+    "funcionalidade": "Busca exata, parcial e zeros à esquerda",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Pesquisar nome/SKU/código/trechos",
+      "combinar filtros e paginação",
+      "Enter em Produtos/Estoque"
+    ],
+    "resultadoEsperado": "Consulta parametrizada e sem escrita; prioridades completas; Enter não executa ação comercial.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Consulta parametrizada e sem escrita; prioridades completas; Enter não executa ação comercial.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["specifics", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "HID-02",
+    "modulo": "E.3",
+    "funcionalidade": "Venda: FIFO e incremento",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Ler três códigos iguais e distintos",
+      "intercalar erro",
+      "testar inativo e saldo insuficiente"
+    ],
+    "resultadoEsperado": "Cada leitura aceita processada uma vez; foco preservado; sem confirmação/submissão automática.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Cada leitura aceita processada uma vez; foco preservado; sem confirmação/submissão automática.",
+    "tipoValidacao": "integração/UI/ASAR",
+    "runs": ["specifics", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "HID-03",
+    "modulo": "E.3",
+    "funcionalidade": "Compra: FIFO, custo e estoque zero",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Ler ativo sem estoque",
+      "editar custo/descontos/fornecedor",
+      "reler",
+      "confirmar explicitamente"
+    ],
+    "resultadoEsperado": "Somente quantidade incrementada; demais valores preservados; nenhuma entrada física antes de confirmar.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Somente quantidade incrementada; demais valores preservados; nenhuma entrada física antes de confirmar.",
+    "tipoValidacao": "integração/UI/ASAR",
+    "runs": ["specifics", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "PRN-01",
+    "modulo": "E.4",
+    "funcionalidade": "Preferências, largura, logo e estratégias",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": ["Configurar 58/80 e área útil", "prévia", "alternar logo", "validar papel/driver"],
+    "resultadoEsperado": "Preferências locais; template único, valores íntegros; opções de papel exclusivas; sem troca silenciosa de dispositivo.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Preferências locais; template único, valores íntegros; opções de papel exclusivas; sem troca silenciosa de dispositivo.",
+    "tipoValidacao": "integração/UI/ASAR",
+    "runs": ["specifics", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "PRN-02",
+    "modulo": "E.4",
+    "funcionalidade": "Venda confirmada, segunda via e financeiro",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Confirmar venda sintética",
+      "oferecer/dispensar ou enviar simulado",
+      "reimprimir vista/prazo"
+    ],
+    "resultadoEsperado": "Dados oficiais e segunda via; saldo/parcelas corretos; nenhuma nova confirmação, estoque ou recebimento.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Dados oficiais e segunda via; saldo/parcelas corretos; nenhuma nova confirmação, estoque ou recebimento.",
+    "tipoValidacao": "integração/UI/ASAR",
+    "runs": ["specifics", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "PRN-03",
+    "modulo": "E.4",
+    "funcionalidade": "Falhas, cancelamento, timeout e duplicidade",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Simular impressora ausente/falha/cancelamento",
+      "repetir intenção",
+      "recuperar explicitamente"
+    ],
+    "resultadoEsperado": "Venda permanece confirmada; não repete papel automaticamente; callback aceito não é confirmação física.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Venda permanece confirmada; não repete papel automaticamente; callback aceito não é confirmação física.",
+    "tipoValidacao": "integração/UI/ASAR",
+    "runs": ["specifics", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "BKP-01",
+    "modulo": "Backup",
+    "funcionalidade": "Criação e formato oficial",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Criar cópia com fotos/WAL",
+      "inspecionar manifesto/hashes",
+      "alterar dado sintético"
+    ],
+    "resultadoEsperado": "Formato 1/schema7 válido, fotos e dados íntegros; arquivo anterior preservado.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Formato 1/schema7 válido, fotos e dados íntegros; arquivo anterior preservado.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "backup"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "backup",
+        "command": "npm.cmd run test:backup-restauracao",
+        "start": "2026-12-11T01:09:10.998Z",
+        "exitCode": 0,
+        "log": ".cache/e5/backup.log",
+        "logSha256": "224a0bbedeb10f180304cdf120ae2e0ec33b137bbd32aace56c3e6ccf0e6e53e"
+      }
+    ]
+  },
+  {
+    "id": "BKP-02",
+    "modulo": "Backup",
+    "funcionalidade": "Restauração, proteção e gate",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Revisar backup",
+      "confirmar",
+      "bloquear novas operações",
+      "proteger estado B",
+      "restaurar A",
+      "reabrir duas vezes"
+    ],
+    "resultadoEsperado": "A exato restaurado; proteção B válida; sem gerações misturadas, repetição ou perda de licença/prefs.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. A exato restaurado; proteção B válida; sem gerações misturadas, repetição ou perda de licença/prefs.",
+    "tipoValidacao": "integração/UI/ASAR",
+    "runs": ["backup", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "backup",
+        "command": "npm.cmd run test:backup-restauracao",
+        "start": "2026-12-11T01:09:10.998Z",
+        "exitCode": 0,
+        "log": ".cache/e5/backup.log",
+        "logSha256": "224a0bbedeb10f180304cdf120ae2e0ec33b137bbd32aace56c3e6ccf0e6e53e"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "BKP-03",
+    "modulo": "Backup",
+    "funcionalidade": "Legados oficiais 5/6/7",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Restaurar fixtures legítimas de cada schema",
+      "migrar staging",
+      "validar IDs/fotos/financeiro/licença"
+    ],
+    "resultadoEsperado": "Migração oficial até7; original imutável; backups futuros/inválidos recusados.",
+    "resultadoObservado": "Schemas5/6/7 passaram pelos recortes de compatibilidade. A repetição geral encontrou EPERM na publicação de snapshot pré-migração schema5; o teste focado passou em novo perfil, mas a causa permanece pendente (FS-01). Não há aprovação global de confiabilidade de armazenamento.",
+    "tipoValidacao": "integração",
+    "runs": ["general", "specifics"],
+    "severidade": "Alta",
+    "status": "PENDENTE",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      },
+      "filesystem-observation.json",
+      ".cache/e5/final-general.log",
+      ".cache/e5/legacy-focused.log"
+    ]
+  },
+  {
+    "id": "BKP-04",
+    "modulo": "Recuperação",
+    "funcionalidade": "Interrupção, corrupção e falhas de armazenamento",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Interromper processos filhos em fases de recuperação",
+      "injetar falha/arquivo inválido",
+      "reabrir"
+    ],
+    "resultadoEsperado": "Conjunto anterior/novo validado; preservação fail-closed; não recria banco como tratamento de erro.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Conjunto anterior/novo validado; preservação fail-closed; não recria banco como tratamento de erro.",
+    "tipoValidacao": "integração",
+    "runs": ["general", "backup"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "backup",
+        "command": "npm.cmd run test:backup-restauracao",
+        "start": "2026-12-11T01:09:10.998Z",
+        "exitCode": 0,
+        "log": ".cache/e5/backup.log",
+        "logSha256": "224a0bbedeb10f180304cdf120ae2e0ec33b137bbd32aace56c3e6ccf0e6e53e"
+      }
+    ]
+  },
+  {
+    "id": "BKP-05",
+    "modulo": "Backup recorrente",
+    "funcionalidade": "Dias de uso, retenção e indisponibilidade",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": ["Simular dias", "executar cópia", "retirar destino sintético", "adiar", "restaurar"],
+    "resultadoEsperado": "Só dias distintos contam; cópia verificada satisfaz obrigação; mídia ausente não bloqueia permanentemente venda; retenção preserva desconhecidos.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Só dias distintos contam; cópia verificada satisfaz obrigação; mídia ausente não bloqueia permanentemente venda; retenção preserva desconhecidos.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "catalog-official"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "catalog-official",
+        "command": "node scripts/backup-restauracao-smoke.mjs --planilhas-catalogo --backup-automatico",
+        "start": "2026-12-11T01:50:23.927Z",
+        "exitCode": 0,
+        "log": ".cache/e5/catalog-official.log",
+        "logSha256": "07d8af9b044d2c599a6f0015b8a653db3a082491b6ab9d73805af8c144274a13"
+      }
+    ]
+  },
+  {
+    "id": "LIC-01",
+    "modulo": "D.1/D.2",
+    "funcionalidade": "Assinatura, máquina e persistência",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": ["Usar emissor efêmero", "importar licença válida/inválida/outra máquina", "reabrir"],
+    "resultadoEsperado": "Ed25519 verificado, inválida não substitui válida; sem acesso a chave privada definitiva ou UUID bruto em logs.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Ed25519 verificado, inválida não substitui válida; sem acesso a chave privada definitiva ou UUID bruto em logs.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["licensing", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "licensing",
+        "command": "npm.cmd run test:licenciamento",
+        "start": "2026-12-11T01:08:33.521Z",
+        "exitCode": 0,
+        "log": ".cache/e5/licensing.log",
+        "logSha256": "07a1171e6345d9d3f433c9e7ca2a22de2da3ddeb923544c1efad719b4a5f3352"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "LIC-02",
+    "modulo": "D.3",
+    "funcionalidade": "31 escritas comerciais protegidas",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Abrir perfil enforced sem licença",
+      "invocar escritas e consultas",
+      "ativar licença efêmera",
+      "confirmar venda"
+    ],
+    "resultadoEsperado": "31 negações sem mutação; consulta/exportação/recuperação liberadas conforme política; gravação autorizada após ativação.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. 31 negações sem mutação; consulta/exportação/recuperação liberadas conforme política; gravação autorizada após ativação.",
+    "tipoValidacao": "integração/UI/ASAR",
+    "runs": ["licensing", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "licensing",
+        "command": "npm.cmd run test:licenciamento",
+        "start": "2026-12-11T01:08:33.521Z",
+        "exitCode": 0,
+        "log": ".cache/e5/licensing.log",
+        "logSha256": "07a1171e6345d9d3f433c9e7ca2a22de2da3ddeb923544c1efad719b4a5f3352"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "IPC-01",
+    "modulo": "Segurança",
+    "funcionalidade": "Inventário e fronteiras",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Conferir 119 contratos/categorias",
+      "testar sender/frame/URL/aridade/payload",
+      "comparar ASAR"
+    ],
+    "resultadoEsperado": "Canais classificados, nenhum canal genérico, remetente indevido negado e 31 escritas licenciadas.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Canais classificados, nenhum canal genérico, remetente indevido negado e 31 escritas licenciadas.",
+    "tipoValidacao": "integração/ASAR",
+    "runs": ["general", "licensing", "asar-audit"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "licensing",
+        "command": "npm.cmd run test:licenciamento",
+        "start": "2026-12-11T01:08:33.521Z",
+        "exitCode": 0,
+        "log": ".cache/e5/licensing.log",
+        "logSha256": "07a1171e6345d9d3f433c9e7ca2a22de2da3ddeb923544c1efad719b4a5f3352"
+      },
+      {
+        "id": "asar-audit",
+        "command": "node scripts/verify-package.mjs",
+        "start": "2026-12-11T01:58:11.933Z",
+        "exitCode": 0,
+        "log": ".cache/e5/asar-audit.log",
+        "logSha256": "9fc40bb51fd0ae34aa0b39962a7e9f589e77d76b437be3f6430c399bc8d77ecc"
+      }
+    ]
+  },
+  {
+    "id": "SEC-01",
+    "modulo": "Electron",
+    "funcionalidade": "Isolamento, CSP, navegação e sessões",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Inspecionar webPreferences",
+      "navegar/abrir janela",
+      "renderizar comprovante",
+      "liberar recursos"
+    ],
+    "resultadoEsperado": "contextIsolation/sandbox ligados, Node desligado no renderer; CSP/local-only; janelas temporárias liberadas.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. contextIsolation/sandbox ligados, Node desligado no renderer; CSP/local-only; janelas temporárias liberadas.",
+    "tipoValidacao": "UI/ASAR",
+    "runs": ["general", "ui", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "WIN-01",
+    "modulo": "Windows/offline",
+    "funcionalidade": "Desktop, HTTP, ASAR e reabertura",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Abrir aplicativo e navegar offline emulado",
+      "encerrar/reabrir",
+      "restaurar com supervisor HTTP"
+    ],
+    "resultadoEsperado": "Funciona no Windows10 x64 do ensaio; caminhos legados preservados, sem servidor remoto de produção.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Funciona no Windows10 x64 do ensaio; caminhos legados preservados, sem servidor remoto de produção.",
+    "tipoValidacao": "UI/ASAR",
+    "runs": ["backup", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "backup",
+        "command": "npm.cmd run test:backup-restauracao",
+        "start": "2026-12-11T01:09:10.998Z",
+        "exitCode": 0,
+        "log": ".cache/e5/backup.log",
+        "logSha256": "224a0bbedeb10f180304cdf120ae2e0ec33b137bbd32aace56c3e6ccf0e6e53e"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "WIN-02",
+    "modulo": "Windows/UI",
+    "funcionalidade": "Foco, zoom, temas e feedback",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": ["Usar teclado/calendários/dialogs", "testar 100/125% e notebook", "alternar temas"],
+    "resultadoEsperado": "Controles acessíveis nos tamanhos testados; sem overflow global; feedback/estados e preferência persistente.",
+    "resultadoObservado": "UI principal e temas nos recortes específicos aprovados. Suíte ampla de temas interrompeu em Produtos640×480/200%, mainHeight24px: ver UI-STRESS. O restante não foi aprovado por inferência.",
+    "tipoValidacao": "UI/ASAR",
+    "runs": [
+      "ui",
+      "catalog-themes-complete",
+      "integrated-local",
+      "integrated-http",
+      "integrated-asar"
+    ],
+    "severidade": "Média",
+    "status": "FALHOU",
+    "evidencia": [
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      },
+      {
+        "id": "catalog-themes-complete",
+        "command": "node scripts/backup-restauracao-smoke.mjs --planilhas-catalogo --backup-automatico --themes",
+        "start": "2026-12-11T01:40:48.500Z",
+        "exitCode": 1,
+        "log": ".cache/e5/catalog-themes-complete.log",
+        "logSha256": "e5ee57621978d239a042ea6be373eaaee8f3d330034d739aa57c08e686def4b3"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "WIN-03",
+    "modulo": "Periféricos",
+    "funcionalidade": "Uso sem leitor ou impressora",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Usar teclado/colagem no campo HID",
+      "simular lista vazia/falha de impressão após venda"
+    ],
+    "resultadoEsperado": "Operações comerciais continuam; ausência do leitor não exige driver; ausência da impressora não desfaz venda.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Operações comerciais continuam; ausência do leitor não exige driver; ausência da impressora não desfaz venda.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["specifics", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "INT-A",
+    "modulo": "Ponta a ponta",
+    "funcionalidade": "A — Compra → Estoque → Venda → Financeiro",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": ["Executar cadeia oficial 4G3 e checkpoints UI", "reabrir"],
+    "resultadoEsperado": "Saldos/ledger, custo e pagamentos comparados matematicamente pelos testes; histórico estável.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Saldos/ledger, custo e pagamentos comparados matematicamente pelos testes; histórico estável.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "stock-chain"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "stock-chain",
+        "command": "npm.cmd run test:consolidacao-estoque",
+        "start": "2026-12-11T01:42:41.561Z",
+        "exitCode": 0,
+        "log": ".cache/e5/stock-chain.log",
+        "logSha256": "b84a109407be0f83b867a8546f7ea4e0f4626541d248b50d613ff0ca0babd30c"
+      }
+    ]
+  },
+  {
+    "id": "INT-B",
+    "modulo": "Ponta a ponta",
+    "funcionalidade": "B — Prazo → Parcial → Quitação",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": ["Venda a prazo 30000", "receber 5000", "receber 25000", "reabrir"],
+    "resultadoEsperado": "Exigível 25000 e depois0; recebido final30000; sem duplicidade; todos os snapshots após reabertura iguais.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Exigível 25000 e depois0; recebido final30000; sem duplicidade; todos os snapshots após reabertura iguais.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      }
+    ]
+  },
+  {
+    "id": "INT-C",
+    "modulo": "Ponta a ponta",
+    "funcionalidade": "C — Correção → Estoque → Financeiro",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Executar devolução, perdas, reembolsos/estornos",
+      "confrontar estoque e financeiro"
+    ],
+    "resultadoEsperado": "Invariantes oficiais, custos históricos e vínculos preservados em todos os checkpoints.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Invariantes oficiais, custos históricos e vínculos preservados em todos os checkpoints.",
+    "tipoValidacao": "integração/UI",
+    "runs": ["general", "ui", "stock-chain"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "general",
+        "command": "npm.cmd test",
+        "start": "2026-12-11T00:47:19.737Z",
+        "exitCode": 0,
+        "log": ".cache/e5/general.log",
+        "logSha256": "1ed22d3e218092e16eb754a50f6a36706b38a0e6fd055c66670664e1101e1c81"
+      },
+      {
+        "id": "ui",
+        "command": "npm.cmd run test:ui",
+        "start": "2026-12-11T00:51:46.298Z",
+        "exitCode": 0,
+        "log": ".cache/e5/ui.log",
+        "logSha256": "b329a1f8f0cbc2cd83721a8ed0e4dade8b2eefc1acf18252705d3e2628874b58"
+      },
+      {
+        "id": "stock-chain",
+        "command": "npm.cmd run test:consolidacao-estoque",
+        "start": "2026-12-11T01:42:41.561Z",
+        "exitCode": 0,
+        "log": ".cache/e5/stock-chain.log",
+        "logSha256": "b84a109407be0f83b867a8546f7ea4e0f4626541d248b50d613ff0ca0babd30c"
+      }
+    ]
+  },
+  {
+    "id": "INT-D",
+    "modulo": "Ponta a ponta",
+    "funcionalidade": "D — Backup → Alteração → Restauração",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": ["Salvar A", "criar B sintético", "restaurar A com proteção B", "reabrir e exportar"],
+    "resultadoEsperado": "Conjunto A exato, proteção B verificável; licence/prefs separadas; arquivos exportados conferidos independentemente.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Conjunto A exato, proteção B verificável; licence/prefs separadas; arquivos exportados conferidos independentemente.",
+    "tipoValidacao": "integração/UI/ASAR",
+    "runs": ["backup", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "backup",
+        "command": "npm.cmd run test:backup-restauracao",
+        "start": "2026-12-11T01:09:10.998Z",
+        "exitCode": 0,
+        "log": ".cache/e5/backup.log",
+        "logSha256": "224a0bbedeb10f180304cdf120ae2e0ec33b137bbd32aace56c3e6ccf0e6e53e"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "INT-E",
+    "modulo": "Ponta a ponta",
+    "funcionalidade": "E — Licença → Bloqueio → Recuperação",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Negar gravações sem licença",
+      "criar/restaurar backup autorizado",
+      "ativar ensaio",
+      "gravar e reabrir"
+    ],
+    "resultadoEsperado": "Enforced sem bypass; recuperação autorizada preservada, mesma licença após restauração e reabertura.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Enforced sem bypass; recuperação autorizada preservada, mesma licença após restauração e reabertura.",
+    "tipoValidacao": "integração/UI/ASAR",
+    "runs": ["licensing", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "licensing",
+        "command": "npm.cmd run test:licenciamento",
+        "start": "2026-12-11T01:08:33.521Z",
+        "exitCode": 0,
+        "log": ".cache/e5/licensing.log",
+        "logSha256": "07a1171e6345d9d3f433c9e7ca2a22de2da3ddeb923544c1efad719b4a5f3352"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "INT-F",
+    "modulo": "Ponta a ponta",
+    "funcionalidade": "F — Venda → Comprovante",
+    "preCondicoes": "Perfil/banco sintético isolado e fixtures oficiais; sem base comercial habitual, chave privada definitiva ou impressão real.",
+    "passos": [
+      "Confirmar venda",
+      "montar documento oficial",
+      "renderizar",
+      "callback simulado",
+      "reimprimir"
+    ],
+    "resultadoEsperado": "Dados e valores de vista/prazo/parcelas consistentes; fluxo somente leitura ao imprimir; nenhum trabalho físico.",
+    "resultadoObservado": "Asserções e encerramento aprovados nas execuções atuais indicadas. Dados e valores de vista/prazo/parcelas consistentes; fluxo somente leitura ao imprimir; nenhum trabalho físico.",
+    "tipoValidacao": "integração/UI/ASAR",
+    "runs": ["specifics", "integrated-local", "integrated-http", "integrated-asar"],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": [
+      {
+        "id": "specifics",
+        "command": "node --test tests/impressao.test.cjs tests/barcode.test.cjs tests/data-nascimento.test.cjs tests/date-mask.test.cjs tests/table-query.test.cjs tests/planilhas-catalogo.test.cjs tests/fotos-compatibilidade.test.cjs tests/fotos-internet.test.cjs",
+        "start": "2026-12-11T01:08:41.217Z",
+        "exitCode": 0,
+        "log": ".cache/e5/specifics.log",
+        "logSha256": "adb1cebaa49253880f67b854e26c1f36e092710e1c50006b6764642596c71b71"
+      },
+      {
+        "id": "integrated-local",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial",
+        "start": "2026-12-11T01:53:17.204Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-local.log",
+        "logSha256": "66737cd4e8f5efd929f389c15595dc85e8f1f9f1f5901b54416480809ce6c22d"
+      },
+      {
+        "id": "integrated-http",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --development",
+        "start": "2026-12-11T01:55:05.970Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-http.log",
+        "logSha256": "e49cf78d3bb8d79a87fab326a23c1e0f8f215e3ddb3f158898d2286e6a3e414e"
+      },
+      {
+        "id": "integrated-asar",
+        "command": "node scripts/backup-restauracao-smoke.mjs --barcode --impressao --licenciamento-comercial --package",
+        "start": "2026-12-11T01:58:15.621Z",
+        "exitCode": 0,
+        "log": ".cache/e5/integrated-asar.log",
+        "logSha256": "fbdcfe244e737ae9b5c88dd5324c2e86322742e43a778dfe343e21ce23287fce"
+      }
+    ]
+  },
+  {
+    "id": "MAN-01",
+    "modulo": "Homologação manual E.5",
+    "funcionalidade": "Inicialização offline e reinício do Windows",
+    "preCondicoes": "Proprietário no notebook do cliente, dados/perfil de ensaio e licença apropriada. Nunca restaurar sobre base habitual ou acessar cofre/chave privada.",
+    "passos": ["Desconectar rede no notebook de ensaio", "reiniciar Windows", "abrir MENARSS"],
+    "resultadoEsperado": "Inicialização sem internet e persistência, sem depender de servidor remoto.",
+    "resultadoObservado": "Não executado pelo agente nesta E.5; checklist para o proprietário.",
+    "tipoValidacao": "física/manual",
+    "runs": [],
+    "severidade": null,
+    "status": "PENDENTE",
+    "evidencia": []
+  },
+  {
+    "id": "MAN-02",
+    "modulo": "Homologação manual E.5",
+    "funcionalidade": "Navegação, cadastros e aparência no notebook",
+    "preCondicoes": "Proprietário no notebook do cliente, dados/perfil de ensaio e licença apropriada. Nunca restaurar sobre base habitual ou acessar cofre/chave privada.",
+    "passos": ["Usar perfil sintético", "cadastrar/consultar", "percorrer módulos em 100/125%"],
+    "resultadoEsperado": "Campos, máscara, calendário, foco e layout legíveis no equipamento real.",
+    "resultadoObservado": "Não executado pelo agente nesta E.5; checklist para o proprietário.",
+    "tipoValidacao": "física/manual",
+    "runs": [],
+    "severidade": null,
+    "status": "PENDENTE",
+    "evidencia": []
+  },
+  {
+    "id": "MAN-03",
+    "modulo": "Homologação manual E.5",
+    "funcionalidade": "Regressão do leitor USB HID",
+    "preCondicoes": "Proprietário no notebook do cliente, dados/perfil de ensaio e licença apropriada. Nunca restaurar sobre base habitual ou acessar cofre/chave privada.",
+    "passos": [
+      "Conectar leitor",
+      "escanear nas quatro telas",
+      "repetir código",
+      "retirar leitor e usar teclado"
+    ],
+    "resultadoEsperado": "Enter somente no campo, quantidade sequencial, custos preservados e uso normal sem leitor.",
+    "resultadoObservado": "Não executado pelo agente nesta E.5; checklist para o proprietário.",
+    "tipoValidacao": "física/manual",
+    "runs": [],
+    "severidade": null,
+    "status": "PENDENTE",
+    "evidencia": []
+  },
+  {
+    "id": "MAN-04",
+    "modulo": "Homologação manual E.5",
+    "funcionalidade": "Regressão do comprovante físico",
+    "preCondicoes": "Proprietário no notebook do cliente, dados/perfil de ensaio e licença apropriada. Nunca restaurar sobre base habitual ou acessar cofre/chave privada.",
+    "passos": [
+      "Selecionar impressora real",
+      "conferir uma venda sintética",
+      "imprimir com diálogo",
+      "direto",
+      "segunda via"
+    ],
+    "resultadoEsperado": "Logo, bordas, valores, saldo e parcelas íntegros; nenhuma duplicação e avanço adequado.",
+    "resultadoObservado": "Não executado pelo agente nesta E.5; checklist para o proprietário.",
+    "tipoValidacao": "física/manual",
+    "runs": [],
+    "severidade": null,
+    "status": "PENDENTE",
+    "evidencia": []
+  },
+  {
+    "id": "MAN-05",
+    "modulo": "Homologação manual E.5",
+    "funcionalidade": "Compra/venda/financeiro em uso real de ensaio",
+    "preCondicoes": "Proprietário no notebook do cliente, dados/perfil de ensaio e licença apropriada. Nunca restaurar sobre base habitual ou acessar cofre/chave privada.",
+    "passos": ["Compra sintética", "estoque", "venda", "recebimento parcial/quitação", "reabrir"],
+    "resultadoEsperado": "Valores conhecidos e saldos oficiais conferidos pelo proprietário.",
+    "resultadoObservado": "Não executado pelo agente nesta E.5; checklist para o proprietário.",
+    "tipoValidacao": "física/manual",
+    "runs": [],
+    "severidade": null,
+    "status": "PENDENTE",
+    "evidencia": []
+  },
+  {
+    "id": "MAN-06",
+    "modulo": "Homologação manual E.5",
+    "funcionalidade": "Backup em mídia e restauração isolada",
+    "preCondicoes": "Proprietário no notebook do cliente, dados/perfil de ensaio e licença apropriada. Nunca restaurar sobre base habitual ou acessar cofre/chave privada.",
+    "passos": [
+      "Criar cópia de ensaio em mídia própria",
+      "validar",
+      "restaurar somente em perfil isolado"
+    ],
+    "resultadoEsperado": "Sem tocar base habitual; proteção anterior e reabertura corretas.",
+    "resultadoObservado": "Não executado pelo agente nesta E.5; checklist para o proprietário.",
+    "tipoValidacao": "física/manual",
+    "runs": [],
+    "severidade": null,
+    "status": "PENDENTE",
+    "evidencia": []
+  },
+  {
+    "id": "MAN-07",
+    "modulo": "Homologação manual E.5",
+    "funcionalidade": "Licença legítima no notebook",
+    "preCondicoes": "Proprietário no notebook do cliente, dados/perfil de ensaio e licença apropriada. Nunca restaurar sobre base habitual ou acessar cofre/chave privada.",
+    "passos": [
+      "Consultar tela Licença",
+      "conferir titular/código público e autorização",
+      "reabrir"
+    ],
+    "resultadoEsperado": "Licença legítima válida no equipamento; nenhuma chave privada compartilhada ou acessada.",
+    "resultadoObservado": "Não executado pelo agente nesta E.5; checklist para o proprietário.",
+    "tipoValidacao": "física/manual",
+    "runs": [],
+    "severidade": null,
+    "status": "PENDENTE",
+    "evidencia": []
+  },
+  {
+    "id": "MAN-08",
+    "modulo": "Homologação manual E.5",
+    "funcionalidade": "Permissões reais, disco e dispositivos ausentes",
+    "preCondicoes": "Proprietário no notebook do cliente, dados/perfil de ensaio e licença apropriada. Nunca restaurar sobre base habitual ou acessar cofre/chave privada.",
+    "passos": [
+      "Conferir conta padrão/pasta oficial gravável",
+      "testar ausência controlada de periféricos"
+    ],
+    "resultadoEsperado": "Falhas claras e dados preservados; não alterar ACL nem encher disco da base habitual.",
+    "resultadoObservado": "Não executado pelo agente nesta E.5; checklist para o proprietário.",
+    "tipoValidacao": "física/manual",
+    "runs": [],
+    "severidade": null,
+    "status": "PENDENTE",
+    "evidencia": []
+  },
+  {
+    "id": "MAN-09",
+    "modulo": "Homologação manual E.5",
+    "funcionalidade": "Windows11 e máquina limpa",
+    "preCondicoes": "Proprietário no notebook do cliente, dados/perfil de ensaio e licença apropriada. Nunca restaurar sobre base habitual ou acessar cofre/chave privada.",
+    "passos": ["Validar em máquina Windows11 x64 no procedimento futuro autorizado"],
+    "resultadoEsperado": "Compatibilidade não inferida dos testes do host Windows10; instalação pertence à futura5.2.",
+    "resultadoObservado": "Não executado pelo agente nesta E.5; checklist para o proprietário.",
+    "tipoValidacao": "física/manual",
+    "runs": [],
+    "severidade": null,
+    "status": "PENDENTE",
+    "evidencia": []
+  },
+  {
+    "id": "HIST-HID",
+    "modulo": "Histórico físico",
+    "funcionalidade": "Leitor HID: homologação anterior nas quatro telas",
+    "preCondicoes": "Equipamento/fluxos descritos no relato anterior do proprietário.",
+    "passos": ["Conferir o registro histórico; não simular como novo teste físico."],
+    "resultadoEsperado": "Distinguir aprovação histórica de execução atual.",
+    "resultadoObservado": "Proprietário informou homologação das quatro telas no contexto E.4; não repetida fisicamente nesta E.5.",
+    "tipoValidacao": "física (histórica informada)",
+    "runs": [],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": "README.md — E.3"
+  },
+  {
+    "id": "HIST-POS",
+    "modulo": "Histórico físico",
+    "funcionalidade": "POS-58: fluxo principal aprovado em10/12/2026",
+    "preCondicoes": "Equipamento/fluxos descritos no relato anterior do proprietário.",
+    "passos": ["Conferir o registro histórico; não simular como novo teste físico."],
+    "resultadoEsperado": "Distinguir aprovação histórica de execução atual.",
+    "resultadoObservado": "VENDA-20 à vista, VENDA-19 a prazo (200/50/150 e parcelas), logo, largura, diálogo/direto e segunda via aprovados pelo proprietário; avanço final aproximado2cm. Não universal.",
+    "tipoValidacao": "física (histórica informada)",
+    "runs": [],
+    "severidade": null,
+    "status": "APROVADO",
+    "evidencia": "docs/pre-5.2-e4-impressao-termica.md — encerramento"
+  },
+  {
+    "id": "SEC-archiver",
+    "modulo": "Segurança de dependências",
+    "funcionalidade": "Componente afetado: archiver",
+    "preCondicoes": "Inspeção defensiva de npm audit, manifests instalados, lockfile e ASAR próprio; sem prova de exploração.",
+    "passos": [
+      "Conferir versões e faixas publicadas.",
+      "Rastrear dependentes, APIs usadas e presença real no ASAR."
+    ],
+    "resultadoEsperado": "Distribuição sem componente afetado ou com mitigação específica comprovada e aceita.",
+    "resultadoObservado": "Alerta confirmado por metadados, sem correção aplicada; não equivale a exploração demonstrada do MENARSS.",
+    "versoes": ["5.3.2"],
+    "faixaNpm": "0.20.0 - 7.0.1",
+    "severidadeNpm": "moderate",
+    "tipoValidacao": "inspeção defensiva",
+    "status": "BLOQUEADO",
+    "severidade": "Média",
+    "evidencia": ["dependencias.json", "dependencias-asar.json"]
+  },
+  {
+    "id": "SEC-archiver-utils",
+    "modulo": "Segurança de dependências",
+    "funcionalidade": "Componente afetado: archiver-utils",
+    "preCondicoes": "Inspeção defensiva de npm audit, manifests instalados, lockfile e ASAR próprio; sem prova de exploração.",
+    "passos": [
+      "Conferir versões e faixas publicadas.",
+      "Rastrear dependentes, APIs usadas e presença real no ASAR."
+    ],
+    "resultadoEsperado": "Distribuição sem componente afetado ou com mitigação específica comprovada e aceita.",
+    "resultadoObservado": "Alerta confirmado por metadados, sem correção aplicada; não equivale a exploração demonstrada do MENARSS.",
+    "versoes": ["2.1.0", "3.0.4"],
+    "faixaNpm": ">=0.2.0",
+    "severidadeNpm": "moderate",
+    "tipoValidacao": "inspeção defensiva",
+    "status": "BLOQUEADO",
+    "severidade": "Média",
+    "evidencia": ["dependencias.json", "dependencias-asar.json"]
+  },
+  {
+    "id": "SEC-exceljs",
+    "modulo": "Segurança de dependências",
+    "funcionalidade": "Componente afetado: exceljs",
+    "preCondicoes": "Inspeção defensiva de npm audit, manifests instalados, lockfile e ASAR próprio; sem prova de exploração.",
+    "passos": [
+      "Conferir versões e faixas publicadas.",
+      "Rastrear dependentes, APIs usadas e presença real no ASAR."
+    ],
+    "resultadoEsperado": "Distribuição sem componente afetado ou com mitigação específica comprovada e aceita.",
+    "resultadoObservado": "Alerta confirmado por metadados, sem correção aplicada; não equivale a exploração demonstrada do MENARSS.",
+    "versoes": ["4.4.0"],
+    "faixaNpm": ">=0.3.1",
+    "severidadeNpm": "high",
+    "tipoValidacao": "inspeção defensiva",
+    "status": "BLOQUEADO",
+    "severidade": "Alta",
+    "evidencia": ["dependencias.json", "dependencias-asar.json"]
+  },
+  {
+    "id": "SEC-glob",
+    "modulo": "Segurança de dependências",
+    "funcionalidade": "Componente afetado: glob",
+    "preCondicoes": "Inspeção defensiva de npm audit, manifests instalados, lockfile e ASAR próprio; sem prova de exploração.",
+    "passos": [
+      "Conferir versões e faixas publicadas.",
+      "Rastrear dependentes, APIs usadas e presença real no ASAR."
+    ],
+    "resultadoEsperado": "Distribuição sem componente afetado ou com mitigação específica comprovada e aceita.",
+    "resultadoObservado": "Alerta confirmado por metadados, sem correção aplicada; não equivale a exploração demonstrada do MENARSS.",
+    "versoes": ["7.2.3"],
+    "faixaNpm": "<=14.0.5",
+    "severidadeNpm": "moderate",
+    "tipoValidacao": "inspeção defensiva",
+    "status": "BLOQUEADO",
+    "severidade": "Média",
+    "evidencia": [
+      "dependencias.json",
+      "dependencias-asar.json",
+      "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g"
+    ]
+  },
+  {
+    "id": "SEC-rimraf",
+    "modulo": "Segurança de dependências",
+    "funcionalidade": "Componente afetado: rimraf",
+    "preCondicoes": "Inspeção defensiva de npm audit, manifests instalados, lockfile e ASAR próprio; sem prova de exploração.",
+    "passos": [
+      "Conferir versões e faixas publicadas.",
+      "Rastrear dependentes, APIs usadas e presença real no ASAR."
+    ],
+    "resultadoEsperado": "Distribuição sem componente afetado ou com mitigação específica comprovada e aceita.",
+    "resultadoObservado": "Alerta confirmado por metadados, sem correção aplicada; não equivale a exploração demonstrada do MENARSS.",
+    "versoes": ["2.6.3"],
+    "faixaNpm": "2.3.0 - 3.0.2 || 4.2.0 - 6.1.3",
+    "severidadeNpm": "moderate",
+    "tipoValidacao": "inspeção defensiva",
+    "status": "BLOQUEADO",
+    "severidade": "Média",
+    "evidencia": ["dependencias.json", "dependencias-asar.json"]
+  },
+  {
+    "id": "SEC-unzipper",
+    "modulo": "Segurança de dependências",
+    "funcionalidade": "Componente afetado: unzipper",
+    "preCondicoes": "Inspeção defensiva de npm audit, manifests instalados, lockfile e ASAR próprio; sem prova de exploração.",
+    "passos": [
+      "Conferir versões e faixas publicadas.",
+      "Rastrear dependentes, APIs usadas e presença real no ASAR."
+    ],
+    "resultadoEsperado": "Distribuição sem componente afetado ou com mitigação específica comprovada e aceita.",
+    "resultadoObservado": "Alerta confirmado por metadados, sem correção aplicada; não equivale a exploração demonstrada do MENARSS.",
+    "versoes": ["0.10.14"],
+    "faixaNpm": "<=0.12.3",
+    "severidadeNpm": "high",
+    "tipoValidacao": "inspeção defensiva",
+    "status": "BLOQUEADO",
+    "severidade": "Alta",
+    "evidencia": [
+      "dependencias.json",
+      "dependencias-asar.json",
+      "https://github.com/advisories/GHSA-2756-j7rr-9464"
+    ]
+  },
+  {
+    "id": "SEC-zip-stream",
+    "modulo": "Segurança de dependências",
+    "funcionalidade": "Componente afetado: zip-stream",
+    "preCondicoes": "Inspeção defensiva de npm audit, manifests instalados, lockfile e ASAR próprio; sem prova de exploração.",
+    "passos": [
+      "Conferir versões e faixas publicadas.",
+      "Rastrear dependentes, APIs usadas e presença real no ASAR."
+    ],
+    "resultadoEsperado": "Distribuição sem componente afetado ou com mitigação específica comprovada e aceita.",
+    "resultadoObservado": "Alerta confirmado por metadados, sem correção aplicada; não equivale a exploração demonstrada do MENARSS.",
+    "versoes": ["4.1.1"],
+    "faixaNpm": "0.8.0 - 6.0.1",
+    "severidadeNpm": "moderate",
+    "tipoValidacao": "inspeção defensiva",
+    "status": "BLOQUEADO",
+    "severidade": "Média",
+    "evidencia": ["dependencias.json", "dependencias-asar.json"]
+  },
+  {
+    "id": "UI-HEADER",
+    "modulo": "Interface",
+    "funcionalidade": "Cabeçalho Unidade sem colisão entre ordenação/filtro",
+    "preCondicoes": "Produtos no renderer real; coluna de largura aprovada preservada.",
+    "passos": [
+      "Reproduzir em desktop e zoom 125%.",
+      "Reduzir somente padding/gap do cabeçalho Unidade.",
+      "Reexecutar geometria estrita e ambos os temas."
+    ],
+    "resultadoEsperado": "Cabeçalho centralizado e texto fora do botão de filtro, sem alteração de dados ou filtros.",
+    "resultadoObservado": "Oito verificações de geometria em Claro/Escuro, 1366/1920 e zoom 100/125%, aprovadas após ajuste localizado; tentativas anteriores preservadas.",
+    "tipoValidacao": "UI",
+    "status": "APROVADO",
+    "severidade": "Baixa",
+    "evidencia": [
+      "resultados-automatizados.json",
+      "capturas.json",
+      ".cache/table-query/local/product-header.json"
+    ]
+  },
+  {
+    "id": "UI-STRESS",
+    "modulo": "Interface",
+    "funcionalidade": "Área de trabalho em 640×480 e zoom 200%",
+    "preCondicoes": "Perfil sintético com lembrete de backup e banner de desenvolvimento visíveis; viewport CSS 320×240.",
+    "passos": [
+      "Executar o comando visual-complete documentado.",
+      "Abrir Produtos no tema Escuro e zoom 200%."
+    ],
+    "resultadoEsperado": "Altura de main de pelo menos 64px, conforme asserção oficial.",
+    "resultadoObservado": "mainHeight=24; sem overflow global/horizontal e sem colisão nos controles após a correção. A suíte completa de temas interrompeu neste caso; restante não aprovado por inferência.",
+    "tipoValidacao": "UI",
+    "status": "FALHOU",
+    "severidade": "Média",
+    "alternativa": "Usar resolução de notebook e zoom 100/125%; não representa aprovação para 640×480 a 200%.",
+    "evidencia": ["resultados-automatizados.json", "visual-finding.json", "capturas.json"]
+  },
+  {
+    "id": "FS-01",
+    "modulo": "Armazenamento/migração",
+    "funcionalidade": "Publicação atômica do snapshot de fotografias pré-migração",
+    "preCondicoes": "Perfil schema5 sintético no diretório de testes do repositório OneDrive.",
+    "passos": [
+      "Reexecutar npm test completo.",
+      "Conferir EPERM no rename de .assets.partial para .assets.",
+      "Repetir somente o teste com perfil novo, mantendo asserções e sem alterar produto."
+    ],
+    "resultadoEsperado": "Snapshot protegido é publicado antes da migração; falha impede alteração insegura do banco.",
+    "resultadoObservado": "Baseline375/375; repetição374/375 por EPERM em catalogo-generalista.test.cjs:144. Reensaio focado passou, mas a causa do bloqueio de filesystem não foi identificada. Não foi declarado resolvido nem implementado retry em backup.",
+    "tipoValidacao": "integração",
+    "status": "PENDENTE",
+    "severidade": "Alta",
+    "evidencia": [
+      "resultados-automatizados.json",
+      ".cache/e5/final-general.log",
+      ".cache/e5/legacy-focused.log",
+      "filesystem-observation.json"
+    ]
+  }
+]

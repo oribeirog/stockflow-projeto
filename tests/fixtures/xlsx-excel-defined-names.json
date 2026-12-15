@@ -1,0 +1,64 @@
+{
+  "source": "Defined-name metadata only, extracted from safe official MENARSS workbooks opened/saved by installed Microsoft Excel; no binary workbook or personal docProps committed.",
+  "editor": {
+    "version": "16.0",
+    "build": 20326
+  },
+  "baselineImporterAccepted": true,
+  "cases": [
+    {
+      "count": 1,
+      "filled": false,
+      "edited": false,
+      "nativeFileSha256": "bffdf6b0728b438a2e43db4359c1aed8e3b4c16a17368776d6333f0762a67cab",
+      "namesXml": "<definedNames><definedName name=\"MNR_Categorias\">'Valores permitidos'!$B$2</definedName><definedName name=\"MNR_Marcas\">'Valores permitidos'!$C$2</definedName><definedName name=\"MNR_Status\">'Valores permitidos'!$D$2:$D$3</definedName><definedName name=\"MNR_Unidades\">'Valores permitidos'!$A$2:$A$7</definedName></definedNames>",
+      "expectedRows": []
+    },
+    {
+      "count": 1,
+      "filled": true,
+      "edited": true,
+      "nativeFileSha256": "ff387e819cc95972a9665b6a8dc104110043a6efadce69bcd055dbc3f8e4e340",
+      "namesXml": "<definedNames><definedName name=\"MNR_Categorias\">'Valores permitidos'!$B$2</definedName><definedName name=\"MNR_Marcas\">'Valores permitidos'!$C$2</definedName><definedName name=\"MNR_Status\">'Valores permitidos'!$D$2:$D$3</definedName><definedName name=\"MNR_Unidades\">'Valores permitidos'!$A$2:$A$7</definedName></definedNames>",
+      "expectedRows": [
+        [
+          "",
+          "",
+          "000056",
+          "000123000456",
+          "Óleo editado no Excel",
+          "Descrição 14/12/2026; acentos á é ã ç",
+          "Categoria 1",
+          "Marca 1",
+          "UN",
+          189.9,
+          2,
+          "ATIVO"
+        ]
+      ]
+    },
+    {
+      "count": 350,
+      "filled": true,
+      "edited": false,
+      "nativeFileSha256": "2a74529fbe151dd1fa34b249833d56424711aa6e57b62ddca324446740f30f08",
+      "namesXml": "<definedNames><definedName name=\"MNR_Categorias\">'Valores permitidos'!$B$2:$B$351</definedName><definedName name=\"MNR_Marcas\">'Valores permitidos'!$C$2:$C$351</definedName><definedName name=\"MNR_Status\">'Valores permitidos'!$D$2:$D$3</definedName><definedName name=\"MNR_Unidades\">'Valores permitidos'!$A$2:$A$7</definedName></definedNames>",
+      "expectedRows": [
+        [
+          "",
+          "",
+          "000056",
+          "000123000456",
+          "Óleo compatível",
+          "Descrição 14/12/2026; á & ç",
+          "Categoria 1",
+          "Marca 1",
+          "UN",
+          189.9,
+          2,
+          "ATIVO"
+        ]
+      ]
+    }
+  ]
+}

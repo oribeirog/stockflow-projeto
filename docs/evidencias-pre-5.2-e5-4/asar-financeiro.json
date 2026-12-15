@@ -1,0 +1,10 @@
+{
+  "archive": "release/e54-development/win-unpacked/resources/app.asar",
+  "compiledFinancialFilesMatch": [
+    "financeiro-read-scope.js",
+    "financeiro.js",
+    "financeiro-reconciliation.js"
+  ],
+  "readScopePresent": true,
+  "newIpcChannels": false
+}

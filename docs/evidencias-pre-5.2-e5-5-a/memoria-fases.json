@@ -1,0 +1,930 @@
+{
+  "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+  "windowsWorkingSetIsSampled": true,
+  "heapIsNotWorkingSet": true,
+  "phases": [
+    {
+      "at": "2026-12-14T16:18:19.893Z",
+      "ms": 24.6807,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "boot",
+      "memory": {
+        "rss": 40022016,
+        "heapTotal": 6950912,
+        "heapUsed": 5735616,
+        "external": 2348196,
+        "arrayBuffers": 144267
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 0,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "volume": 500,
+      "variant": "cooperative",
+      "node": "v26.13.0",
+      "revision": "receipts-checkpoints"
+    },
+    {
+      "at": "2026-12-14T16:18:19.966Z",
+      "ms": 95.5585,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "before-open",
+      "memory": {
+        "rss": 45428736,
+        "heapTotal": 10096640,
+        "heapUsed": 7888800,
+        "external": 2348236,
+        "arrayBuffers": 144267
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 0,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": []
+    },
+    {
+      "at": "2026-12-14T16:18:20.030Z",
+      "ms": 160.1899,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "after-open",
+      "memory": {
+        "rss": 49446912,
+        "heapTotal": 10620928,
+        "heapUsed": 7355960,
+        "external": 2350284,
+        "arrayBuffers": 144267
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 49,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": [],
+      "open": true
+    },
+    {
+      "at": "2026-12-14T16:18:20.074Z",
+      "ms": 204.396,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "generation-start",
+      "memory": {
+        "rss": 52498432,
+        "heapTotal": 12455936,
+        "heapUsed": 8654728,
+        "external": 2350284,
+        "arrayBuffers": 144267
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 170,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": []
+    },
+    {
+      "at": "2026-12-14T16:18:21.074Z",
+      "ms": 1203.636,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "generation-progress",
+      "memory": {
+        "rss": 68489216,
+        "heapTotal": 20844544,
+        "heapUsed": 9177744,
+        "external": 2350248,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 7419,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": [],
+      "sales": 50
+    },
+    {
+      "at": "2026-12-14T16:18:22.315Z",
+      "ms": 2445.1321,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "generation-progress",
+      "memory": {
+        "rss": 80822272,
+        "heapTotal": 29757440,
+        "heapUsed": 16332696,
+        "external": 2350248,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 14593,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "sales": 100
+    },
+    {
+      "at": "2026-12-14T16:18:23.936Z",
+      "ms": 4065.9479,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "generation-progress",
+      "memory": {
+        "rss": 85037056,
+        "heapTotal": 33689600,
+        "heapUsed": 17966064,
+        "external": 2350248,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 21765,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "sales": 150
+    },
+    {
+      "at": "2026-12-14T16:18:25.866Z",
+      "ms": 5996.2786,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "generation-progress",
+      "memory": {
+        "rss": 104288256,
+        "heapTotal": 49418240,
+        "heapUsed": 26764304,
+        "external": 2350248,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 29044,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "sales": 200
+    },
+    {
+      "at": "2026-12-14T16:18:28.419Z",
+      "ms": 8549.5183,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "generation-progress",
+      "memory": {
+        "rss": 108482560,
+        "heapTotal": 50728960,
+        "heapUsed": 21790912,
+        "external": 2350248,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 36218,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "sales": 250
+    },
+    {
+      "at": "2026-12-14T16:18:31.244Z",
+      "ms": 11374.0739,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "generation-progress",
+      "memory": {
+        "rss": 109944832,
+        "heapTotal": 50728960,
+        "heapUsed": 21426696,
+        "external": 2350248,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 43390,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "sales": 300
+    },
+    {
+      "at": "2026-12-14T16:18:34.377Z",
+      "ms": 14507.0692,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "generation-progress",
+      "memory": {
+        "rss": 144830464,
+        "heapTotal": 85790720,
+        "heapUsed": 18021912,
+        "external": 2350248,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 50669,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "sales": 350
+    },
+    {
+      "at": "2026-12-14T16:18:37.832Z",
+      "ms": 17962.3302,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "generation-progress",
+      "memory": {
+        "rss": 147374080,
+        "heapTotal": 86315008,
+        "heapUsed": 35440040,
+        "external": 2350248,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 57843,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "sales": 400
+    },
+    {
+      "at": "2026-12-14T16:18:41.730Z",
+      "ms": 21860.3991,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "generation-progress",
+      "memory": {
+        "rss": 147464192,
+        "heapTotal": 85594112,
+        "heapUsed": 30521752,
+        "external": 2350248,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 65015,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "sales": 450
+    },
+    {
+      "at": "2026-12-14T16:18:46.045Z",
+      "ms": 26174.8632,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "generation-progress",
+      "memory": {
+        "rss": 140894208,
+        "heapTotal": 85594112,
+        "heapUsed": 15481048,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 72294,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "sales": 500
+    },
+    {
+      "at": "2026-12-14T16:18:47.861Z",
+      "ms": 27990.7947,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "generation-end",
+      "memory": {
+        "rss": 144158720,
+        "heapTotal": 85594112,
+        "heapUsed": 25310408,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 75794,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "durationMs": 27785.521200000003,
+      "inTransaction": false
+    },
+    {
+      "at": "2026-12-14T16:18:47.863Z",
+      "ms": 27992.7569,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "queries-start",
+      "memory": {
+        "rss": 144875520,
+        "heapTotal": 86069248,
+        "heapUsed": 25828600,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 75798,
+      "activeResources": [],
+      "handles": [],
+      "requests": []
+    },
+    {
+      "at": "2026-12-14T16:18:47.863Z",
+      "ms": 27993.0786,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-start",
+      "memory": {
+        "rss": 144875520,
+        "heapTotal": 86069248,
+        "heapUsed": 25833656,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 75798,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "listagem"
+    },
+    {
+      "at": "2026-12-14T16:18:47.989Z",
+      "ms": 28118.9483,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-end",
+      "memory": {
+        "rss": 156762112,
+        "heapTotal": 86294528,
+        "heapUsed": 37200872,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 79641,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "listagem"
+    },
+    {
+      "at": "2026-12-14T16:18:47.991Z",
+      "ms": 28120.9843,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-start",
+      "memory": {
+        "rss": 157683712,
+        "heapTotal": 86777856,
+        "heapUsed": 37706104,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 79641,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "filtro"
+    },
+    {
+      "at": "2026-12-14T16:18:48.159Z",
+      "ms": 28289.1698,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-end",
+      "memory": {
+        "rss": 175861760,
+        "heapTotal": 86085632,
+        "heapUsed": 17475384,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 84030,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": [],
+      "name": "filtro"
+    },
+    {
+      "at": "2026-12-14T16:18:48.178Z",
+      "ms": 28308.4642,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-start",
+      "memory": {
+        "rss": 169713664,
+        "heapTotal": 86577152,
+        "heapUsed": 17983720,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 84030,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "paginacaoFinal"
+    },
+    {
+      "at": "2026-12-14T16:18:48.313Z",
+      "ms": 28442.8616,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-end",
+      "memory": {
+        "rss": 169807872,
+        "heapTotal": 86577152,
+        "heapUsed": 29086232,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 88230,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "paginacaoFinal"
+    },
+    {
+      "at": "2026-12-14T16:18:48.316Z",
+      "ms": 28445.6978,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-start",
+      "memory": {
+        "rss": 170307584,
+        "heapTotal": 87068672,
+        "heapUsed": 29594488,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 88230,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "resumo"
+    },
+    {
+      "at": "2026-12-14T16:18:48.324Z",
+      "ms": 28453.6315,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-end",
+      "memory": {
+        "rss": 170299392,
+        "heapTotal": 87068672,
+        "heapUsed": 30186744,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 88398,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "resumo"
+    },
+    {
+      "at": "2026-12-14T16:18:48.350Z",
+      "ms": 28480.4601,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-start",
+      "memory": {
+        "rss": 147304448,
+        "heapTotal": 86368256,
+        "heapUsed": 7821032,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 88398,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "movimentos"
+    },
+    {
+      "at": "2026-12-14T16:18:48.359Z",
+      "ms": 28488.7753,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-end",
+      "memory": {
+        "rss": 147537920,
+        "heapTotal": 86368256,
+        "heapUsed": 8497960,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 88440,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "movimentos"
+    },
+    {
+      "at": "2026-12-14T16:18:48.361Z",
+      "ms": 28491.0181,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-start",
+      "memory": {
+        "rss": 148475904,
+        "heapTotal": 86867968,
+        "heapUsed": 9015496,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 88440,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "detalheMovimento"
+    },
+    {
+      "at": "2026-12-14T16:18:48.385Z",
+      "ms": 28515.221,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-end",
+      "memory": {
+        "rss": 148787200,
+        "heapTotal": 86867968,
+        "heapUsed": 10411616,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 88650,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "detalheMovimento"
+    },
+    {
+      "at": "2026-12-14T16:18:48.387Z",
+      "ms": 28517.163,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-start",
+      "memory": {
+        "rss": 149315584,
+        "heapTotal": 87384064,
+        "heapUsed": 10952568,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 88650,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "reembolsos"
+    },
+    {
+      "at": "2026-12-14T16:18:48.512Z",
+      "ms": 28641.8556,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-end",
+      "memory": {
+        "rss": 162422784,
+        "heapTotal": 87384064,
+        "heapUsed": 20251352,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 91947,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "reembolsos"
+    },
+    {
+      "at": "2026-12-14T16:18:48.515Z",
+      "ms": 28645.0391,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-start",
+      "memory": {
+        "rss": 163717120,
+        "heapTotal": 87916544,
+        "heapUsed": 20800448,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 91947,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "detalheReembolso"
+    },
+    {
+      "at": "2026-12-14T16:18:48.525Z",
+      "ms": 28655.5291,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-end",
+      "memory": {
+        "rss": 164065280,
+        "heapTotal": 87916544,
+        "heapUsed": 21332208,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92094,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "detalheReembolso"
+    },
+    {
+      "at": "2026-12-14T16:18:48.528Z",
+      "ms": 28658.2758,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-start",
+      "memory": {
+        "rss": 165064704,
+        "heapTotal": 88449024,
+        "heapUsed": 21882568,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92094,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "detalheCorrecao"
+    },
+    {
+      "at": "2026-12-14T16:18:49.388Z",
+      "ms": 29517.5939,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "query-end",
+      "memory": {
+        "rss": 166092800,
+        "heapTotal": 88449024,
+        "heapUsed": 23142184,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92346,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "name": "detalheCorrecao"
+    },
+    {
+      "at": "2026-12-14T16:18:49.390Z",
+      "ms": 29520.1172,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "queries-end",
+      "memory": {
+        "rss": 167301120,
+        "heapTotal": 88981504,
+        "heapUsed": 23694184,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92346,
+      "activeResources": [],
+      "handles": [],
+      "requests": []
+    },
+    {
+      "at": "2026-12-14T16:18:49.390Z",
+      "ms": 29520.3497,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "integrity-start",
+      "memory": {
+        "rss": 167301120,
+        "heapTotal": 88981504,
+        "heapUsed": 23696960,
+        "external": 2347527,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92346,
+      "activeResources": [],
+      "handles": [],
+      "requests": []
+    },
+    {
+      "at": "2026-12-14T16:18:49.495Z",
+      "ms": 29624.6477,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "integrity-end",
+      "memory": {
+        "rss": 178225152,
+        "heapTotal": 92393472,
+        "heapUsed": 23310048,
+        "external": 2379964,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92412,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": []
+    },
+    {
+      "at": "2026-12-14T16:18:49.497Z",
+      "ms": 29626.6912,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "report-write-start",
+      "memory": {
+        "rss": 178798592,
+        "heapTotal": 92966912,
+        "heapUsed": 23897648,
+        "external": 2379964,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92412,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": []
+    },
+    {
+      "at": "2026-12-14T16:18:49.497Z",
+      "ms": 29627.3678,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "report-write-end",
+      "memory": {
+        "rss": 178798592,
+        "heapTotal": 92966912,
+        "heapUsed": 23908304,
+        "external": 2379964,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92412,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": []
+    },
+    {
+      "at": "2026-12-14T16:18:49.498Z",
+      "ms": 29627.6449,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "finally-enter",
+      "memory": {
+        "rss": 178798592,
+        "heapTotal": 92966912,
+        "heapUsed": 23911216,
+        "external": 2379964,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92412,
+      "activeResources": ["Immediate"],
+      "handles": [],
+      "requests": [],
+      "open": true,
+      "inTransaction": false
+    },
+    {
+      "at": "2026-12-14T16:18:49.508Z",
+      "ms": 29637.9565,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "before-close",
+      "memory": {
+        "rss": 161312768,
+        "heapTotal": 92966912,
+        "heapUsed": 23922088,
+        "external": 2379964,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92412,
+      "activeResources": [],
+      "handles": [],
+      "requests": []
+    },
+    {
+      "at": "2026-12-14T16:18:49.515Z",
+      "ms": 29645.4431,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "after-close",
+      "memory": {
+        "rss": 156422144,
+        "heapTotal": 92966912,
+        "heapUsed": 23925016,
+        "external": 2379964,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92412,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "open": false
+    },
+    {
+      "at": "2026-12-14T16:18:49.517Z",
+      "ms": 29647.4139,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "main-end",
+      "memory": {
+        "rss": 158011392,
+        "heapTotal": 93540352,
+        "heapUsed": 24505264,
+        "external": 2379964,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92412,
+      "activeResources": [],
+      "handles": [],
+      "requests": []
+    },
+    {
+      "at": "2026-12-14T16:18:49.518Z",
+      "ms": 29647.7887,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "main-resolved",
+      "memory": {
+        "rss": 158011392,
+        "heapTotal": 93540352,
+        "heapUsed": 24508144,
+        "external": 2379964,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92412,
+      "activeResources": [],
+      "handles": [],
+      "requests": []
+    },
+    {
+      "at": "2026-12-14T16:18:49.518Z",
+      "ms": 29648.2531,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "before-exit",
+      "memory": {
+        "rss": 158023680,
+        "heapTotal": 93540352,
+        "heapUsed": 24512168,
+        "external": 2379964,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92412,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "code": 0,
+      "normal": true
+    },
+    {
+      "at": "2026-12-14T16:18:49.519Z",
+      "ms": 29648.6555,
+      "pid": 11816,
+      "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+      "phase": "exit",
+      "memory": {
+        "rss": 158023680,
+        "heapTotal": 93540352,
+        "heapUsed": 24516136,
+        "external": 2379964,
+        "arrayBuffers": 144231
+      },
+      "heapLimit": 4395630592,
+      "prepareCalls": 92412,
+      "activeResources": [],
+      "handles": [],
+      "requests": [],
+      "code": 0,
+      "normal": true
+    }
+  ],
+  "observedMaxima": {
+    "rss": 178798592,
+    "heapTotal": 93540352,
+    "heapUsed": 48659856,
+    "external": 2379964,
+    "arrayBuffers": 144267
+  }
+}

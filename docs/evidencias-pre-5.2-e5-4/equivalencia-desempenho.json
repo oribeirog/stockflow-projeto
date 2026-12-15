@@ -1,0 +1,38 @@
+[
+  {
+    "volume": 25,
+    "commercialIdentical": true,
+    "sqlTemplates": 163,
+    "executions": 27062,
+    "preparesBefore": 27064,
+    "preparesAfter": 15245,
+    "reconciliationCalls": 62
+  },
+  {
+    "volume": 50,
+    "commercialIdentical": true,
+    "sqlTemplates": 163,
+    "executions": 69249,
+    "preparesBefore": 69251,
+    "preparesAfter": 22245,
+    "reconciliationCalls": 118
+  },
+  {
+    "volume": 100,
+    "commercialIdentical": true,
+    "sqlTemplates": 163,
+    "executions": 219968,
+    "preparesBefore": 219970,
+    "preparesAfter": 30819,
+    "reconciliationCalls": 231
+  },
+  {
+    "volume": 250,
+    "commercialIdentical": true,
+    "sqlTemplates": 163,
+    "executions": 1245257,
+    "preparesBefore": 1245259,
+    "preparesAfter": 54628,
+    "reconciliationCalls": 571
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-12T14:20:35.415Z",
+  "results": [
+    {
+      "label": "baseline",
+      "before": {
+        "code": "ENOENT",
+        "missingProtectedRoot": ".git"
+      },
+      "after": {
+        "accepted": true
+      }
+    },
+    {
+      "label": "candidate",
+      "before": {
+        "code": "ENOENT",
+        "missingProtectedRoot": ".git"
+      },
+      "after": {
+        "accepted": true
+      }
+    }
+  ],
+  "fix": "Created empty .git directory in disposable copied development tree; no git init, no production backup code changes, no protection relaxed."
+}

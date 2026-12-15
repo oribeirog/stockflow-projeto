@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-15T10:02:48.465Z",
+  "promoted": false,
+  "runtime": {
+    "status": "PENDENTE",
+    "remainingGlob": "7.2.3",
+    "knownUse": "Namespace eagerly loads archiver/glob; no glob.sync observed in six benign document cases, not proof of unreachability",
+    "rejected": [
+      "glob15: Windows separator contract differs in both utils",
+      "archiver8: incompatible callable consumer",
+      "utils5/archiver7: still vulnerable glob10",
+      "internal/browser entry: no dependency graph removal, limited Node contract evidence"
+    ],
+    "recommendation": "Compatible upstream consumer correction or separately approved document-only packaging design; otherwise explicit owner decision with recorded limits. No automatic acceptance."
+  },
+  "build": {
+    "status": "PENDENTE",
+    "remainingGlob": "7.2.3",
+    "peer": "Squirrel is declared required, lazy-loaded only when selected in observed dispatch",
+    "rejected": [
+      "rimraf6: incompatible callback consumer",
+      "omit=peer: required Squirrel and native peer missing; npm ls exit1",
+      "winstaller patch: temp/rimraf legacy path unchanged"
+    ],
+    "recommendation": "Maintained consumer update or officially optional/target-specific peer contract with clean valid tree. Keep block absent correction or express justified owner decision."
+  },
+  "SEC_PROD": "PENDENTE, own ExcelJS notices remain",
+  "SEC_BUILD": "PENDENTE",
+  "FS_01": "PENDENTE, unchanged",
+  "PERF_01": "MITIGADA COM RESSALVAS, unchanged",
+  "ownerRiskAccepted": false,
+  "commercialDistribution": "BLOCKED",
+  "controlledPhysicalTests": "Prior restricted conditions preserved",
+  "productRollback": "Not applicable; no candidate promoted",
+  "dependencyManifestsUnchanged": true
+}

@@ -1,0 +1,6 @@
+{
+  "sameChecksAndSql": true,
+  "normalizedAstSha256": "b9c6252be5c68026252274666b87c46dcf1fbee7071cb80b7eeaf7c0f656d4d0",
+  "adaptation": "Only helper input db→reader; transaction wraps one synchronous scoped reader",
+  "globalMonkeypatch": false
+}

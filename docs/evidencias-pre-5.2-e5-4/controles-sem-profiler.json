@@ -1,0 +1,32 @@
+[
+  {
+    "stage": "baseline",
+    "log": ".cache/e5-4/control-baseline-50.log",
+    "folder": ".cache\\e5-1\\perf-50-cooperative-deff842c-7f1a-4a22-883f-1c70fd2605e1",
+    "guard": {
+      "durationMs": 3276,
+      "peakWorkingSetBytes": 134606848,
+      "peakPrivateBytes": 115109888,
+      "reason": "NATURAL_EXIT",
+      "exitCode": 0
+    },
+    "businessSha256": "992dd15c0814e89dc25d5cfc4ad5b3ebd0f2ef8ed450a40750df2d93d113e3ea",
+    "frozenLoader": true,
+    "profileSql": false
+  },
+  {
+    "stage": "candidate",
+    "log": ".cache/e5-4/control-candidate-50.log",
+    "folder": ".cache\\e5-1\\perf-50-cooperative-daf48539-5491-4125-a884-9b7e2f6b447d",
+    "guard": {
+      "durationMs": 1899,
+      "peakWorkingSetBytes": 84475904,
+      "peakPrivateBytes": 62857216,
+      "reason": "NATURAL_EXIT",
+      "exitCode": 0
+    },
+    "businessSha256": "992dd15c0814e89dc25d5cfc4ad5b3ebd0f2ef8ed450a40750df2d93d113e3ea",
+    "frozenLoader": false,
+    "profileSql": false
+  }
+]

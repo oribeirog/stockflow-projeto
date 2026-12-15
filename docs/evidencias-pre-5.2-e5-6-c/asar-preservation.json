@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-15T10:00:50.228Z",
+  "archive": "release/e56b-development/win-unpacked/resources/app.asar",
+  "archiveSha256": "ee2af9841fd85e7e5489f70e261a992d8a5f1d61b2b1e27a173cc29739e048d3",
+  "productionManifests": 98,
+  "recordsIdenticalToE56B": true,
+  "compiled": [
+    {
+      "file": "dist/electron/services/financeiro.js",
+      "sha256": "6387505dec5d0bbc660b84d5e66c666e9a4427ab237b5943598117e5237b55ff",
+      "matchesCurrentBuild": true
+    },
+    {
+      "file": "dist/electron/services/financeiro-reconciliation.js",
+      "sha256": "97f91a265dfc90b62409726ce1d08a116b286b7e1eb7d52dc1406d2060286248",
+      "matchesCurrentBuild": true
+    },
+    {
+      "file": "dist/electron/services/financeiro-read-scope.js",
+      "sha256": "5c9f55ae8079332b435be844541f8343c883b0732736d5edd63ef550cdb488b0",
+      "matchesCurrentBuild": true
+    },
+    {
+      "file": "dist/electron/services/planilhas-catalogo/xml-limits.js",
+      "sha256": "016b6e328f33b6778ec64354bf35d2d04b3e3ef4334c2002b64e79f1be7e7fc6",
+      "matchesCurrentBuild": true
+    },
+    {
+      "file": "dist/electron/services/planilhas-catalogo/formato.js",
+      "sha256": "04f141bb6dbffc339e40ffbb28be9633f7a83406b917f2d06e0f1ad1ceef625f",
+      "matchesCurrentBuild": true
+    },
+    {
+      "file": "dist/electron/services/licensing/core.js",
+      "sha256": "c4b721788f2806840bcaa80895c723a8935dddc2004f94fe5d76caf01099fdd5",
+      "matchesCurrentBuild": true
+    }
+  ],
+  "oldArchiveHashesUnchanged": 7,
+  "newPackCreated": false,
+  "newInstallerCreated": false
+}

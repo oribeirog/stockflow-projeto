@@ -1,0 +1,37 @@
+{
+  "current50WithAndWithoutProfiler": true,
+  "previousE51": [
+    {
+      "volume": 25,
+      "previousCandidates": 1,
+      "matchedPreviousRunId": "273d59ae-733f-4743-9687-af825c02746b",
+      "currentRunId": "94bb1c9a-ca73-4705-b225-9e6f9b811dff",
+      "businessSha256": "55e2f89dd7901e029541a6e18a3870066d774cc91fa10e5cbf13a134966fcf10",
+      "matched": true
+    },
+    {
+      "volume": 50,
+      "previousCandidates": 1,
+      "matchedPreviousRunId": "44c0246a-44b7-435a-b268-db5f58a1839b",
+      "currentRunId": "edbf36e3-64fc-4d00-be36-33556bad1523",
+      "businessSha256": "992dd15c0814e89dc25d5cfc4ad5b3ebd0f2ef8ed450a40750df2d93d113e3ea",
+      "matched": true
+    },
+    {
+      "volume": 100,
+      "previousCandidates": 1,
+      "matchedPreviousRunId": "aba05179-7f5b-4d9f-98f4-af8125987e8a",
+      "currentRunId": "693627b2-9889-42ff-b46c-0f222a659f96",
+      "businessSha256": "ef246d757d1438a18da420e25b90d7c99dac69d8665e7d81a9b6e377008268a6",
+      "matched": true
+    },
+    {
+      "volume": 250,
+      "previousCandidates": 1,
+      "matchedPreviousRunId": "0e5b94e7-e0ca-4766-921d-e46efa952e72",
+      "currentRunId": "7a19f544-d990-4de7-95e1-db41fd6b407f",
+      "businessSha256": "74d60dae388a6fe33976e47eb67fa5c50a3bebcb54bf1b5e9259566ed7294070",
+      "matched": true
+    }
+  ]
+}

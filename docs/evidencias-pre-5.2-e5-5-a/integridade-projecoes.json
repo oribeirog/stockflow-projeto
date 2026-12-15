@@ -1,0 +1,193 @@
+{
+  "at": "2026-12-14T16:21:35.770Z",
+  "runId": "3fc4db72-fbe3-44e4-9838-bd2c6c903a4c",
+  "readOnly": true,
+  "supplementaryInspectionNotNewBenchmark": true,
+  "officialReconciliations": {
+    "financial": true,
+    "commercial": true,
+    "stock": {
+      "consistente": true,
+      "produtos": 1,
+      "movimentacoes": 585,
+      "divergencias": []
+    }
+  },
+  "schema": 7,
+  "sqliteIntegrity": "ok",
+  "foreignKeys": [],
+  "fullSnapshotSha256": "d485ca747ca7f9e5f347c4f89720fb4ea191523d2081f2d55a836ccca33d6914",
+  "snapshotUnchangedByRead": true,
+  "tables": [
+    {
+      "table": "abatimentos_parcela",
+      "rows": 84,
+      "sha256": "2b95392c7f0e17799dca78a03e6f823965769fb33333af0a58878ecc2f4861d1"
+    },
+    {
+      "table": "alocacoes_recebimento",
+      "rows": 383,
+      "sha256": "b84301545fe900543975a7b8430ae89bc1a135972a6354770710508bd1dcc332"
+    },
+    {
+      "table": "alocacoes_reembolso",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "table": "categorias",
+      "rows": 1,
+      "sha256": "f495e10f403ec9006e4d14161c2a0cde99823f9c6b7dc9733d0711cbe9bea6f2"
+    },
+    {
+      "table": "clientes",
+      "rows": 1,
+      "sha256": "0f95523cad88fd912ba01c14e5446b061b34901935beca475f311ed99ec76632"
+    },
+    {
+      "table": "documentos",
+      "rows": 585,
+      "sha256": "784a7102ce489b08cee4df611ffac79724f6c72cc1c6d7f83a70e571946a180e"
+    },
+    {
+      "table": "eventos_auditoria",
+      "rows": 1143,
+      "sha256": "d7900cab46835e69a2e41812c6826a0bba42a357a215a3fa23c21a91d493d8c5"
+    },
+    {
+      "table": "formas_pagamento",
+      "rows": 2,
+      "sha256": "3ab77ee6af539a2cd0221f3a03972fdd7f942af094bfa1ed3c19e8b095c2ee1a"
+    },
+    {
+      "table": "fornecedores",
+      "rows": 1,
+      "sha256": "549c60f1eaa34e2934860d8d444fc8d11a96a410fb2b7cfce72def349c3e1606"
+    },
+    {
+      "table": "foto_arquivos",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "table": "historico_precos",
+      "rows": 1,
+      "sha256": "62e28e202fd7b5942ef81d60027e0d9ac8c2028efe6d1f42556bca015c533044"
+    },
+    {
+      "table": "itens_documento",
+      "rows": 585,
+      "sha256": "a2ad05e91e42b03db47f79171c53b441d00bb8e0a4bd28e1419ba6d5edaa5220"
+    },
+    {
+      "table": "marcas",
+      "rows": 1,
+      "sha256": "ec033292dfa257e86ff88a6f499eff7aec4d543d3eb93daf0467ed01c690526a"
+    },
+    {
+      "table": "metadados_banco",
+      "rows": 1,
+      "sha256": "3813f65346cf82ae615e6262bbd3d1c7bfa07283b3f8fc164323d06369e0df29"
+    },
+    {
+      "table": "movimentacoes_estoque",
+      "rows": 585,
+      "sha256": "5c731334efab72a3433db1f9af59cc1a70ac7e9c9bc792be74cc8186688e8b86"
+    },
+    {
+      "table": "movimentos_financeiros",
+      "rows": 384,
+      "sha256": "091aa4a222f333f87384863060a9e22f78c57d7f63e840a6c12c2c1ef6bd765f"
+    },
+    {
+      "table": "operacoes",
+      "rows": 1143,
+      "sha256": "64adb43f787ee5a4c209b8829dc84ce8525aa226806e7d4f9c1c59d09321d322"
+    },
+    {
+      "table": "origens_reembolso",
+      "rows": 84,
+      "sha256": "40535467468a9048ccf08b4c2779b1b5ffe27edfd0eaf46ace3f71f4d7f7e964"
+    },
+    {
+      "table": "parcelas_receber",
+      "rows": 999,
+      "sha256": "a580502d155d4b23e37faa3a3bec662cd576bcb58e6c54e45af23c9c1bcc3db9"
+    },
+    {
+      "table": "produto_fotos",
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "table": "produtos",
+      "rows": 1,
+      "sha256": "117389856b3939ebe508b58fb87d4369fe9b100eabae14f46792865ef6b9c031"
+    },
+    {
+      "table": "reembolsos_cliente",
+      "rows": 84,
+      "sha256": "50522ab2bb9f534439ac89808dc48e2b6052358defd35c7b23788cd4ccaf71c7"
+    },
+    {
+      "table": "saldos_estoque",
+      "rows": 1,
+      "sha256": "cb917e54f620cf1c33f7790a461d073645eaf09a61b7a6f705c670cbc8a5f5f6"
+    },
+    {
+      "table": "schema_migrations",
+      "rows": 7,
+      "sha256": "803da73db03e0cc90ce342c4c6457622268dacac08739c5fc9d7c2e1296f6cc5"
+    },
+    {
+      "table": "sqlite_sequence",
+      "rows": 17,
+      "sha256": "0ae659a47b79d5083579f4d0cc2e500b79e735335ccf3c41ffc49e176d412354"
+    },
+    {
+      "table": "vinculos_estoque_comercial",
+      "rows": 585,
+      "sha256": "1064deb7e46744f0659894ebcc8fc5e7ba2f56d67faea7bfdfab2baee35105d3"
+    }
+  ],
+  "officialProjectionTotals": {
+    "valorOriginalCentavos": "15000000",
+    "devolucoesCancelamentosCentavos": "840000",
+    "valorComercialLiquidoCentavos": "14160000",
+    "recebimentosEfetivosCentavos": "6670050",
+    "estornosRecebimentoCentavos": "0",
+    "abatimentosDividaCentavos": "840000",
+    "reembolsosPagosCentavos": "0",
+    "estornosReembolsoCentavos": "0",
+    "saldoReceberCentavos": "8329950",
+    "reembolsosPendentesCentavos": "840000"
+  },
+  "officialParcelProjectionTotals": {
+    "valorOriginalCentavos": "15000000",
+    "recebimentosCentavos": "6670050",
+    "abatimentosCentavos": "840000",
+    "saldoCentavos": "8329950"
+  },
+  "sales": 500,
+  "parcelCount": 999,
+  "stockBalances": [
+    {
+      "produto_id": 1,
+      "quantidade": 584,
+      "valor_total_centavos": 58400,
+      "versao": 585
+    }
+  ],
+  "projectionClock": "2026-11-06",
+  "databaseFileSha256Before": "4a7ede3e1c9697f78e534a61aa156e4a6b0ac7747385933e3fa28fbf4f333a0e",
+  "elapsedMs": 415.4115,
+  "memory": {
+    "rss": 114618368,
+    "heapTotal": 44724224,
+    "heapUsed": 35319704,
+    "external": 2444939,
+    "arrayBuffers": 144083
+  },
+  "closed": true,
+  "databaseFileSha256After": "4a7ede3e1c9697f78e534a61aa156e4a6b0ac7747385933e3fa28fbf4f333a0e"
+}

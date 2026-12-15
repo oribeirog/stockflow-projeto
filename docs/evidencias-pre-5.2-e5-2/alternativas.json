@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-12T14:50:46.361Z",
+  "selected": {
+    "exceljs": "4.4.0 unchanged",
+    "unzipper": "0.12.5 global override",
+    "saxes": "6.0.0 direct preflight; 5 retained under ExcelJS",
+    "asar": "4.3.4 override",
+    "crossSpawn": "7.1.1 override",
+    "cssWhat": "8.1.0 override",
+    "eslint": "10.17.0",
+    "typescriptEslint": "8.75.0",
+    "glob": "7.2.3 retained",
+    "tar": "7.5.22 retained"
+  },
+  "rejected": [
+    {
+      "candidate": "glob 14.0.6 override under archiver-utils",
+      "evidence": {
+        "file": ".cache/e5-2/experiment-tests.log",
+        "sha256": "f94b238bdf6d58a66838ae873972ba584f2af2f8a39c9f785736ee3692e9532b",
+        "text": "failing tests:\r\n\r\ntest at tests\\dependency-security.test.cjs:44:1\r\n✖ E5.2 scoped glob override preserves both archiver-utils sync consumers (13.0571ms)\r\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\r\n  + actual - expected\r\n  \r\n    [\r\n  +   'itens\\\\um.txt'\r\n  -   'itens/um.txt'\r\n    ]\r\n  \r\n      at TestContext.<anonymous> (<repo>\\.cache\\e52-candidate\\tests\\dependency-security.test."
+      },
+      "baselineContract": ["itens/um.txt"],
+      "candidateActual": ["itens\\um.txt"],
+      "reason": "Windows consumer path separators differ; incompatible major override not promoted"
+    },
+    {
+      "candidate": "tar 8.1.7 global / scoped builder resolution",
+      "evidence": {
+        "file": ".cache/e5-2/experiment-tests-final-d.log",
+        "sha256": "ac4ea537a1a0add0e926ef0d560a613a22cdfa9dbb3787c718a28bbc4ace1eff",
+        "text": "failing tests:\r\n\r\ntest at tests\\dependency-security.test.cjs:101:1\r\n✖ E5.2 patched build tar preserves builder file and node-gyp stream extraction options (29.2579ms)\r\n  TypeError [ERR_MISSING_ARGS]: The \"streams\" argument must be specified\r\n      at pipelineImpl (node:internal/streams/pipeline:192:11)\r\n      at node:stream/promises:37:20\r\n      at new Promise (<anonymous>)\r\n      at pipeline (node:stream/promises:21:10)\r\n      at TestContext.<anonymous> (<repo>\\.cache\\e52-candidate\\tests\\dependency-security.test.cjs:112:9)\r\n      at async Test.run (node:internal/test_runner/test:1409:7)\r\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\r\n    code: 'ERR_MISSING_ARGS'\r\n  }\r\n"
+      },
+      "reason": "node-gyp stream extraction consumer requires a stream; selected tar 8 API result incompatible; no production upgrade promoted"
+    },
+    {
+      "candidate": "fresh dependency lock",
+      "reason": "Broad unrelated re-resolution rejected; selected lock seeded from baseline with targeted canonical npm resolution"
+    },
+    {
+      "candidate": "ExcelJS-only scoped unzipper override",
+      "reason": "Nested 0.10.14 survived and npm ls reported invalid; global exact 0.12.5 and clean CI/tree validated instead"
+    },
+    {
+      "candidate": "initial streaming sharedStrings expectation",
+      "reason": "Reference instead of text on both baseline and candidate. Actual product uses document API. Inline strings benign contract comparison selected, no original product test expectation removed."
+    }
+  ],
+  "supplyChain": {
+    "unapprovedFork": false,
+    "proofOfExploit": false,
+    "forceAuditFix": false,
+    "nodeModulesPermanentPatch": false,
+    "officialSources": [
+      "https://registry.npmjs.org/",
+      "https://api.github.com/advisories/",
+      "https://github.com/CVEProject/cvelistV5"
+    ]
+  },
+  "residualStatus": {
+    "SEC_PROD": "PENDENTE",
+    "SEC_BUILD": "PENDENTE",
+    "PERF_01": "PENDENTE unchanged",
+    "FS_01": "PENDENTE unchanged"
+  }
+}

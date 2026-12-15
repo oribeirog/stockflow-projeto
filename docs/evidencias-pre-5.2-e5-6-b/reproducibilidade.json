@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-14T23:52:37.984Z",
+  "matches": [
+    {
+      "file": "package.json",
+      "experimentSha256": "8196711b82e91ca80d5d642d1b07fabc4be339e649a4a6444a2066805069988e",
+      "mainSha256": "8196711b82e91ca80d5d642d1b07fabc4be339e649a4a6444a2066805069988e"
+    },
+    {
+      "file": "package-lock.json",
+      "experimentSha256": "b0bf59eae5ebf0b7069b51ed7ea70f1244209022a1e6f793b754d6809cc98d94",
+      "mainSha256": "b0bf59eae5ebf0b7069b51ed7ea70f1244209022a1e6f793b754d6809cc98d94"
+    }
+  ],
+  "experimentCiExit": 0,
+  "mainCiExit": 0,
+  "experimentTreeValid": true,
+  "mainTreeValid": true,
+  "productionLockRecordsUnchanged": true,
+  "generatedFromOriginalLock": true,
+  "forcedAuditFix": false,
+  "manuallyEditedNodeModules": false
+}

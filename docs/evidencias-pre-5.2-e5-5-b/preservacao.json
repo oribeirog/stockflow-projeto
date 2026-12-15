@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-14T17:17:43.658Z",
+  "head": "14ac589533f39edeab6c2ff457776a04dcd53946",
+  "headUnchanged": true,
+  "staged": "",
+  "baselineFiles": 866,
+  "unchangedFiles": 865,
+  "changed": [
+    {
+      "file": "docs/pre-5.2-e5-homologacao-geral.md",
+      "before": "aa7b467fcc2b0ae049bcc783eb224220436493b2138e0a67fe88c113dba66dd3",
+      "after": "6284b5c0f7d04de5c805d698b6e7f98dee2fd103ce4274cf407314d0e51e347f"
+    }
+  ],
+  "reportPrefixPreserved": true,
+  "allPriorProgressPreserved": true,
+  "productAndHarnessesUnchanged": true,
+  "packageSha256": "03b86b1800ecf9f1289ae6c9934208e4d8e3176527470aa08dc20cd33a1552fa",
+  "lockSha256": "4e4f2b1d0e986c2cc7c684ab04d419c5ca922b41d08ec1fccba839c81c30e37c",
+  "archives": [
+    {
+      "file": "release/win-unpacked/resources/app.asar",
+      "sha256": "2f1b645f58cbb21c1cd2025c958f43d7f9807ec36dc8d3dd956db17d95c7ced9",
+      "unchanged": true
+    },
+    {
+      "file": "release/licensing-isolated/win-unpacked/resources/app.asar",
+      "sha256": "04822abf6a297a4a5a86c4c640ae5e25f8a086c21712ff110cc4831da2c1fb9d",
+      "unchanged": true
+    },
+    {
+      "file": "release/e52-development/win-unpacked/resources/app.asar",
+      "sha256": "712d9f7d304378293c863a4dfab2abb04633fb04cba56e724df1f8cfb37ab285",
+      "unchanged": true
+    },
+    {
+      "file": "release/e54-development/win-unpacked/resources/app.asar",
+      "sha256": "c6a33c336eef3901b84606ef5868b725fd6bd906f20aa4e622a6f739f7b02215",
+      "unchanged": true
+    }
+  ],
+  "newBenchmarks": [],
+  "commercialDatabaseAccess": false,
+  "privateVaultAccess": false,
+  "licenseFilesAccess": false,
+  "physicalTestsExecuted": false,
+  "newDocDirectory": "docs/evidencias-pre-5.2-e5-5-b",
+  "onlyNewPublicPathsUnderOwnDirectory": true,
+  "compiledFinancialE54Unchanged": [
+    {
+      "file": "dist/electron/services/financeiro-read-scope.js",
+      "sha256": "5c9f55ae8079332b435be844541f8343c883b0732736d5edd63ef550cdb488b0",
+      "unchanged": true
+    },
+    {
+      "file": "dist/electron/services/financeiro.js",
+      "sha256": "6387505dec5d0bbc660b84d5e66c666e9a4427ab237b5943598117e5237b55ff",
+      "unchanged": true
+    },
+    {
+      "file": "dist/electron/services/financeiro-reconciliation.js",
+      "sha256": "97f91a265dfc90b62409726ce1d08a116b286b7e1eb7d52dc1406d2060286248",
+      "unchanged": true
+    }
+  ]
+}

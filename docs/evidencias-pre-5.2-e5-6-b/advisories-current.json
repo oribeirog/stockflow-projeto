@@ -1,0 +1,770 @@
+{
+  "at": "2026-12-14T23:33:56.262Z",
+  "auditSummary": {
+    "info": 0,
+    "low": 0,
+    "moderate": 14,
+    "high": 1,
+    "critical": 0,
+    "total": 15
+  },
+  "directCount": 26,
+  "advisories": [
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "cve": "CVE-2026-144291",
+      "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+      "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+      "severity": "medium",
+      "published": "2026-12-04T21:47:55Z",
+      "updated": "2026-12-04T21:47:58Z",
+      "reviewed": "2026-12-04T21:47:55Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "glob"
+          },
+          "vulnerable_version_range": "<= 14.0.5",
+          "first_patched_version": "14.0.6",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-glob/security/advisories/GHSA-c6wh-w8c3-cv3g",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-144291",
+        "https://github.com/isaacs/node-glob/commit/17cb20749bc65a64ec44d40de2736cc587564866",
+        "https://github.com/isaacs/node-glob/releases/tag/v14.0.6",
+        "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g"
+      ]
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "cve": "CVE-2026-118764",
+      "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+      "title": "minimatch has potential denial of service via globparts amplification",
+      "severity": "medium",
+      "published": "2026-10-30T23:09:55Z",
+      "updated": "2026-11-04T16:50:04Z",
+      "reviewed": "2026-10-30T23:09:55Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "minimatch"
+          },
+          "vulnerable_version_range": ">= 7.0.0, < 11.0.1",
+          "first_patched_version": "11.0.1",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/minimatch/security/advisories/GHSA-g3hv-75wg-m249",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-118764",
+        "https://github.com/isaacs/minimatch/commit/77a0f5c4b80bdc641c3c930a1d9edf5ad2db57f8",
+        "https://github.com/isaacs/minimatch/releases/tag/v11.0.1",
+        "https://github.com/isaacs/minimatch/commit/297b6c1a01f2410b3ba1ebed14ba222d0c3c1033",
+        "https://github.com/isaacs/minimatch/commit/fd0b3ab9cbc5bf1aff1c99f1f46e413c2b3340da",
+        "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+      ]
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "cve": "CVE-2026-140006",
+      "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+      "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+      "severity": "medium",
+      "published": "2026-12-01T18:06:47Z",
+      "updated": "2026-12-01T18:06:48Z",
+      "reviewed": "2026-12-01T18:06:47Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "minimatch"
+          },
+          "vulnerable_version_range": ">= 7.4.0, <= 11.0.7",
+          "first_patched_version": "11.0.8",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/minimatch/security/advisories/GHSA-c859-jr93-m5j4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140006",
+        "https://github.com/isaacs/minimatch/commit/784603e09641970d2ba2caf8c73a95d1015cc67d",
+        "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+      ]
+    },
+    {
+      "id": "GHSA-25mm-r35j-6hgm",
+      "cve": "CVE-2026-140252",
+      "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+      "title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+      "severity": "high",
+      "published": "2026-12-01T19:27:34Z",
+      "updated": "2026-12-01T19:27:35Z",
+      "reviewed": "2026-12-01T19:27:34Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.22, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-25mm-r35j-6hgm",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-25mm-r35j-6hgm"
+      ]
+    },
+    {
+      "id": "GHSA-mhqm-9wj8-w7r4",
+      "cve": "CVE-2026-140244",
+      "url": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4",
+      "title": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+      "severity": "high",
+      "published": "2026-12-02T01:10:55Z",
+      "updated": "2026-12-02T01:10:57Z",
+      "reviewed": "2026-12-02T01:10:55Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-mhqm-9wj8-w7r4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140244",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4"
+      ]
+    },
+    {
+      "id": "GHSA-jmj2-9c5q-vw73",
+      "cve": "CVE-2026-140245",
+      "url": "https://github.com/advisories/GHSA-jmj2-9c5q-vw73",
+      "title": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
+      "severity": "high",
+      "published": "2026-12-02T01:09:38Z",
+      "updated": "2026-12-02T01:09:39Z",
+      "reviewed": "2026-12-02T01:09:38Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.5, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-jmj2-9c5q-vw73",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140245",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-jmj2-9c5q-vw73"
+      ]
+    },
+    {
+      "id": "GHSA-hqgx-p3r3-2cfg",
+      "cve": "CVE-2026-140246",
+      "url": "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg",
+      "title": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
+      "severity": "high",
+      "published": "2026-12-02T01:09:07Z",
+      "updated": "2026-12-02T01:09:08Z",
+      "reviewed": "2026-12-02T01:09:07Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-hqgx-p3r3-2cfg",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140246",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg"
+      ]
+    },
+    {
+      "id": "GHSA-gvrf-jx37-rjv5",
+      "cve": "CVE-2026-140247",
+      "url": "https://github.com/advisories/GHSA-gvrf-jx37-rjv5",
+      "title": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
+      "severity": "high",
+      "published": "2026-12-02T01:01:59Z",
+      "updated": "2026-12-02T01:02:00Z",
+      "reviewed": "2026-12-02T01:01:59Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-gvrf-jx37-rjv5",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140247",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-gvrf-jx37-rjv5"
+      ]
+    },
+    {
+      "id": "GHSA-6wwr-g865-f46r",
+      "cve": "CVE-2026-140248",
+      "url": "https://github.com/advisories/GHSA-6wwr-g865-f46r",
+      "title": "node-tar: Nested symlink target can escape node-tar extraction root",
+      "severity": "high",
+      "published": "2026-12-02T00:58:18Z",
+      "updated": "2026-12-02T00:58:20Z",
+      "reviewed": "2026-12-02T00:58:18Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.22, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-6wwr-g865-f46r",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140248",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-6wwr-g865-f46r"
+      ]
+    },
+    {
+      "id": "GHSA-4pf9-5fpx-xmr6",
+      "cve": "CVE-2026-140249",
+      "url": "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6",
+      "title": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
+      "severity": "high",
+      "published": "2026-12-02T00:57:44Z",
+      "updated": "2026-12-02T00:57:45Z",
+      "reviewed": "2026-12-02T00:57:44Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.5, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-4pf9-5fpx-xmr6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140249",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6"
+      ]
+    },
+    {
+      "id": "GHSA-3wwj-8j6r-q339",
+      "cve": "CVE-2026-140250",
+      "url": "https://github.com/advisories/GHSA-3wwj-8j6r-q339",
+      "title": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
+      "severity": "high",
+      "published": "2026-12-02T00:54:08Z",
+      "updated": "2026-12-02T00:54:09Z",
+      "reviewed": "2026-12-02T00:54:08Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.5, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-3wwj-8j6r-q339",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140250",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-3wwj-8j6r-q339"
+      ]
+    },
+    {
+      "id": "GHSA-98v3-7xjr-fg83",
+      "cve": "CVE-2026-140251",
+      "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
+      "title": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
+      "severity": "high",
+      "published": "2026-12-02T00:50:20Z",
+      "updated": "2026-12-02T00:50:22Z",
+      "reviewed": "2026-12-02T00:50:20Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.22, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-98v3-7xjr-fg83",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140251",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-98v3-7xjr-fg83"
+      ]
+    },
+    {
+      "id": "GHSA-wpwg-r92p-fjjh",
+      "cve": "CVE-2026-140234",
+      "url": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
+      "title": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
+      "severity": "high",
+      "published": "2026-12-02T01:45:20Z",
+      "updated": "2026-12-02T01:45:21Z",
+      "reviewed": "2026-12-02T01:45:20Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-wpwg-r92p-fjjh",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140234",
+        "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-wpwg-r92p-fjjh"
+      ]
+    },
+    {
+      "id": "GHSA-rgjp-p5j7-w36x",
+      "cve": "CVE-2026-140235",
+      "url": "https://github.com/advisories/GHSA-rgjp-p5j7-w36x",
+      "title": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
+      "severity": "high",
+      "published": "2026-12-02T01:38:49Z",
+      "updated": "2026-12-02T01:38:50Z",
+      "reviewed": "2026-12-02T01:38:49Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.0, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-rgjp-p5j7-w36x",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140235",
+        "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-rgjp-p5j7-w36x"
+      ]
+    },
+    {
+      "id": "GHSA-qv2w-fc3h-pm27",
+      "cve": "CVE-2026-140236",
+      "url": "https://github.com/advisories/GHSA-qv2w-fc3h-pm27",
+      "title": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
+      "severity": "high",
+      "published": "2026-12-02T01:38:09Z",
+      "updated": "2026-12-02T01:38:10Z",
+      "reviewed": "2026-12-02T01:38:09Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-qv2w-fc3h-pm27",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140236",
+        "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-qv2w-fc3h-pm27"
+      ]
+    },
+    {
+      "id": "GHSA-p96f-8xj2-g85p",
+      "cve": "CVE-2026-140237",
+      "url": "https://github.com/advisories/GHSA-p96f-8xj2-g85p",
+      "title": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling ",
+      "severity": "medium",
+      "published": "2026-12-02T01:33:14Z",
+      "updated": "2026-12-02T01:33:15Z",
+      "reviewed": "2026-12-02T01:33:14Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.0.0, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-p96f-8xj2-g85p",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140237",
+        "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-p96f-8xj2-g85p"
+      ]
+    },
+    {
+      "id": "GHSA-mpg7-vg3p-wc3m",
+      "cve": "CVE-2026-140238",
+      "url": "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m",
+      "title": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)",
+      "severity": "high",
+      "published": "2026-12-02T01:26:18Z",
+      "updated": "2026-12-02T01:26:18Z",
+      "reviewed": "2026-12-02T01:26:18Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-mpg7-vg3p-wc3m",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140238",
+        "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m"
+      ]
+    },
+    {
+      "id": "GHSA-ffhw-4r4q-5cwv",
+      "cve": "CVE-2026-140239",
+      "url": "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv",
+      "title": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
+      "severity": "high",
+      "published": "2026-12-02T01:25:07Z",
+      "updated": "2026-12-02T01:25:08Z",
+      "reviewed": "2026-12-02T01:25:07Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-ffhw-4r4q-5cwv",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140239",
+        "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv"
+      ]
+    },
+    {
+      "id": "GHSA-7c32-79xj-j3jp",
+      "cve": "CVE-2026-140240",
+      "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+      "title": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
+      "severity": "high",
+      "published": "2026-12-02T01:23:10Z",
+      "updated": "2026-12-02T01:23:11Z",
+      "reviewed": "2026-12-02T01:23:10Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.2",
+          "first_patched_version": "8.0.2",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-7c32-79xj-j3jp",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140240",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/commit/de87900752566867b422de0ebfe6592b30fa9786",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.2",
+        "https://github.com/advisories/GHSA-7c32-79xj-j3jp"
+      ]
+    },
+    {
+      "id": "GHSA-72fp-85cc-g945",
+      "cve": "CVE-2026-140241",
+      "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
+      "title": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
+      "severity": "high",
+      "published": "2026-12-02T01:15:55Z",
+      "updated": "2026-12-02T01:15:57Z",
+      "reviewed": "2026-12-02T01:15:55Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.5.22, < 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-72fp-85cc-g945",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140241",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-72fp-85cc-g945"
+      ]
+    },
+    {
+      "id": "GHSA-ph3c-p786-j4rp",
+      "cve": "CVE-2026-140242",
+      "url": "https://github.com/advisories/GHSA-ph3c-p786-j4rp",
+      "title": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
+      "severity": "high",
+      "published": "2026-12-02T01:14:32Z",
+      "updated": "2026-12-02T01:14:33Z",
+      "reviewed": "2026-12-02T01:14:32Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": ">= 7.0.0, < 7.5.24",
+          "first_patched_version": "7.5.24",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-ph3c-p786-j4rp",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140242",
+        "https://github.com/isaacs/node-tar/commit/6b815b7c10be504a01af2369a270add7099542d8",
+        "https://github.com/isaacs/node-tar/releases/tag/v7.5.24",
+        "https://github.com/advisories/GHSA-ph3c-p786-j4rp"
+      ]
+    },
+    {
+      "id": "GHSA-xm6h-2993-3ch9",
+      "cve": "CVE-2026-140230",
+      "url": "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
+      "title": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill",
+      "severity": "high",
+      "published": "2026-12-02T18:33:13Z",
+      "updated": "2026-12-02T18:33:15Z",
+      "reviewed": "2026-12-02T18:33:13Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-xm6h-2993-3ch9",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140230",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-xm6h-2993-3ch9"
+      ]
+    },
+    {
+      "id": "GHSA-9hmx-4f52-v64x",
+      "cve": "CVE-2026-140231",
+      "url": "https://github.com/advisories/GHSA-9hmx-4f52-v64x",
+      "title": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound",
+      "severity": "high",
+      "published": "2026-12-02T18:28:28Z",
+      "updated": "2026-12-02T18:28:31Z",
+      "reviewed": "2026-12-02T18:28:28Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-9hmx-4f52-v64x",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140231",
+        "https://github.com/isaacs/node-tar/commit/da66090c7a44b2140bd4a6343c478a8e411e1aa7",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-9hmx-4f52-v64x"
+      ]
+    },
+    {
+      "id": "GHSA-9239-v992-p74f",
+      "cve": "CVE-2026-140229",
+      "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
+      "title": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+      "severity": "high",
+      "published": "2026-12-05T00:16:01Z",
+      "updated": "2026-12-05T00:16:04Z",
+      "reviewed": "2026-12-05T00:16:01Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-9239-v992-p74f",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140229",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/commit/da66090c7a44b2140bd4a6343c478a8e411e1aa7",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-9239-v992-p74f"
+      ]
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
+      "cve": "CVE-2026-140119",
+      "url": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r",
+      "title": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
+      "severity": "high",
+      "published": "2026-12-07T15:34:40Z",
+      "updated": "2026-12-07T15:34:42Z",
+      "reviewed": "2026-12-07T15:34:40Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-5qxq-cgm8-6j7r",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140119",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r"
+      ]
+    },
+    {
+      "id": "GHSA-343g-5v7x-x325",
+      "cve": "CVE-2026-140118",
+      "url": "https://github.com/advisories/GHSA-343g-5v7x-x325",
+      "title": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
+      "severity": "high",
+      "published": "2026-12-07T15:34:18Z",
+      "updated": "2026-12-07T15:34:21Z",
+      "reviewed": "2026-12-07T15:34:18Z",
+      "withdrawn": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0",
+          "vulnerable_functions": []
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-343g-5v7x-x325",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140118",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-343g-5v7x-x325"
+      ]
+    }
+  ]
+}
