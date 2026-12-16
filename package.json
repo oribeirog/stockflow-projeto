@@ -25,6 +25,7 @@
     "dist": "npm run build && node scripts/package.mjs",
     "installer:validation": "node scripts/installer.mjs --validation",
     "installer:commercial": "node scripts/installer.mjs --commercial",
+    "installer:release": "node scripts/installer.mjs --commercial --release",
     "test": "npm run build && node --test tests/*.test.cjs && npm run test:cadastros && node scripts/smoke.mjs",
     "test:cadastros": "ng build --configuration integration && node scripts/cadastros-smoke.mjs",
     "test:licenciamento": "npm run build:electron && node --test tests/licensing.test.cjs tests/licensing-integration.test.cjs tests/licensing-commercial.test.cjs",

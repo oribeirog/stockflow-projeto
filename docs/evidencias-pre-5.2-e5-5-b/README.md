@@ -1,5 +1,7 @@
 # E.5.5-B — Evidências de fechamento técnico
 
+> Atualização de decisão em 16/12/2026: SEC-PROD, SEC-BUILD e FS-01 foram aceitos COM RESTRIÇÕES pelo proprietário, sem declaração de correção. Ver [registro formal](../evidencias-pre-5.2-e5-6-c/decisao.json) e [relatório 5.2](../5.2-instalador-windows.md). Os resultados e estados anteriores deste README são históricos. A entrega final continua condicionada.
+
 **APTO PARA HOMOLOGAÇÃO FÍSICA, COM RESSALVAS. Distribuição comercial bloqueada.**
 Nenhum benchmark, implementação, mudança de dependência, restauração ou ensaio
 físico foi realizado. Todos os 16 casos manuais estão PENDENTES, com campos para

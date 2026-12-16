@@ -1,17 +1,22 @@
 # MENARSS
 
-## 5.2 — Instalador Windows de validação
+## 5.2 — Instalador comercial Windows
 
-`npm.cmd run installer:validation` gera o NSIS x64 com ícone e atalhos oficiais,
-marcado **VALIDAÇÃO — NÃO DISTRIBUIR**. Dados continuam fora da instalação, na
-raiz legada em `%LOCALAPPDATA%`. O cliente não precisa de Node/npm/Angular.
-O proprietário confirmou **5/5 testes manuais do instalador** em Windows
-isolado/descartável: instalação, abertura por atalho, persistência após reabertura,
-reinstalação preservando dados e desinstalação sem apagá-los. Trata-se de relato
-manual, sem novos logs automatizados. O provisionamento comercial permanece
-pendente da conferência independente do emissor, do F02 e das decisões de risco
-documentadas; os testes do instalador não autorizam a distribuição. Consulte o
-[relatório 5.2 e procedimento de validação](docs/5.2-instalador-windows.md).
+O instalador NSIS x64 definitivo está em `release/5.2-commercial-final`, perfil
+**commercial/enforced**, somente a pública autorizada **menarss-2026-a**.
+Reprodução autorizada: `npm.cmd run installer:release -- --public CAMINHO_PUBLICO`.
+Esse comando exige o registro dos aceites condicionados. Os comandos de validação
+continuam identificados como tal. AppId, atalhos, ícone e raiz de dados legada em
+`%LOCALAPPDATA%` permanecem; Node/npm/Angular não são exigidos no cliente.
+
+Em **16/12/2026**, o proprietário aceitou **SEC-PROD, SEC-BUILD e FS-01 COM
+RESTRIÇÕES**, sem declarar vulnerabilidades corrigidas. Somente planilhas de
+origem confiável; preservar limites, ZIP/XML e recuperação segura. O EXE
+permanece **sem assinatura Authenticode**. Entrega final condicionada à ativação
+no notebook, ausência de bloqueios novos e decisão informada sobre essa assinatura.
+O ciclo NSIS (5/5) e a ativação no Sandbox foram aprovados por relato do proprietário;
+a ativação definitiva no notebook permanece pendente. Consulte o
+[relatório 5.2, hash, aceites e instruções de entrega](docs/5.2-instalador-windows.md).
 
 **Gestão Comercial.** Novo nome comercial do aplicativo anteriormente chamado
 MNR Gestão/MNR Perfumes. A identidade técnica e a raiz de dados legada permanecem
@@ -131,9 +136,10 @@ Consulte também o [relatório da interface D.2](docs/pre-5.2-d2-ativacao-interf
 o [relatório D.3](docs/pre-5.2-d3-licenciamento-comercial.md) e o
 [manual operacional do emissor](docs/manual-emissor-offline-menarss.md).
 O emissor offline é exclusivo do proprietário e fica fora do cliente.
-**Nenhuma chave privada definitiva foi gerada.** O proprietário deverá gerá-la
-manualmente em local seguro, revisar/provisionar a pública e homologar a primeira
-ativação real. `pack:commercial` recusa falta de provisionamento; `pack` continua
+**Nenhuma chave privada foi gerada ou acessada pelo Codex.** O proprietário
+confirmou seu emissor original e autorizou a pública menarss-2026-a, incorporada
+no build commercial/enforced. A ativação legítima foi relatada no Sandbox;
+a ativação no notebook definitivo permanece pendente. `pack:commercial` recusa falta de provisionamento; `pack` continua
 sendo desenvolvimento. Não entregar um pacote de desenvolvimento como comercial.
 Ativação efêmera de teste não equivale a produção. O instalador de validação da
 5.2 está documentado acima e não substitui essa aprovação comercial.

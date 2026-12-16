@@ -1,5 +1,7 @@
 # Evidências E.5.6-C — Glob legada
 
+> Atualização de decisão em 16/12/2026: SEC-PROD, SEC-BUILD e FS-01 foram aceitos COM RESTRIÇÕES pelo proprietário, sem declaração de correção. Ver [registro formal](../evidencias-pre-5.2-e5-6-c/decisao.json) e [relatório 5.2](../5.2-instalador-windows.md). Os resultados e estados anteriores deste README são históricos. A entrega final continua condicionada.
+
 Nenhuma candidata promovida. Produto/manifests/lock/testes permanentes intactos.
 SEC-PROD e SEC-BUILD permanecem pendentes; distribuição comercial bloqueada.
 Homologação física apenas no recorte controlado anterior, sem aceite automático.

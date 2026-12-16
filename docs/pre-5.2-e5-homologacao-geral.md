@@ -1,5 +1,7 @@
 # Pré-5.2 E.5 — Auditoria geral e homologação do MENARSS
 
+> Estado atualizado em 16/12/2026: SEC-PROD, SEC-BUILD e FS-01 **ACEITOS COM RESTRIÇÕES pelo proprietário**, sem declaração de correção. Instalador definitivo autorizado; entrega final condicionada à ativação no notebook, ausência de novos bloqueios e decisão informada sobre Authenticode. As conclusões anteriores são históricas; ver o registro de decisão ao final.
+
 ## Resultado e escopo
 
 **Resultado geral: BLOQUEADO para distribuição comercial.** A auditoria de
@@ -3182,3 +3184,19 @@ fotos, staging e journals; não forçar migração nem desativar proteções do 
 SEC-PROD/SEC-BUILD continuam pendentes, sem reabrir glob ou aceitar riscos.
 FS-01 pendente e PERF-01 mitigada com ressalvas. **E.5 não encerrada e distribuição
 comercial bloqueada.** Nenhum commit, push, instalador ou início da 5.2.
+
+## Decisão expressa do proprietário — 16/12/2026
+
+Esta atualização registra uma decisão de risco; **não é nova fase ou auditoria, correção de vulnerabilidade, repetição de testes ou reclassificação automática pelo Codex**. Responsável: **proprietário do MENARSS**. Fonte: autorização expressa nesta conversa.
+
+| Item      | Estado atual                               | Condições e limites                                                                                                                                                                                   |
+| --------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SEC-PROD  | ACEITO COM RESTRIÇÕES, não corrigido       | Somente planilhas de origem confiável; preservar pré-validação ZIP/XML/nomes definidos e limites; documentar avisos residuais e revisar correção compatível.                                          |
+| SEC-BUILD | ACEITO COM RESTRIÇÕES, não corrigido       | Ambiente controlado, patches e verificações de integridade preservados; sem entradas desconhecidas; revisar atualizações compatíveis.                                                                 |
+| FS-01     | ACEITO COM RESTRIÇÕES, causa indeterminada | Backup/recuperação disponíveis, preservar banco/arquivos e impedir migração sem proteção prévia completa. Perda/divergência, proteção incompleta aceita ou falha irrecuperável continuam impeditivas. |
+
+O [registro de decisão atualizado](evidencias-pre-5.2-e5-6-c/decisao.json) contém, separadamente para cada item, componentes/versões, exposição, incertezas, mitigações, condições, responsável/data, gatilhos de revisão e incidentes impeditivos. O estado anterior foi preservado como histórico. A [matriz de liberação](evidencias-pre-5.2-e5-5-b/matriz-liberacao.json) reflete o aceite condicionado, sem apagar sua versão anterior.
+
+PERF-01 permanece **MITIGADA COM RESSALVAS**, sem novo benchmark. F02 no Windows Sandbox permanece aprovado somente no escopo relatado pelo proprietário; a ativação definitiva no notebook está pendente. O ciclo NSIS aprovado não foi repetido. A autorização permite gerar o instalador final; a entrega final ainda depende da ativação no equipamento, ausência de bloqueios técnicos novos e decisão informada do proprietário sobre distribuição sem Authenticode. Não foi acessado material privado ou banco habitual. Ver [relatório 5.2](5.2-instalador-windows.md).
+
+O instalador definitivo autorizado foi concluído e auditado: `release/5.2-commercial-final/MENARSS-Gestao-Comercial-0.1.0-x64-Setup.exe`, SHA-256 `aacf89a3ae77b29c2883984d8307453ab9f7862fadb8a60cd5c5a1b17ac59041`, perfil commercial/enforced, somente a pública autorizada. O ASAR é idêntico ao comercial aprovado no Sandbox; não houve nova homologação funcional. EXE sem Authenticode; entrega condicionada conforme o [registro da 5.2](5.2-instalador-windows.md#instalador-comercial-definitivo--16122026). Os aceites continuam condicionados, sem declarar correção.

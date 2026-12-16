@@ -50,3 +50,16 @@ test('Installer refuses commercial build without a public manifest before changi
   assert.match(result.stderr, /requires an independently reviewed public manifest/);
   assert.deepEqual(fs.existsSync(target) ? fs.readFileSync(target) : null, before);
 });
+test('Definitive installer cannot use the development validation profile', () => {
+  const { spawnSync } = require('node:child_process');
+  const result = spawnSync(
+    process.execPath,
+    ['scripts/installer.mjs', '--validation', '--release'],
+    {
+      encoding: 'utf8',
+      timeout: 5000,
+    },
+  );
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Definitive installer requires the commercial profile/);
+});

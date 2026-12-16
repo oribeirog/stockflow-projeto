@@ -2,7 +2,7 @@
   "at": "2026-12-15T10:02:48.465Z",
   "promoted": false,
   "runtime": {
-    "status": "PENDENTE",
+    "status": "ACEITO COM RESTRIÇÕES — NÃO CORRIGIDO",
     "remainingGlob": "7.2.3",
     "knownUse": "Namespace eagerly loads archiver/glob; no glob.sync observed in six benign document cases, not proof of unreachability",
     "rejected": [
@@ -14,7 +14,7 @@
     "recommendation": "Compatible upstream consumer correction or separately approved document-only packaging design; otherwise explicit owner decision with recorded limits. No automatic acceptance."
   },
   "build": {
-    "status": "PENDENTE",
+    "status": "ACEITO COM RESTRIÇÕES — NÃO CORRIGIDO",
     "remainingGlob": "7.2.3",
     "peer": "Squirrel is declared required, lazy-loaded only when selected in observed dispatch",
     "rejected": [
@@ -24,13 +24,193 @@
     ],
     "recommendation": "Maintained consumer update or officially optional/target-specific peer contract with clean valid tree. Keep block absent correction or express justified owner decision."
   },
-  "SEC_PROD": "PENDENTE, own ExcelJS notices remain",
-  "SEC_BUILD": "PENDENTE",
-  "FS_01": "PENDENTE, unchanged",
+  "SEC_PROD": "ACEITO COM RESTRIÇÕES — vulnerabilidades residuais não corrigidas",
+  "SEC_BUILD": "ACEITO COM RESTRIÇÕES — riscos residuais não corrigidos",
+  "FS_01": "ACEITO COM RESTRIÇÕES — causa histórica indeterminada",
   "PERF_01": "MITIGADA COM RESSALVAS, unchanged",
-  "ownerRiskAccepted": false,
-  "commercialDistribution": "BLOCKED",
+  "ownerRiskAccepted": true,
+  "commercialDistribution": "CONDICIONADA: ativação definitiva no notebook, ausência de bloqueios técnicos novos e decisão informada sobre EXE sem Authenticode",
   "controlledPhysicalTests": "Prior restricted conditions preserved",
   "productRollback": "Not applicable; no candidate promoted",
-  "dependencyManifestsUnchanged": true
+  "dependencyManifestsUnchanged": true,
+  "historicalBeforeOwnerAcceptance": {
+    "at": "2026-12-15T10:02:48.465Z",
+    "promoted": false,
+    "runtime": {
+      "status": "PENDENTE",
+      "remainingGlob": "7.2.3",
+      "knownUse": "Namespace eagerly loads archiver/glob; no glob.sync observed in six benign document cases, not proof of unreachability",
+      "rejected": [
+        "glob15: Windows separator contract differs in both utils",
+        "archiver8: incompatible callable consumer",
+        "utils5/archiver7: still vulnerable glob10",
+        "internal/browser entry: no dependency graph removal, limited Node contract evidence"
+      ],
+      "recommendation": "Compatible upstream consumer correction or separately approved document-only packaging design; otherwise explicit owner decision with recorded limits. No automatic acceptance."
+    },
+    "build": {
+      "status": "PENDENTE",
+      "remainingGlob": "7.2.3",
+      "peer": "Squirrel is declared required, lazy-loaded only when selected in observed dispatch",
+      "rejected": [
+        "rimraf6: incompatible callback consumer",
+        "omit=peer: required Squirrel and native peer missing; npm ls exit1",
+        "winstaller patch: temp/rimraf legacy path unchanged"
+      ],
+      "recommendation": "Maintained consumer update or officially optional/target-specific peer contract with clean valid tree. Keep block absent correction or express justified owner decision."
+    },
+    "SEC_PROD": "PENDENTE, own ExcelJS notices remain",
+    "SEC_BUILD": "PENDENTE",
+    "FS_01": "PENDENTE, unchanged",
+    "PERF_01": "MITIGADA COM RESSALVAS, unchanged",
+    "ownerRiskAccepted": false,
+    "commercialDistribution": "BLOCKED",
+    "controlledPhysicalTests": "Prior restricted conditions preserved",
+    "productRollback": "Not applicable; no candidate promoted",
+    "dependencyManifestsUnchanged": true
+  },
+  "updatedOn": "2026-12-16",
+  "ownerAcceptance": {
+    "date": "2026-12-16",
+    "responsible": "proprietário do MENARSS",
+    "source": "Autorização expressa do proprietário nesta conversa",
+    "conditional": true,
+    "records": [
+      {
+        "status": "ACEITO COM RESTRIÇÕES",
+        "date": "2026-12-16",
+        "responsible": "proprietário do MENARSS",
+        "source": "Autorização expressa do proprietário nesta conversa",
+        "conditional": true,
+        "vulnerabilitiesCorrected": false,
+        "id": "SEC-PROD",
+        "components": [
+          "exceljs 4.4.0",
+          "archiver 5.3.2",
+          "archiver-utils 2.1.0 / 3.0.4",
+          "zip-stream 4.1.1",
+          "glob 7.2.3"
+        ],
+        "exposure": "Bibliotecas disponíveis/carregadas nos fluxos XLSX de catálogo e exportações. Arquivos de usuários são entrada relevante; avisos próprios ExcelJS continuam individualizados na E.5.",
+        "uncertainties": [
+          "Não foi demonstrada ausência absoluta de alcance de glob; zero chamadas observadas em seis casos benignos não provam impossibilidade.",
+          "Pré-validação mitiga o caminho oficial, sem corrigir integralmente ExcelJS/glob ou certificar arquivos arbitrários."
+        ],
+        "mitigations": [
+          "Pré-validação ZIP/XML e limites de tamanho/entradas/expansão antes do ExcelJS.",
+          "Validação semântica de nomes definidos E.5.6-A.",
+          "Importação atômica, proteções e contratos anteriores preservados."
+        ],
+        "conditions": [
+          "Importar somente planilhas de origem confiável.",
+          "Manter integralmente as validações ZIP/XML e demais proteções existentes.",
+          "Não desabilitar limites de segurança.",
+          "Documentar vulnerabilidades residuais e revisar quando houver correção compatível."
+        ],
+        "reviewTriggers": [
+          "Disponibilidade de correção compatível.",
+          "Mudança no contrato de entrada, APIs de planilha ou proteções.",
+          "Incidente relacionado aos componentes ou descumprimento das condições."
+        ],
+        "blockingIncidents": [
+          "Descumprimento das condições deste aceite exige reter a distribuição e rever a decisão.",
+          "Perda/divergência de dados ou novo bloqueio técnico não são autorizados por este aceite."
+        ]
+      },
+      {
+        "status": "ACEITO COM RESTRIÇÕES",
+        "date": "2026-12-16",
+        "responsible": "proprietário do MENARSS",
+        "source": "Autorização expressa do proprietário nesta conversa",
+        "conditional": true,
+        "vulnerabilitiesCorrected": false,
+        "id": "SEC-BUILD",
+        "components": [
+          "electron-builder / app-builder-lib 26.18.1",
+          "electron-builder-squirrel-windows 26.18.1 (peer)",
+          "electron-winstaller 5.4.0",
+          "temp 0.9.4",
+          "rimraf 2.6.3",
+          "glob 7.2.3"
+        ],
+        "exposure": "Risco residual das ferramentas de construção. O alvo do MENARSS é NSIS x64; Squirrel e sua cadeia permanecem disponíveis na toolchain, sem constituir ferramenta distribuída no cliente.",
+        "uncertainties": [
+          "Ausência de invocação observada no fluxo NSIS não prova ausência universal de risco.",
+          "Um pacote gerado ou auditoria sem erro não garante segurança integral da cadeia."
+        ],
+        "mitigations": [
+          "Patches tar 8.1.8, minimatch 11.0.13 e node-gyp 13.2.0 preservados.",
+          "Construção com fontes controladas e downloads/verificações de integridade existentes.",
+          "Whitelist/exclusões do pacote, módulos nativos e auditoria ASAR."
+        ],
+        "conditions": [
+          "Manter o ambiente de construção controlado.",
+          "Preservar os patches e verificações de integridade existentes.",
+          "Não utilizar entradas desconhecidas no processo de build.",
+          "Revisar quando existirem atualizações compatíveis."
+        ],
+        "reviewTriggers": [
+          "Disponibilidade de atualizações compatíveis.",
+          "Mudança da toolchain, alvo, padrões de seleção ou fontes do build.",
+          "Incidente de integridade ou descumprimento das condições."
+        ],
+        "blockingIncidents": [
+          "Integridade do artefato não comprovada ou descumprimento das condições impede distribuição.",
+          "Novos bloqueios técnicos não são aceitos automaticamente."
+        ]
+      },
+      {
+        "status": "ACEITO COM RESTRIÇÕES",
+        "date": "2026-12-16",
+        "responsible": "proprietário do MENARSS",
+        "source": "Autorização expressa do proprietário nesta conversa",
+        "conditional": true,
+        "vulnerabilitiesCorrected": false,
+        "id": "FS-01",
+        "components": [
+          "Proteção pré-migração SQLite schema 5 → 7",
+          "Publicação/rename de .db.assets.partial-* para .db.assets no filesystem Windows"
+        ],
+        "exposure": "EPERM histórico pode interromper proteção pré-migração e abertura; a causa permanece indeterminada.",
+        "uncertainties": [
+          "Não se atribui causa a OneDrive, antivírus ou outro agente sem evidência.",
+          "Tratamento seguro em falhas induzidas e testes aprovados não demonstram eliminação da causa histórica."
+        ],
+        "mitigations": [
+          "Staging e proteção prévia, sem migração quando a proteção é incompleta.",
+          "Preservação de banco/fotografias demonstrada nos ensaios anteriores.",
+          "Recuperação por nova abertura explícita após resolução do impedimento."
+        ],
+        "conditions": [
+          "Manter backup e recuperação segura disponíveis.",
+          "Preservar banco e arquivos em caso de falha.",
+          "Não permitir migração com proteção prévia incompleta.",
+          "Documentar procedimento de recuperação e suporte."
+        ],
+        "reviewTriggers": [
+          "Recorrência de EPERM ou falha relacionada.",
+          "Mudança no mecanismo de proteção/recuperação ou no ambiente que exija revisão.",
+          "Identificação da causa ou de correção compatível."
+        ],
+        "blockingIncidents": [
+          "Perda ou divergência de dados.",
+          "Proteção incompleta aceita pelo sistema.",
+          "Falha irrecuperável."
+        ]
+      }
+    ],
+    "reviewPolicy": "Revisão por eventos descritos em cada registro; nenhum prazo arbitrário ou correção upstream foi presumido."
+  },
+  "definitiveInstallerGeneration": "AUTORIZADA EXPRESSAMENTE, com perfil commercial/enforced e pública menarss-2026-a",
+  "definitiveInstaller": {
+    "date": "2026-12-16",
+    "path": "release/5.2-commercial-final/MENARSS-Gestao-Comercial-0.1.0-x64-Setup.exe",
+    "sha256": "aacf89a3ae77b29c2883984d8307453ab9f7862fadb8a60cd5c5a1b17ac59041",
+    "profile": "commercial/enforced",
+    "issuer": "menarss-2026-a",
+    "generated": true,
+    "authenticode": "NotSigned",
+    "delivery": "CONDICIONADA — ativação no notebook, ausência de novos bloqueios e decisão do proprietário sobre Authenticode",
+    "clientNotebookActivation": "PENDENTE"
+  }
 }

@@ -151,6 +151,19 @@ aceite do spooler ou aprovação histórica como nova aprovação física.
 
 ### F02 — Licença legítima
 
+**Atualização posterior, em artefato commercial/enforced autorizado:** o
+proprietário confirmou pessoalmente a emissão pelo emissor original
+`menarss-2026-a`, importação, ativação e funcionamento no **Windows Sandbox**.
+Registro: **APROVADO NO SANDBOX, no escopo relatado — relato do proprietário**.
+Não foram fornecidos novos logs/capturas ou detalhes adicionais dos subcasos;
+não houve repetição pelo Codex. **Ativação definitiva no notebook do cliente
+permanece PENDENTE.** Não se extrapola a licença do Sandbox para outro MEN1.
+SEC-PROD, SEC-BUILD e FS-01 não foram aceitos por essa confirmação. Ver o
+[registro atual da 5.2](../5.2-instalador-windows.md#f02--confirmação-manual-no-windows-sandbox).
+
+As condições abaixo e o BLOQUEADO na matriz original são o **histórico do kit
+development/preparation**; esse kit continua inadequado para ativação legítima:
+
 - **Pré-condições:** outro artefato com confiança pública legítima e enforcement
   apropriados, em execução especificamente autorizada. Este kit não satisfaz isso.
 - **Passos/esperado quando autorizado:** conferir licença legítima desta máquina,

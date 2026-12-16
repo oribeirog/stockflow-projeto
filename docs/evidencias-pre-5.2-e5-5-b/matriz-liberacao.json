@@ -1,8 +1,8 @@
 {
   "preparedAt": "2026-12-14T17:10:20.977Z",
-  "conclusion": "APTO PARA HOMOLOGAÇÃO FÍSICA, COM RESSALVAS",
-  "commercialDistribution": "BLOQUEADA",
-  "installerStarted": false,
+  "conclusion": "INSTALADOR COMERCIAL DEFINITIVO GERADO; ENTREGA FINAL CONDICIONADA",
+  "commercialDistribution": "CONDICIONADA: ativação definitiva no notebook, ausência de bloqueios técnicos novos e decisão informada sobre EXE sem Authenticode",
+  "installerStarted": true,
   "riskAcceptanceByCodex": false,
   "rows": [
     {
@@ -19,35 +19,50 @@
     {
       "id": "REL-SEC-P",
       "requirement": "Segurança de produção",
-      "evidence": "Audit atual 5 moderados propagados; ASAR 98 manifests; preflight/worker E52 e matriz individual.",
-      "status": "PENDENTE — BLOQUEIA DISTRIBUIÇÃO",
-      "residualRisk": "ExcelJS CVE-128336 sem mitigação semântica comprovada; demais avisos e glob 7.2.3.",
+      "evidence": "Conclusões existentes E.5.1–E.5.6-C e autorização expressa do proprietário em 16/12/2026; nenhuma nova auditoria.",
+      "status": "ACEITO COM RESTRIÇÕES — não equivale a correção",
+      "residualRisk": "Bibliotecas disponíveis/carregadas nos fluxos XLSX de catálogo e exportações. Arquivos de usuários são entrada relevante; avisos próprios ExcelJS continuam individualizados na E.5. Não foi demonstrada ausência absoluta de alcance de glob; zero chamadas observadas em seis casos benignos não provam impossibilidade. Pré-validação mitiga o caminho oficial, sem corrigir integralmente ExcelJS/glob ou certificar arquivos arbitrários.",
       "responsible": "Revisão de segurança + proprietário",
-      "acceptance": "Correção validada/mitigação específica e riscos residuais explicitamente decididos.",
-      "releaseCondition": "Corrigir lacuna antes da entrega; não aceitar arquivos externos como se seguros. Sem aceitação automática.",
-      "ownerApproval": null
+      "acceptance": "Importar somente planilhas de origem confiável. Manter integralmente as validações ZIP/XML e demais proteções existentes. Não desabilitar limites de segurança. Documentar vulnerabilidades residuais e revisar quando houver correção compatível.",
+      "releaseCondition": "Cumprir condições do aceite; preservar incidentes impeditivos. Entrega final depende da ativação no notebook e decisão informada sobre Authenticode.",
+      "ownerApproval": {
+        "date": "2026-12-16",
+        "responsible": "proprietário do MENARSS",
+        "conditional": true,
+        "record": "docs/evidencias-pre-5.2-e5-6-c/decisao.json#SEC-PROD"
+      }
     },
     {
       "id": "REL-SEC-B",
       "requirement": "Segurança do build",
-      "evidence": "Audit completo 15 pacotes, 1 alto/14 moderados; tar 7.5.22 e minimatch 9.0.9/10.2.6 fora do ASAR afetado.",
-      "status": "PENDENTE — BLOQUEIA DISTRIBUIÇÃO",
-      "residualRisk": "Extração/toolchain e exclusões; overrides principais ainda incompatíveis/não validados.",
+      "evidence": "Conclusões existentes E.5.1–E.5.6-C e autorização expressa do proprietário em 16/12/2026; nenhuma nova auditoria.",
+      "status": "ACEITO COM RESTRIÇÕES — não equivale a correção",
+      "residualRisk": "Risco residual das ferramentas de construção. O alvo do MENARSS é NSIS x64; Squirrel e sua cadeia permanecem disponíveis na toolchain, sem constituir ferramenta distribuída no cliente. Ausência de invocação observada no fluxo NSIS não prova ausência universal de risco. Um pacote gerado ou auditoria sem erro não garante segurança integral da cadeia.",
       "responsible": "Responsável pelo build + proprietário",
-      "acceptance": "Experimento de cadeia corrigida, rebuild/pack e auditoria reproduzíveis ou decisão formal específica.",
-      "releaseCondition": "Não iniciar produção/instalador com risco ignorado.",
-      "ownerApproval": null
+      "acceptance": "Manter o ambiente de construção controlado. Preservar os patches e verificações de integridade existentes. Não utilizar entradas desconhecidas no processo de build. Revisar quando existirem atualizações compatíveis.",
+      "releaseCondition": "Cumprir condições do aceite; preservar incidentes impeditivos. Entrega final depende da ativação no notebook e decisão informada sobre Authenticode.",
+      "ownerApproval": {
+        "date": "2026-12-16",
+        "responsible": "proprietário do MENARSS",
+        "conditional": true,
+        "record": "docs/evidencias-pre-5.2-e5-6-c/decisao.json#SEC-BUILD"
+      }
     },
     {
       "id": "REL-FS",
       "requirement": "Estabilidade/filesystem",
-      "evidence": "E51/E53 normal, EPERM induzido e handle Windows: dados/fotos intactos, origem schema 5, nova abertura oficial.",
-      "status": "FS-01 PENDENTE",
-      "residualRisk": "Causa histórica desconhecida; erro pode impedir fluxo essencial mesmo falhando com segurança.",
+      "evidence": "Conclusões existentes E.5.1–E.5.6-C e autorização expressa do proprietário em 16/12/2026; nenhuma nova auditoria.",
+      "status": "ACEITO COM RESTRIÇÕES — não equivale a correção",
+      "residualRisk": "EPERM histórico pode interromper proteção pré-migração e abertura; a causa permanece indeterminada. Não se atribui causa a OneDrive, antivírus ou outro agente sem evidência. Tratamento seguro em falhas induzidas e testes aprovados não demonstram eliminação da causa histórica.",
       "responsible": "Proprietário + suporte técnico",
-      "acceptance": "F11/F12/F16 no ambiente real, zero perda/duplicidade; protocolo de recorrência disponível.",
-      "releaseCondition": "Falha repetida não recuperável ou divergência bloqueia; causa não encerrada só por ausência de recorrência.",
-      "ownerApproval": null
+      "acceptance": "Manter backup e recuperação segura disponíveis. Preservar banco e arquivos em caso de falha. Não permitir migração com proteção prévia incompleta. Documentar procedimento de recuperação e suporte.",
+      "releaseCondition": "Cumprir condições do aceite; preservar incidentes impeditivos. Entrega final depende da ativação no notebook e decisão informada sobre Authenticode.",
+      "ownerApproval": {
+        "date": "2026-12-16",
+        "responsible": "proprietário do MENARSS",
+        "conditional": true,
+        "record": "docs/evidencias-pre-5.2-e5-6-c/decisao.json#FS-01"
+      }
     },
     {
       "id": "REL-PERF",
@@ -74,9 +89,9 @@
     {
       "id": "REL-LIC",
       "requirement": "Licenciamento/IPC",
-      "evidence": "E54 47/47; ASAR relido 119 canais, isolamento, sem chaves privadas; artefato atual development.",
-      "status": "AUTOMATIZADO APROVADO; LEGÍTIMA PENDENTE",
-      "residualRisk": "Development não prova enforcement/ativação legítima; não é pacote comercial.",
+      "evidence": "Provisionamento commercial/enforced da pública menarss-2026-a; F02 no Sandbox confirmado pelo proprietário, conforme relatório 5.2.",
+      "status": "PUBLICA AUTORIZADA; F02 SANDBOX APROVADO POR RELATO; NOTEBOOK PENDENTE",
+      "residualRisk": "Ativação do Sandbox não equivale à ativação no notebook definitivo.",
       "responsible": "Proprietário da licença + revisão de build",
       "acceptance": "F02 em artefato com confiança pública apropriada, licença válida para notebook e persistência.",
       "releaseCondition": "Proprietário provisiona só material público em etapa autorizada e audita perfil enforced; nenhum cofre/chave privada ao cliente.",
@@ -96,13 +111,138 @@
     {
       "id": "REL-INST",
       "requirement": "Preparação do instalador/futura 5.2",
-      "evidence": "Matriz e inventário preparados; pack Windows só diretório; nenhum instalador criado.",
-      "status": "NÃO INICIADA — BLOQUEADA",
+      "evidence": "Cinco testes manuais aprovados pelo proprietário; autorização de geração definitiva em 16/12/2026.",
+      "status": "DEFINITIVO GERADO E AUDITADO; CICLO NSIS ANTERIOR APROVADO POR RELATO",
       "residualRisk": "Provisionamento comercial, máquina limpa, instalação/atualização/desinstalação ainda futuros.",
       "responsible": "Proprietário autoriza 5.2 posteriormente",
       "acceptance": "Demais gates atendidos/decididos e autorização explícita da 5.2.",
       "releaseCondition": "Não confundir aptidão para ensaio com distribuição; build development não pode ser entregue como comercial.",
-      "ownerApproval": null
+      "ownerApproval": {
+        "date": "2026-12-16",
+        "responsible": "proprietário do MENARSS",
+        "conditional": true
+      }
     }
-  ]
+  ],
+  "historicalBeforeOwnerAcceptance": {
+    "preparedAt": "2026-12-14T17:10:20.977Z",
+    "conclusion": "APTO PARA HOMOLOGAÇÃO FÍSICA, COM RESSALVAS",
+    "commercialDistribution": "BLOQUEADA",
+    "installerStarted": false,
+    "riskAcceptanceByCodex": false,
+    "rows": [
+      {
+        "id": "REL-COM",
+        "requirement": "Funcionalidades comerciais",
+        "evidence": "E54 405/405 gerais, 61/61 dirigidos, UI e local/HTTP/ASAR; E55A snapshots e projeções oficiais.",
+        "status": "AUTOMATIZADO APROVADO; MANUAL PENDENTE",
+        "residualRisk": "Sem garantia de todos os perfis/dados do cliente.",
+        "responsible": "Proprietário + revisão técnica",
+        "acceptance": "F03–F08/F11–F12/F16 aprovados com valores conhecidos, sem duplicação/perda.",
+        "releaseCondition": "Corrigir falhas comerciais relevantes e concluir checklist essencial.",
+        "ownerApproval": null
+      },
+      {
+        "id": "REL-SEC-P",
+        "requirement": "Segurança de produção",
+        "evidence": "Audit atual 5 moderados propagados; ASAR 98 manifests; preflight/worker E52 e matriz individual.",
+        "status": "PENDENTE — BLOQUEIA DISTRIBUIÇÃO",
+        "residualRisk": "ExcelJS CVE-128336 sem mitigação semântica comprovada; demais avisos e glob 7.2.3.",
+        "responsible": "Revisão de segurança + proprietário",
+        "acceptance": "Correção validada/mitigação específica e riscos residuais explicitamente decididos.",
+        "releaseCondition": "Corrigir lacuna antes da entrega; não aceitar arquivos externos como se seguros. Sem aceitação automática.",
+        "ownerApproval": null
+      },
+      {
+        "id": "REL-SEC-B",
+        "requirement": "Segurança do build",
+        "evidence": "Audit completo 15 pacotes, 1 alto/14 moderados; tar 7.5.22 e minimatch 9.0.9/10.2.6 fora do ASAR afetado.",
+        "status": "PENDENTE — BLOQUEIA DISTRIBUIÇÃO",
+        "residualRisk": "Extração/toolchain e exclusões; overrides principais ainda incompatíveis/não validados.",
+        "responsible": "Responsável pelo build + proprietário",
+        "acceptance": "Experimento de cadeia corrigida, rebuild/pack e auditoria reproduzíveis ou decisão formal específica.",
+        "releaseCondition": "Não iniciar produção/instalador com risco ignorado.",
+        "ownerApproval": null
+      },
+      {
+        "id": "REL-FS",
+        "requirement": "Estabilidade/filesystem",
+        "evidence": "E51/E53 normal, EPERM induzido e handle Windows: dados/fotos intactos, origem schema 5, nova abertura oficial.",
+        "status": "FS-01 PENDENTE",
+        "residualRisk": "Causa histórica desconhecida; erro pode impedir fluxo essencial mesmo falhando com segurança.",
+        "responsible": "Proprietário + suporte técnico",
+        "acceptance": "F11/F12/F16 no ambiente real, zero perda/duplicidade; protocolo de recorrência disponível.",
+        "releaseCondition": "Falha repetida não recuperável ou divergência bloqueia; causa não encerrada só por ausência de recorrência.",
+        "ownerApproval": null
+      },
+      {
+        "id": "REL-PERF",
+        "requirement": "Desempenho",
+        "evidence": "E53 atribuição; E54 equivalência/250; E55A 500 isoladas 29,797 s, limites, close e duas reaberturas.",
+        "status": "PERF-01 MITIGADA COM RESSALVAS",
+        "residualRisk": "Cumulativo histórico e sessão Electron/cliente não testados.",
+        "responsible": "Proprietário + suporte técnico",
+        "acceptance": "F15/F16 sem travamento/perda; escopo suportado e latência aceitável documentados.",
+        "releaseCondition": "Sem promessa de capacidade/SLA; novos ensaios pesados só por autorização separada.",
+        "ownerApproval": null
+      },
+      {
+        "id": "REL-UI",
+        "requirement": "Interface/resolução",
+        "evidence": "1366×768/1920×1080 a 100/125% nas oito geometrias; UI real; stress 640×480/200% falhou.",
+        "status": "PENDENTE DE ACEITE DO RECORTE",
+        "residualRisk": "Escala Windows e área lógica podem tornar a tela inacessível.",
+        "responsible": "Proprietário",
+        "acceptance": "F14 aprovado na resolução nativa/escala reais; requisitos mínimos aceitos.",
+        "releaseCondition": "Não anunciar zoom/resolução/Windows 11 não comprovados.",
+        "ownerApproval": null
+      },
+      {
+        "id": "REL-LIC",
+        "requirement": "Licenciamento/IPC",
+        "evidence": "E54 47/47; ASAR relido 119 canais, isolamento, sem chaves privadas; artefato atual development.",
+        "status": "AUTOMATIZADO APROVADO; LEGÍTIMA PENDENTE",
+        "residualRisk": "Development não prova enforcement/ativação legítima; não é pacote comercial.",
+        "responsible": "Proprietário da licença + revisão de build",
+        "acceptance": "F02 em artefato com confiança pública apropriada, licença válida para notebook e persistência.",
+        "releaseCondition": "Proprietário provisiona só material público em etapa autorizada e audita perfil enforced; nenhum cofre/chave privada ao cliente.",
+        "ownerApproval": null
+      },
+      {
+        "id": "REL-FIS",
+        "requirement": "Homologação física/offline/Windows",
+        "evidence": "Histórico HID E3/POS-58 E4; testes E5 digitais e host Windows 10 build 19045.",
+        "status": "CHECKLIST ATUAL TODO PENDENTE",
+        "residualRisk": "Windows 11 físico, reboot real, drivers/client notebook não executados nesta etapa.",
+        "responsible": "Proprietário",
+        "acceptance": "Casos essenciais F01–F16 executados, falhas classificadas, evidências sem dados reais.",
+        "releaseCondition": "Validar plataformas anunciadas ou restringir formalmente suporte ao recorte realmente aprovado.",
+        "ownerApproval": null
+      },
+      {
+        "id": "REL-INST",
+        "requirement": "Preparação do instalador/futura 5.2",
+        "evidence": "Matriz e inventário preparados; pack Windows só diretório; nenhum instalador criado.",
+        "status": "NÃO INICIADA — BLOQUEADA",
+        "residualRisk": "Provisionamento comercial, máquina limpa, instalação/atualização/desinstalação ainda futuros.",
+        "responsible": "Proprietário autoriza 5.2 posteriormente",
+        "acceptance": "Demais gates atendidos/decididos e autorização explícita da 5.2.",
+        "releaseCondition": "Não confundir aptidão para ensaio com distribuição; build development não pode ser entregue como comercial.",
+        "ownerApproval": null
+      }
+    ]
+  },
+  "updatedOn": "2026-12-16",
+  "definitiveInstaller": {
+    "date": "2026-12-16",
+    "path": "release/5.2-commercial-final/MENARSS-Gestao-Comercial-0.1.0-x64-Setup.exe",
+    "sha256": "aacf89a3ae77b29c2883984d8307453ab9f7862fadb8a60cd5c5a1b17ac59041",
+    "profile": "commercial/enforced",
+    "issuer": "menarss-2026-a",
+    "generated": true,
+    "authenticode": "NotSigned",
+    "delivery": "CONDICIONADA — ativação no notebook, ausência de novos bloqueios e decisão do proprietário sobre Authenticode",
+    "clientNotebookActivation": "PENDENTE"
+  },
+  "scopeOfCurrentUpdate": "Aceites condicionados e artefato final; demais linhas e seus dados históricos não representam nova execução de testes."
 }
