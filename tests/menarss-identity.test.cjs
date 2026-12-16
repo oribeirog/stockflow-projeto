@@ -30,11 +30,23 @@ test('MENARSS: ICO contains all Windows sizes and real PNG alpha', async () => {
 test('MENARSS: technical identifiers and protected schema stay legacy-compatible', () => {
   const text = (p) => fs.readFileSync(p, 'utf8');
   assert.match(text('electron-builder.yml'), /^appId: br\.com\.mnrsoftware\.mnrperfumes$/m);
-  assert.match(text('electron-builder.yml'), /^productName: MENARSS$/m);
+  assert.match(text('electron-builder.yml'), /^productName: MENARSS Gestão Comercial$/m);
   assert.match(text('electron/infrastructure/paths/index.ts'), /'MNR Software', 'MNR Perfumes'/);
   assert.match(text('electron/main/index.ts'), /scheme: 'mnr'/);
   assert.match(
     text('electron/services/backup/format.ts'),
     /BACKUP_APP = 'br\.com\.mnrsoftware\.mnrperfumes'/,
   );
+});
+test('Installer refuses commercial build without a public manifest before changing its profile', () => {
+  const { spawnSync } = require('node:child_process');
+  const target = 'dist/electron/services/licensing/build-profile.js';
+  const before = fs.existsSync(target) ? fs.readFileSync(target) : null;
+  const result = spawnSync(process.execPath, ['scripts/installer.mjs', '--commercial'], {
+    encoding: 'utf8',
+    timeout: 5000,
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /requires an independently reviewed public manifest/);
+  assert.deepEqual(fs.existsSync(target) ? fs.readFileSync(target) : null, before);
 });

@@ -1,5 +1,18 @@
 # MENARSS
 
+## 5.2 — Instalador Windows de validação
+
+`npm.cmd run installer:validation` gera o NSIS x64 com ícone e atalhos oficiais,
+marcado **VALIDAÇÃO — NÃO DISTRIBUIR**. Dados continuam fora da instalação, na
+raiz legada em `%LOCALAPPDATA%`. O cliente não precisa de Node/npm/Angular.
+O proprietário confirmou **5/5 testes manuais do instalador** em Windows
+isolado/descartável: instalação, abertura por atalho, persistência após reabertura,
+reinstalação preservando dados e desinstalação sem apagá-los. Trata-se de relato
+manual, sem novos logs automatizados. O provisionamento comercial permanece
+pendente da conferência independente do emissor, do F02 e das decisões de risco
+documentadas; os testes do instalador não autorizam a distribuição. Consulte o
+[relatório 5.2 e procedimento de validação](docs/5.2-instalador-windows.md).
+
 **Gestão Comercial.** Novo nome comercial do aplicativo anteriormente chamado
 MNR Gestão/MNR Perfumes. A identidade técnica e a raiz de dados legada permanecem
 iguais. O schema atual é 7; backups oficiais dos schemas 5 e 6 são restaurados
@@ -122,7 +135,8 @@ O emissor offline é exclusivo do proprietário e fica fora do cliente.
 manualmente em local seguro, revisar/provisionar a pública e homologar a primeira
 ativação real. `pack:commercial` recusa falta de provisionamento; `pack` continua
 sendo desenvolvimento. Não entregar um pacote de desenvolvimento como comercial.
-Ativação efêmera de teste não equivale a produção. Instalador não implementado.
+Ativação efêmera de teste não equivale a produção. O instalador de validação da
+5.2 está documentado acima e não substitui essa aprovação comercial.
 
 ## Identidade comercial — Pré-5.2 C
 

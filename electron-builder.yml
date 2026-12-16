@@ -1,6 +1,7 @@
 appId: br.com.mnrsoftware.mnrperfumes
-productName: MENARSS
+productName: MENARSS Gestão Comercial
 executableName: MENARSS
+artifactName: MENARSS-Gestao-Comercial-${version}-${arch}-VALIDACAO-NAO-DISTRIBUIR-Setup.${ext}
 asar: true
 # better-sqlite3 13 ships Node-API binaries; do not force a node-gyp rebuild.
 npmRebuild: false
@@ -30,5 +31,14 @@ win:
 nsis:
   oneClick: false
   perMachine: false
-  allowToChangeInstallationDirectory: true
+  # Keep application files in the standard Programs directory, away from data.
+  allowToChangeInstallationDirectory: false
   deleteAppDataOnUninstall: false
+  createStartMenuShortcut: true
+  createDesktopShortcut: true
+  shortcutName: MENARSS Gestão Comercial
+  uninstallDisplayName: MENARSS Gestão Comercial — VALIDAÇÃO
+  installerLanguages: [pt_BR]
+  runAfterFinish: false
+  differentialPackage: false
+  include: build/installer.nsh
