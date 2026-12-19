@@ -1,1 +1,42 @@
 @use '../../../styles/cadastro-editor';
+
+.form-grid {
+  align-items: start;
+}
+.auto-sku {
+  align-self: start;
+  margin-top: calc(var(--text-label) * 1.5 + var(--space-2));
+}
+label[for='produto-unidade'],
+#produto-unidade-hint {
+  display: block;
+  font-size: var(--text-label);
+  margin-bottom: var(--space-2);
+}
+label[for='produto-unidade'] {
+  font-weight: var(--font-semibold);
+}
+#produto-unidade {
+  height: var(--control-height);
+  width: 100%;
+  max-width: 14rem;
+  font: inherit;
+  background: var(--control-background);
+  color: var(--text);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  padding: 8px 12px;
+}
+#produto-unidade-hint {
+  margin-top: var(--space-2);
+}
+@container (max-width:560px) {
+  .auto-sku {
+    margin-top: 0;
+  }
+}
+@container (min-width:680px) {
+  .form-grid.product-values {
+    grid-template-columns: 1fr 1fr minmax(170px, 0.75fr);
+  }
+}

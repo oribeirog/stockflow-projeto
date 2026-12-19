@@ -17,7 +17,7 @@ import { Icon, type IconName } from './icon';
           }
           <ng-content select="[panel-summary]" />
         </div>
-        <div class="panel-actions"><ng-content select="[panel-actions]" /></div>
+        <div class="panel-actions"><ng-content select="[panel-actions],mnr-table-tools" /></div>
       </header>
       <div class="panel-body" data-panel-body><ng-content /></div>
       <footer class="panel-footer" data-panel-footer><ng-content select="[panel-footer]" /></footer>

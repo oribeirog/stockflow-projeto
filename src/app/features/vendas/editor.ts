@@ -1,3 +1,7 @@
+import { instantLabel } from '../dashboard/presentation';
+import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
+import { DateField } from '../../shared/ui/date-field';
+import { Combo } from '../../shared/ui/combo';
 import { Panel } from '../../shared/ui/panel';
 import { ThermalReceipt } from '../../shared/ui/thermal-receipt';
 import { Photo } from '../perfumes/photo';
@@ -52,6 +56,8 @@ interface PaymentInput {
 @Component({
   selector: 'mnr-venda-editor',
   imports: [
+    DateField,
+    Combo,
     Photo,
     Panel,
     Button,
@@ -66,6 +72,8 @@ interface PaymentInput {
   styleUrl: './vendas.scss',
 })
 export class VendaEditor implements OnInit, OnDestroy {
+  readonly instant = instantLabel;
+  readonly civil = civil;
   readonly printReceipt = viewChild(ThermalReceipt);
   private readonly service = inject(VendasService);
   get podeDevolver() {
@@ -284,7 +292,7 @@ export class VendaEditor implements OnInit, OnDestroy {
       desconto: this.desconto,
       descontoTipo: this.descontoTipo,
       observacoes: this.observacoes,
-      motivo: this.motivo,
+      motivo: this.doc() ? this.motivo : 'Criação de rascunho de venda',
       items: this.items(),
       payments: this.payments(),
     });
@@ -711,6 +719,11 @@ export class VendaEditor implements OnInit, OnDestroy {
       throw Error('Informe justificativa de até 4.000 caracteres.');
   }
   async save() {
+    if (this.clientSearch().trim() && !this.cliente) {
+      this.message.set('Selecione o cliente na lista ou limpe a pesquisa antes de salvar.');
+      return false;
+    }
+
     if (this.scanPending()) {
       this.message.set('Aguarde as leituras pendentes antes de salvar.');
       return false;
@@ -725,13 +738,15 @@ export class VendaEditor implements OnInit, OnDestroy {
     }
     try {
       const modeOnly = !!this.doc() && !this.dirty();
-      if (!modeOnly) this.validReason();
+      if (this.doc() && !modeOnly) this.validReason();
       this.intention = this.service.intencao(
         'salvarRascunho',
         this.draft(),
         modeOnly
           ? `Atualização da modalidade da venda ${this.doc()!.numero} para ${this.modalidade}, preservando os dados comerciais salvos.`
-          : this.motivo,
+          : this.doc()
+            ? this.motivo
+            : 'Criação de rascunho de venda',
       );
     } catch (e) {
       this.message.set((e as Error).message);
@@ -776,7 +791,7 @@ export class VendaEditor implements OnInit, OnDestroy {
       )
         this.financialError(
           `parcela-data-${n}`,
-          `Parcela ${n + 1}: informe um vencimento válido (AAAA-MM-DD), igual ou posterior à data comercial.`,
+          `Parcela ${n + 1}: informe um vencimento válido (DD/MM/AAAA), igual ou posterior à data comercial.`,
         );
       return p.vencimento;
     });
@@ -845,7 +860,7 @@ export class VendaEditor implements OnInit, OnDestroy {
         this.financialError(
           'venda-modalidade',
           this.modalidade === 'A_VISTA'
-            ? 'À vista: a soma dos pagamentos deve ser exatamente igual ao total oficial.'
+            ? 'À vista: a soma dos pagamentos deve ser exatamente igual ao total.'
             : this.entrada
               ? 'A entrada deve ser positiva e inferior ao total. Informe as formas de recebimento da entrada.'
               : 'A prazo sem entrada: remova os pagamentos iniciais ou marque Com entrada inicial.',
@@ -904,7 +919,7 @@ export class VendaEditor implements OnInit, OnDestroy {
     this.description.set(
       `Venda ${this.doc()!.numero} · versão ${this.reviewed()!.plano.versaoEsperada}\nTotal vendido: ${reais(this.reviewed()!.totalCentavos)}\nRecebido na confirmação: ${reais(this.reviewed()!.recebidoConfirmacaoCentavos)}\nSaldo a receber: ${reais(this.reviewed()!.saldoFuturoCentavos)}\n${this.reviewed()!
         .plano.parcelas!.map(
-          (p, n) => `Parcela futura ${n + 1}: ${reais(p.valorCentavos)} · ${p.vencimento}`,
+          (p, n) => `Parcela futura ${n + 1}: ${reais(p.valorCentavos)} · ${civil(p.vencimento)}`,
         )
         .join('\n')}\n${this.payments()
         .map(

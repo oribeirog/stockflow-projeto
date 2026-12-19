@@ -22,8 +22,8 @@
   @if(contexto(); as c) {
   <h3>{{c.vendaNumero}} · {{c.vendaEstado}}</h3>
   <p>
-    Cliente histórico: {{c.clienteNomeHistorico || 'Não informado'}}{{c.clienteAtivo === false ? ' ·
-    cadastro atualmente inativo' : ''}}. Data comercial: {{c.dataComercial}}
+    Cliente: {{c.clienteNomeHistorico || 'Não informado'}}{{c.clienteAtivo === false ? ' · cadastro
+    atualmente inativo' : ''}}. Data comercial: {{civil(c.dataComercial)}}
   </p>
   @if(!eligible && !result()) {
   <p role="status">
@@ -122,10 +122,9 @@
   >
   <p>Unidades impróprias geram retorno e perda vinculados; não ficam disponíveis para venda.</p>
   }
-  <mnr-field
+  <mnr-date-field
     controlId="correcao-data"
     label="Data efetiva"
-    type="date"
     [value]="data()"
     [error]="errors()['correcao-data'] || ''"
     [disabled]="locked || !eligible"
@@ -147,14 +146,9 @@
     >Revisar efeitos oficiais</mnr-button
   >
   } } @if(reviewed(); as r) {
-  <section
-    id="correcao-revisao"
-    tabindex="-1"
-    class="stack"
-    aria-label="Revisão oficial da correção"
-  >
-    <h3>Revisão oficial</h3>
-    <p>Data: {{r.dados.dataEfetiva}} · Motivo: {{r.motivo}}</p>
+  <section id="correcao-revisao" tabindex="-1" class="stack" aria-label="Revisão da correção">
+    <h3>Revisão</h3>
+    <p>Data: {{civil(r.dados.dataEfetiva)}} · Motivo: {{r.motivo}}</p>
     <dl>
       <div>
         <dt>Valor comercial da correção</dt>
@@ -165,11 +159,11 @@
         <dd>{{reais(r.comercialPrevistoCentavos)}}</dd>
       </div>
       <div>
-        <dt>Saldo exigível anterior</dt>
+        <dt>Saldo em aberto anterior</dt>
         <dd>{{reais(r.resumoAnterior.saldoReceberCentavos)}}</dd>
       </div>
       <div>
-        <dt>Saldo exigível previsto</dt>
+        <dt>Saldo em aberto previsto</dt>
         <dd>{{reais(r.saldoPrevistoCentavos)}}</dd>
       </div>
       <div>

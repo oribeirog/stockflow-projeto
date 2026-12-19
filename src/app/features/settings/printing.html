@@ -11,25 +11,27 @@
     <form (submit)="$event.preventDefault(); save()">
       <fieldset [disabled]="busy()" class="stack">
         <legend>Preferências deste computador</legend>
-        <h3>Impressora</h3>
-        <label
-          >Impressora do Windows<select
-            id="printing-device"
-            [value]="draft.dispositivo??''"
-            (change)="draft.dispositivo=$any($event.target).value||null"
+        <div class="printer-row">
+          <label
+            >Impressora do Windows<select
+              id="printing-device"
+              [value]="draft.dispositivo??''"
+              (change)="draft.dispositivo=$any($event.target).value||null"
+            >
+              <option value="">Selecione uma impressora</option>
+              @if(unavailable){
+              <option [value]="draft.dispositivo" [selected]="true">
+                Indisponível: {{draft.dispositivo}}
+              </option>
+              } @for(p of state()?.impressoras??[];track p.nome){
+              <option [value]="p.nome" [selected]="draft.dispositivo===p.nome">
+                {{p.nomeExibicao}}
+              </option>
+              }
+            </select></label
           >
-            <option value="">Selecione uma impressora</option>
-            @if(unavailable){
-            <option [value]="draft.dispositivo" [selected]="true">
-              Indisponível: {{draft.dispositivo}}
-            </option>
-            } @for(p of state()?.impressoras??[];track p.nome){
-            <option [value]="p.nome" [selected]="draft.dispositivo===p.nome">
-              {{p.nomeExibicao}}
-            </option>
-            }
-          </select></label
-        >
+          <mnr-button variant="secondary" (pressed)="refresh()">Atualizar lista</mnr-button>
+        </div>
         @if(unavailable){
         <p role="status">
           A impressora configurada está indisponível. Nenhuma outra será escolhida automaticamente.
@@ -39,13 +41,9 @@
         } @if(draft.dispositivo){
         <p class="device-name">Identificador do Windows: {{draft.dispositivo}}</p>
         } @if(selectedPrinter;as p){
-        <p>
-          {{p.descricao}} · Status fornecido pela API: {{p.status===null?'não informado':p.status}}.
-          A presença na lista não comprova que a impressora está online.
-        </p>
+        <p>{{p.descricao}} · Status no Windows: {{p.status===null?'não informado':p.status}}.</p>
         }
-        <mnr-button variant="secondary" (pressed)="refresh()">Atualizar lista</mnr-button>
-        <h3 id="printing-paper-title">Papel e calibração</h3>
+        <h3 id="printing-paper-title">Papel</h3>
         <div class="entry-grid">
           <label
             >Bobina<select
@@ -57,47 +55,7 @@
               <option value="80">80 mm</option>
             </select></label
           >
-          <label
-            >Área útil em mm<input
-              id="printing-useful-width"
-              type="number"
-              min="34"
-              [max]="draft.larguraMm-4"
-              step="0.1"
-              [value]="draft.larguraUtilMm"
-              (input)="draft.larguraUtilMm=number($any($event.target).value)"
-          /></label>
-          <label
-            >Margem esquerda em mm<input
-              id="printing-left-margin"
-              type="number"
-              min="0.5"
-              max="15"
-              step="0.1"
-              [value]="draft.margemEsquerdaMm"
-              (input)="draft.margemEsquerdaMm=number($any($event.target).value)"
-          /></label>
-          <label
-            >Deslocamento horizontal em mm<input
-              id="printing-offset"
-              type="number"
-              min="-3"
-              max="3"
-              step="0.1"
-              [value]="draft.deslocamentoMm"
-              (input)="draft.deslocamentoMm=number($any($event.target).value)"
-          /></label>
         </div>
-        <p>
-          Deslocamento positivo move o conteúdo para a direita; negativo, para a esquerda. A margem
-          e a área útil precisam caber na bobina. Alterar medidas não imprime. Execute uma tentativa
-          de alinhamento e confira ambos os limites no papel.
-        </p>
-        <p>
-          Início efetivo: {{effectiveLeft}} mm · espaço restante à direita na bobina:
-          {{rightMargin}} mm. O driver pode aplicar suas próprias margens e escala; confirme os
-          limites no papel.
-        </p>
         <h3 id="printing-branding-title">Personalização do comprovante</h3>
         <div class="entry-grid">
           <label
@@ -123,22 +81,6 @@
             (change)="draft.exibirLogo=$any($event.target).checked"
           />Exibir logo MENARSS no cabeçalho</label
         >
-        <h3>Estratégia de impressão</h3>
-        <label
-          >Tamanho do papel<select
-            id="printing-paper-strategy"
-            [value]="draft.estrategiaPapel"
-            (change)="draft.estrategiaPapel=$any($event.target).value"
-          >
-            <option value="PAPEL_PADRAO_DRIVER">Usar tamanho padrão do driver</option>
-            <option value="PAPEL_PERSONALIZADO">Usar tamanho personalizado</option>
-          </select></label
-        >
-        <p>
-          Utiliza o formato de papel configurado nas preferências da impressora do Windows. A
-          compatibilidade deve ser verificada com uma impressão de teste. O comprimento virtual pode
-          ser longo; confira o avanço físico. O aplicativo não troca de estratégia após falha.
-        </p>
         <h3>Comportamento</h3>
         <label
           >Envio<select
@@ -161,51 +103,206 @@
             <option value="NAO">Não oferecer; usar o histórico</option>
           </select></label
         >
-        <details>
-          <summary>Ajustes de papel e diagnóstico</summary>
+
+        <details class="support">
+          <summary>Avançado / Suporte</summary>
           <div class="stack">
+            <div class="entry-grid">
+              <label
+                >Área útil em mm<input
+                  id="printing-useful-width"
+                  type="number"
+                  min="34"
+                  [max]="draft.larguraMm-4"
+                  step="0.1"
+                  [value]="draft.larguraUtilMm"
+                  (input)="draft.larguraUtilMm=number($any($event.target).value)"
+              /></label>
+              <label
+                >Margem esquerda em mm<input
+                  id="printing-left-margin"
+                  type="number"
+                  min="0.5"
+                  max="15"
+                  step="0.1"
+                  [value]="draft.margemEsquerdaMm"
+                  (input)="draft.margemEsquerdaMm=number($any($event.target).value)"
+              /></label>
+              <label
+                >Deslocamento horizontal em mm<input
+                  id="printing-offset"
+                  type="number"
+                  min="-3"
+                  max="3"
+                  step="0.1"
+                  [value]="draft.deslocamentoMm"
+                  (input)="draft.deslocamentoMm=number($any($event.target).value)"
+              /></label>
+            </div>
+
             <p>
-              Bobina {{draft.larguraMm}} mm; área útil {{draft.larguraUtilMm}} mm. Preto e branco,
-              uma cópia por intenção. A largura útil não equivale ao tamanho virtual de papel do
-              driver.
+              Deslocamento positivo move o texto à direita. Confira as margens com o teste de
+              alinhamento.
             </p>
-            @if(draft.estrategiaPapel==='PAPEL_PERSONALIZADO'){
+            <p>Margens calculadas em mm · esquerda {{effectiveLeft}} · direita {{rightMargin}}</p>
+            <h3>Estratégia de impressão</h3>
             <label
-              >Altura solicitada ao driver<select
-                id="printing-height-mode"
-                [value]="draft.altura"
-                (change)="draft.altura=$any($event.target).value"
+              >Tamanho do papel<select
+                id="printing-paper-strategy"
+                [value]="draft.estrategiaPapel"
+                (change)="draft.estrategiaPapel=$any($event.target).value"
               >
-                <option value="CONTEUDO">Acompanhar o conteúdo (até 2.000 mm)</option>
-                <option value="FIXA">Altura fixa, com paginação</option>
+                <option value="PAPEL_PADRAO_DRIVER">Usar tamanho padrão do driver</option>
+                <option value="PAPEL_PERSONALIZADO">Usar tamanho personalizado</option>
               </select></label
             >
-            @if(draft.altura==='FIXA'){<label
-              >Altura fixa em mm<input
-                id="printing-height"
-                type="number"
-                min="30"
-                max="500"
-                [value]="draft.alturaFixaMm"
-                (input)="draft.alturaFixaMm=number($any($event.target).value)" /></label
-            >} }
+
             <p>
-              O diálogo permite escolher opções explicitamente. Impressão automática exige envio
-              direto explicitamente configurado. O driver precisa aceitar o papel solicitado; o
-              tamanho efetivo não é certificado pelo MENARSS.
+              Confira o avanço do papel com uma impressão de teste. O aplicativo mantém a opção
+              escolhida mesmo após falhas.
             </p>
-            <p>
-              Em papel padrão, verificamos no Windows um perfil compatível com a bobina selecionada
-              antes do envio. Sem essa verificação, a impressão é bloqueada. O Electron possui
-              fallback interno para A4 se não obtiver o papel; a API não permite confirmar seu
-              tamanho final. Confira o papel físico. O conteúdo respeita a área útil e o MENARSS não
-              solicita A4 como alternativa.
-            </p>
-            <p>
-              Se sair em branco: confira bobina/lado térmico, driver exato, tamanho de papel,
-              margens, escala e fila do Windows. O teste do Windows e este teste usam caminhos
-              diferentes; não é possível concluir a causa apenas pelo retorno da API.
-            </p>
+            <details>
+              <summary>Ajustes de papel e diagnóstico</summary>
+              <div class="stack">
+                <p>
+                  Bobina {{draft.larguraMm}} mm; área útil {{draft.larguraUtilMm}} mm. Preto e
+                  branco, uma cópia por intenção. A largura útil não equivale ao tamanho virtual de
+                  papel do driver.
+                </p>
+                @if(draft.estrategiaPapel==='PAPEL_PERSONALIZADO'){
+                <label
+                  >Altura solicitada ao driver<select
+                    id="printing-height-mode"
+                    [value]="draft.altura"
+                    (change)="draft.altura=$any($event.target).value"
+                  >
+                    <option value="CONTEUDO">Acompanhar o conteúdo (até 2.000 mm)</option>
+                    <option value="FIXA">Altura fixa, com paginação</option>
+                  </select></label
+                >
+                @if(draft.altura==='FIXA'){<label
+                  >Altura fixa em mm<input
+                    id="printing-height"
+                    type="number"
+                    min="30"
+                    max="500"
+                    [value]="draft.alturaFixaMm"
+                    (input)="draft.alturaFixaMm=number($any($event.target).value)" /></label
+                >} }
+                <p>
+                  A impressão automática exige envio direto. No modo padrão, o Windows precisa
+                  indicar um perfil compatível com a bobina. Confira o tamanho e a saída física.
+                </p>
+                <p>
+                  Se o papel sair em branco, verifique o lado térmico, o driver, a escala, as
+                  margens e a fila de impressão.
+                </p>
+              </div>
+            </details>
+            <details id="printing-advanced">
+              <summary>Diagnóstico de impressão — modos técnicos avançados</summary>
+              <div class="stack">
+                <p>
+                  Execute um modo por vez e confira a fila do Windows e o papel. A e B abrem o
+                  diálogo nativo; C e D enviam diretamente à impressora selecionada acima. Estes
+                  ensaios não salvam as preferências nem usam o comprovante comercial.
+                </p>
+                <pre>
+MENARSS
+TESTE ELECTRON
+1234567890
+VALOR R$ 15,50</pre
+                >
+                <fieldset class="stack" [disabled]="busy()">
+                  <legend>Ensaio individual</legend>
+                  <label
+                    >Modo de teste<select
+                      id="printing-test-mode"
+                      [value]="mode"
+                      (change)="mode=$any($event.target).value"
+                    >
+                      <option value="A">A — Diálogo, escolha manual, papel padrão do driver</option>
+                      <option value="B">
+                        B — Diálogo, dispositivo selecionado, papel padrão do driver
+                      </option>
+                      <option value="C">C — Envio direto, papel padrão do driver</option>
+                      <option value="D">
+                        D — Envio direto, papel personalizado {{draft.larguraMm}} × 100 mm
+                      </option>
+                    </select></label
+                  >
+                  <p>
+                    No modo A, escolha a impressora no Windows. Nos demais, selecione-a na lista
+                    acima.
+                  </p>
+                  @if(mode==='D'){
+                  <label class="check"
+                    ><input
+                      id="printing-compared-defaults"
+                      type="checkbox"
+                      [checked]="comparedDefaults"
+                      (change)="comparedDefaults=$any($event.target).checked"
+                    />Comparei os modos A, B e C antes de testar papel personalizado.</label
+                  >
+                  }
+                  <mnr-button
+                    id="printing-minimal-run"
+                    [disabled]="(mode!=='A' && (!draft.dispositivo || unavailable)) || (mode==='D' && !comparedDefaults)"
+                    (pressed)="testMinimal()"
+                    >Executar somente o modo {{mode}}</mnr-button
+                  >
+                </fieldset>
+                <p>
+                  Confira o comprimento de papel padrão nas preferências do driver antes de enviar:
+                  ele pode produzir avanço longo de papel.
+                </p>
+                <p>Aguarde até 45 segundos e confira a fila antes de repetir um teste.</p>
+              </div>
+            </details>
+            @let diag=result()?.diagnostico??state()?.diagnostico; @if(diag){
+            <details id="printing-diagnostic">
+              <summary>Diagnóstico da impressão</summary>
+              <dl>
+                <dt>Fase / código</dt>
+                <dd>{{diag.fase}} / {{diag.codigo}}</dd>
+                <dt>Data/hora técnica</dt>
+                <dd>{{diag.instante}}</dd>
+                <dt>Electron / plataforma</dt>
+                <dd>{{diag.electron}} / {{diag.plataforma}}</dd>
+                <dt>Papel solicitado / área útil</dt>
+                <dd>
+                  {{diag.larguraMm===null?'Padrão do driver':diag.larguraMm+' mm'}} /
+                  {{diag.areaUtilMm===null?'não fixada neste ensaio':diag.areaUtilMm+' mm'}}
+                </dd>
+                @if(diag.alturaPapelMm){
+                <dt>Altura / páginas estimadas</dt>
+                <dd>{{diag.alturaPapelMm}} mm / {{diag.paginasEstimadas}}</dd>
+                }
+              </dl>
+              <p>
+                Confira fisicamente texto, alinhamento e comprimento. Não há confirmação automática
+                de papel impresso.
+              </p>
+            </details>
+            } @if(attempts().length){
+            <details id="printing-attempts" open>
+              <summary>Registros técnicos das últimas tentativas</summary>
+              <p>
+                Até 12 tentativas nesta sessão. Copie o registro antes de encerrar o aplicativo.
+                failureReason preserva o texto original quando seguro; redigido indica remoção ou
+                limitação de dados. A API não fornece ID do trabalho nem confirma sua presença na
+                fila do Windows.
+              </p>
+              <label
+                >Registro para copiar (Ctrl+A, Ctrl+C)<textarea
+                  id="printing-technical-record"
+                  readonly
+                  rows="12"
+                  [value]="diagnosticText"
+                ></textarea>
+              </label>
+            </details>
+            }
           </div>
         </details>
         <div class="row">
@@ -226,118 +323,10 @@
         </div>
       </fieldset>
     </form>
+
     <p>
-      O teste grava as preferências acima e envia apenas texto sintético. Não acessa vendas ou
-      clientes. O teste de alinhamento usa as medidas acima sem salvá-las. Trabalho aceito pelo
-      Windows não comprova saída física.
+      Imprimir teste salva as preferências e usa dados de exemplo. Testar alinhamento não salva
+      alterações. Confira a saída no papel.
     </p>
-    <details id="printing-advanced">
-      <summary>Diagnóstico de impressão — modos técnicos avançados</summary>
-      <div class="stack">
-        <p>
-          Execute um modo por vez e confira a fila do Windows e o papel. A e B abrem o diálogo
-          nativo; C e D enviam diretamente à impressora selecionada acima. Estes ensaios não salvam
-          as preferências nem usam o comprovante comercial.
-        </p>
-        <pre>
-MENARSS
-TESTE ELECTRON
-1234567890
-VALOR R$ 15,50</pre
-        >
-        <fieldset class="stack" [disabled]="busy()">
-          <legend>Ensaio individual</legend>
-          <label
-            >Modo de teste<select
-              id="printing-test-mode"
-              [value]="mode"
-              (change)="mode=$any($event.target).value"
-            >
-              <option value="A">A — Diálogo, escolha manual, papel padrão do driver</option>
-              <option value="B">
-                B — Diálogo, dispositivo selecionado, papel padrão do driver
-              </option>
-              <option value="C">C — Envio direto, papel padrão do driver</option>
-              <option value="D">
-                D — Envio direto, papel personalizado {{draft.larguraMm}} × 100 mm
-              </option>
-            </select></label
-          >
-          <p>
-            A não envia deviceName. A, B e C não enviam pageSize, CSS @page ou margens
-            personalizadas. Em A, escolha manualmente a impressora desejada. B, C e D exigem o
-            identificador selecionado na lista do Windows.
-          </p>
-          @if(mode==='D'){
-          <label class="check"
-            ><input
-              id="printing-compared-defaults"
-              type="checkbox"
-              [checked]="comparedDefaults"
-              (change)="comparedDefaults=$any($event.target).checked"
-            />Comparei os modos A, B e C antes de testar papel personalizado.</label
-          >
-          }
-          <mnr-button
-            id="printing-minimal-run"
-            [disabled]="(mode!=='A' && (!draft.dispositivo || unavailable)) || (mode==='D' && !comparedDefaults)"
-            (pressed)="testMinimal()"
-            >Executar somente o modo {{mode}}</mnr-button
-          >
-        </fieldset>
-        <p>
-          Confira o comprimento de papel padrão nas preferências do driver antes de enviar: ele pode
-          produzir avanço longo de papel.
-        </p>
-        <p>
-          Há uma chamada por clique, sem fallback automático. A ausência de status não significa
-          falha. O callback tem prazo de 45 segundos; resposta incerta exige conferir a fila antes
-          de repetir.
-        </p>
-      </div>
-    </details>
-    @let diag=result()?.diagnostico??state()?.diagnostico; @if(diag){
-    <details id="printing-diagnostic">
-      <summary>Diagnóstico da impressão</summary>
-      <dl>
-        <dt>Fase / código</dt>
-        <dd>{{diag.fase}} / {{diag.codigo}}</dd>
-        <dt>Data/hora técnica</dt>
-        <dd>{{diag.instante}}</dd>
-        <dt>Electron / plataforma</dt>
-        <dd>{{diag.electron}} / {{diag.plataforma}}</dd>
-        <dt>Papel solicitado / área útil</dt>
-        <dd>
-          {{diag.larguraMm===null?'Padrão do driver':diag.larguraMm+' mm'}} /
-          {{diag.areaUtilMm===null?'não fixada neste ensaio':diag.areaUtilMm+' mm'}}
-        </dd>
-        @if(diag.alturaPapelMm){
-        <dt>Altura / páginas estimadas</dt>
-        <dd>{{diag.alturaPapelMm}} mm / {{diag.paginasEstimadas}}</dd>
-        }
-      </dl>
-      <p>
-        Confira fisicamente texto, alinhamento e comprimento. Não há confirmação automática de papel
-        impresso.
-      </p>
-    </details>
-    } @if(attempts().length){
-    <details id="printing-attempts" open>
-      <summary>Registros técnicos das últimas tentativas</summary>
-      <p>
-        Até 12 tentativas nesta sessão. Copie o registro antes de encerrar o aplicativo.
-        failureReason preserva o texto original quando seguro; redigido indica remoção ou limitação
-        de dados. A API não fornece ID do trabalho nem confirma sua presença na fila do Windows.
-      </p>
-      <label
-        >Registro para copiar (Ctrl+A, Ctrl+C)<textarea
-          id="printing-technical-record"
-          readonly
-          rows="12"
-          [value]="diagnosticText"
-        ></textarea>
-      </label>
-    </details>
-    }
   </div>
 </mnr-panel>

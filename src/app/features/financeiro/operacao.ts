@@ -1,3 +1,6 @@
+import { instantLabel } from '../dashboard/presentation';
+import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
+import { DateField } from '../../shared/ui/date-field';
 import { Panel } from '../../shared/ui/panel';
 import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -22,11 +25,13 @@ import { decimalInteger } from '../../../../shared/perfume-values';
 import { reais, hojeLocal } from '../estoque/format';
 @Component({
   selector: 'mnr-operacao-financeira',
-  imports: [Panel, RouterLink, Button, Field, Confirm, EstornoElegibilidade],
+  imports: [DateField, Panel, RouterLink, Button, Field, Confirm, EstornoElegibilidade],
   templateUrl: './operacao.html',
   styleUrl: './financeiro.scss',
 })
 export class OperacaoFinanceira implements OnInit, OnDestroy {
+  readonly instant = instantLabel;
+  readonly civil = civil;
   private readonly service = inject(ReembolsosEstornosService);
   private readonly forms = inject(FormasPagamentoService);
   private readonly route = inject(ActivatedRoute);
@@ -36,7 +41,7 @@ export class OperacaoFinanceira implements OnInit, OnDestroy {
     ['recebimentosEfetivosCentavos', 'Recebimentos brutos'],
     ['estornosRecebimentoCentavos', 'Estornos de recebimento'],
     ['abatimentosDividaCentavos', 'Abatimentos líquidos'],
-    ['saldoReceberCentavos', 'Saldo exigível'],
+    ['saldoReceberCentavos', 'Saldo em aberto'],
     ['reembolsosPagosCentavos', 'Reembolsos pagos brutos'],
     ['estornosReembolsoCentavos', 'Estornos de pagamentos'],
     ['reembolsosPendentesCentavos', 'Reembolso pendente'],
@@ -295,7 +300,7 @@ export class OperacaoFinanceira implements OnInit, OnDestroy {
     if (this.locked || !this.reviewed()) return;
     const r = this.reviewed()!;
     this.description.set(
-      `${this.title}\n${r.venda.vendaNumero} · ${r.venda.clienteNomeHistorico ?? 'Cliente não informado'}\nValor: ${reais(r.valorCentavos)}\nData: ${r.dados.dataEfetiva}\nMotivo: ${r.motivo}\nSaldo exigível previsto: ${reais(r.previsto.saldoReceberCentavos)}\nReembolso pendente previsto: ${reais(r.previsto.reembolsosPendentesCentavos)}\nSomente esta operação será executada. Os registros originais serão preservados.`,
+      `${this.title}\n${r.venda.vendaNumero} · ${r.venda.clienteNomeHistorico ?? 'Cliente não informado'}\nValor: ${reais(r.valorCentavos)}\nData: ${civil(r.dados.dataEfetiva)}\nMotivo: ${r.motivo}\nSaldo em aberto previsto: ${reais(r.previsto.saldoReceberCentavos)}\nReembolso pendente previsto: ${reais(r.previsto.reembolsosPendentesCentavos)}\nSomente esta operação será executada. Os registros originais serão preservados.`,
     );
     this.dialog.set('confirm');
   }

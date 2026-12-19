@@ -1,3 +1,4 @@
+import { documentText } from '../../shared/ui/input-masks';
 import { PageActions } from '../../shared/ui/page-actions';
 import { Panel } from '../../shared/ui/panel';
 import { Component, OnDestroy, signal } from '@angular/core';
@@ -16,11 +17,13 @@ import { Icon } from '../../shared/ui/icon';
   styleUrl: './pessoas.scss',
 })
 export class Pessoas implements OnDestroy {
+  readonly documentText = documentText;
   readonly contexto = contextoPessoa();
   readonly consulta = this.contexto.service.novaConsulta();
   readonly rows = signal<Pessoa[]>([]);
   readonly page = signal(0);
   readonly next = signal(false);
+  readonly first = signal(false);
   readonly search = signal('');
   readonly active = signal('true');
   private timer?: ReturnType<typeof setTimeout>;
@@ -43,6 +46,12 @@ export class Pessoas implements OnDestroy {
     if (!state.dados.length && page > 0) {
       await this.load(page - 1);
       return;
+    }
+    this.first.set(false);
+    if (!state.dados.length && !this.search().trim() && this.active() !== 'false') {
+      const any = await this.contexto.service.listar({ limite: 1 });
+      if (generation !== this.generation) return;
+      this.first.set(any.ok && !any.data.length);
     }
     this.rows.set(state.dados.slice(0, 25));
     this.next.set(state.dados.length > 25);

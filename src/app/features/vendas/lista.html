@@ -1,16 +1,11 @@
 <ng-template mnrPageActions
+  ><a class="nav-action payment-link" routerLink="/configuracoes/formas-pagamento"
+    >Gerenciar formas de pagamento</a
   ><a class="action-link" routerLink="/vendas/nova"
     ><mnr-icon name="add" />Nova venda</a
   ></ng-template
 >
 <section class="stack" aria-label="Vendas de clientes">
-  <header class="page-toolbar">
-    <div class="row">
-      <a class="nav-action" routerLink="/configuracoes/formas-pagamento"
-        >Gerenciar formas de pagamento</a
-      >
-    </div>
-  </header>
   <div class="filter-form" role="group" aria-label="Filtros de vendas">
     <mnr-panel title="Filtros de vendas" icon="filter" kind="filters"
       ><div class="filter-grid document-filter-grid">
@@ -27,24 +22,27 @@
             <option value="ESTORNADO">Estornado</option>
           </select></label
         >
-        <mnr-field
-          controlId="vendas-cliente-busca"
-          label="Pesquisar cliente"
-          [value]="search()"
-          (valueChanged)="search.set($event); findClients()"
+        <mnr-combo
+          controlId="vendas-cliente"
+          label="Cliente"
+          [rows]="options()"
+          [query]="search()"
+          [selected]="client()"
+          (queried)="options.set([]);search.set($event);findClients()"
+          (picked)="client.set($event);load()"
         />
-        <label
-          >Cliente<select
-            id="vendas-cliente"
-            [value]="client()"
-            (change)="client.set($any($event.target).value); load()"
-          >
-            <option value="">Todos</option>
-            @for (p of options(); track p.id) {
-            <option [value]="p.id">{{p.nome}}{{p.ativo ? '' : ' (inativo)'}}</option>
-            }
-          </select></label
-        >
+        <mnr-date-field
+          controlId="vendas-inicio"
+          label="Data inicial"
+          [value]="inicio()"
+          (valueChanged)="inicio.set($event)"
+        />
+        <mnr-date-field
+          controlId="vendas-fim"
+          label="Data final"
+          [value]="fim()"
+          (valueChanged)="fim.set($event)"
+        />
         @if (clientMore()) {
         <mnr-button variant="secondary" (pressed)="findClients(true)">Mais clientes</mnr-button> }
         <mnr-button icon="search" [disabled]="loading()" (pressed)="load()"
@@ -69,12 +67,7 @@
     <p role="alert">{{message()}}</p>
     } @if (loading()) {
     <p role="status">Carregando vendas…</p>
-    } @else if (result(); as r) { @if (!r.itens.length) {
-    <div class="empty-state">
-      <strong>Nenhuma venda encontrada</strong>
-      <p>Ajuste os filtros ou registre um novo documento.</p>
-    </div>
-    }
+    } @else if (result(); as r) {
     <div class="table-wrap">
       <table class="defined-columns document-list-table">
         <colgroup>
@@ -138,7 +131,16 @@
           </tr>
         </thead>
         <tbody>
-          @for (c of r.itens; track c.id) {
+          @if (!r.itens.length) {
+          <tr>
+            <td colspan="6">
+              <div class="empty-state">
+                <strong>Nenhuma venda encontrada</strong>
+                <p>Ajuste os filtros ou registre um novo documento.</p>
+              </div>
+            </td>
+          </tr>
+          } @for (c of r.itens; track c.id) {
           <tr>
             <td class="col-text"><a [routerLink]="['/vendas',c.id]">{{c.numero}}</a></td>
             <td class="col-center">{{date(c.dataComercial)}}</td>

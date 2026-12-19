@@ -9,6 +9,8 @@ import { editDateMask, normalizeDateMask, type DateMaskValue } from './date-mask
       <input
         [id]="controlId()"
         type="text"
+        [disabled]="disabled()"
+        [required]="required()"
         inputmode="numeric"
         maxlength="4000"
         placeholder="dd/mm/aaaa"
@@ -27,6 +29,8 @@ import { editDateMask, normalizeDateMask, type DateMaskValue } from './date-mask
         class="calendar"
         [id]="controlId() + '-calendar'"
         type="date"
+        lang="pt-BR"
+        [disabled]="disabled()"
         [value]="value()"
         [attr.aria-invalid]="error() ? 'true' : null"
         [attr.aria-describedby]="error() ? controlId() + '-error' : null"
@@ -102,7 +106,9 @@ export class DateField {
   readonly label = input.required<string>();
   readonly value = input('');
   readonly error = input('');
-  readonly mask = input(false);
+  readonly mask = input(true);
+  readonly disabled = input(false);
+  readonly required = input(false);
   readonly valueChanged = output<string>();
   readonly display = dateForDisplay;
   readonly fromDisplay = dateFromDisplay;

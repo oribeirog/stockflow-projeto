@@ -49,41 +49,49 @@
       [disabled]="locked"
       [class.editor-wide]="group.title === 'Identificação' || group.title === 'Observações'"
     >
-      <legend>{{group.title}}</legend>
-      <div class="form-grid">
+      <legend>
+        @if(group.title==='Endereço'){<label
+          ><input
+            type="checkbox"
+            [disabled]="locked"
+            [checked]="address()"
+            (change)="address.set(!address())"
+            [attr.aria-expanded]="address()"
+          />
+          Informar endereço</label
+        >}@else{ {{group.title}} }
+      </legend>
+      <div class="form-grid" [hidden]="group.title==='Endereço'&&!address()">
         @if (group.title === 'Identificação') {
-        <div class="wide">
+        <div class="person-type">
           <label for="pessoa-tipoPessoa">Tipo de pessoa</label
           ><select
             id="pessoa-tipoPessoa"
             [value]="form().tipoPessoa"
             [attr.aria-invalid]="errors()['tipoPessoa'] ? 'true' : null"
-            aria-describedby="pessoa-tipoPessoa-hint pessoa-tipoPessoa-error"
+            aria-describedby="pessoa-tipoPessoa-error"
             (change)="update('tipoPessoa', $any($event.target).value)"
           >
             <option value="">Não informado</option>
             <option value="PF">Pessoa física (PF)</option>
             <option value="PJ">Pessoa jurídica (PJ)</option>
           </select>
-          <p id="pessoa-tipoPessoa-hint">
-            Selecione PF ou PJ somente se desejar informar um documento.
-          </p>
           <p id="pessoa-tipoPessoa-error" class="field-error">{{errors()['tipoPessoa'] || ''}}</p>
         </div>
         } @for (field of group.fields; track field.key) {
         <mnr-field
-          [class.wide]="field.key === 'nome' || field.key === 'endereco' || field.key === 'observacoes'"
+          [class.wide]="field.key === 'endereco' || field.key === 'observacoes'"
           [controlId]="'pessoa-'+field.key"
-          [label]="field.key === 'documento' ? (form().tipoPessoa === 'PF' ? 'CPF' : form().tipoPessoa === 'PJ' ? 'CNPJ' : 'CPF ou CNPJ') : field.label"
+          [label]="field.key==='nome' && contexto.singular==='fornecedor'?'Nome / Razão social':field.label"
+          [mask]="field.key==='documento'?(form().tipoPessoa==='PJ'?'cnpj':'document'):''"
           [value]="form()[field.key]"
           [required]="field.key === 'nome'"
           [maxLength]="field.max"
           [multiline]="field.key === 'endereco' || field.key === 'observacoes'"
-          [hint]="field.key === 'documento' ? 'Opcional. CNPJ também aceita letras; pontuação é permitida.' : ''"
           [error]="errors()[field.key] || ''"
           (valueChanged)="update(field.key, $event)"
         />
-        } @if (group.title === 'Identificação') {
+        } @if (group.title === 'Identificação' && contexto.singular==='cliente') {
         <mnr-date-field
           controlId="pessoa-dataNascimento"
           label="Data de nascimento"

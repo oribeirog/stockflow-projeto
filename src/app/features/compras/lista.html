@@ -1,16 +1,11 @@
 <ng-template mnrPageActions
+  ><a class="nav-action payment-link" routerLink="/configuracoes/formas-pagamento"
+    >Gerenciar formas de pagamento</a
   ><a class="action-link" routerLink="/compras/nova"
     ><mnr-icon name="add" />Nova compra</a
   ></ng-template
 >
 <section class="stack" aria-label="Compras de fornecedores">
-  <header class="page-toolbar">
-    <div class="row">
-      <a class="nav-action" routerLink="/configuracoes/formas-pagamento"
-        >Gerenciar formas de pagamento</a
-      >
-    </div>
-  </header>
   <div class="filter-form" role="group" aria-label="Filtros de compras">
     <mnr-panel title="Filtros de compras" icon="filter" kind="filters"
       ><div class="filter-grid document-filter-grid">
@@ -27,24 +22,27 @@
             <option value="ESTORNADO">Estornado</option>
           </select></label
         >
-        <mnr-field
-          controlId="compras-fornecedor-busca"
-          label="Pesquisar fornecedor"
-          [value]="search()"
-          (valueChanged)="search.set($event); findSuppliers()"
+        <mnr-combo
+          controlId="compras-fornecedor"
+          label="Fornecedor"
+          [rows]="options()"
+          [query]="search()"
+          [selected]="supplier()"
+          (queried)="options.set([]);search.set($event);findSuppliers()"
+          (picked)="supplier.set($event);load()"
         />
-        <label
-          >Fornecedor<select
-            id="compras-fornecedor"
-            [value]="supplier()"
-            (change)="supplier.set($any($event.target).value); load()"
-          >
-            <option value="">Todos</option>
-            @for (p of options(); track p.id) {
-            <option [value]="p.id">{{p.nome}}{{p.ativo ? '' : ' (inativo)'}}</option>
-            }
-          </select></label
-        >
+        <mnr-date-field
+          controlId="compras-inicio"
+          label="Data inicial"
+          [value]="inicio()"
+          (valueChanged)="inicio.set($event)"
+        />
+        <mnr-date-field
+          controlId="compras-fim"
+          label="Data final"
+          [value]="fim()"
+          (valueChanged)="fim.set($event)"
+        />
         @if (supplierMore()) {
         <mnr-button variant="secondary" (pressed)="findSuppliers(true)"
           >Mais fornecedores</mnr-button
@@ -72,12 +70,7 @@
     <p role="alert">{{message()}}</p>
     } @if (loading()) {
     <p role="status">Carregando compras…</p>
-    } @else if (result(); as r) { @if (!r.itens.length) {
-    <div class="empty-state">
-      <strong>Nenhuma compra encontrada</strong>
-      <p>Ajuste os filtros ou registre um novo documento.</p>
-    </div>
-    }
+    } @else if (result(); as r) {
     <div class="table-wrap">
       <table class="defined-columns document-list-table">
         <colgroup>
@@ -132,7 +125,16 @@
           </tr>
         </thead>
         <tbody>
-          @for (c of r.itens; track c.id) {
+          @if (!r.itens.length) {
+          <tr>
+            <td colspan="5">
+              <div class="empty-state">
+                <strong>Nenhuma compra encontrada</strong>
+                <p>Ajuste os filtros ou registre um novo documento.</p>
+              </div>
+            </td>
+          </tr>
+          } @for (c of r.itens; track c.id) {
           <tr>
             <td class="col-text"><a [routerLink]="['/compras',c.id]">{{c.numero}}</a></td>
             <td class="col-center">{{date(c.dataComercial)}}</td>

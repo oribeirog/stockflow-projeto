@@ -1,3 +1,7 @@
+import { instantLabel } from '../dashboard/presentation';
+import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
+import { DateField } from '../../shared/ui/date-field';
+import { Combo } from '../../shared/ui/combo';
 import { Panel } from '../../shared/ui/panel';
 import { BarcodeReadQueue } from '../../shared/barcode-read-queue';
 import type { PreviaRascunhoCompra } from '../../../../shared/compras-ipc';
@@ -48,11 +52,23 @@ interface PaymentInput {
 }
 @Component({
   selector: 'mnr-compra-editor',
-  imports: [Panel, Button, Field, Confirm, FormasPagamento, RouterLink, StatusBadge],
+  imports: [
+    DateField,
+    Combo,
+    Panel,
+    Button,
+    Field,
+    Confirm,
+    FormasPagamento,
+    RouterLink,
+    StatusBadge,
+  ],
   templateUrl: './editor.html',
   styleUrl: './compras.scss',
 })
 export class CompraEditor implements OnInit, OnDestroy {
+  readonly instant = instantLabel;
+  readonly civil = civil;
   private readonly service = inject(ComprasService);
   private readonly suppliers = inject(FornecedoresService);
   private readonly products = inject(ProdutosService);
@@ -599,6 +615,11 @@ export class CompraEditor implements OnInit, OnDestroy {
       throw Error('Informe justificativa de até 4.000 caracteres.');
   }
   async save() {
+    if (this.supplierSearch().trim() && !this.fornecedor) {
+      this.message.set('Selecione o fornecedor na lista ou limpe a pesquisa antes de salvar.');
+      return false;
+    }
+
     if (this.scanPending()) {
       this.message.set('Aguarde as leituras pendentes antes de salvar.');
       return false;
@@ -612,8 +633,12 @@ export class CompraEditor implements OnInit, OnDestroy {
       return true;
     }
     try {
-      this.validReason();
-      this.intention = this.service.intencao('salvarRascunho', this.draft(), this.motivo);
+      if (this.doc()) this.validReason();
+      this.intention = this.service.intencao(
+        'salvarRascunho',
+        this.draft(),
+        this.doc() ? this.motivo : 'Criação de rascunho de compra',
+      );
     } catch (e) {
       this.message.set((e as Error).message);
       return false;
@@ -668,7 +693,7 @@ export class CompraEditor implements OnInit, OnDestroy {
     try {
       const payments = this.normalizedPayments();
       if (payments.reduce((n, p) => n + BigInt(p.valorCentavos), 0n) !== BigInt(d.totalCentavos))
-        throw Error('A soma dos pagamentos deve corresponder exatamente ao total oficial.');
+        throw Error('A soma dos pagamentos deve corresponder exatamente ao total.');
       if (!d.fornecedorId || !d.itens.length)
         throw Error('Inclua fornecedor e pelo menos um produto.');
       const supplier = await this.suppliers.obter(d.fornecedorId);
@@ -702,7 +727,7 @@ export class CompraEditor implements OnInit, OnDestroy {
       return;
     }
     this.description.set(
-      `Compra ${this.doc()!.numero} · versão ${this.reviewed()!.versao}\nTotal oficial: ${reais(this.reviewed()!.totalCentavos)}\n${this.payments()
+      `Compra ${this.doc()!.numero} · versão ${this.reviewed()!.versao}\nTotal: ${reais(this.reviewed()!.totalCentavos)}\n${this.payments()
         .map(
           (p) =>
             `${this.formOptions().find((f) => f.id === p.id)?.nome ?? p.id}: ${reais(this.money(p.valor))}`,

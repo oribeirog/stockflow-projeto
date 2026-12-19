@@ -78,6 +78,34 @@
     </header>
     <mnr-backup-notice />
     <mnr-license-notice />
-    <main #content aria-label="Conteúdo principal"><router-outlet /></main>
+    <main #content aria-label="Conteúdo principal">
+      @if(current().path==='configuracoes'){
+      <div role="navigation" class="preferences-nav" aria-label="Configurações">
+        <a
+          routerLink="/configuracoes"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{exact:true}"
+          >Geral e impressão</a
+        >
+        <a
+          routerLink="/configuracoes/formas-pagamento"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          >Gerenciar formas de pagamento</a
+        >
+        <a routerLink="/configuracoes/backup" routerLinkActive="active" ariaCurrentWhenActive="page"
+          >Backup e Restauração</a
+        >
+        <a
+          id="settings-license"
+          routerLink="/configuracoes/licenca"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          >Licença e identificação do computador</a
+        >
+      </div>
+      }<router-outlet />
+    </main>
   </div>
 </div>

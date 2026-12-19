@@ -35,7 +35,10 @@
         Saldo após o original: {{c.original.quantidadeApos}} /
         {{reais(c.original.valorAposCentavos)}}
       </p>
-      <p>Data efetiva: {{c.original.dataEfetiva}} · Registro: {{c.original.registradoEm}}</p>
+      <p>
+        Data efetiva: {{civil(c.original.dataEfetiva)}} · Registro:
+        {{instant(c.original.registradoEm)}}
+      </p>
       <p>Motivo original: {{c.original.motivo}}</p>
     </article>
     <p>
@@ -53,7 +56,7 @@
         Movimentado: {{m.quantidadeDelta}} / {{reais(m.valorDeltaCentavos)}} · Saldo após:
         {{m.quantidadeApos}} / {{reais(m.valorAposCentavos)}}
       </p>
-      <p>{{m.dataEfetiva}} · Registro: {{m.registradoEm}} · Motivo: {{m.motivo}}</p>
+      <p>{{civil(m.dataEfetiva)}} · Registro: {{instant(m.registradoEm)}} · Motivo: {{m.motivo}}</p>
     </article>
     }
     <p>
@@ -74,9 +77,9 @@
         [error]="errors()['estorno-motivo'] || ''"
         (valueChanged)="motivo.set($event);changed()"
       />
-      <mnr-field
+      <mnr-date-field
         controlId="estorno-data"
-        label="Data efetiva (AAAA-MM-DD)"
+        label="Data efetiva"
         [required]="true"
         [value]="data()"
         [error]="errors()['estorno-data'] || ''"
@@ -90,7 +93,7 @@
       @for(m of c.posteriores;track m.id){
       <p>
         #{{m.id}} · {{m.natureza}} · {{m.quantidadeDelta}} / {{reais(m.valorDeltaCentavos)}} ·
-        {{m.dataEfetiva}}
+        {{civil(m.dataEfetiva)}}
       </p>
       }@if(c.temMaisPosteriores){
       <p>Exibidos os primeiros 20. Consulte o histórico completo pelo link acima.</p>
@@ -101,10 +104,10 @@
       id="estorno-revisao"
       tabindex="-1"
       class="stack official"
-      aria-label="Revisão oficial do estorno"
+      aria-label="Revisão do estorno"
     >
-      <h3>Revisão oficial · ajuste #{{r.dados.movimentoId}}</h3>
-      <p>Data: {{r.dados.dataEfetiva}} · Motivo: {{r.motivo}}</p>
+      <h3>Revisão · ajuste #{{r.dados.movimentoId}}</h3>
+      <p>Data: {{civil(r.dados.dataEfetiva)}} · Motivo: {{r.motivo}}</p>
       <p>
         Movimento inverso previsto: {{r.quantidadeDelta}} unidades / {{reais(r.valorDeltaCentavos)}}
       </p>

@@ -33,36 +33,32 @@
             </select>
           </div>
           @if(periodo()) {
-          <div>
-            <label for="export-start">De (inclusivo)</label
-            ><input
-              id="export-start"
-              type="date"
-              [value]="inicio()"
-              (input)="inicio.set($any($event.target).value); invalidar()"
-            />
-          </div>
-          <div>
-            <label for="export-end">Até (inclusivo)</label
-            ><input
-              id="export-end"
-              type="date"
-              [value]="fim()"
-              (input)="fim.set($any($event.target).value); invalidar()"
-            />
-          </div>
+          <mnr-date-field
+            controlId="export-start"
+            label="Data inicial"
+            [value]="inicio()"
+            (valueChanged)="inicio.set($event);invalidar()"
+          />
+          <mnr-date-field
+            controlId="export-end"
+            label="Data final"
+            [value]="fim()"
+            (valueChanged)="fim.set($event);invalidar()"
+          />
           } @if(clientePermitido()) {
-          <div>
-            <label for="export-client">Cliente ID (opcional)</label
-            ><input
-              id="export-client"
-              type="text"
-              inputmode="numeric"
-              [value]="cliente()"
-              (input)="cliente.set($any($event.target).value); invalidar()"
-            />
-          </div>
-          } @if(produtoPermitido()) {
+          <mnr-combo
+            controlId="export-client"
+            label="Cliente (opcional)"
+            [rows]="options()"
+            [query]="search()"
+            [selected]="cliente()"
+            [fallback]="selected()?.nome||''"
+            (queried)="search.set($event);invalidar();find()"
+            (picked)="pick($event)"
+          />
+          @if(more()){<mnr-button variant="secondary" (pressed)="find(true)"
+            >Mais clientes</mnr-button
+          >} } @if(produtoPermitido()) {
           <div>
             <label for="export-product">Produto ID (opcional)</label
             ><input
@@ -110,24 +106,18 @@
             />
           </div>
           } @if(modelo()==='CONTAS') {
-          <div>
-            <label for="export-due-start">Vencimento de (opcional)</label
-            ><input
-              id="export-due-start"
-              type="date"
-              [value]="vencimentoDe()"
-              (input)="vencimentoDe.set($any($event.target).value); invalidar()"
-            />
-          </div>
-          <div>
-            <label for="export-due-end">Vencimento até (opcional)</label
-            ><input
-              id="export-due-end"
-              type="date"
-              [value]="vencimentoAte()"
-              (input)="vencimentoAte.set($any($event.target).value); invalidar()"
-            />
-          </div>
+          <mnr-date-field
+            controlId="export-due-start"
+            label="Vencimento de (opcional)"
+            [value]="vencimentoDe()"
+            (valueChanged)="vencimentoDe.set($event);invalidar()"
+          />
+          <mnr-date-field
+            controlId="export-due-end"
+            label="Vencimento até (opcional)"
+            [value]="vencimentoAte()"
+            (valueChanged)="vencimentoAte.set($event);invalidar()"
+          />
           } @if(situacoes().length) {
           <div>
             <label for="export-status">Situação</label
@@ -176,10 +166,11 @@
           }
         </div>
         <p class="hint">
-          IDs em branco incluem todos. Clientes e produtos inativos continuam consultáveis.
-          Intervalos comerciais: até 366 dias. Máximo de {{limite}} registros por arquivo.
+          Deixe os filtros opcionais em branco para incluir todos. Clientes e produtos inativos
+          continuam consultáveis. Intervalos comerciais: até 366 dias. Máximo de {{limite}}
+          registros por arquivo.
         </p>
-        <mnr-button type="submit" [disabled]="service.busy()">Revisar critérios</mnr-button>
+        <mnr-button type="submit" [disabled]="service.busy()">Revisar relatório</mnr-button>
       </fieldset></mnr-panel
     >
   </form>
@@ -200,7 +191,7 @@
       antes da geração.
     </p>
     <mnr-button (pressed)="exportar()" [disabled]="service.busy()"
-      >Escolher destino e gerar</mnr-button
+      >Gerar relatório e escolher destino</mnr-button
     ></mnr-panel
   >
   } @if(service.busy()) {<mnr-content-state

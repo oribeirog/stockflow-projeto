@@ -27,17 +27,15 @@
   <form novalidate (submit)="$event.preventDefault(); save()" class="editor-layout">
     <p class="editor-wide">Campos com * são obrigatórios.</p>
     @for (group of groups; track group.title) {
-    <fieldset
-      [disabled]="locked"
-      [class.editor-wide]="group.title === 'Identificação' || group.title === 'Classificação'"
-    >
+    <fieldset [disabled]="locked" class="editor-wide">
       <legend>{{group.title}}</legend>
-      <div class="form-grid">
+      <div class="form-grid" [class.product-values]="group.title==='Cadastro comercial'">
         @for (field of group.fields; track field.key) {
         <mnr-field
           [class.wide]="field.multiline || field.key === 'nome'"
           [controlId]="'produto-'+field.key"
           [label]="field.label"
+          [mask]="field.key==='preco'?'money':''"
           [value]="form()[field.key]"
           [required]="!!field.required"
           [readonly]="field.key === 'sku' && !!product()"
@@ -48,7 +46,13 @@
           [error]="errors()[field.key] || ''"
           (valueChanged)="update(field.key,$event)"
         />
-        } @if (group.title === 'Cadastro comercial') {
+        @if(field.key==='sku'&&!product()){<mnr-button
+          class="auto-sku"
+          variant="secondary"
+          [disabled]="locked"
+          (pressed)="generateSku()"
+          >Gerar automático</mnr-button
+        >} } @if (group.title === 'Cadastro comercial') {
         <div>
           <label for="produto-unidade">Unidade de comercialização *</label>
           <select
@@ -63,9 +67,7 @@
             @for(unit of units; track unit){
             <option [value]="unit">{{unit}}</option>
             }</select
-          ><small id="produto-unidade-hint"
-            >Inteiros na unidade escolhida, sem conversões. Imutável após o cadastro.</small
-          >
+          ><small id="produto-unidade-hint">Unidade fixa após o cadastro.</small>
           @if(errors()['unidade']){
           <p id="produto-unidade-error" role="alert">{{errors()['unidade']}}</p>
           }

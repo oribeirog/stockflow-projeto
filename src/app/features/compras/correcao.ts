@@ -1,3 +1,5 @@
+import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
+import { DateField } from '../../shared/ui/date-field';
 import { Panel } from '../../shared/ui/panel';
 import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -18,11 +20,12 @@ import { reais, hojeLocal } from '../estoque/format';
 
 @Component({
   selector: 'mnr-correcao-compra',
-  imports: [Panel, RouterLink, Button, Field, Confirm],
+  imports: [DateField, Panel, RouterLink, Button, Field, Confirm],
   templateUrl: './correcao.html',
   styleUrl: './correcao.scss',
 })
 export class CorrecaoCompra implements OnInit, OnDestroy {
+  readonly civil = civil;
   private readonly service = inject(CorrecoesComprasService);
   private readonly forms = inject(FormasPagamentoService);
   readonly formOptions = signal<Referencia[]>([]);
@@ -257,7 +260,7 @@ export class CorrecaoCompra implements OnInit, OnDestroy {
     if (this.locked || !this.reviewed()) return;
     const r = this.reviewed()!;
     this.description.set(
-      `${r.compra.numero} · ${r.compra.fornecedor ?? 'Fornecedor não informado'}\n${this.cancelamento ? 'Cancelamento integral' : 'Devolução ao fornecedor'}: ${reais(r.totalDocumentoCentavos)}\nData: ${r.dados.dataEfetiva}\nMotivo: ${r.motivo}\n${r.avisos.join('\n')}\nConfirme os movimentos financeiros apresentados na revisão. O documento original será preservado.`,
+      `${r.compra.numero} · ${r.compra.fornecedor ?? 'Fornecedor não informado'}\n${this.cancelamento ? 'Cancelamento integral' : 'Devolução ao fornecedor'}: ${reais(r.totalDocumentoCentavos)}\nData: ${civil(r.dados.dataEfetiva)}\nMotivo: ${r.motivo}\n${r.avisos.join('\n')}\nConfirme os movimentos financeiros apresentados na revisão. O documento original será preservado.`,
     );
     this.dialog.set('confirm');
   }

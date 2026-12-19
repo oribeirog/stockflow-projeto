@@ -36,65 +36,41 @@
   <fieldset [disabled]="locked || !!readError()" class="stack">
     <legend>Rascunho de venda</legend>
     <div class="entry-grid">
-      <mnr-field
-        controlId="venda-cliente-busca"
-        label="Pesquisar cliente ativo"
-        [value]="clientSearch()"
-        (valueChanged)="clientSearch.set($event); options('client')"
+      <mnr-combo
+        controlId="venda-cliente"
+        label="Cliente"
+        [query]="clientSearch()"
+        [rows]="clientOptions()"
+        [selected]="cliente"
+        [fallback]="doc()?.contraparteNome||''"
+        [invalid]="!!financialErrors()['venda-cliente']"
+        describedBy="venda-cliente-error"
+        (queried)="clientOptions.set([]);clientSearch.set($event); options('client')"
+        (picked)="cliente=$event; touch()"
       />
-      <label
-        >Cliente<select
-          id="venda-cliente"
-          [value]="cliente"
-          [attr.aria-invalid]="financialErrors()['venda-cliente'] ? 'true' : null"
-          [attr.aria-describedby]="financialErrors()['venda-cliente'] ? 'venda-cliente-error' : null"
-          (change)="cliente=$any($event.target).value; touch()"
-        >
-          <option value="" [selected]="!cliente">Não informado</option>
-          @if (cliente) {
-          <option [value]="cliente" [selected]="true">
-            Vínculo atual: {{doc()?.contraparteNome || cliente}}
-          </option>
-          }@for (p of clientOptions(); track p.id) {
-          <option [value]="p.id" [selected]="cliente === p.id.toString()">{{p.nome}}</option>
-          }
-        </select></label
-      >
       @if (financialErrors()['venda-cliente']; as error) {
       <p id="venda-cliente-error" role="alert">{{error}}</p>
       } @if (clientMore()) {
       <mnr-button variant="secondary" (pressed)="options('client',true)">Mais clientes</mnr-button>
       }
-      <mnr-field
+      <mnr-date-field
         controlId="venda-data"
-        label="Data comercial (AAAA-MM-DD)"
+        label="Data comercial"
         [value]="data"
         (valueChanged)="data=$event; touch()"
       />
     </div>
     <div class="entry-grid product-reader-row">
-      <mnr-field
+      <mnr-combo
         controlId="venda-produto-busca"
         label="Ler código de barras ou pesquisar produto"
-        inlineHint="Leitor USB: Enter • Busca parcial: seleção manual"
-        [maxLength]="200"
-        [value]="productSearch()"
-        (valueChanged)="searchProducts($event)"
-        (keydown.enter)="readProductCode($event)"
-      /><label
-        >Adicionar produto<select
-          id="venda-produto"
-          (change)="addProduct($any($event.target).value); $any($event.target).value='' "
-        >
-          <option value="">Selecione</option>
-          @for (p of productOptions(); track p.id) {
-          <option [value]="p.id">
-            {{p.nome}} · {{p.sku}} · {{p.unidadeComercial ?? 'UN'}}{{p.codigoBarras ? ' · ' +
-            p.codigoBarras : ''}}
-          </option>
-          }
-        </select></label
-      >@if (productMore()) {
+        [reader]="true"
+        [query]="productSearch()"
+        [rows]="productOptions()"
+        (queried)="productOptions.set([]);searchProducts($event)"
+        (picked)="addProduct($event)"
+        (scan)="readProductCode($event)"
+      />@if (productMore()) {
       <mnr-button variant="secondary" (pressed)="options('product',true)">Mais produtos</mnr-button>
       }
     </div>
@@ -151,6 +127,7 @@
           (valueChanged)="itemChange(n,'quantidade',$event)"
         />
         <mnr-field
+          mask="money"
           [controlId]="'item-v-'+n"
           label="Preço unitário (R$)"
           [value]="i.unitario"
@@ -167,6 +144,7 @@
           </select></label
         >
         <mnr-field
+          [mask]="i.descontoTipo==='CENTAVOS'?'money':''"
           [controlId]="'item-d-'+n"
           [label]="i.descontoTipo === 'CENTAVOS' ? 'Desconto (R$)' : 'Desconto (%)'"
           [value]="i.desconto"
@@ -189,6 +167,7 @@
           <option value="PONTOS_BASE">Percentual</option>
         </select></label
       ><mnr-field
+        [mask]="descontoTipo==='CENTAVOS'?'money':''"
         controlId="venda-desconto"
         [label]="descontoTipo === 'CENTAVOS' ? 'Desconto global (R$)' : 'Desconto global (%)'"
         [value]="desconto"
@@ -203,18 +182,16 @@
       [value]="observacoes"
       (valueChanged)="observacoes=$event; touch()"
     />
+    @if(doc()){
     <mnr-field
       controlId="venda-motivo"
-      label="Justificativa comercial (para salvar alterações ou descartar)"
-      [required]="dirty() || !doc()"
+      label="Motivo da alteração ou do descarte"
+      [required]="dirty()"
       [maxLength]="4000"
       [value]="motivo"
       (valueChanged)="motivo=$event; invalidate()"
     />
-    <mnr-button [disabled]="stale() || !!scanPending()" (pressed)="save()"
-      >Salvar rascunho</mnr-button
-    >
-    @if (doc() && !dirty()) {
+    } @if (doc() && !dirty()) {
     <p>
       Dados comerciais salvos. Configure o pagamento e revise sem repetir a justificativa comercial.
     </p>
@@ -279,6 +256,7 @@
             }
           </select></label
         ><mnr-field
+          mask="money"
           [controlId]="'pagamento-valor-'+n"
           label="Valor pago (R$)"
           [value]="p.valor"
@@ -300,22 +278,23 @@
         >
       </div>
       <p>
-        Pagamentos e vencimentos só serão persistidos na confirmação. Ao sair, precisarão ser
-        preenchidos novamente.
+        Pagamentos e vencimentos só serão salvos na confirmação. Ao sair, precisarão ser preenchidos
+        novamente.
       </p>
     </section>
     } @if (modalidade === 'A_PRAZO') { @for (p of parcelas(); track $index; let n=$index) {
     <div class="entry-grid">
       <mnr-field
+        mask="money"
         [controlId]="'parcela-valor-'+n"
         label="Valor da parcela (R$)"
         [value]="p.valor"
         [error]="financialErrors()['parcela-valor-'+n] || ''"
         (valueChanged)="parcelaChange(n,'valor',$event)"
       />
-      <mnr-field
+      <mnr-date-field
         [controlId]="'parcela-data-'+n"
-        label="Vencimento (AAAA-MM-DD)"
+        label="Vencimento"
         [value]="p.vencimento"
         [error]="financialErrors()['parcela-data-'+n] || ''"
         (valueChanged)="parcelaChange(n,'vencimento',$event)"
@@ -336,8 +315,15 @@
       [disabled]="locked || stale() || !!readError() || !!scanPending()"
       (pressed)="review()"
       >Salvar e revisar venda</mnr-button
-    >@if (doc()) {
+    ><mnr-button
+      variant="secondary"
+      [disabled]="locked || !!readError() || stale() || !!scanPending()"
+      (pressed)="save()"
+      >Salvar rascunho</mnr-button
+    >
+    @if (doc()) {
     <mnr-button
+      class="discard-draft"
       variant="secondary"
       [disabled]="locked || stale() || !!readError()"
       (pressed)="prepareDiscard()"
@@ -347,9 +333,7 @@
   </div>
   } @if (doc(); as d) {
   <section class="stack official" aria-labelledby="oficial-title">
-    <h3 id="oficial-title">
-      {{editable ? 'Valores oficiais do último rascunho salvo' : 'Histórico da venda'}}
-    </h3>
+    <h3 id="oficial-title">{{editable ? 'Último rascunho salvo' : 'Histórico da venda'}}</h3>
     @if (!editable && d.estado !== 'DESCARTADO') {
     <div class="document-actions">
       @if(correctionContext(); as c) { @if(c.vendaEstado === 'CONFIRMADO') { @if(podeDevolver) {
@@ -364,13 +348,13 @@
     }
     <p>
       Cliente: {{d.contraparteNome || 'Não informado'}} · {{d.contraparteDocumento || 'Sem
-      documento'}} · Data: {{d.dataComercial}}
+      documento'}} · Data: {{civil(d.dataComercial)}}
     </p>
     <p>
       Subtotal: {{reais(d.subtotalCentavos)}} · Descontos dos itens:
       {{reais(d.descontoItensCentavos)}} · Desconto global: {{reais(d.descontoGlobalCentavos)}}
     </p>
-    <strong>Total oficial: {{reais(d.totalCentavos)}}</strong>
+    <strong>Total: {{reais(d.totalCentavos)}}</strong>
     <mnr-panel title="Itens e valores do documento" icon="reports" kind="results"
       ><div class="table-wrap">
         <table>
@@ -424,7 +408,7 @@
       Valor comercial líquido: {{reais(f.valorComercialLiquidoCentavos)}} · Recebimentos efetivos:
       {{reais(f.recebimentosEfetivosCentavos)}} · Estornos de recebimento:
       {{reais(f.estornosRecebimentoCentavos)}} · Abatimentos: {{reais(f.abatimentosDividaCentavos)}}
-      · Saldo exigível atual: {{reais(f.saldoReceberCentavos)}} · Reembolsos pagos:
+      · Saldo em aberto atual: {{reais(f.saldoReceberCentavos)}} · Reembolsos pagos:
       {{reais(f.reembolsosPagosCentavos)}} · Estornos de reembolso:
       {{reais(f.estornosReembolsoCentavos)}} · Reembolsos pendentes:
       {{reais(f.reembolsosPendentesCentavos)}}
@@ -434,13 +418,14 @@
     @for (p of d.parcelasFinanceiras; track p.id) {
     <p>
       Parcela {{p.numero}} · {{p.tipo === 'ENTRADA' ? 'Entrada quitada na confirmação (já incluída
-      no recebido)' : 'Regular'}} · {{p.vencimento}} · Original: {{reais(p.valorOriginalCentavos)}}
-      · Saldo: {{reais(p.saldoCentavos)}} · <mnr-status-badge [status]="p.status" />
+      no recebido)' : 'Regular'}} · {{civil(p.vencimento)}} · Original:
+      {{reais(p.valorOriginalCentavos)}} · Saldo: {{reais(p.saldoCentavos)}} ·
+      <mnr-status-badge [status]="p.status" />
     </p>
     } @for (p of historicPayments; track p.id) {
     <p>
-      {{p.nomeHistorico}} · {{reais(p.valorCentavos)}} · {{p.dataEfetiva}} · registro
-      {{p.registradoEm}}
+      {{p.nomeHistorico}} · {{reais(p.valorCentavos)}} · {{civil(p.dataEfetiva)}} · registro
+      {{instant(p.registradoEm)}}
     </p>
     }@if (!historicPayments.length) {
     <p>Sem recebimentos na confirmação.</p>
@@ -448,7 +433,7 @@
   </section>
   } @if (reviewed(); as r) {
   <section class="official stack" aria-label="Revisão pronta">
-    <h3>Revisão oficial · versão {{r.plano.versaoEsperada}}</h3>
+    <h3>Revisão · versão {{r.plano.versaoEsperada}}</h3>
     @for (aviso of r.avisos; track $index) {
     <p role="status">{{aviso}}</p>
     }

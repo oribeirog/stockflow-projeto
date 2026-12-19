@@ -56,6 +56,7 @@ export interface EntradaProduto extends EntradaReferencia {
   estoqueMinimo: number;
 }
 export interface Produto extends Referencia {
+  saldoEstoque?: number;
   sku: string;
   codigoBarras: string | null;
   marcaId: number;
@@ -70,6 +71,7 @@ export const UNIDADES_COMERCIAIS = ['UN', 'CX', 'PCT', 'KIT', 'PAR', 'FR'] as co
 export type UnidadeComercial = (typeof UNIDADES_COMERCIAIS)[number];
 export interface ConsultaCadastro {
   // Products/stock only: exact lookup, without matching names, SKU or fragments.
+  comEstoque?: boolean;
   codigoBarrasExato?: string;
   tabela?: TableQuery;
   busca?: string;

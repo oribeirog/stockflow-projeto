@@ -9,7 +9,7 @@ import type {
   ResumoCompra,
 } from '../../shared/compras-ipc';
 import type { DocumentoComercial } from '../../shared/comercial';
-import { createCommercialService, ComercialError } from './comercial';
+import { createCommercialService, commercialDate, ComercialError } from './comercial';
 import { identifier, integer, record, text } from './catalog-validation';
 import { somar } from '../domain/comercial';
 
@@ -155,7 +155,15 @@ export function createPurchaseService(db: Database.Database, version: string) {
         return { ...d, pagamentos };
       })(),
     listar: (input: unknown): PaginaCompras => {
-      const f = record(input, ['estado', 'fornecedorId', 'limite', 'deslocamento', 'tabela']);
+      const f = record(input, [
+        'estado',
+        'fornecedorId',
+        'limite',
+        'deslocamento',
+        'tabela',
+        'inicio',
+        'fim',
+      ]);
       const estado = f['estado'] ?? null;
       if (
         estado !== null &&
@@ -168,6 +176,13 @@ export function createPurchaseService(db: Database.Database, version: string) {
         f['deslocamento'] === undefined
           ? 0
           : integer(f['deslocamento'], 'deslocamento', 0, 1_000_000_000);
+      const inicio = f['inicio'] === undefined ? null : commercialDate(f['inicio']);
+      const fim = f['fim'] === undefined ? null : commercialDate(f['fim']);
+      if (inicio && fim && inicio > fim)
+        throw new ComercialError(
+          'VALIDATION',
+          'A data inicial deve ser anterior ou igual à final.',
+        );
       registerTableFunctions(db);
       const columns = sqlColumns(PURCHASE_COLUMNS, [
         'd.numero',
@@ -183,10 +198,10 @@ export function createPurchaseService(db: Database.Database, version: string) {
       );
       const rows = db
         .prepare(
-          `SELECT d.id,d.numero,d.estado,d.fornecedor_id AS fornecedorId,CASE WHEN d.estado='RASCUNHO' THEN f.nome ELSE d.contraparte_nome END AS contraparteNome,d.data_comercial AS dataComercial,d.total_centavos AS totalCentavos FROM documentos d LEFT JOIN fornecedores f ON f.id=d.fornecedor_id WHERE d.tipo='COMPRA' AND (? IS NULL OR d.estado=?) AND (? IS NULL OR d.fornecedor_id=?) ${table.where} ORDER BY ${table.order} LIMIT ? OFFSET ?`,
+          `SELECT d.id,d.numero,d.estado,d.fornecedor_id AS fornecedorId,CASE WHEN d.estado='RASCUNHO' THEN f.nome ELSE d.contraparte_nome END AS contraparteNome,d.data_comercial AS dataComercial,d.total_centavos AS totalCentavos FROM documentos d LEFT JOIN fornecedores f ON f.id=d.fornecedor_id WHERE d.tipo='COMPRA' AND (? IS NULL OR d.estado=?) AND (? IS NULL OR d.fornecedor_id=?) AND (@inicio IS NULL OR d.data_comercial>=@inicio) AND (@fim IS NULL OR d.data_comercial<=@fim) ${table.where} ORDER BY ${table.order} LIMIT ? OFFSET ?`,
         )
         .all(
-          table.params,
+          { ...table.params, inicio, fim },
           estado as string | null,
           estado as string | null,
           supplier,

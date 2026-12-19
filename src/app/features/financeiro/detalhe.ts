@@ -1,3 +1,5 @@
+import { instantLabel } from '../dashboard/presentation';
+import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
 import { ColumnHeader, ColumnState, TableTools } from '../../shared/ui/column-header';
 import { MOVEMENT_COLUMNS } from '../../../../shared/table-query';
 import { Panel } from '../../shared/ui/panel';
@@ -25,6 +27,8 @@ import { reais } from '../estoque/format';
   styleUrl: './financeiro.scss',
 })
 export class FinanceiroDetalhe implements OnInit, OnDestroy {
+  readonly instant = instantLabel;
+  readonly civil = civil;
   readonly historyTable = new ColumnState('data', 'desc');
   readonly historyColumns = MOVEMENT_COLUMNS;
 
@@ -55,7 +59,7 @@ export class FinanceiroDetalhe implements OnInit, OnDestroy {
     ['estornosRecebimentoCentavos', 'Estornos de recebimento'],
     ['recebidoLiquidoCentavos', 'Recebido líquido'],
     ['abatimentosDividaCentavos', 'Abatimentos líquidos das parcelas'],
-    ['saldoReceberCentavos', 'Saldo exigível atual'],
+    ['saldoReceberCentavos', 'Saldo em aberto atual'],
     ['obrigacoesAtivasCentavos', 'Valor original das obrigações ativas'],
     ['reembolsosPagosCentavos', 'Reembolsos pagos (brutos)'],
     ['estornosReembolsoCentavos', 'Estornos dos pagamentos de reembolso'],

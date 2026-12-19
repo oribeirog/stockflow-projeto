@@ -5,12 +5,12 @@ export const MODELOS_RELATORIO = [
   {
     id: 'GERENCIAL',
     nome: 'Gerencial',
-    descricao: 'Fluxos do período, coorte e posições atuais, identificados separadamente.',
+    descricao: 'Movimentações e vendas do período, com os saldos atuais em separado.',
   },
   {
     id: 'VENDAS',
     nome: 'Vendas',
-    descricao: 'Vendas da coorte selecionada com valores históricos e líquido atual.',
+    descricao: 'Vendas do período selecionado com valores históricos e líquido atual.',
   },
   {
     id: 'MOVIMENTOS',
@@ -36,7 +36,7 @@ export const MODELOS_RELATORIO = [
     id: 'DESEMPENHO',
     nome: 'Desempenho de produtos e clientes',
     descricao:
-      'Produtos por fluxo líquido e clientes pelo valor atual da coorte, sem equivalência com recebimentos.',
+      'Produtos por fluxo líquido e clientes pelo valor atual das vendas do período, sem equivalência com recebimentos.',
   },
 ] as const;
 export type ModeloRelatorio = (typeof MODELOS_RELATORIO)[number]['id'];

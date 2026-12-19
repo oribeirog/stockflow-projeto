@@ -1,3 +1,4 @@
+import { Combo } from '../../shared/ui/combo';
 import { ColumnHeader, ColumnState, TableTools } from '../../shared/ui/column-header';
 import { INSTALLMENT_COLUMNS, REFUND_COLUMNS } from '../../../../shared/table-query';
 import { DateField } from '../../shared/ui/date-field';
@@ -25,6 +26,7 @@ import { commercialDate } from '../../shared/ui/commercial-presentation';
 @Component({
   selector: 'mnr-financeiro-lista',
   imports: [
+    Combo,
     ColumnHeader,
     TableTools,
     DateField,

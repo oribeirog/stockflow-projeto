@@ -24,8 +24,8 @@
     >} @if(venda();as v){
     <h3>{{v.vendaNumero}} · {{v.vendaEstado}}</h3>
     <p>
-      Cliente histórico: {{v.clienteNomeHistorico||'Não informado'}}{{v.clienteAtivo===false?' ·
-      cadastro atualmente inativo':''}}
+      Cliente: {{v.clienteNomeHistorico||'Não informado'}}{{v.clienteAtivo===false?' · cadastro
+      atualmente inativo':''}}
     </p>
     } @if(reembolso();as r){
     <h3>Obrigação de reembolso {{r.id}} · {{r.ativa?'Ativa':'Anulada'}}</h3>
@@ -42,7 +42,7 @@
         <dd>{{reais(r.pagoLiquidoCentavos)}}</dd>
       </div>
       <div>
-        <dt>Saldo pendente oficial</dt>
+        <dt>Saldo pendente</dt>
         <dd>{{reais(r.saldoExigivelCentavos)}}</dd>
       </div>
     </dl>
@@ -60,7 +60,7 @@
     </h3>
     <p>
       Forma histórica: {{m.formaHistorica}} · Valor integral: {{reais(m.valorCentavos)}} · Data
-      efetiva: {{m.dataEfetiva}} · Registro: {{m.registradoEm}}
+      efetiva: {{civil(m.dataEfetiva)}} · Registro: {{instant(m.registradoEm)}}
     </p>
     <a [routerLink]="['/financeiro/vendas',vendaId,'movimentos',m.id]"
       >Consultar movimento e vínculos</a
@@ -77,7 +77,7 @@
     </p>
     }} @if(correcao();as c){
     <h3>{{c.numero}} · {{c.categoria}} · {{c.estado}}</h3>
-    <p>Data: {{c.dataEfetiva}} · Valor histórico: {{reais(c.totalCentavos)}}</p>
+    <p>Data: {{civil(c.dataEfetiva)}} · Valor histórico: {{reais(c.totalCentavos)}}</p>
     <a [routerLink]="['/vendas/correcoes',c.id]" [queryParams]="{vendaId:vendaId}"
       >Consultar devolução, estoque e obrigações vinculados</a
     >@for(i of c.itens;track i.id){
@@ -135,6 +135,7 @@
             >{{errors()['operacao-forma-'+n]}}</span
           >}</label
         ><mnr-field
+          mask="money"
           [controlId]="'operacao-valor-'+n"
           [label]="'Valor da forma '+(n+1)"
           [value]="p.valor"
@@ -155,13 +156,12 @@
         (pressed)="addPayment()"
         >Adicionar forma</mnr-button
       >
-      <p>O total oficial a reembolsar será apresentado na revisão.</p>
+      <p>O total a reembolsar será apresentado na revisão.</p>
     </fieldset>
     }
-    <mnr-field
+    <mnr-date-field
       controlId="operacao-data"
       label="Data efetiva"
-      type="date"
       [value]="data()"
       [error]="errors()['operacao-data']||''"
       [disabled]="locked||!eligible"
@@ -183,16 +183,11 @@
       >Revisar operação</mnr-button
     >
     } @if(reviewed();as r){
-    <section
-      id="operacao-revisao"
-      tabindex="-1"
-      class="stack"
-      aria-label="Revisão oficial da operação"
-    >
-      <h3>Revisão oficial · {{title}}</h3>
+    <section id="operacao-revisao" tabindex="-1" class="stack" aria-label="Revisão da operação">
+      <h3>Revisão · {{title}}</h3>
       <p>
-        Valor desta operação: {{reais(r.valorCentavos)}} · Data: {{r.dados.dataEfetiva}} · Motivo:
-        {{r.motivo}}
+        Valor desta operação: {{reais(r.valorCentavos)}} · Data: {{civil(r.dados.dataEfetiva)}} ·
+        Motivo: {{r.motivo}}
       </p>
       @for(f of r.formas;track f.id){
       <p>{{f.nome}} · {{reais(f.valorCentavos)}}</p>

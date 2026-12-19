@@ -9,7 +9,7 @@
     @if(contexto();as c){
     <p>
       {{c.compra.numero}} · {{c.compra.contraparteNome || 'Fornecedor não informado'}} ·
-      {{c.compra.dataComercial}} · {{c.compra.estado}}
+      {{civil(c.compra.dataComercial)}} · {{c.compra.estado}}
     </p>
     @if(c.compra.estado==='CONFIRMADO'){
     <a class="nav-action" [routerLink]="['/compras',id,'devolver']"
@@ -26,7 +26,7 @@
     </p>
     <h3>Pagamentos originais preservados</h3>
     @for(p of c.compra.pagamentos;track p.id){
-    <p>#{{p.id}} · {{p.nomeHistorico}} · {{reais(p.valorCentavos)}} · {{p.dataEfetiva}}</p>
+    <p>#{{p.id}} · {{p.nomeHistorico}} · {{reais(p.valorCentavos)}} · {{civil(p.dataEfetiva)}}</p>
     }@empty{
     <p>Sem pagamentos.</p>
     } }
@@ -35,7 +35,8 @@
     <article class="history-entry">
       <h4>{{d.numero}} · {{d.tipo}} · {{d.estado}}</h4>
       <p>
-        {{d.dataEfetiva}} · registro {{d.registradoEm}} · {{reais(d.totalCentavos)}} · {{d.motivo}}
+        {{civil(d.dataEfetiva)}} · registro {{instant(d.registradoEm)}} · {{reais(d.totalCentavos)}}
+        · {{d.motivo}}
       </p>
       <mnr-button variant="secondary" [disabled]="busy()" (pressed)="open(d.id)"
         >Consultar documento #{{d.id}}</mnr-button
@@ -54,8 +55,8 @@
     >
       <h3>{{d.numero}} · {{d.tipo}} · {{d.estado}}</h3>
       <p>
-        Original: {{d.compraNumero}} · {{d.fornecedor}} · Data efetiva: {{d.dataEfetiva}} ·
-        Registro: {{d.registradoEm}}
+        Original: {{d.compraNumero}} · {{d.fornecedor}} · Data efetiva: {{civil(d.dataEfetiva)}} ·
+        Registro: {{instant(d.registradoEm)}}
       </p>
       <p>Motivo: {{d.motivo}} · Total: {{reais(d.totalCentavos)}}</p>
       @for(i of d.itens;track i.id){
@@ -73,7 +74,10 @@
           {{reais(m.valorDeltaCentavos)}} · Saldo após {{m.quantidadeApos}} /
           {{reais(m.valorAposCentavos)}}
         </p>
-        <p>Origem #{{m.origemId}} · {{m.dataEfetiva}} · {{m.registradoEm}} · {{m.motivo}}</p>
+        <p>
+          Origem #{{m.origemId}} · {{civil(m.dataEfetiva)}} · {{instant(m.registradoEm)}} ·
+          {{m.motivo}}
+        </p>
         <a [routerLink]="['/estoque',m.produtoId]">Histórico do produto #{{m.produtoId}}</a>
       </article>
       }
@@ -81,7 +85,7 @@
       @for(m of d.movimentosFinanceiros;track m.id){
       <p>
         #{{m.id}} · {{m.natureza}} · {{m.sentido}} · {{m.formaHistorica}} ·
-        {{reais(m.valorCentavos)}} · {{m.dataEfetiva}} · {{m.registradoEm}}
+        {{reais(m.valorCentavos)}} · {{civil(m.dataEfetiva)}} · {{instant(m.registradoEm)}}
         @if(m.estornaMovimentoId){ · Estorna #{{m.estornaMovimentoId}}}
       </p>
       }@empty{

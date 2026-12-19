@@ -33,60 +33,39 @@
   <fieldset [disabled]="locked || !!readError()" class="stack">
     <legend>Rascunho de compra</legend>
     <div class="entry-grid">
-      <mnr-field
-        controlId="compra-fornecedor-busca"
-        label="Pesquisar fornecedor ativo"
-        [value]="supplierSearch()"
-        (valueChanged)="supplierSearch.set($event); options('supplier')"
+      <mnr-combo
+        controlId="compra-fornecedor"
+        label="Fornecedor"
+        [query]="supplierSearch()"
+        [rows]="supplierOptions()"
+        [selected]="fornecedor"
+        [fallback]="doc()?.contraparteNome||''"
+        (queried)="supplierOptions.set([]);supplierSearch.set($event); options('supplier')"
+        (picked)="fornecedor=$event; touch()"
       />
-      <label
-        >Fornecedor<select
-          id="compra-fornecedor"
-          [value]="fornecedor"
-          (change)="fornecedor=$any($event.target).value; touch()"
-        >
-          <option value="" [selected]="!fornecedor">Não informado</option>
-          @if (fornecedor) {
-          <option [value]="fornecedor" [selected]="true">
-            Vínculo atual: {{doc()?.contraparteNome || fornecedor}}
-          </option>
-          }@for (p of supplierOptions(); track p.id) {
-          <option [value]="p.id" [selected]="fornecedor === p.id.toString()">{{p.nome}}</option>
-          }
-        </select></label
-      >
       @if (supplierMore()) {
       <mnr-button variant="secondary" (pressed)="options('supplier',true)"
         >Mais fornecedores</mnr-button
       >
       }
-      <mnr-field
+      <mnr-date-field
         controlId="compra-data"
-        label="Data comercial (AAAA-MM-DD)"
+        label="Data comercial"
         [value]="data"
         (valueChanged)="data=$event; touch()"
       />
     </div>
     <div class="entry-grid product-reader-row">
-      <mnr-field
+      <mnr-combo
         controlId="compra-produto-busca"
         label="Ler código de barras ou pesquisar produto"
-        inlineHint="Leitor USB: Enter • Busca parcial: seleção manual"
-        [maxLength]="200"
-        (keydown.enter)="readProductCode($event)"
-        [value]="productSearch()"
-        (valueChanged)="searchProducts($event)"
-      /><label
-        >Adicionar produto<select
-          id="compra-produto"
-          (change)="addProduct($any($event.target).value); $any($event.target).value='' "
-        >
-          <option value="">Selecione</option>
-          @for (p of productOptions(); track p.id) {
-          <option [value]="p.id">{{p.nome}} · {{p.sku}} · {{p.unidadeComercial ?? 'UN'}}</option>
-          }
-        </select></label
-      >@if (productMore()) {
+        [reader]="true"
+        [query]="productSearch()"
+        [rows]="productOptions()"
+        (queried)="productOptions.set([]);searchProducts($event)"
+        (picked)="addProduct($event)"
+        (scan)="readProductCode($event)"
+      />@if (productMore()) {
       <mnr-button variant="secondary" (pressed)="options('product',true)">Mais produtos</mnr-button>
       }
     </div>
@@ -130,6 +109,7 @@
           (valueChanged)="itemChange(n,'quantidade',$event)"
         />
         <mnr-field
+          mask="money"
           [controlId]="'item-v-'+n"
           label="Custo unitário (R$)"
           [value]="i.unitario"
@@ -146,6 +126,7 @@
           </select></label
         >
         <mnr-field
+          [mask]="i.descontoTipo==='CENTAVOS'?'money':''"
           [controlId]="'item-d-'+n"
           [label]="i.descontoTipo === 'CENTAVOS' ? 'Desconto (R$)' : 'Desconto (%)'"
           [value]="i.desconto"
@@ -173,16 +154,19 @@
           <option value="PONTOS_BASE">Percentual</option>
         </select></label
       ><mnr-field
+        [mask]="descontoTipo==='CENTAVOS'?'money':''"
         controlId="compra-desconto"
         [label]="descontoTipo === 'CENTAVOS' ? 'Desconto global (R$)' : 'Desconto global (%)'"
         [value]="desconto"
         (valueChanged)="desconto=$event; touch()"
       /><mnr-field
+        mask="money"
         controlId="compra-frete"
         label="Frete (R$)"
         [value]="frete"
         (valueChanged)="frete=$event; touch()"
       /><mnr-field
+        mask="money"
         controlId="compra-despesas"
         label="Despesas diretas (R$)"
         [value]="despesas"
@@ -197,18 +181,16 @@
       [value]="observacoes"
       (valueChanged)="observacoes=$event; touch()"
     />
+    @if(doc()){
     <mnr-field
       controlId="compra-motivo"
-      label="Justificativa comercial (para salvar alterações ou descartar)"
-      [required]="dirty() || !doc()"
+      label="Motivo da alteração ou do descarte"
+      [required]="dirty()"
       [maxLength]="4000"
       [value]="motivo"
       (valueChanged)="motivo=$event; invalidate()"
     />
-    <mnr-button [disabled]="stale() || !!scanPending()" (pressed)="save()"
-      >Salvar rascunho</mnr-button
-    >
-    @if (doc() && !dirty()) {
+    } @if (doc() && !dirty()) {
     <p>
       Dados comerciais salvos. Configure o pagamento e revise sem repetir a justificativa comercial.
     </p>
@@ -252,6 +234,7 @@
           }
         </select></label
       ><mnr-field
+        mask="money"
         [controlId]="'pagamento-valor-'+n"
         label="Valor pago (R$)"
         [value]="p.valor"
@@ -275,8 +258,15 @@
       [disabled]="!!scanPending()"
       (pressed)="review()"
       >Salvar e revisar compra</mnr-button
-    >@if (doc()) {
+    ><mnr-button
+      variant="secondary"
+      [disabled]="locked || !!readError() || stale() || !!scanPending()"
+      (pressed)="save()"
+      >Salvar rascunho</mnr-button
+    >
+    @if (doc()) {
     <mnr-button
+      class="discard-draft"
       variant="secondary"
       [disabled]="locked || stale() || !!readError()"
       (pressed)="prepareDiscard()"
@@ -286,19 +276,17 @@
   </div>
   } @if (doc(); as d) {
   <section class="stack official" aria-labelledby="oficial-title">
-    <h3 id="oficial-title">
-      {{editable ? 'Valores oficiais do último rascunho salvo' : 'Histórico da compra'}}
-    </h3>
+    <h3 id="oficial-title">{{editable ? 'Último rascunho salvo' : 'Histórico da compra'}}</h3>
     <p>
       Fornecedor: {{d.contraparteNome || 'Não informado'}} · {{d.contraparteDocumento || 'Sem
-      documento'}} · Data: {{d.dataComercial}}
+      documento'}} · Data: {{civil(d.dataComercial)}}
     </p>
     <p>
       Subtotal: {{reais(d.subtotalCentavos)}} · Descontos dos itens:
       {{reais(d.descontoItensCentavos)}} · Desconto global: {{reais(d.descontoGlobalCentavos)}} ·
       Frete: {{reais(d.freteCentavos)}} · Despesas: {{reais(d.despesasDiretasCentavos)}}
     </p>
-    <strong>Total oficial: {{reais(d.totalCentavos)}}</strong>
+    <strong>Total: {{reais(d.totalCentavos)}}</strong>
     <mnr-panel title="Itens e valores do documento" icon="reports" kind="results"
       ><div class="table-wrap">
         <table>
@@ -349,8 +337,8 @@
     <h3>Pagamentos históricos</h3>
     @for (p of historicPayments; track p.id) {
     <p>
-      {{p.nomeHistorico}} · {{reais(p.valorCentavos)}} · {{p.dataEfetiva}} · registro
-      {{p.registradoEm}}
+      {{p.nomeHistorico}} · {{reais(p.valorCentavos)}} · {{civil(p.dataEfetiva)}} · registro
+      {{instant(p.registradoEm)}}
     </p>
     }@if (!historicPayments.length) {
     <p>Sem pagamentos de compra registrados.</p>
@@ -358,7 +346,7 @@
   </section>
   } @if (reviewed(); as r) {
   <section class="official stack" aria-label="Revisão pronta">
-    <h3>Revisão oficial · versão {{r.versao}}</h3>
+    <h3>Revisão · versão {{r.versao}}</h3>
     <p>
       Total revisado: {{reais(r.totalCentavos)}}. Confira os rateios acima e os pagamentos
       preenchidos. Qualquer alteração invalida esta revisão.
