@@ -69,7 +69,10 @@ if (kind === '--commercial') {
   const profile = writeBuildProfile('commercial', manifests);
   console.log('COMMERCIAL_PUBLIC_PROFILE_PROVISIONED', profile.issuers.length);
 }
-const output = `release/5.2-${definitive ? 'commercial-final' : kind === '--commercial' ? 'commercial-validation' : 'development-validation'}`;
+const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+const output = definitive
+  ? `release/${pkg.version}-commercial`
+  : `release/5.2-${kind === '--commercial' ? 'commercial-validation' : 'development-validation'}`;
 run('scripts/package.mjs', [
   ...(kind === '--commercial' ? ['--commercial'] : []),
   `--config.directories.output=${output}`,
@@ -85,7 +88,6 @@ run('scripts/verify-package.mjs', [
   resolve(output, 'win-unpacked/resources/app.asar'),
   ...(kind === '--commercial' ? ['--commercial'] : []),
 ]);
-const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 const installer = resolve(
   output,
   `MENARSS-Gestao-Comercial-${pkg.version}-x64-${definitive ? '' : 'VALIDACAO-NAO-DISTRIBUIR-'}Setup.exe`,
