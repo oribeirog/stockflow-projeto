@@ -20,6 +20,8 @@ export interface DadosDescarteCompra {
   versaoEsperada: number;
 }
 export interface ConsultaCompras {
+  inicio?: string;
+  fim?: string;
   tabela?: TableQuery;
   estado?: EstadoDocumento;
   fornecedorId?: number;

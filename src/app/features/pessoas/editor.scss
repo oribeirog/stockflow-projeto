@@ -18,3 +18,22 @@ select {
 .field-error {
   color: var(--error);
 }
+select {
+  max-width: 22rem;
+}
+legend label {
+  margin: 0;
+  cursor: pointer;
+}
+.form-grid {
+  align-items: start;
+}
+.field-error:empty {
+  display: none;
+}
+.form-grid[hidden] {
+  display: none;
+}
+.editor-layout {
+  align-items: stretch;
+}

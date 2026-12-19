@@ -1,3 +1,6 @@
+import { instantLabel } from '../dashboard/presentation';
+import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
+import { DateField } from '../../shared/ui/date-field';
 import { Panel } from '../../shared/ui/panel';
 import { Component, HostListener, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -10,11 +13,13 @@ import { Confirm } from '../../shared/ui/confirm';
 import { reais, hojeLocal } from './format';
 @Component({
   selector: 'mnr-estorno-estoque',
-  imports: [Panel, RouterLink, Button, Field, Confirm],
+  imports: [DateField, Panel, RouterLink, Button, Field, Confirm],
   templateUrl: './estorno.html',
   styleUrl: '../compras/correcao.scss',
 })
 export class EstornoEstoque implements OnInit, OnDestroy {
+  readonly instant = instantLabel;
+  readonly civil = civil;
   private readonly service = inject(EstornosEstoqueService);
   private readonly route = inject(ActivatedRoute);
   readonly produtoId = Number(this.route.snapshot.paramMap.get('id'));
@@ -135,7 +140,7 @@ export class EstornoEstoque implements OnInit, OnDestroy {
     if (this.locked || !this.reviewed()) return;
     const r = this.reviewed()!;
     this.description.set(
-      `Ajuste #${this.movimentoId} · ${r.contexto.produto.nome} / ${r.contexto.produto.sku}\nEstorno integral: ${r.quantidadeDelta} unidades / ${reais(r.valorDeltaCentavos)}\nSaldo previsto: ${r.quantidadeApos} / ${reais(r.valorAposCentavos)}\nData: ${r.dados.dataEfetiva}\nMotivo: ${r.motivo}\nO original será preservado e o movimento inverso vinculado. Sem movimento financeiro.`,
+      `Ajuste #${this.movimentoId} · ${r.contexto.produto.nome} / ${r.contexto.produto.sku}\nEstorno integral: ${r.quantidadeDelta} unidades / ${reais(r.valorDeltaCentavos)}\nSaldo previsto: ${r.quantidadeApos} / ${reais(r.valorAposCentavos)}\nData: ${civil(r.dados.dataEfetiva)}\nMotivo: ${r.motivo}\nO original será preservado e o movimento inverso vinculado. Sem movimento financeiro.`,
     );
     this.dialog.set('confirm');
   }

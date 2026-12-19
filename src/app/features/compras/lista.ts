@@ -1,3 +1,4 @@
+import { DateField } from '../../shared/ui/date-field';
 import { ColumnHeader, ColumnState, TableTools } from '../../shared/ui/column-header';
 import { PURCHASE_COLUMNS } from '../../../../shared/table-query';
 import { PageActions } from '../../shared/ui/page-actions';
@@ -10,7 +11,7 @@ import type { PaginaCompras } from '../../../../shared/compras-ipc';
 import type { EstadoDocumento } from '../../../../shared/comercial';
 import type { Pessoa } from '../../../../shared/catalogos';
 import { Button } from '../../shared/ui/button';
-import { Field } from '../../shared/ui/field';
+import { Combo } from '../../shared/ui/combo';
 import { reais } from '../estoque/format';
 import { Icon } from '../../shared/ui/icon';
 import { StatusBadge } from '../../shared/ui/status-badge';
@@ -18,13 +19,14 @@ import { commercialDate } from '../../shared/ui/commercial-presentation';
 @Component({
   selector: 'mnr-compras',
   imports: [
+    DateField,
     ColumnHeader,
     TableTools,
     PageActions,
     Panel,
     RouterLink,
     Button,
-    Field,
+    Combo,
     Icon,
     StatusBadge,
   ],
@@ -41,6 +43,8 @@ export class Compras implements OnInit, OnDestroy {
   readonly date = commercialDate;
   readonly loading = signal(false);
   readonly message = signal('');
+  readonly inicio = signal('');
+  readonly fim = signal('');
   readonly state = signal('');
   readonly supplier = signal('');
   readonly search = signal('');
@@ -83,6 +87,8 @@ export class Compras implements OnInit, OnDestroy {
     this.loading.set(true);
     this.message.set('');
     const r = await this.service.listar({
+      inicio: this.inicio() || undefined,
+      fim: this.fim() || undefined,
       tabela: this.table.query,
       estado: this.state() ? (this.state() as EstadoDocumento) : undefined,
       fornecedorId: this.supplier() ? Number(this.supplier()) : undefined,

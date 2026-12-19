@@ -75,3 +75,10 @@ p,
 strong {
   overflow-wrap: anywhere;
 }
+.stock-quantity.stock-warning {
+  color: var(--error);
+  font-weight: var(--font-bold);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

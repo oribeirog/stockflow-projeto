@@ -23,7 +23,7 @@
     flex: 0 0 auto;
   }
   textarea {
-    min-height: 100px;
+    min-height: 64px;
     resize: vertical;
   }
   :is(input, select, textarea):hover:not(:disabled):not([readonly]) {

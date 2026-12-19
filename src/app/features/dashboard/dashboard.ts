@@ -1,3 +1,5 @@
+import { DateField } from '../../shared/ui/date-field';
+import { Combo } from '../../shared/ui/combo';
 import { Panel } from '../../shared/ui/panel';
 import { MetricCard } from '../../shared/ui/metric-card';
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
@@ -39,7 +41,17 @@ interface DashboardData {
 
 @Component({
   selector: 'mnr-dashboard',
-  imports: [Panel, MetricCard, RouterLink, Button, Card, ContentState, DashboardChart],
+  imports: [
+    DateField,
+    Combo,
+    Panel,
+    MetricCard,
+    RouterLink,
+    Button,
+    Card,
+    ContentState,
+    DashboardChart,
+  ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })
@@ -120,7 +132,7 @@ export class Dashboard implements OnInit, OnDestroy {
       },
       {
         id: 'ticket',
-        label: 'Ticket médio da coorte',
+        label: 'Ticket médio do período',
         value:
           d.summary.coorteVendas.ticketMedioCentavos === null
             ? 'Não aplicável'

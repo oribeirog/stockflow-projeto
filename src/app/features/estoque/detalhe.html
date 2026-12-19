@@ -72,9 +72,9 @@
           hint="Quantidades inteiras na unidade do produto; até 1 bilhão."
           (valueChanged)="changed('quantidade',$event)"
         />
-        <mnr-field
+        <mnr-date-field
           controlId="estoque-data"
-          label="Data efetiva (AAAA-MM-DD)"
+          label="Data efetiva"
           [required]="true"
           [value]="data()"
           [error]="errors()['data'] || ''"
@@ -87,6 +87,7 @@
           auditoria.
         </p>
         } @if(requiresCost){<mnr-field
+          mask="money"
           controlId="estoque-custo"
           [label]="action==='contagem'?'Custo total da sobra (R$)':'Custo total da entrada (R$)'"
           [required]="true"
@@ -226,7 +227,9 @@
               </td>
               <td data-label="Registro" class="col-center">
                 <div>
-                  Efetiva: {{m.dataEfetiva}}<small>Registrado: {{m.registradoEm}}</small>
+                  Efetiva: {{civil(m.dataEfetiva)}}<small
+                    >Registrado: {{instant(m.registradoEm)}}</small
+                  >
                   <p>{{m.motivo}}</p>
                 </div>
               </td>

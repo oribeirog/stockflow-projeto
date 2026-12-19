@@ -14,30 +14,15 @@
       icon="filter"
       kind="filters"
       ><div class="filter-grid financial-filters">
-        <mnr-field
-          controlId="financeiro-cliente-busca"
-          label="Buscar cliente"
-          placeholder="Nome do cliente"
-          [value]="search()"
-          (valueChanged)="search.set($event); findClients()"
-        />
-        <label
-          >Cliente (inclui inativos)<select
-            id="financeiro-cliente"
-            [value]="client()"
-            (change)="client.set($any($event.target).value); load()"
-          >
-            <option value="" [selected]="!client()">Todos</option>
-            @if (client()) {
-            <option [value]="client()" [selected]="true">Cliente selecionado: {{client()}}</option>
-            } @for (c of clientOptions(); track c.id) {
-            <option [value]="c.id" [selected]="client() === c.id.toString()">
-              {{c.nome}}{{c.ativo ? '' : ' (inativo)'}}
-            </option>
-            }
-          </select></label
-        >
-        @if (clientMore()) {
+        <mnr-combo
+          controlId="financeiro-cliente"
+          label="Cliente (inclui inativos)"
+          [rows]="clientOptions()"
+          [selected]="client()"
+          [query]="search()"
+          (queried)="clientOptions.set([]);search.set($event);findClients()"
+          (picked)="client.set($event);load()"
+        />@if (clientMore()) {
         <mnr-button variant="secondary" (pressed)="findClients(true)">Mais clientes</mnr-button> }
         <mnr-field
           controlId="financeiro-venda"
@@ -116,11 +101,7 @@
       Resultados da consulta em {{date(reference())}} · {{reembolsos ? obrigacoes().length :
       parcelas().length}} registro(s) nesta página.
     </div>
-    @if (reembolsos) { @if (!obrigacoes().length) {
-    <p class="empty-result">
-      Nenhuma obrigação encontrada. Ajuste os filtros para consultar outros resultados.
-    </p>
-    }
+    @if (reembolsos) {
     <div class="table-wrap">
       <table>
         <caption class="sr-only">
@@ -203,7 +184,15 @@
           </tr>
         </thead>
         <tbody>
-          @for (r of obrigacoes(); track r.id) {
+          @if (!obrigacoes().length) {
+          <tr>
+            <td colspan="9">
+              <p class="empty-result">
+                Nenhuma obrigação encontrada. Ajuste os filtros para consultar outros resultados.
+              </p>
+            </td>
+          </tr>
+          } @for (r of obrigacoes(); track r.id) {
           <tr>
             <td class="col-text">
               <div class="document-chips">
@@ -234,11 +223,7 @@
         </tbody>
       </table>
     </div>
-    } @else { @if (!parcelas().length) {
-    <p class="empty-result">
-      Nenhuma parcela encontrada. Ajuste os filtros para consultar outros resultados.
-    </p>
-    }
+    } @else {
     <div class="table-wrap">
       <table>
         <caption class="sr-only">
@@ -330,7 +315,15 @@
           </tr>
         </thead>
         <tbody>
-          @for (p of parcelas(); track p.id) {
+          @if (!parcelas().length) {
+          <tr>
+            <td colspan="11">
+              <p class="empty-result">
+                Nenhuma parcela encontrada. Ajuste os filtros para consultar outros resultados.
+              </p>
+            </td>
+          </tr>
+          } @for (p of parcelas(); track p.id) {
           <tr>
             <td class="col-text">
               <div class="document-chips">

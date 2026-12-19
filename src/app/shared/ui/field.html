@@ -8,6 +8,7 @@
 >
 @if (multiline()) {
 <textarea
+  rows="2"
   [id]="controlId()"
   [value]="value()"
   [disabled]="disabled()"
@@ -21,16 +22,20 @@
 } @else {
 <input
   [id]="controlId()"
-  [value]="value()"
+  [value]="display(value(),mask())"
+  (focus)="moneyFocus($event)"
+  (click)="moneyFocus($event)"
+  (beforeinput)="before($event)"
+  (paste)="paste($event)"
   [placeholder]="placeholder()"
   [disabled]="disabled()"
   [required]="required()"
   [readOnly]="readonly()"
   [maxLength]="maxLength()"
-  [attr.inputmode]="inputMode()"
+  [attr.inputmode]="mask()==='money'?'numeric':inputMode()"
   [attr.aria-invalid]="error() ? 'true' : null"
   [attr.aria-describedby]="(inlineHint() ? controlId() + '-inline-hint ' : '') + (hint() ? controlId() + '-hint ' : '') + (error() ? controlId() + '-error' : '')"
-  (input)="valueChanged.emit($any($event.target).value)"
+  (input)="changed($event)"
 />
 } @if (hint()) {
 <p [id]="controlId() + '-hint'">{{ hint() }}</p>

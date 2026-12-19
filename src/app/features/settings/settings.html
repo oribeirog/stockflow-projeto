@@ -31,17 +31,12 @@
     } @if (appearance.persistenceError()) {
     <p role="alert">{{ appearance.persistenceError() }}</p>
     } </mnr-panel
-  ><mnr-panel
-    title="Diagnóstico do ambiente"
-    headingId="diagnostic-title"
-    icon="info"
-    description="Informações reais fornecidas pelo aplicativo neste computador."
-  >
+  ><mnr-panel title="Diagnóstico do ambiente" headingId="diagnostic-title" icon="info">
     @let result = diagnostic(); @if (result.state === 'loading') {
     <mnr-content-state
       kind="loading"
       title="Verificando ambiente"
-      description="Consultando a conexão local com Electron e SQLite."
+      description="Verificando o sistema…"
     />
     } @else if (result.state === 'error') {
     <mnr-content-state
@@ -51,38 +46,45 @@
       ><mnr-button (pressed)="refresh()">Tentar novamente</mnr-button></mnr-content-state
     >
     } @else {
-    <div class="stack">
-      <div class="row">
-        <h3>Aplicativo desktop</h3>
-        <mnr-badge tone="success">Conectado</mnr-badge>
-      </div>
-      <p role="status">Electron e SQLite conectados.</p>
-      <dl>
-        <div>
-          <dt>Versão do aplicativo</dt>
-          <dd>{{ result.data.version }}</dd>
-        </div>
-        <div>
-          <dt>Banco de dados</dt>
-          <dd>SQLite pronto</dd>
-        </div>
-        <div>
-          <dt>Execução</dt>
-          <dd>Local · neste computador</dd>
-        </div>
-      </dl>
-    </div>
+    <p role="status">
+      {{result.data.database==='ready'?'Sistema funcionando normalmente':'Banco de dados
+      indisponível'}}
+    </p>
     }
-    <div class="refresh">
-      <mnr-button variant="secondary" [disabled]="result.state === 'loading'" (pressed)="refresh()"
-        >Atualizar diagnóstico</mnr-button
-      >
-    </div>
-  </mnr-panel>
-  <mnr-print-settings />
-  <a class="nav-action" href="#/configuracoes/formas-pagamento">Gerenciar formas de pagamento</a>
-  <a class="nav-action" href="#/configuracoes/backup">Backup e Restauração</a>
-  <a class="nav-action" id="settings-license" href="#/configuracoes/licenca"
-    >Licença e identificação do computador</a
+    <details>
+      <summary>Informações técnicas / Suporte</summary>
+      @if(result.state==='ready'){
+      <div class="stack">
+        <div class="row">
+          <h3>Aplicativo desktop</h3>
+          <mnr-badge tone="success">Conectado</mnr-badge>
+        </div>
+        <p>Electron e SQLite conectados.</p>
+        <dl>
+          <div>
+            <dt>Versão do aplicativo</dt>
+            <dd>{{ result.data.version }}</dd>
+          </div>
+          <div>
+            <dt>Banco de dados</dt>
+            <dd>SQLite pronto</dd>
+          </div>
+          <div>
+            <dt>Execução</dt>
+            <dd>Local · neste computador</dd>
+          </div>
+        </dl>
+      </div>
+      }
+      <div class="refresh">
+        <mnr-button
+          variant="secondary"
+          [disabled]="result.state === 'loading'"
+          (pressed)="refresh()"
+          >Atualizar diagnóstico</mnr-button
+        >
+      </div>
+    </details></mnr-panel
   >
+  <mnr-print-settings />
 </section>

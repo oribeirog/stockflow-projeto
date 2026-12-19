@@ -71,7 +71,7 @@ export class PerfumeEditor {
     codigoBarras: '',
     unidade: 'UN',
     descricao: '',
-    preco: '',
+    preco: '0,00',
     estoque: '0',
     motivo: '',
   });
@@ -92,7 +92,7 @@ export class PerfumeEditor {
       max: 20,
       mode: 'decimal',
       required: true,
-      hint: 'Até 2 casas decimais, sem separador de milhar. Ex.: 129,90.',
+      hint: 'Digite o valor em centavos.',
     },
     {
       key: 'estoque',
@@ -100,7 +100,7 @@ export class PerfumeEditor {
       max: 10,
       mode: 'numeric',
       required: true,
-      hint: 'Parâmetro cadastral; não altera o saldo do estoque.',
+      hint: 'Alerta quando o estoque baixar deste número.',
     },
     { key: 'descricao', label: 'Descrição', max: 4000, multiline: true },
   ];
@@ -122,8 +122,36 @@ export class PerfumeEditor {
       fields: this.fields.filter((field) => ['preco', 'estoque'].includes(field.key)),
     },
   ];
+  readonly generating = signal(false);
+  async generateSku() {
+    if (this.locked || this.product()) return;
+    if (
+      this.form().sku.trim() &&
+      !window.confirm('Substituir o SKU digitado por um código automático?')
+    )
+      return;
+    this.generating.set(true);
+    try {
+      for (let i = 0; i < 4; i++) {
+        const sku = 'PRD-' + crypto.randomUUID().slice(0, 8).toUpperCase();
+        const result = await this.products.listar({ busca: sku, limite: 1 });
+        if (!result.ok) {
+          this.message.set(result.error.message);
+          return;
+        }
+        if (!result.data.length) {
+          this.update('sku', sku);
+          this.errors.update((e) => ({ ...e, sku: '' }));
+          return;
+        }
+      }
+      this.message.set('Não foi possível gerar um SKU livre. Tente novamente.');
+    } finally {
+      this.generating.set(false);
+    }
+  }
   get locked() {
-    return this.busy() || this.uncertain();
+    return this.generating() || this.busy() || this.uncertain();
   }
   referenceState(kind: string, pending: boolean) {
     if (pending) this.references.add(kind);
@@ -135,7 +163,7 @@ export class PerfumeEditor {
     this.dirty.set(true);
     this.success.set(false);
   }
-  select(kind: 'brand' | 'category', value: Referencia) {
+  select(kind: 'brand' | 'category', value: Referencia | null) {
     this[kind].set(value);
     this.dirty.set(true);
   }
@@ -220,7 +248,7 @@ export class PerfumeEditor {
     };
   }
   async save() {
-    if (this.busy() || this.referencePending() || this.photoPending()) return;
+    if (this.generating() || this.busy() || this.referencePending() || this.photoPending()) return;
     if (!this.intention) {
       const data = this.data();
       if (!data) return;

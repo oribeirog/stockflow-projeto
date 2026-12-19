@@ -47,7 +47,7 @@
       @if(!loading() && !error() && dados(); as summary){<mnr-metric-card
         label="Valor do estoque"
         [value]="reais(summary.valorTotalFiltradoCentavos)"
-        hint="Total oficial nos filtros gerais e de colunas, em todas as páginas"
+        hint="Soma dos produtos filtrados"
         icon="stock"
       />
       <p>Saldo e custo na unidade de cada produto, sem conversões.</p>
@@ -144,7 +144,10 @@
             </td>
             <td class="numeric col-count" data-label="Quantidade">
               <div>
-                <span class="stock-quantity">{{p.quantidade}} / {{p.estoqueMinimo}}</span>
+                <span class="stock-quantity" [class.stock-warning]="p.baixo"
+                  >@if(p.baixo){<mnr-icon name="warning" />}{{p.quantidade}} /
+                  {{p.estoqueMinimo}}</span
+                >
                 @if (p.quantidade === 0) {
                 <mnr-badge tone="warning">Sem estoque</mnr-badge>
                 } @else if (p.baixo) {

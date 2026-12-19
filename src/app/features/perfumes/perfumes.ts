@@ -44,6 +44,7 @@ export class Perfumes implements OnDestroy {
   readonly produtos = inject(ProdutosService);
   private readonly marcas = inject(MarcasService);
   private readonly categorias = inject(CategoriasService);
+  readonly sheets = signal(false);
   readonly consulta = this.produtos.novaConsulta();
   readonly rows = signal<Produto[]>([]);
   readonly names = signal<Record<string, string>>({});
@@ -84,6 +85,7 @@ export class Perfumes implements OnDestroy {
     this.page.set(page);
     await this.consulta.carregar({
       tabela: this.table.query,
+      comEstoque: true,
       busca: this.search(),
       ativo: this.active() === 'all' ? undefined : this.active() === 'true',
       limite: 26,

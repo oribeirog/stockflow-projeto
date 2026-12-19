@@ -25,6 +25,8 @@ export interface RevisaoVenda {
   saldoFuturoCentavos: number;
 }
 export interface ConsultaVendas {
+  inicio?: string;
+  fim?: string;
   tabela?: TableQuery;
   estado?: EstadoDocumento;
   clienteId?: number;

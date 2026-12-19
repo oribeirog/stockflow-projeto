@@ -16,8 +16,8 @@
     financeiro'}}
   </h2>
   <p>
-    Cliente histórico: {{h.clienteNomeHistorico || 'Não informado'}}{{h.clienteAtivo === false ? ' ·
-    cadastro atualmente inativo' : ''}}
+    Cliente: {{h.clienteNomeHistorico || 'Não informado'}}{{h.clienteAtivo === false ? ' · cadastro
+    atualmente inativo' : ''}}
   </p>
   <nav class="row" aria-label="Vínculos da venda">
     @if((kind === 'venda' && venda()?.resumo?.saldoReceberCentavos && h.vendaEstado ===
@@ -41,10 +41,10 @@
     <a [routerLink]="['/clientes',h.clienteId,'editar']">Consultar cadastro do cliente</a> }
   </nav>
   @if (venda(); as v) {
-  <h3>Resumo financeiro oficial</h3>
+  <h3>Resumo financeiro</h3>
   <p>
-    Data comercial: {{v.dataComercial}}. Alocações e abatimentos não são novos recebimentos. A
-    entrada já integra os recebimentos registrados.
+    Data comercial: {{civil(v.dataComercial)}}. Alocações e abatimentos não são novos recebimentos.
+    A entrada já integra os recebimentos registrados.
   </p>
   <dl>
     @for (field of summaryLabels; track field[0]) {
@@ -59,7 +59,7 @@
     Parcela {{p.numero}} · <mnr-status-badge [status]="p.status" />{{p.status === 'VENCIDO' &&
     p.recebimentoParcial ? ' · parcialmente paga' : ''}}
   </h3>
-  <p>Vencimento: {{p.vencimento}} · Data local de referência: {{p.dataReferencia}}</p>
+  <p>Vencimento: {{civil(p.vencimento)}} · Data local de referência: {{civil(p.dataReferencia)}}</p>
   <p>
     {{p.tipo === 'ENTRADA' ? 'Entrada da confirmação' : p.modalidadeVenda === 'A_VISTA' ? 'Parcela
     técnica à vista' : 'Parcela regular'}}. O saldo atual considera recebimentos, abatimentos e
@@ -71,7 +71,7 @@
       <dd>{{reais(p.valorOriginalCentavos)}}</dd>
     </div>
     <div>
-      <dt>Recebido líquido alocado</dt>
+      <dt>Valor recebido (líquido)</dt>
       <dd>{{reais(p.recebimentosCentavos)}}</dd>
     </div>
     <div>
@@ -79,7 +79,7 @@
       <dd>{{reais(p.abatimentosCentavos)}}</dd>
     </div>
     <div>
-      <dt>Saldo exigível</dt>
+      <dt>Saldo em aberto</dt>
       <dd>{{reais(p.saldoCentavos)}}</dd>
     </div>
   </dl>
@@ -102,7 +102,7 @@
     Obrigação de reembolso {{r.id}} · {{r.ativa ? 'Ativa' : 'Anulada por estorno da correção'}}
   </h3>
   <p>
-    Data de origem: {{r.dataEfetiva}} ·
+    Data de origem: {{civil(r.dataEfetiva)}} ·
     <a [routerLink]="['/vendas/correcoes',r.correcaoId]" [queryParams]="{vendaId:r.vendaId}"
       >{{r.correcaoNumero}}</a
     >
@@ -161,11 +161,11 @@
     </div>
     <div>
       <dt>Data efetiva</dt>
-      <dd>{{m.dataEfetiva}}</dd>
+      <dd>{{civil(m.dataEfetiva)}}</dd>
     </div>
     <div>
       <dt>Registrado em</dt>
-      <dd>{{m.registradoEm}}</dd>
+      <dd>{{instant(m.registradoEm)}}</dd>
     </div>
   </dl>
   <p>Motivo: {{m.motivo}}</p>
@@ -200,7 +200,9 @@
     >Estornar devolução de venda</a
   >}
   <h3>{{c.numero}} · {{c.categoria}} · {{c.estado}}</h3>
-  <p>Data efetiva: {{c.dataEfetiva}} · Valor comercial histórico: {{reais(c.totalCentavos)}}</p>
+  <p>
+    Data efetiva: {{civil(c.dataEfetiva)}} · Valor comercial histórico: {{reais(c.totalCentavos)}}
+  </p>
   <p>Motivo: {{c.motivo}}</p>
   <a
     [routerLink]="c.origemId === h.vendaId ? ['/vendas',c.origemId] : ['/vendas/correcoes',c.origemId]"
@@ -331,7 +333,7 @@
               </td>
               <td class="col-text">{{m.natureza}} · {{m.sentido}}</td>
               <td class="col-text">{{m.formaHistorica}}</td>
-              <td class="col-center">{{m.dataEfetiva}}</td>
+              <td class="col-center">{{civil(m.dataEfetiva)}}</td>
               <td class="numeric col-money">{{reais(m.valorCentavos)}}</td>
               <td class="col-text">
                 @if(m.estornaMovimentoId) {

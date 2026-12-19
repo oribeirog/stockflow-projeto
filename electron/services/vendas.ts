@@ -241,7 +241,15 @@ export function createSalesService(db: Database.Database, version: string) {
     obter: (i: unknown) => db.transaction(() => detail(i))(),
     revisarPlano: (i: unknown) => db.transaction(() => review(i))(),
     listar: (input: unknown): PaginaVendas => {
-      const f = record(input, ['estado', 'clienteId', 'limite', 'deslocamento', 'tabela']),
+      const f = record(input, [
+          'estado',
+          'clienteId',
+          'limite',
+          'deslocamento',
+          'tabela',
+          'inicio',
+          'fim',
+        ]),
         state = f['estado'] ?? null;
       if (
         state !== null &&
@@ -254,6 +262,13 @@ export function createSalesService(db: Database.Database, version: string) {
           f['deslocamento'] === undefined
             ? 0
             : integer(f['deslocamento'], 'deslocamento', 0, 1_000_000_000);
+      const inicio = f['inicio'] === undefined ? null : commercialDate(f['inicio']);
+      const fim = f['fim'] === undefined ? null : commercialDate(f['fim']);
+      if (inicio && fim && inicio > fim)
+        throw new ComercialError(
+          'VALIDATION',
+          'A data inicial deve ser anterior ou igual à final.',
+        );
       registerTableFunctions(db);
       const columns = sqlColumns(SALE_COLUMNS, [
         'd.numero',
@@ -270,10 +285,10 @@ export function createSalesService(db: Database.Database, version: string) {
       );
       const rows = db
         .prepare(
-          `SELECT d.id,d.numero,d.estado,d.cliente_id AS clienteId,CASE WHEN d.estado='RASCUNHO' THEN c.nome ELSE d.contraparte_nome END AS contraparteNome,d.modalidade_venda AS modalidadeVenda,d.data_comercial AS dataComercial,d.total_centavos AS totalCentavos FROM documentos d LEFT JOIN clientes c ON c.id=d.cliente_id WHERE d.tipo='VENDA' AND (? IS NULL OR d.estado=?) AND (? IS NULL OR d.cliente_id=?) ${table.where} ORDER BY ${table.order} LIMIT ? OFFSET ?`,
+          `SELECT d.id,d.numero,d.estado,d.cliente_id AS clienteId,CASE WHEN d.estado='RASCUNHO' THEN c.nome ELSE d.contraparte_nome END AS contraparteNome,d.modalidade_venda AS modalidadeVenda,d.data_comercial AS dataComercial,d.total_centavos AS totalCentavos FROM documentos d LEFT JOIN clientes c ON c.id=d.cliente_id WHERE d.tipo='VENDA' AND (? IS NULL OR d.estado=?) AND (? IS NULL OR d.cliente_id=?) AND (@inicio IS NULL OR d.data_comercial>=@inicio) AND (@fim IS NULL OR d.data_comercial<=@fim) ${table.where} ORDER BY ${table.order} LIMIT ? OFFSET ?`,
         )
         .all(
-          table.params,
+          { ...table.params, inicio, fim },
           state,
           state,
           client,

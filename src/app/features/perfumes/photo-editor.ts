@@ -9,10 +9,7 @@ import { Photo, fotoUrl } from './photo';
   selector: 'mnr-photo-editor',
   imports: [Panel, Button, Photo],
   template: `<mnr-panel title="Fotografia do produto" icon="perfumes">
-    <p>
-      Opcional. JPG, JPEG, JFIF, PNG ou WebP estático, até 10 MiB e 24 milhões de pixels. A cópia
-      local é preservada nas atualizações.
-    </p>
+    <p>Até 10 MB (JPG, PNG ou WebP)</p>
     <div class="photo-layout">
       <div class="photo-preview">
         @if (preview()) {

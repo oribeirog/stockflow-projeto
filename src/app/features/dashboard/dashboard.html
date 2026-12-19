@@ -25,30 +25,20 @@
             <option value="custom">Período personalizado</option>
           </select>
         </div>
-        <div>
-          <label for="dashboard-start">Data inicial</label
-          ><input
-            id="dashboard-start"
-            type="date"
-            [value]="start()"
-            [readOnly]="preset() !== 'custom'"
-            [attr.aria-invalid]="filterError() ? 'true' : null"
-            aria-describedby="dashboard-period-help dashboard-filter-error"
-            (input)="start.set($any($event.target).value); invalidate()"
-          />
-        </div>
-        <div>
-          <label for="dashboard-end">Data final</label
-          ><input
-            id="dashboard-end"
-            type="date"
-            [value]="end()"
-            [readOnly]="preset() !== 'custom'"
-            [attr.aria-invalid]="filterError() ? 'true' : null"
-            aria-describedby="dashboard-period-help dashboard-filter-error"
-            (input)="end.set($any($event.target).value); invalidate()"
-          />
-        </div>
+        <mnr-date-field
+          controlId="dashboard-start"
+          label="Data inicial"
+          [disabled]="preset()!=='custom'"
+          [value]="start()"
+          (valueChanged)="start.set($event);invalidate()"
+        />
+        <mnr-date-field
+          controlId="dashboard-end"
+          label="Data final"
+          [disabled]="preset()!=='custom'"
+          [value]="end()"
+          (valueChanged)="end.set($event);invalidate()"
+        />
         <div>
           <label for="dashboard-grouping">Séries por</label
           ><select
@@ -60,35 +50,17 @@
             <option value="MENSAL">Mês</option>
           </select>
         </div>
-        <div>
-          <label for="dashboard-search">Pesquisar cliente (inclui inativos)</label
-          ><input
-            id="dashboard-search"
-            type="search"
-            maxlength="200"
-            [value]="search()"
-            (input)="search.set($any($event.target).value); findClients()"
-          />
-        </div>
-        <div>
-          <label for="dashboard-client">Cliente · comercial e financeiro</label>
-          <select
-            id="dashboard-client"
-            [value]="client()"
-            aria-describedby="dashboard-client-help"
-            (change)="client.set($any($event.target).value); load()"
-          >
-            <option value="">Todos</option>
-            @if (selectedClientMissing()) {
-            <option [value]="client()" [selected]="true">Cliente selecionado: {{client()}}</option>
-            } @for (c of options(); track c.id) {
-            <option [value]="c.id" [selected]="client() === c.id.toString()">
-              {{c.nome}}{{c.ativo ? '' : ' (inativo)'}}
-            </option>
-            }
-          </select>
-        </div>
-        <mnr-button type="submit" icon="filter" [disabled]="loading()">Aplicar filtros</mnr-button>
+        <mnr-combo
+          controlId="dashboard-client"
+          label="Cliente (inclui inativos)"
+          [rows]="options()"
+          [selected]="client()"
+          [query]="search()"
+          (queried)="options.set([]);search.set($event);findClients()"
+          (picked)="client.set($event);load()"
+        /><mnr-button type="submit" icon="filter" [disabled]="loading()"
+          >Aplicar filtros</mnr-button
+        >
         @if (clientMore()) {
         <mnr-button variant="secondary" [disabled]="clientLoading()" (pressed)="findClients(true)"
           >Mais clientes</mnr-button
@@ -101,8 +73,8 @@
             atual: dia 1 até hoje, no calendário local.
           </p>
           <p id="dashboard-client-help" class="full">
-            O cliente filtra os dados comerciais, a coorte e o Financeiro. Estoque sempre considera
-            todos os produtos, inclusive inativos.
+            O cliente filtra os dados comerciais, as vendas do período e o Financeiro. Estoque
+            sempre considera todos os produtos, inclusive inativos.
           </p>
         </details>
         <p
@@ -164,11 +136,11 @@
   }
   <section class="stack section" aria-labelledby="dashboard-commercial-title">
     <div>
-      <span class="eyebrow">Fluxo do período e coorte</span>
+      <span class="eyebrow">Fluxo do período e vendas</span>
       <h2 id="dashboard-commercial-title">Desempenho comercial</h2>
       <p>
         Faturamento acompanha a data comercial das vendas e correções. O ticket usa a posição atual
-        da coorte de vendas selecionada.
+        das vendas do período.
       </p>
     </div>
     <div class="metrics commercial">
@@ -290,20 +262,20 @@
     <mnr-card
       ><section class="stack section" aria-labelledby="dashboard-clients-title">
         <div>
-          <h2 id="dashboard-clients-title">Clientes da coorte</h2>
+          <h2 id="dashboard-clients-title">Clientes do período</h2>
           <p>
             Vendas de {{date(d.period.dataInicio)}} a {{date(d.period.dataFim)}} · valor líquido
             atual, incluindo correções posteriores. Até 5 por valor decrescente, ID como desempate.
           </p>
         </div>
         @if (!d.clients.itens.length) {
-        <p>Nenhum cliente identificado na coorte. Vendas anônimas não entram neste ranking.</p>
+        <p>Nenhum cliente identificado no período. Vendas anônimas não entram neste ranking.</p>
         } @else {
-        <mnr-panel title="Clientes · valor líquido atual da coorte" icon="reports" kind="results"
+        <mnr-panel title="Clientes · valor líquido atual do período" icon="reports" kind="results"
           ><div class="table-wrap" tabindex="0" role="region" aria-label="Ranking de clientes">
             <table>
               <caption class="sr-only">
-                Clientes · valor líquido atual da coorte
+                Clientes · valor líquido atual do período
               </caption>
               <thead>
                 <tr>

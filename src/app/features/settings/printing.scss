@@ -54,3 +54,23 @@ dd {
 details > div {
   padding-top: 18px;
 }
+.printer-row {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.printer-row label {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+select:not(#printing-device) {
+  max-width: 30rem;
+}
+#printing-width {
+  max-width: 10rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: var(--font-semibold);
+}

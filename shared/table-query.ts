@@ -61,7 +61,7 @@ export const SALE_COLUMNS: readonly ColumnDefinition[] = [
       ['', 'Não definida'],
     ]),
   },
-  { key: 'total', label: 'Total oficial', type: 'money' },
+  { key: 'total', label: 'Total', type: 'money' },
 ];
 export const PURCHASE_COLUMNS: readonly ColumnDefinition[] = SALE_COLUMNS.filter(
   (c) => c.key !== 'modalidade',
@@ -108,7 +108,7 @@ export const STOCK_CONDITION: ColumnDefinition = {
 };
 export const INSTALLMENT_COLUMNS: readonly ColumnDefinition[] = [
   { key: 'numero', label: 'Parcela / venda', type: 'text' },
-  { key: 'pessoa', label: 'Cliente histórico', type: 'text' },
+  { key: 'pessoa', label: 'Cliente', type: 'text' },
   { key: 'data', label: 'Vencimento', type: 'date' },
   {
     key: 'identificacao',
@@ -143,14 +143,14 @@ export const INSTALLMENT_COLUMNS: readonly ColumnDefinition[] = [
   },
   ...[
     ['original', 'Original'],
-    ['recebido', 'Recebido líquido alocado'],
-    ['abatido', 'Abatimentos líquidos'],
-    ['saldo', 'Saldo exigível'],
+    ['recebido', 'Valor recebido (líquido)'],
+    ['abatido', 'Descontos / Abat.'],
+    ['saldo', 'Em aberto'],
   ].map(([key, label]) => ({ key, label, type: 'money' as const })),
 ];
 export const REFUND_COLUMNS: readonly ColumnDefinition[] = [
   { key: 'numero', label: 'Obrigação / venda', type: 'text' },
-  { key: 'pessoa', label: 'Cliente histórico', type: 'text' },
+  { key: 'pessoa', label: 'Cliente', type: 'text' },
   { key: 'data', label: 'Data efetiva', type: 'date' },
   {
     key: 'estado',

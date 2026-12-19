@@ -1,3 +1,6 @@
+import { instantLabel } from '../dashboard/presentation';
+import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
+import { DateField } from '../../shared/ui/date-field';
 import { ColumnHeader, ColumnState, TableTools } from '../../shared/ui/column-header';
 import { STOCK_HISTORY_COLUMNS } from '../../../../shared/table-query';
 import { Panel } from '../../shared/ui/panel';
@@ -47,11 +50,23 @@ const naturezas: Record<NaturezaEstoque, string> = {
 };
 @Component({
   selector: 'mnr-estoque-detalhe',
-  imports: [ColumnHeader, TableTools, Panel, RouterLink, Button, Field, ContentState, Confirm],
+  imports: [
+    DateField,
+    ColumnHeader,
+    TableTools,
+    Panel,
+    RouterLink,
+    Button,
+    Field,
+    ContentState,
+    Confirm,
+  ],
   templateUrl: './detalhe.html',
   styleUrl: './detalhe.scss',
 })
 export class EstoqueDetalhe implements OnInit, OnDestroy {
+  readonly instant = instantLabel;
+  readonly civil = civil;
   readonly historyTable = new ColumnState('data', 'desc');
   readonly historyColumns = STOCK_HISTORY_COLUMNS;
 
@@ -229,7 +244,7 @@ export class EstoqueDetalhe implements OnInit, OnDestroy {
             ...(cost !== undefined ? { custoTotalCentavos: cost! } : {}),
           };
     this.review.set(
-      `${this.labels[action]} · ${p.nome} · SKU ${p.sku}\n${action === 'contagem' ? `Contagem: ${q} · saldo consultado: ${p.quantidade} · diferença: ${this.diferenca} · versão: ${p.versao}` : `Quantidade: ${q} · saldo consultado: ${p.quantidade}`}\n${cost !== undefined ? 'Custo total da entrada: ' + reais(cost!) : action === 'contagem' && this.diferenca === 0 ? 'Sem diferença: somente auditoria, sem movimentação.' : 'Custo definido pelo aplicativo na gravação.'}\nData efetiva: ${date}\nJustificativa: ${this.motivo()}\n${action === 'contagem' && this.diferenca === 0 ? 'O saldo não será alterado.' : 'Esta operação altera o estoque e não registra compra ou pagamento.'}`,
+      `${this.labels[action]} · ${p.nome} · SKU ${p.sku}\n${action === 'contagem' ? `Contagem: ${q} · saldo consultado: ${p.quantidade} · diferença: ${this.diferenca} · versão: ${p.versao}` : `Quantidade: ${q} · saldo consultado: ${p.quantidade}`}\n${cost !== undefined ? 'Custo total da entrada: ' + reais(cost!) : action === 'contagem' && this.diferenca === 0 ? 'Sem diferença: somente auditoria, sem movimentação.' : 'Custo definido pelo aplicativo na gravação.'}\nData efetiva: ${civil(date)}\nJustificativa: ${this.motivo()}\n${action === 'contagem' && this.diferenca === 0 ? 'O saldo não será alterado.' : 'Esta operação altera o estoque e não registra compra ou pagamento.'}`,
     );
     this.confirmation.set('write');
   }

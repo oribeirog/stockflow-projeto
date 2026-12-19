@@ -122,9 +122,21 @@ export function createCatalogService(db: Database.Database, appVersion: string) 
       'ativo',
       'limite',
       'deslocamento',
-      ...(table === 'produtos' ? ['tabela', 'codigoBarrasExato'] : []),
+      ...(table === 'produtos' ? ['tabela', 'codigoBarrasExato', 'comEstoque'] : []),
     ]);
     const search = optionalText(value['busca'], 'busca', 200) ?? '';
+    const person = table === 'clientes' || table === 'fornecedores';
+    const term = person ? search.toUpperCase().replace(/[.()\s/+-]/g, '') : '';
+    const extra = term
+      ? 'OR instr(documento,@document)>0' +
+        (/^\d+$/.test(term)
+          ? " OR instr(replace(replace(replace(replace(replace(replace(telefone,' ',''),'(',''),')',''),'-',''),'+',''),'.',''),@document)>0"
+          : '')
+      : '';
+    const stock =
+      table === 'produtos' && active(value['comEstoque']) === true
+        ? ', (SELECT quantidade FROM saldos_estoque WHERE produto_id=produtos.id) AS saldoEstoque'
+        : '';
     const isActive = active(value['ativo']);
     const limit = value['limite'] === undefined ? 50 : integer(value['limite'], 'limite', 1, 200);
     const offset =
@@ -153,14 +165,15 @@ export function createCatalogService(db: Database.Database, appVersion: string) 
         : text(value['codigoBarrasExato'], 'codigoBarrasExato', 128);
     return db
       .prepare(
-        `SELECT ${fields} FROM ${table}
-      WHERE (instr(${expression}, ?) > 0 ${table === 'produtos' ? `OR ${barcode.where}` : ''}) AND (? IS NULL OR ativo = ?)
+        `SELECT ${fields}${stock} FROM ${table}
+      WHERE (instr(${expression}, ?) > 0 ${extra} ${table === 'produtos' ? `OR ${barcode.where}` : ''}) AND (? IS NULL OR ativo = ?)
       ${exact === undefined ? '' : 'AND codigo_barras=@barcodeExact'}
       ${query.where} ORDER BY ${table === 'produtos' ? barcode.order : ''}${query.order} LIMIT ? OFFSET ?`,
       )
       .all(
         {
           ...query.params,
+          ...(term ? { document: term } : {}),
           ...(table === 'produtos' ? barcode.params : {}),
           ...(exact === undefined ? {} : { barcodeExact: exact }),
         },

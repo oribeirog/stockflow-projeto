@@ -8,14 +8,14 @@
     <mnr-panel title="Buscar {{contexto.plural}}" icon="filter" kind="filters"
       ><div class="filter-grid catalog-filter-grid">
         <div>
-          <label for="pessoa-search">Nome</label
+          <label for="pessoa-search">Nome, CPF/CNPJ ou telefone</label
           ><input
             id="pessoa-search"
             type="search"
             maxlength="200"
             [value]="search()"
             (input)="searching($any($event.target).value)"
-            [placeholder]="'Pesquisar ' + contexto.plural + ' por nome'"
+            [placeholder]="'Pesquisar ' + contexto.plural"
           />
         </div>
         <div>
@@ -34,7 +34,11 @@
       </div></mnr-panel
     >
   </form>
-  <mnr-panel title="Resultados da consulta" icon="clients" kind="results">
+  <mnr-panel
+    title="Resultados da consulta"
+    [icon]="contexto.singular==='fornecedor'?'suppliers':'clients'"
+    kind="results"
+  >
     @if (consulta.estado().fase === 'carregando') {
     <mnr-content-state
       kind="loading"
@@ -53,7 +57,11 @@
       kind="empty"
       [title]="'Nenhum ' + contexto.singular + ' encontrado'"
       description="Cadastre ou ajuste a pesquisa e a situação."
-    />
+    >
+      @if(first()){<a class="action-link" [routerLink]="[contexto.path,'novo']"
+        ><mnr-icon name="add" />Cadastrar primeiro {{contexto.singular}}</a
+      >}</mnr-content-state
+    >
     } @else {
     <div class="table-wrap" role="region" aria-label="Pessoas cadastradas" tabindex="0">
       <table>
@@ -76,7 +84,7 @@
               <strong>{{p.nome}}</strong><small>ID {{p.id}}</small>
             </td>
             <td data-label="Documento" class="col-text">
-              {{p.documento || 'Não informado'}}<small
+              {{p.documento ? documentText(p.documento) : 'Não informado'}}<small
                 >{{p.tipoPessoa === 'PF' ? 'Pessoa física' : p.tipoPessoa === 'PJ' ? 'Pessoa
                 jurídica' : 'Tipo não informado'}}</small
               >

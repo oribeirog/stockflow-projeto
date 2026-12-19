@@ -16,22 +16,22 @@
   >} @if(contexto(); as c) {
   <p>
     {{c.compra.numero}} · {{c.compra.contraparteNome || 'Fornecedor não informado'}} ·
-    {{c.compra.dataComercial}} · {{c.compra.estado}}
+    {{civil(c.compra.dataComercial)}} · {{c.compra.estado}}
   </p>
   @if(cancelamento && !c.cancelavel) {
   <p role="alert">{{c.impedimentoCancelamento}}</p>
   }
   <p>
-    O restante documental e o estoque físico são limites de quantidade. A revisão oficial revalida
-    custo, estado e dependências; não reserva estoque.
+    O restante documental e o estoque físico são limites de quantidade. A revisão revalida custo,
+    estado e dependências; não reserva estoque.
   </p>
   @if(!result()) {
   <fieldset class="stack" [disabled]="locked || !eligible || stale() || !!readError()">
     <legend>Preenchimento da correção</legend>
     <div class="entry-grid">
-      <mnr-field
+      <mnr-date-field
         controlId="correcao-data"
-        label="Data efetiva (AAAA-MM-DD)"
+        label="Data efetiva"
         [value]="data()"
         [error]="errors()['correcao-data'] || ''"
         (valueChanged)="data.set($event);changed()"
@@ -139,6 +139,7 @@
     <div class="row">
       <p>{{p.nome}}</p>
       <mnr-field
+        mask="money"
         [controlId]="'correcao-pagamento-'+n"
         label="Valor efetivamente recebido (R$)"
         [value]="p.valor"
@@ -154,9 +155,9 @@
     >
   </fieldset>
   } } @if(reviewed();as r){
-  <section class="stack official" id="correcao-revisao" tabindex="-1" aria-label="Revisão oficial">
-    <h3>Revisão oficial · {{r.compra.numero}}</h3>
-    <p>Data: {{r.dados.dataEfetiva}} · Motivo: {{r.motivo}}</p>
+  <section class="stack official" id="correcao-revisao" tabindex="-1" aria-label="Revisão">
+    <h3>Revisão · {{r.compra.numero}}</h3>
+    <p>Data: {{civil(r.dados.dataEfetiva)}} · Motivo: {{r.motivo}}</p>
     <p>
       Mercadoria: {{reais(r.valorCentavos)}} · Total do documento corretivo:
       {{reais(r.totalDocumentoCentavos)}}

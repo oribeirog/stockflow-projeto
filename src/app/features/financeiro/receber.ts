@@ -1,3 +1,5 @@
+import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
+import { DateField } from '../../shared/ui/date-field';
 import { Panel } from '../../shared/ui/panel';
 import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -20,11 +22,12 @@ import { reais, hojeLocal } from '../estoque/format';
 
 @Component({
   selector: 'mnr-recebimento',
-  imports: [Panel, RouterLink, Button, Field, Confirm, StatusBadge],
+  imports: [DateField, Panel, RouterLink, Button, Field, Confirm, StatusBadge],
   templateUrl: './receber.html',
   styleUrl: './financeiro.scss',
 })
 export class Receber implements OnInit, OnDestroy {
+  readonly civil = civil;
   private readonly service = inject(FinanceiroService);
   private readonly forms = inject(FormasPagamentoService);
   private readonly route = inject(ActivatedRoute);
@@ -306,7 +309,7 @@ export class Receber implements OnInit, OnDestroy {
       return;
     }
     this.description.set(
-      `${r.venda.numero} · ${r.venda.cliente ?? 'Cliente não informado'}\nRecebimento: ${reais(r.plano.totalCentavos)}\nData: ${r.dados.dataEfetiva}\nMotivo: ${r.motivo}\n${r.dados.pagamentos.map((p) => `${r.formas.find((f) => f.id === p.formaPagamentoId)?.nome}: ${reais(p.valorCentavos)}`).join('\n')}\nSaldo previsto da venda: ${reais(r.saldoPrevistoCentavos)}\nA confirmação registra dinheiro recebido e suas alocações.`,
+      `${r.venda.numero} · ${r.venda.cliente ?? 'Cliente não informado'}\nRecebimento: ${reais(r.plano.totalCentavos)}\nData: ${civil(r.dados.dataEfetiva)}\nMotivo: ${r.motivo}\n${r.dados.pagamentos.map((p) => `${r.formas.find((f) => f.id === p.formaPagamentoId)?.nome}: ${reais(p.valorCentavos)}`).join('\n')}\nSaldo previsto da venda: ${reais(r.saldoPrevistoCentavos)}\nA confirmação registra dinheiro recebido e suas alocações.`,
     );
     this.dialog.set('confirm');
   }

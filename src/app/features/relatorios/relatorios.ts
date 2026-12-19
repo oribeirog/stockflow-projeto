@@ -1,3 +1,8 @@
+import { DateField } from '../../shared/ui/date-field';
+import { Combo } from '../../shared/ui/combo';
+import { ClientesService } from '../../core/cadastros/clientes.service';
+import type { Pessoa } from '../../../../shared/catalogos';
+import { dateForDisplay } from '../../shared/ui/date-presentation';
 import { Panel } from '../../shared/ui/panel';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -15,7 +20,7 @@ import { ContentState } from '../../shared/ui/content-state';
 import { presetPeriod, validPeriod } from '../dashboard/presentation';
 @Component({
   selector: 'mnr-relatorios',
-  imports: [Panel, Button, Card, ContentState],
+  imports: [DateField, Combo, Panel, Button, Card, ContentState],
   templateUrl: './relatorios.html',
   styleUrl: './relatorios.scss',
 })
@@ -26,6 +31,33 @@ export class Relatorios {
   readonly formato = signal<'xlsx' | 'pdf'>('xlsx');
   readonly inicio = signal(presetPeriod('month').dataInicio);
   readonly fim = signal(presetPeriod('month').dataFim);
+  private readonly clients = inject(ClientesService);
+  readonly search = signal('');
+  readonly options = signal<Pessoa[]>([]);
+  readonly more = signal(false);
+  readonly selected = signal<Pessoa | null>(null);
+  private seq = 0;
+  async find(append = false) {
+    const seq = ++this.seq;
+    if (!append) this.options.set([]);
+    const result = await this.clients.listar({
+      busca: this.search(),
+      limite: 26,
+      deslocamento: this.options().length,
+    });
+    if (seq !== this.seq) return;
+    if (!result.ok) {
+      this.erro.set(result.error.message);
+      return;
+    }
+    this.more.set(result.data.length > 25);
+    this.options.update((rows) => [...rows, ...result.data.slice(0, 25)]);
+  }
+  pick(id: string) {
+    this.cliente.set(id);
+    this.selected.set(this.options().find((r) => String(r.id) === id) ?? null);
+    this.invalidar();
+  }
   readonly cliente = signal('');
   readonly produto = signal('');
   readonly forma = signal('');
@@ -62,6 +94,7 @@ export class Relatorios {
   );
   readonly limite = LIMITES_EXPORTACAO.linhas;
   constructor() {
+    void this.find();
     const params = inject(ActivatedRoute).snapshot.queryParamMap;
     const a = params.get('de'),
       b = params.get('ate'),
@@ -75,6 +108,10 @@ export class Relatorios {
       this.inicio.set(a);
       this.fim.set(b);
       this.cliente.set(c ?? '');
+      if (c)
+        void this.clients.obter(Number(c)).then((result) => {
+          if (result.ok && c === this.cliente()) this.selected.set(result.data);
+        });
       this.contexto.set(
         'Período e cliente recebidos do Dashboard para o modelo Gerencial. O estoque permanece global. Revise os critérios antes de exportar.',
       );
@@ -104,12 +141,16 @@ export class Relatorios {
   }
   preparar() {
     this.invalidar();
+    if (this.clientePermitido() && this.search().trim() && !this.cliente()) {
+      this.erro.set('Selecione o cliente na lista ou limpe a pesquisa para incluir todos.');
+      return;
+    }
     const filtros: Record<string, string | number | boolean> = {},
       criterios: string[] = [];
     const add = (key: string, label: string, v: string) => {
       if (v) {
         filtros[key] = v;
-        criterios.push(`${label}: ${v}`);
+        criterios.push(`${label}: ${dateForDisplay(v)}`);
       }
     };
     if (this.periodo()) {
@@ -121,7 +162,7 @@ export class Relatorios {
       add('dataFim', 'Até', this.fim());
     }
     const ids: [string, string, string, boolean][] = [
-      ['clienteId', 'Cliente ID', this.cliente(), this.clientePermitido()],
+      ['clienteId', 'Cliente', this.cliente(), this.clientePermitido()],
       ['produtoId', 'Produto ID', this.produto(), this.produtoPermitido()],
       ['formaPagamentoId', 'Forma ID', this.forma(), this.modelo() === 'MOVIMENTOS'],
       ['vendaId', 'Venda ID', this.venda(), ['CONTAS', 'REEMBOLSOS'].includes(this.modelo())],
@@ -133,7 +174,9 @@ export class Relatorios {
           return;
         }
         filtros[key] = Number(value);
-        criterios.push(`${label}: ${value}`);
+        if (key === 'clienteId' && this.selected())
+          criterios.push('Cliente: ' + this.selected()!.nome + ' (#' + value + ')');
+        else criterios.push(`${label}: ${value}`);
       }
     }
     if (this.situacoes().length) add('situacao', 'Situação', this.situacao());

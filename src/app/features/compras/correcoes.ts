@@ -1,3 +1,5 @@
+import { instantLabel } from '../dashboard/presentation';
+import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
 import { Panel } from '../../shared/ui/panel';
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -16,6 +18,8 @@ import { reais } from '../estoque/format';
   styleUrl: './correcao.scss',
 })
 export class CompraCorrecoes implements OnInit, OnDestroy {
+  readonly instant = instantLabel;
+  readonly civil = civil;
   private readonly service = inject(CorrecoesComprasService);
   private readonly route = inject(ActivatedRoute);
   readonly id = Number(this.route.snapshot.paramMap.get('id'));

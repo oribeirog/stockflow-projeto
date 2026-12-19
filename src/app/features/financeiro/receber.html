@@ -34,7 +34,7 @@
         <dd>{{reais(v.resumo.valorOriginalCentavos)}}</dd>
       </div>
       <div>
-        <dt>Saldo exigível oficial atual</dt>
+        <dt>Em aberto</dt>
         <dd id="receber-saldo">{{reais(v.resumo.saldoReceberCentavos)}}</dd>
       </div>
     </dl>
@@ -60,9 +60,9 @@
     <fieldset [disabled]="locked || !eligible || !!readError()" class="stack">
       <legend>Dinheiro recebido</legend>
       <div class="entry-grid">
-        <mnr-field
+        <mnr-date-field
           controlId="receber-data"
-          label="Data efetiva (AAAA-MM-DD)"
+          label="Data efetiva"
           [value]="data()"
           [error]="errors()['receber-data'] || ''"
           [required]="true"
@@ -123,6 +123,7 @@
               }
             </select></label
           ><mnr-field
+            mask="money"
             [controlId]="'receber-valor-'+n"
             label="Valor recebido (R$)"
             inputMode="decimal"
@@ -173,9 +174,10 @@
         @for(p of parcelas(); track p.id) {
         <div class="official stack">
           <p>
-            Parcela {{p.numero}} · {{p.vencimento}} · <mnr-status-badge [status]="p.status" /> ·
-            {{p.tipo === 'ENTRADA' ? 'Entrada da confirmação' : 'Regular'}} · Original:
-            {{reais(p.valorOriginalCentavos)}} · Saldo: {{reais(p.saldoCentavos)}}
+            Parcela {{p.numero}} · {{civil(p.vencimento)}} ·
+            <mnr-status-badge [status]="p.status" /> · {{p.tipo === 'ENTRADA' ? 'Entrada da
+            confirmação' : 'Regular'}} · Original: {{reais(p.valorOriginalCentavos)}} · Saldo:
+            {{reais(p.saldoCentavos)}}
           </p>
           @if(manual()) {
           <div class="row">
@@ -190,6 +192,7 @@
             >
             @if(allocations()[p.id]?.selected) {
             <mnr-field
+              mask="money"
               [controlId]="'receber-alocacao-'+p.id"
               [label]="'Alocar na parcela '+p.numero+' (R$)'"
               inputMode="decimal"
@@ -210,10 +213,10 @@
     </fieldset>
     } } @if(reviewed(); as r) {
     <section class="stack official" aria-label="Revisão do recebimento">
-      <h3 id="receber-revisao" tabindex="-1">Revisão oficial do recebimento</h3>
+      <h3 id="receber-revisao" tabindex="-1">Revisão do recebimento</h3>
       <p>
         {{r.venda.numero}} · {{r.venda.cliente || 'Cliente não informado'}} · Data:
-        {{r.dados.dataEfetiva}} · Motivo: {{r.motivo}}
+        {{civil(r.dados.dataEfetiva)}} · Motivo: {{r.motivo}}
       </p>
       <p>
         Total recebido: <strong id="receber-total">{{reais(r.plano.totalCentavos)}}</strong> · Saldo
@@ -223,11 +226,11 @@
       @for(p of r.dados.pagamentos; track $index) {
       <p>{{formName(p.formaPagamentoId)}}: {{reais(p.valorCentavos)}}</p>
       }
-      <mnr-panel title="Distribuição oficial por parcela" icon="reports" kind="results"
+      <mnr-panel title="Distribuição por parcela" icon="reports" kind="results"
         ><div class="table-wrap">
           <table>
             <caption>
-              Distribuição oficial por parcela
+              Distribuição por parcela
             </caption>
             <thead>
               <tr>

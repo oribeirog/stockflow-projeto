@@ -48,8 +48,8 @@ const labels: Record<string, string> = {
   vendasConfirmadas: 'Vendas confirmadas (fluxo)',
   resultadoBrutoEstimadoCentavos: 'Resultado bruto comercial estimado (fluxo)',
   margemBrutaPontosBase: 'Margem bruta estimada (fluxo)',
-  ticketMedioCentavos: 'Ticket médio da coorte',
-  comercialLiquidoAtualCentavos: 'Comercial líquido atual da coorte',
+  ticketMedioCentavos: 'Ticket médio das vendas do período',
+  comercialLiquidoAtualCentavos: 'Comercial líquido atual das vendas do período',
   recebimentosBrutosCentavos: 'Recebimentos brutos',
   estornosRecebimentosCentavos: 'Estornos de recebimentos',
   recebidoLiquidoCentavos: 'Recebimentos líquidos',
@@ -82,7 +82,7 @@ const labels: Record<string, string> = {
 };
 const notes = [
   'Fluxo comercial usa a data comercial. Fluxo financeiro usa a data efetiva. Faturamento não é caixa.',
-  'Coorte: vendas selecionadas pela data original, com líquido atual incluindo correções posteriores ao período.',
+  'Vendas pela data original. O valor líquido inclui correções feitas após o período.',
   'Posições são atuais e consideram todo o histórico. Não representam saldo no último dia do período.',
   'Resultado bruto comercial estimado não é lucro líquido. Impostos e despesas operacionais não estão completos.',
   'As informações deste arquivo representam a mesma visão consistente dos dados. Todos os registros filtrados foram incluídos, com totais oficiais.',
@@ -169,7 +169,7 @@ export function coletarDocumento(
           resultadoBrutoEstimadoCentavos: r.fluxoComercial.resultadoBrutoEstimadoCentavos,
           margemBrutaPontosBase: r.fluxoComercial.margemBrutaPontosBase,
         });
-        totals('Coorte', {
+        totals('Vendas do período', {
           ticketMedioCentavos: r.coorteVendas.ticketMedioCentavos,
         });
         totals('Financeiro', {
@@ -214,7 +214,7 @@ export function coletarDocumento(
             v.custoHistoricoLiquidoAtualCentavos,
           ]),
         );
-        totals('Totais da coorte', r.totais);
+        totals('Totais das vendas do período', r.totais);
         break;
       }
       case 'MOVIMENTOS': {
@@ -383,7 +383,7 @@ export function coletarDocumento(
         );
         section(
           'Clientes',
-          'Coorte por valor líquido atual decrescente, ID como desempate. Não representa recebimentos. Exclui vendas anônimas.',
+          'Vendas do período por valor líquido atual, do maior para o menor, com desempate pelo código. Não representa recebimentos. Exclui vendas anônimas.',
           [
             C('Posição', 'inteiro', 12),
             C('Cliente ID', 'inteiro', 14),

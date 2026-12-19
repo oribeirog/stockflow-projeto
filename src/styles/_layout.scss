@@ -99,7 +99,7 @@ main a.back-action,
   align-items: end;
 }
 .document-filter-grid {
-  grid-template-columns: minmax(150px, 0.7fr) minmax(200px, 1.2fr) minmax(200px, 1.2fr) auto;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
   align-items: end;
 }
 .stock-filter-grid {
@@ -292,4 +292,65 @@ mnr-panel[data-panel-kind='results'] .empty-result {
     padding: 6px 12px;
     font-size: 14px;
   }
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.page-actions .payment-link {
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  color: var(--text);
+}
+.page-actions .payment-link:hover {
+  background: var(--panel-footer);
+}
+.preferences-nav {
+  margin-bottom: var(--space-5);
+  flex-wrap: wrap;
+}
+.discard-draft {
+  margin-inline-start: auto;
+}
+.discard-draft button.secondary:not(:disabled) {
+  color: var(--error);
+  border-color: transparent;
+  background: transparent;
+}
+.discard-draft button.secondary:hover:not(:disabled) {
+  border-color: var(--error);
+}
+#export-model {
+  max-width: 32rem;
+}
+#venda-modalidade {
+  max-width: 22rem;
+}
+.product-reader-row.entry-grid mnr-combo {
+  grid-column: 1/-1;
+}
+.preferences-nav {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.preferences-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 12px;
+  color: var(--text);
+  font-weight: var(--font-semibold);
+  font-size: var(--text-label);
+  border-bottom: 3px solid transparent;
+  text-decoration: none;
+}
+.preferences-nav a:hover,
+.preferences-nav a.active {
+  background: var(--info-soft);
+  border-color: var(--focus);
 }

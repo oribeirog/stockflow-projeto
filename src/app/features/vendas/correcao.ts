@@ -1,3 +1,5 @@
+import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
+import { DateField } from '../../shared/ui/date-field';
 import { Panel } from '../../shared/ui/panel';
 import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -15,11 +17,12 @@ import { reais, hojeLocal } from '../estoque/format';
 
 @Component({
   selector: 'mnr-correcao-venda',
-  imports: [Panel, RouterLink, Button, Field, Confirm],
+  imports: [DateField, Panel, RouterLink, Button, Field, Confirm],
   templateUrl: './correcao.html',
   styleUrl: './correcao.scss',
 })
 export class CorrecaoVenda implements OnInit, OnDestroy {
+  readonly civil = civil;
   private readonly service = inject(CorrecoesService);
   private readonly route = inject(ActivatedRoute);
   readonly id = Number(this.route.snapshot.paramMap.get('id'));
@@ -206,7 +209,7 @@ export class CorrecaoVenda implements OnInit, OnDestroy {
     if (this.locked || !this.reviewed()) return;
     const r = this.reviewed()!;
     this.description.set(
-      `${r.venda.numero} · ${r.venda.cliente ?? 'Cliente não informado'}\n${this.cancelamento ? 'Cancelamento integral' : 'Devolução'}: ${reais(r.valorCentavos)}\nData: ${r.dados.dataEfetiva}\nMotivo: ${r.motivo}\nSaldo previsto: ${reais(r.saldoPrevistoCentavos)}\nObrigação de reembolso criada: ${reais(r.reembolsoCriadoCentavos)}\nNenhum reembolso será pago. O documento original será preservado.`,
+      `${r.venda.numero} · ${r.venda.cliente ?? 'Cliente não informado'}\n${this.cancelamento ? 'Cancelamento integral' : 'Devolução'}: ${reais(r.valorCentavos)}\nData: ${civil(r.dados.dataEfetiva)}\nMotivo: ${r.motivo}\nSaldo previsto: ${reais(r.saldoPrevistoCentavos)}\nObrigação de reembolso criada: ${reais(r.reembolsoCriadoCentavos)}\nNenhum reembolso será pago. O documento original será preservado.`,
     );
     this.dialog.set('confirm');
   }

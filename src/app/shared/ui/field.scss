@@ -23,7 +23,8 @@ textarea {
   border-radius: var(--radius-control);
 }
 textarea {
-  min-height: 100px;
+  height: auto;
+  min-height: 64px;
   resize: vertical;
 }
 .field-error {

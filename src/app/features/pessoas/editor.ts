@@ -3,6 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import type { EntradaPessoa, Pessoa } from '../../../../shared/catalogos';
 import { GravacaoEstado } from '../../core/cadastros/estado';
 import { Button } from '../../shared/ui/button';
+import { personType } from '../../shared/ui/input-masks';
 import { Field } from '../../shared/ui/field';
 import { DateField } from '../../shared/ui/date-field';
 import { ContentState } from '../../shared/ui/content-state';
@@ -45,6 +46,7 @@ export class PessoaEditor implements OnDestroy {
   readonly success = signal(false);
   readonly errors = signal<Record<string, string>>({});
   readonly confirmation = signal<'discard' | 'status' | null>(null);
+  readonly address = signal(false);
   readonly groups = [
     { title: 'Identificação', keys: ['nome', 'documento'] },
     { title: 'Contato', keys: ['telefone', 'email'] },
@@ -73,7 +75,11 @@ export class PessoaEditor implements OnDestroy {
   }
   update(key: keyof FormularioPessoa, value: string) {
     if (this.locked) return;
-    this.form.update((f) => ({ ...f, [key]: value }));
+    this.form.update((f) => ({
+      ...f,
+      [key]: value,
+      ...(key === 'documento' ? { tipoPessoa: personType(value) ?? f.tipoPessoa } : {}),
+    }));
     this.dirty.set(true);
     this.success.set(false);
     this.message.set('');
@@ -107,6 +113,7 @@ export class PessoaEditor implements OnDestroy {
   }
   private apply(pessoa: Pessoa) {
     this.pessoa.set(pessoa);
+    this.address.set(!!pessoa.endereco);
     this.form.set(formularioPessoa(pessoa));
     this.dirty.set(false);
     this.errors.set({});
@@ -128,6 +135,7 @@ export class PessoaEditor implements OnDestroy {
       if (this.pessoa() && !this.dirty()) return;
       const { errors, dados } = validarPessoa(this.form(), this.pessoa());
       this.errors.set(errors);
+      if (errors['endereco']) this.address.set(true);
       if (Object.keys(errors).length) {
         this.message.set('Confira os campos indicados.');
         this.success.set(false);
