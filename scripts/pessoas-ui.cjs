@@ -43,9 +43,7 @@ module.exports = async function pessoasUi({
       endereco: 'Rua Um\nNúmero 10',
       observacoes: 'Observação original',
     };
-    await evaluate(
-      `document.querySelector('#pessoa-tipoPessoa').value='PF'; document.querySelector('#pessoa-tipoPessoa').dispatchEvent(new Event('change', {bubbles:true}))`,
-    );
+    await click('.address-toggle input');
     for (const [key, value] of Object.entries(original)) await fill(`#pessoa-${key}`, value);
     const channel = `cadastros:${path}:salvar`;
     const handler = ipcMain._invokeHandlers.get(channel);
@@ -182,6 +180,7 @@ module.exports = async function pessoasUi({
     await click(`a[href="#/${path}"]`);
     await until(`document.querySelector('mnr-pessoas tbody tr') !== null`);
     await fill('#pessoa-search', 'nome corrigido');
+    await buttonText('Filtrar');
     await pause(350);
     await until(`document.querySelectorAll('tbody tr').length === 1`);
   }
@@ -209,7 +208,7 @@ module.exports = async function pessoasUi({
         ok: false,
         error: { code: 'DATABASE_BUSY', message: 'Banco ocupado. Tente novamente.' },
       }));
-      await buttonText('Pesquisar');
+      await buttonText('Filtrar');
       await until(
         `document.querySelector('mnr-content-state')?.textContent.includes('Banco ocupado')`,
       );
@@ -220,6 +219,7 @@ module.exports = async function pessoasUi({
       await buttonText('Próxima');
       await until(`document.querySelector('.pagination')?.textContent.includes('Página 2')`);
       await fill('#pessoa-search', 'vinculo');
+      await buttonText('Filtrar');
       await until(
         `document.querySelectorAll('tbody tr').length === 1 && document.querySelector('.pagination').textContent.includes('Página 1')`,
       );
@@ -236,9 +236,11 @@ module.exports = async function pessoasUi({
           : originalList(...args),
       );
       await fill('#pessoa-search', 'anterior');
+      await buttonText('Filtrar');
       await pause(400);
       assert(release);
       await fill('#pessoa-search', 'vinculo');
+      await buttonText('Filtrar');
       await until(
         `document.querySelectorAll('tbody tr').length === 1 && !document.querySelector('.loading')`,
       );
@@ -441,6 +443,7 @@ module.exports = async function pessoasUi({
         `document.querySelector('#pessoa-active').value='false'; document.querySelector('#pessoa-active').dispatchEvent(new Event('change', {bubbles:true}))`,
       );
       await fill('#pessoa-search', 'vinculo');
+      await buttonText('Filtrar');
       await until(`document.querySelectorAll('tbody tr').length === 1`);
       await evaluate(
         `document.querySelector('#pessoa-active').value='all'; document.querySelector('#pessoa-active').dispatchEvent(new Event('change', {bubbles:true}))`,

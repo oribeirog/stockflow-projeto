@@ -1,6 +1,5 @@
 <mnr-panel title="Impressão" headingId="printing-title" icon="settings">
   <div class="stack" id="printing-settings">
-    <p>Comprovantes não fiscais em bobinas de 58 ou 80 mm, sujeitos à compatibilidade do driver.</p>
     @if(message()){
     <p id="printing-message" role="status" class="feedback">{{message()}}</p>
     } @if(state()?.avisoEstrategia){
@@ -38,13 +37,8 @@
         </p>
         } @if(state() && !state()!.impressoras.length){
         <p>Nenhuma impressora encontrada. Confira a conexão e o serviço de impressão do Windows.</p>
-        } @if(draft.dispositivo){
-        <p class="device-name">Identificador do Windows: {{draft.dispositivo}}</p>
-        } @if(selectedPrinter;as p){
-        <p>{{p.descricao}} · Status no Windows: {{p.status===null?'não informado':p.status}}.</p>
         }
-        <h3 id="printing-paper-title">Papel</h3>
-        <div class="entry-grid">
+        <div class="print-choices">
           <label
             >Bobina<select
               id="printing-width"
@@ -53,6 +47,28 @@
             >
               <option value="58">58 mm</option>
               <option value="80">80 mm</option>
+            </select></label
+          >
+
+          <label
+            >Envio<select
+              id="printing-delivery"
+              [value]="draft.dialogoWindows?'DIALOGO':'DIRETO'"
+              (change)="draft.dialogoWindows=$any($event.target).value==='DIALOGO'"
+            >
+              <option value="DIALOGO">Abrir diálogo do Windows</option>
+              <option value="DIRETO">Direto à impressora</option>
+            </select></label
+          >
+          <label
+            >Após confirmar uma venda<select
+              id="printing-after"
+              [value]="draft.aposConfirmacao"
+              (change)="draft.aposConfirmacao=$any($event.target).value"
+            >
+              <option value="OFERECER">Oferecer impressão (padrão)</option>
+              <option value="AUTOMATICA">Imprimir automaticamente</option>
+              <option value="NAO">Somente pelo histórico</option>
             </select></label
           >
         </div>
@@ -82,30 +98,15 @@
           />Exibir logo MENARSS no cabeçalho</label
         >
         <h3>Comportamento</h3>
-        <label
-          >Envio<select
-            id="printing-delivery"
-            [value]="draft.dialogoWindows?'DIALOGO':'DIRETO'"
-            (change)="draft.dialogoWindows=$any($event.target).value==='DIALOGO'"
-          >
-            <option value="DIALOGO">Abrir diálogo do Windows</option>
-            <option value="DIRETO">Enviar diretamente à impressora selecionada</option>
-          </select></label
-        >
-        <label
-          >Após confirmar uma venda<select
-            id="printing-after"
-            [value]="draft.aposConfirmacao"
-            (change)="draft.aposConfirmacao=$any($event.target).value"
-          >
-            <option value="OFERECER">Oferecer impressão (padrão)</option>
-            <option value="AUTOMATICA">Imprimir automaticamente nesta impressora</option>
-            <option value="NAO">Não oferecer; usar o histórico</option>
-          </select></label
-        >
 
         <details class="support">
           <summary>Avançado / Suporte</summary>
+          @if(draft.dispositivo){
+          <p class="device-name">Identificador do Windows: {{draft.dispositivo}}</p>
+          } @if(selectedPrinter;as p){
+          <p>{{p.descricao}} · Status no Windows: {{p.status===null?'não informado':p.status}}.</p>
+          }
+
           <div class="stack">
             <div class="entry-grid">
               <label
@@ -308,7 +309,7 @@ VALOR R$ 15,50</pre
         <div class="row">
           <mnr-button type="submit">Salvar impressão</mnr-button
           ><mnr-button
-            variant="secondary"
+            variant="outline"
             [disabled]="!draft.dispositivo || unavailable"
             (pressed)="test()"
             >Imprimir teste</mnr-button
@@ -325,8 +326,8 @@ VALOR R$ 15,50</pre
     </form>
 
     <p>
-      Imprimir teste salva as preferências e usa dados de exemplo. Testar alinhamento não salva
-      alterações. Confira a saída no papel.
+      Imprimir teste salva as preferências e usa dados de exemplo. Testar alinhamento mantém as
+      configurações salvas.
     </p>
   </div>
 </mnr-panel>

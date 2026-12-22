@@ -1,20 +1,13 @@
 <section class="stack license-page" aria-label="Licença MENARSS">
-  <div class="license-toolbar">
-    <a class="nav-action" routerLink="/configuracoes">Voltar às configurações</a>
-  </div>
   @if (state(); as current) {
   <div class="license-grid">
-    <mnr-panel
-      title="Identificação da instalação"
-      icon="info"
-      description="Este código identifica o computador para ativação offline."
-    >
+    <mnr-panel title="Identificação da instalação" icon="info">
       <p>Envie o código abaixo ao fornecedor do MENARSS para solicitar sua licença.</p>
       @if (current.deviceCode) {
       <code id="licenca-codigo" tabindex="0" aria-label="Código público deste computador"
         >{{current.deviceCode}}</code
       >
-      <mnr-button id="licenca-copiar" variant="secondary" [disabled]="!!busy()" (pressed)="copy()"
+      <mnr-button id="licenca-copiar" variant="outline" [disabled]="!!busy()" (pressed)="copy()"
         >{{busy() === 'copy' ? 'Copiando…' : 'Copiar código'}}</mnr-button
       >
       } @else {

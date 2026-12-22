@@ -74,3 +74,18 @@ summary {
   cursor: pointer;
   font-weight: var(--font-semibold);
 }
+.print-choices {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(96px, 0.48fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: end;
+  max-width: 800px;
+}
+.print-choices label {
+  min-width: 0;
+}
+@media (max-width: 1050px) {
+  .print-choices {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  }
+}

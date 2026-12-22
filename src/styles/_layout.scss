@@ -29,24 +29,16 @@ main a.back-action,
 }
 .person-editor-footer {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
-  align-items: stretch;
-  gap: 22px;
+  gap: 18px;
 }
 .person-editor-actions {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
 }
-.person-editor-actions > a,
-.person-editor-actions > mnr-button {
-  width: 100%;
-}
-@media (max-width: 800px) {
-  .person-editor-footer {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.person-editor-actions [data-status] {
+  margin-inline-start: auto;
 }
 .page-toolbar {
   display: flex;
@@ -301,14 +293,6 @@ mnr-panel[data-panel-kind='results'] .empty-result {
   justify-content: flex-end;
   gap: 10px;
 }
-.page-actions .payment-link {
-  background: var(--surface);
-  border: 1px solid var(--control-border);
-  color: var(--text);
-}
-.page-actions .payment-link:hover {
-  background: var(--panel-footer);
-}
 .preferences-nav {
   margin-bottom: var(--space-5);
   flex-wrap: wrap;
@@ -353,4 +337,26 @@ mnr-panel[data-panel-kind='results'] .empty-result {
 .preferences-nav a.active {
   background: var(--info-soft);
   border-color: var(--focus);
+}
+
+.filter-grid .filter-submit {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  grid-column: 1/-1;
+}
+.filter-grid .entity-filter {
+  position: relative;
+  align-self: start;
+  display: grid;
+  gap: 6px;
+}
+main table td a.document-link {
+  color: var(--focus);
+  background: var(--info-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }

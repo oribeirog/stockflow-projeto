@@ -18,18 +18,23 @@ import { Icon } from './icon';
     #dialog
     aria-labelledby="confirm-title"
     aria-describedby="confirm-description"
+    (keydown.escape)="$event.preventDefault(); $event.stopPropagation(); cancelled.emit()"
     (cancel)="$event.preventDefault(); cancelled.emit()"
   >
     <div class="stack">
       <header class="dialog-heading">
         <span [class.danger]="danger()"><mnr-icon [name]="danger() ? 'warning' : 'info'" /></span>
         <h2 id="confirm-title" tabindex="-1">{{ title() }}</h2>
+        <button type="button" class="dialog-close" aria-label="Fechar" (click)="cancelled.emit()">
+          ×
+        </button>
       </header>
       <p id="confirm-description">{{ description() }}</p>
       @if (reasonRequired()) {
         <mnr-field
           controlId="confirm-reason"
           label="Justificativa"
+          [maxLength]="4000"
           [required]="true"
           [multiline]="true"
           [value]="reason()"

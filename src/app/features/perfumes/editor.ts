@@ -83,7 +83,7 @@ export class PerfumeEditor {
       label: 'SKU',
       max: 64,
       required: true,
-      hint: 'Identificador único. Não pode ser alterado após o cadastro.',
+      hint: 'Código único, fixo após o cadastro.',
     },
     { key: 'codigoBarras', label: 'Código de barras', max: 128 },
     {

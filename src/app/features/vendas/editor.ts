@@ -1,3 +1,4 @@
+import { Modal } from '../../shared/ui/modal';
 import { instantLabel } from '../dashboard/presentation';
 import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
 import { DateField } from '../../shared/ui/date-field';
@@ -10,7 +11,6 @@ import {
   HostListener,
   OnInit,
   OnDestroy,
-  ElementRef,
   inject,
   signal,
   viewChild,
@@ -56,6 +56,7 @@ interface PaymentInput {
 @Component({
   selector: 'mnr-venda-editor',
   imports: [
+    Modal,
     DateField,
     Combo,
     Photo,
@@ -91,7 +92,6 @@ export class VendaEditor implements OnInit, OnDestroy {
   private readonly forms = inject(FormasPagamentoService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  readonly manageDialog = viewChild<ElementRef<HTMLDialogElement>>('manageDialog');
   readonly doc = signal<Venda | DetalheVenda | null>(null);
   readonly reviewed = signal<RevisaoVenda | null>(null);
   readonly costReasonRequired = signal(false);
@@ -272,7 +272,7 @@ export class VendaEditor implements OnInit, OnDestroy {
   }
   get confirmationReason() {
     return (
-      this.motivo.trim() ||
+      (this.dirty() && this.motivo.trim()) ||
       `Confirmação da venda ${this.doc()?.numero}, versão ${this.doc()?.versao}, após revisão explícita do plano financeiro.`
     );
   }
@@ -935,21 +935,19 @@ export class VendaEditor implements OnInit, OnDestroy {
   prepareDiscard() {
     if (this.scanPending()) return;
     if (this.locked || !this.doc() || !this.editable || this.stale()) return;
-    try {
-      this.validReason();
-    } catch (e) {
-      this.message.set((e as Error).message);
-      return;
-    }
+
     this.description.set(
-      'O rascunho salvo será descartado, preservando histórico e auditoria. Alterações não salvas não serão incorporadas.\n' +
-        this.motivo,
+      'O rascunho será descartado. O histórico será preservado e as alterações não salvas serão perdidas.',
     );
     this.confirmation.set('discard');
   }
-  async confirm() {
+  async confirm(discardReason = '') {
     if (this.scanPending()) return;
     const mode = this.confirmation();
+    if (mode === 'discard') {
+      if (!discardReason.trim() || discardReason.length > 4000 || this.locked || this.stale())
+        return;
+    }
     this.confirmation.set(null);
     if (mode === 'leave') {
       this.dirty.set(false);
@@ -984,7 +982,7 @@ export class VendaEditor implements OnInit, OnDestroy {
       this.intention = this.service.intencao(
         'descartarRascunho',
         { id: this.doc()!.id, versaoEsperada: this.doc()!.versao },
-        this.motivo,
+        discardReason,
       );
       this.action = 'discard';
     } else return;
@@ -1016,6 +1014,8 @@ export class VendaEditor implements OnInit, OnDestroy {
     this.uncertain.set(false);
     this.intention = undefined;
     this.doc.set(r.data);
+    // A justificativa da edição já foi registrada. Uma nova ação exige seu próprio motivo.
+    this.motivo = '';
     this.dirty.set(false);
     this.invalidate();
     this.message.set(
@@ -1023,7 +1023,7 @@ export class VendaEditor implements OnInit, OnDestroy {
         ? 'Rascunho salvo.'
         : this.action === 'confirm'
           ? 'Venda confirmada. Estoque e pagamentos registrados.'
-          : 'Rascunho descartado com histórico e auditoria.',
+          : 'Rascunho descartado. Histórico preservado.',
     );
     // A failed refresh must never repeat a successful write.
     this.busy.set(true);
@@ -1050,11 +1050,9 @@ export class VendaEditor implements OnInit, OnDestroy {
     if (this.locked || this.scanPending()) return;
     this.invalidate();
     this.managing.set(true);
-    setTimeout(() => this.manageDialog()?.nativeElement.showModal(), 0);
   }
   async closeForms() {
     if (this.formPending()) return;
-    this.manageDialog()?.nativeElement.close();
     this.managing.set(false);
     this.invalidate();
     setTimeout(

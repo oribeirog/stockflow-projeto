@@ -97,3 +97,13 @@ p {
     padding: 0;
   }
 }
+:host-context(.license-grid) .panel,
+:host-context(.backup-methods) .panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+:host-context(.backup-methods) .panel-body {
+  flex: 1;
+  grid-template-rows: 1fr auto;
+}

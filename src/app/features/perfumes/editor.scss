@@ -40,3 +40,16 @@ label[for='produto-unidade'] {
     grid-template-columns: 1fr 1fr minmax(170px, 0.75fr);
   }
 }
+.sku-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+@container (max-width:760px) {
+  .sku-group {
+    grid-template-columns: 1fr;
+  }
+  .auto-sku {
+    margin-top: 0;
+  }
+}

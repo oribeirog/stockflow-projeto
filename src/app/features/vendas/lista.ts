@@ -82,10 +82,36 @@ export class Vendas implements OnInit, OnDestroy {
     this.options.set([...(more ? this.options() : []), ...r.data.slice(0, 25)]);
     this.clientMore.set(r.data.length > 25);
   }
+  private applied = false;
+  get filtersActive() {
+    return !!(this.applied || this.search() || this.hasCriteria());
+  }
+  private hasCriteria() {
+    return !!(
+      this.state() !== '' ||
+      this.inicio() ||
+      this.fim() ||
+      this.client() ||
+      Object.keys(this.table.query.filters ?? {}).length
+    );
+  }
+  clearFilters() {
+    this.state.set('');
+    this.inicio.set('');
+    this.fim.set('');
+    this.client.set('');
+    this.search.set('');
+    this.options.set([]);
+    this.clientMore.set(false);
+    this.table.clearFilters();
+    void this.findClients();
+    void this.load();
+  }
   async load(page = 0) {
     const seq = ++this.seq;
     this.loading.set(true);
     this.message.set('');
+    this.applied = this.hasCriteria();
     const r = await this.service.listar({
       inicio: this.inicio() || undefined,
       fim: this.fim() || undefined,

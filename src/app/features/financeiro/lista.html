@@ -14,16 +14,18 @@
       icon="filter"
       kind="filters"
       ><div class="filter-grid financial-filters">
-        <mnr-combo
-          controlId="financeiro-cliente"
-          label="Cliente (inclui inativos)"
-          [rows]="clientOptions()"
-          [selected]="client()"
-          [query]="search()"
-          (queried)="clientOptions.set([]);search.set($event);findClients()"
-          (picked)="client.set($event);load()"
-        />@if (clientMore()) {
-        <mnr-button variant="secondary" (pressed)="findClients(true)">Mais clientes</mnr-button> }
+        <div class="entity-filter">
+          <mnr-combo
+            controlId="financeiro-cliente"
+            label="Cliente (inclui inativos)"
+            [rows]="clientOptions()"
+            [selected]="client()"
+            [query]="search()"
+            (queried)="clientOptions.set([]);search.set($event);findClients()"
+            (picked)="client.set($event);load()"
+          />@if (clientMore()) {
+          <mnr-button variant="secondary" (pressed)="findClients(true)">Mais clientes</mnr-button> }
+        </div>
         <mnr-field
           controlId="financeiro-venda"
           label="Número da venda"
@@ -68,9 +70,14 @@
         />
         }
         <div class="filter-submit">
-          <mnr-button icon="search" [disabled]="loading()" (pressed)="load(0,true)"
-            >Consultar financeiro</mnr-button
-          >
+          <mnr-button icon="filter" [disabled]="loading()" (pressed)="load(0,true)"
+            >Filtrar</mnr-button
+          >@if(filtersActive){<mnr-button
+            variant="secondary"
+            [disabled]="loading()"
+            (pressed)="clearFilters()"
+            >Limpar filtros</mnr-button
+          >}
         </div>
       </div></mnr-panel
     >
@@ -98,8 +105,8 @@
       (changed)="load(0)"
     />
     <div panel-summary class="result-summary">
-      Resultados da consulta em {{date(reference())}} · {{reembolsos ? obrigacoes().length :
-      parcelas().length}} registro(s) nesta página.
+      {{reembolsos ? obrigacoes().length : parcelas().length}} {{(reembolsos ? obrigacoes().length :
+      parcelas().length)===1?'registro':'registros'}} · {{date(reference())}}
     </div>
     @if (reembolsos) {
     <div class="table-wrap">
@@ -375,7 +382,6 @@
     </div>
     }
     <div class="page-navigation" panel-footer>
-      <small>Consulta de valores e históricos. Nenhuma movimentação é realizada nesta tela.</small>
       <mnr-button
         variant="secondary"
         [disabled]="page === 0 || loading()"

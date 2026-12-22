@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+
 import { DesktopService } from '../../core/desktop.service';
 import { Panel } from '../../shared/ui/panel';
 import { Badge } from '../../shared/ui/badge';
@@ -51,7 +51,7 @@ const labels: Record<
 };
 @Component({
   selector: 'mnr-license',
-  imports: [RouterLink, Panel, Badge, Button, ContentState],
+  imports: [Panel, Badge, Button, ContentState],
   templateUrl: './license.html',
   styleUrl: './license.scss',
 })
@@ -70,7 +70,12 @@ export class LicensePage {
   }
   issuedAt(value: string) {
     const date = new Date(value);
-    return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' }).format(date);
+    return new Intl.DateTimeFormat('pt-BR', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(date);
   }
   async refresh() {
     if (this.busy()) return;

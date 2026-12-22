@@ -1,15 +1,8 @@
 <section class="stack" aria-labelledby="backup-title" [attr.aria-busy]="busy() || restarting()">
-  <div>
-    <h2 id="backup-title">Backup e Restauração</h2>
-    <p>
-      Proteja o banco completo, o histórico e as fotografias atuais dos produtos. Tudo funciona
-      localmente.
-    </p>
-  </div>
+  <h2 class="sr-only" id="backup-title">Backup e Restauração</h2>
   <p class="notice">
-    O arquivo não é criptografado e contém dados comerciais e pessoais. Guarde cópias em mídia ou
-    pasta protegida fora deste computador. Backup não substitui uma política de armazenamento
-    externo seguro.
+    O backup não é criptografado. Guarde os dados pessoais e comerciais em local protegido, fora
+    deste computador.
   </p>
   @if (status()?.resultado; as result) {
   <mnr-card
@@ -43,12 +36,8 @@
   <div class="backup-methods">
     <mnr-panel title="Criar backup completo" icon="download">
       <p>
-        Inclui o SQLite consistente e cada fotografia e miniatura vinculada. Não inclui caches,
-        instalação, outros backups ou relatórios exportados.
-      </p>
-      <p>
-        Escolha um nome novo: arquivos existentes não serão sobrescritos. Use uma pasta segura,
-        pendrive ou disco externo com espaço suficiente.
+        Salve os dados, o histórico e as fotos dos produtos em um arquivo novo. Arquivos existentes
+        serão preservados.
       </p>
       <mnr-button
         icon="download"
@@ -60,16 +49,16 @@
     >
     <mnr-panel title="Restaurar um backup" icon="restore" class="sensitive-panel">
       <p>
-        Primeiro selecione e confira o arquivo. A seleção e a revisão não substituem os dados
-        atuais. Aceita formato 1, schema 5 ou 6. Schema 5 é validado e migrado em uma cópia isolada.
+        Escolha um arquivo para conferir sua compatibilidade e revisar o conteúdo. Nada é
+        substituído nesta etapa.
       </p>
       <mnr-button
         icon="restore"
         id="backup-select"
-        variant="secondary"
+        variant="outline"
         [disabled]="!available || busy() || restarting() || !!status()?.ocupado"
         (pressed)="inspect()"
-        >Selecionar backup para revisão</mnr-button
+        >Selecionar backup</mnr-button
       ></mnr-panel
     >
   </div>
@@ -84,8 +73,9 @@
       <div>
         <dt>Compatibilidade</dt>
         <dd>
-          Formato {{r.formato}} · schema preparado {{r.schema}} · aplicativo {{r.versaoAplicativo}}
-          @if(r.schemaOrigem){ · origem schema {{r.schemaOrigem}}, migrado em staging }
+          Formato {{r.formato}} · versão do banco preparada {{r.schema}} · aplicativo
+          {{r.versaoAplicativo}} @if(r.schemaOrigem){ · banco original {{r.schemaOrigem}},
+          atualizado em uma cópia separada }
         </dd>
       </div>
       <div>
@@ -147,7 +137,6 @@
       >Abrir pasta de proteção</mnr-button
     ></mnr-card
   >
-  <a href="#/configuracoes" class="back-action">Voltar às configurações</a>
 </section>
 @if(confirming()){<mnr-confirm
   [danger]="true"

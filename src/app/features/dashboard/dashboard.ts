@@ -1,3 +1,4 @@
+import { Help } from '../../shared/ui/help';
 import { DateField } from '../../shared/ui/date-field';
 import { Combo } from '../../shared/ui/combo';
 import { Panel } from '../../shared/ui/panel';
@@ -42,6 +43,7 @@ interface DashboardData {
 @Component({
   selector: 'mnr-dashboard',
   imports: [
+    Help,
     DateField,
     Combo,
     Panel,
@@ -88,6 +90,12 @@ export class Dashboard implements OnInit, OnDestroy {
       this.data()?.sales.itens.map((r) => ({
         label: r.competencia,
         value: r.faturamentoLiquidoCentavos,
+        movement: !!(
+          r.vendasConfirmadas ||
+          r.devolucoesRegistradasCentavos ||
+          r.cancelamentosCentavos ||
+          r.estornosDevolucaoCentavos
+        ),
       })) ?? [],
   );
   readonly receiptPoints = computed(
@@ -95,6 +103,7 @@ export class Dashboard implements OnInit, OnDestroy {
       this.data()?.receipts.itens.map((r) => ({
         label: r.competencia,
         value: r.recebidoLiquidoCentavos,
+        movement: !!(r.recebimentosBrutosCentavos || r.estornosRecebimentosCentavos),
       })) ?? [],
   );
   readonly commercialCards = computed(() => {
@@ -106,39 +115,34 @@ export class Dashboard implements OnInit, OnDestroy {
         id: 'revenue',
         label: 'Faturamento comercial líquido',
         value: reais(c.faturamentoLiquidoCentavos),
-        hint: 'Fluxo do período · após correções',
-        link: '/vendas',
+        hint: 'Já descontadas as correções',
       },
       {
         id: 'sales',
         label: 'Vendas confirmadas',
         value: quantityLabel(c.vendasConfirmadas),
-        hint: 'Originais confirmados no período',
-        link: '/vendas',
+        hint: 'No período selecionado',
       },
       {
         id: 'result',
         label: 'Resultado bruto comercial estimado',
         value: reais(c.resultadoBrutoEstimadoCentavos),
-        hint: 'Fluxo do período · não é lucro líquido',
-        link: '/vendas',
+        hint: 'Antes das despesas operacionais',
       },
       {
         id: 'margin',
         label: 'Margem bruta estimada',
         value: percentLabel(c.margemBrutaPontosBase),
-        hint: 'Fluxo do período · denominador positivo',
-        link: '/vendas',
+        hint: 'Sobre o faturamento líquido positivo',
       },
       {
         id: 'ticket',
         label: 'Ticket médio do período',
         value:
           d.summary.coorteVendas.ticketMedioCentavos === null
-            ? 'Não aplicável'
+            ? '—'
             : reais(d.summary.coorteVendas.ticketMedioCentavos),
-        hint: 'Valor líquido atual das vendas do período',
-        link: '/vendas',
+        hint: 'Média das vendas com valor líquido positivo',
       },
     ];
   });
@@ -151,29 +155,25 @@ export class Dashboard implements OnInit, OnDestroy {
         id: 'receipts',
         label: 'Recebimentos líquidos',
         value: reais(s.fluxoFinanceiro.recebidoLiquidoCentavos),
-        hint: 'Fluxo do período · dinheiro recebido',
-        link: '/financeiro/parcelas',
+        hint: 'Recebido no período, após estornos',
       },
       {
         id: 'debt',
         label: 'Saldo a receber',
         value: reais(s.posicaoAtual.contas.exigivelCentavos),
-        hint: 'Posição atual · todo o histórico',
-        link: '/financeiro/parcelas',
+        hint: 'Em aberto hoje',
       },
       {
         id: 'overdue',
         label: 'Total vencido',
         value: reais(s.posicaoAtual.contas.vencidoCentavos),
-        hint: 'Posição atual · vencimento anterior a hoje',
-        link: '/financeiro/parcelas',
+        hint: 'Vencimento anterior a hoje',
       },
       {
         id: 'refund',
         label: 'Reembolsos pendentes',
         value: reais(s.posicaoAtual.reembolsos.pendenteCentavos),
-        hint: 'Posição atual · obrigações ativas',
-        link: '/financeiro/reembolsos',
+        hint: 'Ainda a pagar',
       },
     ];
   });

@@ -77,3 +77,29 @@ li {
 @include primitives.controls;
 @include primitives.tables;
 @include primitives.feedback;
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.filters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+@media (min-width: 1200px) {
+  .filters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .filters:has(#export-start) mnr-combo {
+    grid-column: span 2;
+  }
+  .filters:has(#export-start) .wide {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 740px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}

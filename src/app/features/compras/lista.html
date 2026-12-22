@@ -22,15 +22,21 @@
             <option value="ESTORNADO">Estornado</option>
           </select></label
         >
-        <mnr-combo
-          controlId="compras-fornecedor"
-          label="Fornecedor"
-          [rows]="options()"
-          [query]="search()"
-          [selected]="supplier()"
-          (queried)="options.set([]);search.set($event);findSuppliers()"
-          (picked)="supplier.set($event);load()"
-        />
+        <div class="entity-filter">
+          <mnr-combo
+            controlId="compras-fornecedor"
+            label="Fornecedor"
+            [rows]="options()"
+            [query]="search()"
+            [selected]="supplier()"
+            (queried)="options.set([]);search.set($event);findSuppliers()"
+            (picked)="supplier.set($event);load()"
+          />@if (supplierMore()) {
+          <mnr-button variant="secondary" (pressed)="findSuppliers(true)"
+            >Mais fornecedores</mnr-button
+          >
+          }
+        </div>
         <mnr-date-field
           controlId="compras-inicio"
           label="Data inicial"
@@ -43,20 +49,22 @@
           [value]="fim()"
           (valueChanged)="fim.set($event)"
         />
-        @if (supplierMore()) {
-        <mnr-button variant="secondary" (pressed)="findSuppliers(true)"
-          >Mais fornecedores</mnr-button
-        >
-        }
-        <mnr-button icon="search" [disabled]="loading()" (pressed)="load()"
-          >Atualizar compras</mnr-button
-        >
+
+        <div class="filter-submit">
+          <mnr-button icon="filter" [disabled]="loading()" (pressed)="load()">Filtrar</mnr-button
+          >@if(filtersActive){<mnr-button
+            variant="secondary"
+            [disabled]="loading()"
+            (pressed)="clearFilters()"
+            >Limpar filtros</mnr-button
+          >}
+        </div>
       </div></mnr-panel
     >
   </div>
   <mnr-panel
     title="Compras registradas"
-    description="Documentos da página atual. Selecione um número para consultar."
+    description="Clique no número para ver os detalhes."
     icon="purchases"
     kind="results"
   >
@@ -136,7 +144,9 @@
           </tr>
           } @for (c of r.itens; track c.id) {
           <tr>
-            <td class="col-text"><a [routerLink]="['/compras',c.id]">{{c.numero}}</a></td>
+            <td class="col-text">
+              <a class="document-link" [routerLink]="['/compras',c.id]">{{c.numero}}</a>
+            </td>
             <td class="col-center">{{date(c.dataComercial)}}</td>
             <td class="entity col-center">{{c.contraparteNome || 'Não informado'}}</td>
             <td class="col-center"><mnr-status-badge [status]="c.estado" /></td>

@@ -1,10 +1,10 @@
 @use '../vendas/vendas.scss';
 .financial-filters {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
 }
 .financial-filters > .filter-submit {
-  grid-column: 1 / -1;
+  grid-column: auto;
   display: flex;
   justify-content: start;
 }
@@ -61,21 +61,19 @@ h3,
 p {
   overflow-wrap: anywhere;
 }
-@media (max-width: 1200px) {
+@media (max-width: 980px) {
   .financial-filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 720px) {
   .financial-filters {
     grid-template-columns: 1fr;
   }
-  .financial-filters > .filter-submit {
-    grid-column: auto;
-    grid-template-rows: auto;
-    justify-content: start;
-  }
-  .filter-submit::before {
-    display: none;
-  }
+}
+.financial-filters:has(#financeiro-de) .filter-submit {
+  grid-column: auto;
+}
+.financial-filters:not(:has(#financeiro-de)) .filter-submit {
+  grid-column: 1/-1;
 }

@@ -133,9 +133,10 @@ export function createCatalogService(db: Database.Database, appVersion: string) 
           ? " OR instr(replace(replace(replace(replace(replace(replace(telefone,' ',''),'(',''),')',''),'-',''),'+',''),'.',''),@document)>0"
           : '')
       : '';
+    const balance = '(SELECT quantidade FROM saldos_estoque WHERE produto_id=produtos.id)';
     const stock =
       table === 'produtos' && active(value['comEstoque']) === true
-        ? ', (SELECT quantidade FROM saldos_estoque WHERE produto_id=produtos.id) AS saldoEstoque'
+        ? ', ' + balance + ' AS saldoEstoque'
         : '';
     const isActive = active(value['ativo']);
     const limit = value['limite'] === undefined ? 50 : integer(value['limite'], 'limite', 1, 200);
@@ -152,8 +153,10 @@ export function createCatalogService(db: Database.Database, appVersion: string) 
       'categoria_id',
       'unidade_comercial',
       'preco_venda_centavos',
+      balance,
       'ativo',
     ]);
+    if (!stock) delete columns['saldoEstoque'];
     columns['marca'].order = '(SELECT m.nome_chave FROM marcas m WHERE m.id=produtos.marca_id)';
     columns['categoria'].order =
       '(SELECT c.nome_chave FROM categorias c WHERE c.id=produtos.categoria_id)';

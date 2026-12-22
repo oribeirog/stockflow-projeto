@@ -5,22 +5,22 @@
 .product-list-table {
   --columns-min-width: 1040px;
   .column-product {
-    width: 21%;
+    width: 20%;
   }
   .column-brand {
     width: 12%;
   }
   .column-category {
-    width: 13%;
+    width: 11%;
   }
   .column-unit {
-    width: 8%;
+    width: 9%;
   }
   .column-stock {
-    width: 7%;
+    width: 10%;
   }
   .column-price {
-    width: 11%;
+    width: 10%;
   }
   .column-status {
     width: 10%;
@@ -51,4 +51,14 @@
     justify-content: center;
     align-items: center;
   }
+}
+
+.product-list-table .product-info {
+  min-width: 0;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.product-list-table th[data-column='saldoEstoque'] {
+  padding-inline: 2px;
 }

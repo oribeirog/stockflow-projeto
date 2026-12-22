@@ -1,6 +1,10 @@
 <section class="stack" [attr.aria-label]="'Editor de ' + contexto.singular">
   <div class="document-toolbar">
-    <a [routerLink]="contexto.path" class="back-action">← Voltar à listagem</a>
+    @if(loading() || (id!==undefined&&!pessoa())){<a
+      [routerLink]="contexto.path"
+      class="back-action"
+      >Voltar à listagem</a
+    >}
     <h2>{{pessoa() ? 'Editar ' : 'Cadastrar '}}{{contexto.singular}}</h2>
     @if (pessoa(); as p) {<mnr-badge [tone]="p.ativo ? 'success' : 'neutral'"
       >{{p.ativo ? 'Ativo' : 'Inativo'}}</mnr-badge
@@ -28,13 +32,10 @@
   } @if (busy()) {
   <p role="status">Salvando. Aguarde a confirmação…</p>
   } @if (uncertain()) {
-  <p role="status">
-    A intenção original foi preservada. Repita a confirmação sem alterar os dados.
-  </p>
+  <p role="status">Confira a gravação novamente sem alterar os dados.</p>
   } @if (blocked()) {
   <p role="alert">
-    A chave da operação apresentou conflito. Não é seguro criar outra intenção automaticamente.
-    Preserve esta tela e investigue a inconsistência.
+    Não foi possível confirmar a gravação. Preserve esta tela e investigue a inconsistência.
   </p>
   } @if (refreshFailed()) {<mnr-button
     variant="secondary"
@@ -45,52 +46,43 @@
   <form novalidate (submit)="$event.preventDefault(); save()" class="editor-layout">
     <p class="editor-wide">Campos com * são obrigatórios. CPF e CNPJ são opcionais.</p>
     @for (group of groups; track group.title) {
-    <fieldset
-      [disabled]="locked"
-      [class.editor-wide]="group.title === 'Identificação' || group.title === 'Observações'"
-    >
-      <legend>
-        @if(group.title==='Endereço'){<label
+    <fieldset [disabled]="locked" [class.editor-wide]="group.title === 'Identificação'">
+      <legend>{{group.title}}</legend>
+      <div class="form-grid">
+        @for (field of group.fields; track field.key) { @if(field.key==='endereco'){<label
+          class="wide address-toggle"
           ><input
             type="checkbox"
-            [disabled]="locked"
             [checked]="address()"
             (change)="address.set(!address())"
             [attr.aria-expanded]="address()"
           />
           Informar endereço</label
-        >}@else{ {{group.title}} }
-      </legend>
-      <div class="form-grid" [hidden]="group.title==='Endereço'&&!address()">
-        @if (group.title === 'Identificação') {
-        <div class="person-type">
-          <label for="pessoa-tipoPessoa">Tipo de pessoa</label
-          ><select
-            id="pessoa-tipoPessoa"
-            [value]="form().tipoPessoa"
-            [attr.aria-invalid]="errors()['tipoPessoa'] ? 'true' : null"
-            aria-describedby="pessoa-tipoPessoa-error"
-            (change)="update('tipoPessoa', $any($event.target).value)"
-          >
-            <option value="">Não informado</option>
-            <option value="PF">Pessoa física (PF)</option>
-            <option value="PJ">Pessoa jurídica (PJ)</option>
-          </select>
-          <p id="pessoa-tipoPessoa-error" class="field-error">{{errors()['tipoPessoa'] || ''}}</p>
+        >}
+        <div
+          [hidden]="field.key==='endereco'&&!address()"
+          [class.wide]="field.key==='endereco'||field.key==='observacoes'"
+        >
+          <mnr-field
+            [hideLabel]="field.key==='observacoes'"
+            [controlId]="'pessoa-'+field.key"
+            [label]="field.key==='nome' && contexto.singular==='fornecedor'?'Nome / Razão social':field.label"
+            [mask]="field.key==='documento'?'document':''"
+            [value]="form()[field.key]"
+            [required]="field.key === 'nome'"
+            [maxLength]="field.max"
+            [multiline]="field.key === 'endereco' || field.key === 'observacoes'"
+            [error]="errors()[field.key] || ''"
+            (valueChanged)="update(field.key, $event)"
+          />
+          @if(field.key==='documento'){
+          <div role="status">
+            @if(form().documento && form().tipoPessoa){<span class="person-type"
+              >{{form().tipoPessoa==='PJ'?'Pessoa jurídica':'Pessoa física'}}</span
+            >}
+          </div>
+          }
         </div>
-        } @for (field of group.fields; track field.key) {
-        <mnr-field
-          [class.wide]="field.key === 'endereco' || field.key === 'observacoes'"
-          [controlId]="'pessoa-'+field.key"
-          [label]="field.key==='nome' && contexto.singular==='fornecedor'?'Nome / Razão social':field.label"
-          [mask]="field.key==='documento'?(form().tipoPessoa==='PJ'?'cnpj':'document'):''"
-          [value]="form()[field.key]"
-          [required]="field.key === 'nome'"
-          [maxLength]="field.max"
-          [multiline]="field.key === 'endereco' || field.key === 'observacoes'"
-          [error]="errors()[field.key] || ''"
-          (valueChanged)="update(field.key, $event)"
-        />
         } @if (group.title === 'Identificação' && contexto.singular==='cliente') {
         <mnr-date-field
           controlId="pessoa-dataNascimento"
@@ -107,7 +99,7 @@
     <div class="person-editor-footer editor-wide">
       @if (pessoa()) {
       <fieldset [disabled]="locked">
-        <legend>Justificativa</legend>
+        <legend>Alteração do cadastro</legend>
         <mnr-field
           controlId="pessoa-motivo"
           label="Justificativa da alteração"

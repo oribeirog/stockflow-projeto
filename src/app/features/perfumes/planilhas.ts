@@ -1,5 +1,4 @@
 import { Panel } from '../../shared/ui/panel';
-import { Icon } from '../../shared/ui/icon';
 import { Component, HostListener, inject, output, signal } from '@angular/core';
 import { DesktopService } from '../../core/desktop.service';
 import { Button } from '../../shared/ui/button';
@@ -7,26 +6,27 @@ import { Card } from '../../shared/ui/card';
 import type { PreviaCatalogo } from '../../../../shared/planilhas-catalogo';
 @Component({
   selector: 'mnr-planilhas-catalogo',
-  imports: [Button, Card, Panel, Icon],
+  imports: [Button, Card, Panel],
   template: `<mnr-card class="tools-card">
-    <div class="tools-toolbar">
-      <div class="tools-heading">
-        <mnr-icon name="reports" />
-        <div>
-          <h3>Planilhas do catálogo</h3>
-          <small>Modelo, importação e exportação</small>
-        </div>
-      </div>
+    <section class="sheet-block">
+      <h3>Importar</h3>
+      <p>
+        Preencha a aba Produtos do modelo XLSX e confira a prévia antes de confirmar. Até 5.000
+        produtos e 8 MiB. O estoque, os custos e as fotos não serão alterados.
+      </p>
       <div class="actions">
         <mnr-button [disabled]="locked()" variant="secondary" icon="download" (pressed)="model()"
           >Baixar modelo XLSX</mnr-button
-        >
-        <mnr-button variant="secondary" [disabled]="locked()" icon="upload" (pressed)="select()"
+        ><mnr-button [disabled]="locked() || !!preview()" icon="upload" (pressed)="select()"
           >Importar planilha</mnr-button
         >
-        <div>
-          <label class="sr-only" for="catalogo-formato">Formato de exportação</label
-          ><select
+      </div>
+    </section>
+    <section class="sheet-block">
+      <h3>Exportar</h3>
+      <div class="actions">
+        <label
+          >Formato<select
             id="catalogo-formato"
             [disabled]="locked()"
             [value]="format()"
@@ -34,20 +34,16 @@ import type { PreviaCatalogo } from '../../../../shared/planilhas-catalogo';
           >
             <option value="xlsx">XLSX</option>
             <option value="csv">CSV UTF-8</option>
-          </select>
-        </div>
-        <mnr-button [disabled]="locked()" variant="secondary" icon="download" (pressed)="export()"
-          >Exportar catálogo<span class="sr-only"> completo</span></mnr-button
+          </select></label
+        >
+        <mnr-button [disabled]="locked()" variant="outline" icon="download" (pressed)="export()"
+          >Exportar catálogo</mnr-button
         >
       </div>
-    </div>
-    <details class="tools-help">
-      <summary>Orientações para usar planilhas</summary>
-      <p>
-        Baixe o modelo, confira a prévia e confirme o lote. A planilha não altera saldo de estoque,
-        custos ou fotografias. Limite: 5000 produtos e 8 MiB.
-      </p>
-    </details>
+    </section>
+    @if (preview()) {
+      <p>Confirme ou cancele a importação antes de fechar.</p>
+    }
     @if (busy()) {
       <p role="status">Processando a planilha. Aguarde a conclusão.</p>
     }
@@ -137,7 +133,7 @@ import type { PreviaCatalogo } from '../../../../shared/planilhas-catalogo';
               </tbody>
             </table>
           </div>
-          <div class="actions">
+          <div class="actions pagination">
             <mnr-button
               variant="secondary"
               [disabled]="page() === 0"
@@ -193,41 +189,22 @@ import type { PreviaCatalogo } from '../../../../shared/planilhas-catalogo';
       display: block;
       min-width: 0;
     }
-    .tools-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .tools-heading {
-      display: flex;
-      align-items: center;
+    .sheet-block {
+      display: grid;
       gap: 12px;
+      padding: 12px 0;
     }
-    .tools-heading > mnr-icon {
-      width: 32px;
-      height: 32px;
-      flex-basis: 32px;
-      color: var(--focus);
+    .sheet-block + .sheet-block {
+      border-top: 1px solid var(--border);
     }
-    mnr-card.tools-card {
-      padding: 16px 20px;
-      gap: 10px;
+    .sheet-block label {
+      display: grid;
+      gap: 6px;
+      margin: 0;
     }
-    .tools-heading small {
-      color: var(--text-secondary);
-      font-size: 13px;
-    }
-    .tools-help {
-      font-size: 13px;
-    }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
+    .sheet-block select {
+      min-height: var(--control-height);
+      width: 170px;
     }
     .preview {
       display: grid;
@@ -310,7 +287,7 @@ export class PlanilhasCatalogo {
     return this.busy() || this.uncertain();
   }
   canLeave() {
-    return !this.locked();
+    return !this.locked() && !this.preview();
   }
   @HostListener('window:beforeunload', ['$event']) unload(e: BeforeUnloadEvent) {
     if (!this.canLeave()) {

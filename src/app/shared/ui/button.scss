@@ -3,12 +3,7 @@
   max-width: 100%;
   min-width: 0;
 }
-:host-context(.person-editor-actions) {
-  display: block;
-  button {
-    width: 100%;
-  }
-}
+
 button {
   display: inline-flex;
   align-items: center;
@@ -41,21 +36,30 @@ button {
   &.secondary:active:not(:disabled) {
     background: var(--selection);
   }
-  &.tertiary {
-    background: transparent;
-    color: var(--text-secondary);
-    border-color: transparent;
-  }
+
   &.tertiary:hover:not(:disabled) {
     background: var(--surface-raised);
     color: var(--text);
   }
+  &.outline,
+  &.danger,
+  &.tertiary {
+    background: var(--surface);
+    border-color: currentColor;
+    color: var(--focus);
+  }
+  &.tertiary {
+    color: var(--text-secondary);
+    border-color: var(--control-border);
+  }
+  &.outline:hover:not(:disabled) {
+    background: var(--info-soft);
+  }
   &.danger {
-    background: var(--danger-action);
-    color: #fff;
+    color: var(--error);
   }
   &.danger:hover:not(:disabled) {
-    background: var(--danger-hover);
+    background: var(--error-soft);
   }
   &:disabled {
     background: var(--surface-raised);

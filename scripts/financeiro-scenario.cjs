@@ -183,15 +183,15 @@ module.exports = async function scenario({ evaluate, ids, capture, keyboard, rel
   await navigate('financeiro/parcelas');
   await until(`!!document.querySelector('#financeiro-venda')`);
   await fill('financeiro-venda', '999999');
-  await button('Consultar financeiro');
+  await button('Filtrar');
   await until(`document.querySelector('main').innerText.includes('Nenhuma parcela')`);
   await fill('financeiro-de', '2026-02-30');
-  await button('Consultar financeiro');
+  await button('Filtrar');
   await until(`!!document.querySelector('.feedback')`);
   assert.equal(await evaluate(`document.activeElement.className`), 'feedback');
   await fill('financeiro-de', '');
   await fill('financeiro-venda', '');
-  await button('Consultar financeiro');
+  await button('Filtrar');
   await until(`document.querySelectorAll('tbody tr').length===25`);
   await navigate('financeiro/vendas/' + ids.integrated);
   await until(`!!document.querySelector('[data-financial="valorOriginalCentavos"]')`);

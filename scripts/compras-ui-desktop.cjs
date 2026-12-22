@@ -163,7 +163,10 @@ async function verify(win) {
   assert.equal(forms.length, 2);
   const pix = forms.find((f) => f.nome === 'Pix'),
     cash = forms.find((f) => f.nome === 'Dinheiro');
-  await button('Consultar / editar Pix');
+  await evaluate(
+    `Array.from(document.querySelectorAll('mnr-formas-pagamento tbody tr')).find(row=>row.cells[0].textContent.trim()==='Pix').querySelector('button').click()`,
+  );
+  await until('!!document.querySelector("#forma-ativa")');
   await click('#forma-ativa');
   await fill('#forma-motivo', 'Inativar');
   await button('Salvar forma');
@@ -175,7 +178,10 @@ async function verify(win) {
   );
   await fill('mnr-formas-pagamento select', 'false');
   await until(`document.querySelector('mnr-formas-pagamento').innerText.includes('Pix')`);
-  await button('Consultar / editar Pix');
+  await evaluate(
+    `Array.from(document.querySelectorAll('mnr-formas-pagamento tbody tr')).find(row=>row.cells[0].textContent.trim()==='Pix').querySelector('button').click()`,
+  );
+  await until('!!document.querySelector("#forma-ativa")');
   await click('#forma-ativa');
   await fill('#forma-motivo', 'Reativar');
   await button('Salvar forma');
@@ -183,11 +189,12 @@ async function verify(win) {
   await until(`!document.querySelector('#forma-nome')`);
   await button('Voltar à compra');
   await until(`!document.querySelector('mnr-formas-pagamento')`);
-  await until(`!!document.querySelector('#compra-fornecedor option[value="${supplier.id}"]')`);
-  await fill('#compra-fornecedor', String(supplier.id));
-  await until(`!!document.querySelector('#compra-produto option[value="${p1.id}"]')`);
-  await fill('#compra-produto', String(p1.id));
-  await fill('#compra-produto', String(p2.id));
+  await click('#compra-fornecedor');
+  await click('#compra-fornecedor-option-' + supplier.id);
+  for (const p of [p1, p2]) {
+    await click('#compra-produto-busca');
+    await click('#compra-produto-busca-option-' + p.id);
+  }
   await fill('#item-q-0', '3');
   await fill('#item-v-0', '1,01');
   await fill('#item-t-0', 'PONTOS_BASE');
@@ -196,7 +203,7 @@ async function verify(win) {
   await fill('#compra-desconto', '0,01');
   await fill('#compra-frete', '0,05');
   await fill('#compra-despesas', '0,03');
-  await fill('#compra-motivo', 'Compra UI');
+  assert.equal(await evaluate(`!!document.querySelector('#compra-motivo')`), false);
   await click('nav a[href="#/dashboard"]');
   await until(
     `document.querySelector('mnr-confirm dialog[open]')?.innerText.includes('Sair da compra')`,
@@ -205,20 +212,15 @@ async function verify(win) {
   await until(`!document.querySelector('mnr-confirm dialog[open]')`);
   assert.equal(await evaluate('location.hash'), '#/compras/nova');
   await button('Salvar rascunho');
-  await until(
-    `document.querySelector('mnr-compra-editor').innerText.includes('Total oficial: R$ 4,81')`,
-  );
+  await until(`document.querySelector('mnr-compra-editor').innerText.includes('Total: R$ 4,81')`);
   const saved = (await api('window.mnrApi.compras.listar({})')).itens[0];
   const savedVersion = (await api(`window.mnrApi.compras.obter(${saved.id})`)).versao;
   await button('Voltar às compras');
   await evaluate(`location.hash='#/compras/${saved.id}'`);
-  await until(`!!document.querySelector('#compra-motivo')`);
-  assert.equal(
-    await evaluate(`document.querySelector('#compra-fornecedor').value`),
-    String(supplier.id),
+  await until(
+    `document.querySelector('#compra-fornecedor')?.value.includes(${JSON.stringify(supplier.nome)})`,
   );
-  assert.equal(await evaluate(`document.querySelector('#compra-motivo').value`), '');
-  assert.equal(await evaluate(`document.querySelector('#compra-motivo').required`), false);
+  assert.equal(await evaluate(`!!document.querySelector('#compra-motivo')`), false);
   await button('Adicionar pagamento');
   await fill('#pagamento-forma-0', String(pix.id));
   await fill('#pagamento-valor-0', '2,00');
@@ -294,7 +296,7 @@ async function verify(win) {
   await button('Salvar e revisar compra');
   await until(`!!document.querySelector('[aria-label="Revisão pronta"]')`);
   await capture('compras');
-  await fill('#compra-motivo', '');
+  assert.equal(await evaluate(`!!document.querySelector('#compra-motivo')`), false);
   await button('Salvar e revisar compra');
   await until(`!!document.querySelector('[aria-label="Revisão pronta"]')`);
   const original = ipcMain._invokeHandlers.get('compras:confirmar'),
@@ -343,10 +345,11 @@ async function verify(win) {
   assert.equal((await api(`window.mnrApi.estoque.obter(${p2.id})`)).quantidade, 1);
   await button('Voltar às compras');
   await click('a[href="#/compras/nova"]');
-  await fill('#compra-motivo', 'Descartar teste');
+  await until(`!!document.getElementById('compra-observacoes')`);
   await button('Salvar rascunho');
   await until(`document.querySelector('mnr-compra-editor').innerText.includes('Rascunho salvo')`);
   await button('Descartar rascunho');
+  await fill('#confirm-reason', 'Descartar teste');
   await button('Confirmar');
   await until(
     `document.querySelector('mnr-compra-editor mnr-status-badge[data-status="DESCARTADO"]')?.textContent.trim()==='Descartado'`,

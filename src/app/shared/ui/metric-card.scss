@@ -85,3 +85,7 @@ p {
     flex-basis: 44px;
   }
 }
+:host([data-tone='warning']),
+:host([data-tone='error']) {
+  border-left: 4px solid var(--metric-color);
+}
