@@ -7,13 +7,13 @@ import { Button } from '../../shared/ui/button';
   imports: [Panel, Button],
   template: ` @if (client.state(); as s) {
     <mnr-panel
-      title="Backup recorrente por dias de uso"
+      title="Backup a cada 3 dias de uso"
       headingId="recurring-backup-title"
       icon="restore"
     >
       <p>
-        Uma cópia é obrigatória a cada três dias distintos de utilização. Desabilitar a execução
-        automática não desativa a obrigação nem os avisos.
+        O backup continua obrigatório a cada três dias de uso, mesmo com a execução automática
+        desligada.
       </p>
       <p id="recurring-backup-state" role="status">
         <strong>{{ label(s.estado) }}</strong> · {{ s.dias }} dia(s) desde a última cópia válida ·
@@ -21,8 +21,8 @@ import { Button } from '../../shared/ui/button';
       </p>
       @if (s.devido) {
         <p class="notice">
-          Seu backup de segurança está pendente. Complete uma cópia válida. Se a mídia estiver
-          indisponível, você pode continuar temporariamente; a obrigação permanece visível.
+          Se o dispositivo de backup estiver indisponível, você pode adiar a cópia temporariamente.
+          Ela continuará pendente.
         </p>
       }
       @if (s.erro) {
@@ -67,7 +67,7 @@ import { Button } from '../../shared/ui/button';
           />
           Execução automática habilitada</label
         >
-        <label for="recurring-backup-retention">Cópias automáticas verificadas a conservar</label>
+        <label for="recurring-backup-retention">Cópias automáticas a manter</label>
         <select
           id="recurring-backup-retention"
           [value]="s.retencao"
@@ -79,24 +79,23 @@ import { Button } from '../../shared/ui/button';
           <option value="30">30</option>
         </select>
         <div class="row">
-          <mnr-button id="recurring-backup-folder" variant="secondary" (pressed)="choose()"
-            >Selecionar ou alterar pasta</mnr-button
+          <mnr-button id="recurring-backup-folder" variant="outline" (pressed)="choose()"
+            >Selecionar pasta</mnr-button
           >
           <mnr-button id="recurring-backup-run" (pressed)="run()">Realizar backup agora</mnr-button>
           @if (s.devido) {
             <mnr-button variant="secondary" (pressed)="client.defer('MIDIA_INDISPONIVEL')"
-              >Continuar — mídia indisponível</mnr-button
+              >Adiar backup (mídia indisponível)</mnr-button
             >
           }
         </div>
       </fieldset>
       <p>
-        Recomendamos mídia ou unidade independente. Outra pasta no mesmo disco não protege contra
-        falha física desse disco. A retenção só remove cópias automáticas próprias verificadas;
-        nunca cópias manuais ou proteções pré-restauração.
+        Prefira outro disco para se proteger de falhas. A retenção só remove cópias automáticas
+        verificadas. Backups manuais e proteções de restauração são preservados.
       </p>
       @if (client.busy() || s.estado === 'executando') {
-        <p role="status">Preparando ou verificando a proteção. Não há percentual estimado.</p>
+        <p role="status">Preparando e verificando o backup…</p>
       }
       @if (client.message()) {
         <p role="status" tabindex="-1" id="recurring-backup-message">{{ client.message() }}</p>
@@ -160,7 +159,14 @@ import { Button } from '../../shared/ui/button';
       gap: 12px;
     }
     select {
+      width: 7rem;
+      min-height: var(--control-height);
       max-width: 100%;
+      border: 1px solid var(--control-border);
+      border-radius: var(--radius-control);
+      background: var(--control-background);
+      color: var(--text);
+      padding: 8px;
     }
     input[type='checkbox'] {
       width: 20px;

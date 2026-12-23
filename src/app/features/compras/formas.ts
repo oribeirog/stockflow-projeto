@@ -1,3 +1,5 @@
+import { Panel } from '../../shared/ui/panel';
+import { Badge } from '../../shared/ui/badge';
 import { Component, HostListener, OnInit, OnDestroy, inject, signal, output } from '@angular/core';
 import { FormasPagamentoService } from '../../core/cadastros/formas-pagamento.service';
 import { GravacaoEstado } from '../../core/cadastros/estado';
@@ -8,7 +10,7 @@ import { Confirm } from '../../shared/ui/confirm';
 
 @Component({
   selector: 'mnr-formas-pagamento',
-  imports: [Button, Field, Confirm],
+  imports: [Panel, Badge, Button, Field, Confirm],
   templateUrl: './formas.html',
   styleUrl: './compras.scss',
 })
@@ -33,7 +35,9 @@ export class FormasPagamento implements OnInit, OnDestroy {
   readonly active = signal(true);
   readonly reason = signal('');
   readonly confirmation = signal(false);
+  readonly discarding = signal(false);
   page = 0;
+  private appliedSearch = '';
   private sequence = 0;
   private destroyed = false;
   private intention?: GravacaoEstado<Referencia, EntradaReferencia>;
@@ -44,11 +48,12 @@ export class FormasPagamento implements OnInit, OnDestroy {
     this.destroyed = true;
     ++this.sequence;
   }
-  async load(page = 0) {
+  async load(page = 0, apply = true) {
+    if (apply) this.appliedSearch = this.search();
     const seq = ++this.sequence;
     this.loading.set(true);
     const r = await this.service.listar({
-      busca: this.search(),
+      busca: this.appliedSearch,
       ativo: this.status() === '' ? undefined : this.status() === 'true',
       limite: 26,
       deslocamento: page * 25,
@@ -86,6 +91,7 @@ export class FormasPagamento implements OnInit, OnDestroy {
     }
     this.reason.set('');
     this.editing.set(true);
+    setTimeout(() => document.getElementById('forma-nome')?.focus());
     this.dirty.set(false);
   }
   change() {
@@ -156,6 +162,11 @@ export class FormasPagamento implements OnInit, OnDestroy {
     await this.load();
   }
   cancel() {
+    if (this.dirty() && !this.discarding()) {
+      this.discarding.set(true);
+      return;
+    }
+    this.discarding.set(false);
     if (this.locked() || this.busy()) return;
     this.editing.set(false);
     this.dirty.set(false);

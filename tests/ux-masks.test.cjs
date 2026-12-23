@@ -53,3 +53,50 @@ test('CPF e CNPJ somente completos e verificados definem tipo', () => {
   );
   assert.equal(masks.editMask('12.ABC.345/01DE-35', 'cnpj', 16, 18, 'insertText', 'XY'), null);
 });
+
+test('Indicação de pessoa acompanha letras, substituição e exclusão parcial sem dispensar os verificadores', () => {
+  for (const [doc, expected] of [
+    ['', null],
+    ['529.982', null],
+    ['529.982.247-25', 'PF'],
+    ['12.a', 'PJ'],
+    ['12.ABC.345/01DE-3', 'PJ'],
+    ['042520110001', 'PJ'],
+    ['04.252.011/0001-10', 'PJ'],
+  ]) {
+    assert.equal(masks.documentKind(doc), expected);
+  }
+  let input = '529.982.247-25';
+  input = masks.editMask(
+    input,
+    'document',
+    0,
+    input.length,
+    'insertFromPaste',
+    '12.abc.345/01de-35',
+  ).value;
+  assert.equal(masks.personType(input), 'PJ');
+  const partial = masks.editMask(
+    input,
+    'document',
+    input.length,
+    input.length,
+    'deleteContentBackward',
+  ).value;
+  assert.equal(partial, '12.ABC.345/01DE-3');
+  assert.equal(masks.personType(partial), null);
+  assert.equal(
+    masks.editMask(partial, 'document', partial.length, partial.length, 'insertText', 'A'),
+    null,
+  );
+  assert.equal(
+    masks.editMask(input, 'document', 3, 4, 'insertText', 'z').value,
+    '12.ZBC.345/01DE-35',
+  );
+  assert.equal(
+    masks.personType(
+      masks.editMask(input, 'document', 0, input.length, 'insertFromPaste', '52998224725').value,
+    ),
+    'PF',
+  );
+});

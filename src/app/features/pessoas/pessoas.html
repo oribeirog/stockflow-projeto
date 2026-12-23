@@ -14,7 +14,7 @@
             type="search"
             maxlength="200"
             [value]="search()"
-            (input)="searching($any($event.target).value)"
+            (input)="search.set($any($event.target).value)"
             [placeholder]="'Pesquisar ' + contexto.plural"
           />
         </div>
@@ -30,7 +30,7 @@
             <option value="all">Todos</option>
           </select>
         </div>
-        <mnr-button type="submit" icon="search">Pesquisar</mnr-button>
+        <mnr-button type="submit" icon="filter">Filtrar</mnr-button>
       </div></mnr-panel
     >
   </form>
@@ -52,16 +52,6 @@
       [description]="state.erro.message"
       ><mnr-button (pressed)="load()">Tentar novamente</mnr-button></mnr-content-state
     >
-    } @else if (!rows().length) {
-    <mnr-content-state
-      kind="empty"
-      [title]="'Nenhum ' + contexto.singular + ' encontrado'"
-      description="Cadastre ou ajuste a pesquisa e a situação."
-    >
-      @if(first()){<a class="action-link" [routerLink]="[contexto.path,'novo']"
-        ><mnr-icon name="add" />Cadastrar primeiro {{contexto.singular}}</a
-      >}</mnr-content-state
-    >
     } @else {
     <div class="table-wrap" role="region" aria-label="Pessoas cadastradas" tabindex="0">
       <table>
@@ -78,7 +68,23 @@
           </tr>
         </thead>
         <tbody>
-          @for (p of rows(); track p.id) {
+          @if(!rows().length){
+          <tr>
+            <td colspan="5">
+              <mnr-content-state
+                kind="empty"
+                [title]="'Nenhum ' + contexto.singular + ' encontrado'"
+                description="Cadastre ou ajuste a pesquisa e a situação."
+              >
+                @if(first()){<a
+                  class="nav-action outline-link"
+                  [routerLink]="[contexto.path,'novo']"
+                  ><mnr-icon name="add" />Cadastrar primeiro {{contexto.singular}}</a
+                >}</mnr-content-state
+              >
+            </td>
+          </tr>
+          } @for (p of rows(); track p.id) {
           <tr>
             <td data-label="Nome" class="col-text">
               <strong>{{p.nome}}</strong><small>ID {{p.id}}</small>
@@ -107,6 +113,7 @@
                   ><mnr-icon name="edit" />Editar</a
                 ><a
                   [routerLink]="[contexto.path, p.id, 'editar']"
+                  [class.danger-link]="p.ativo"
                   [queryParams]="{acao:'situacao'}"
                   [attr.aria-label]="(p.ativo ? 'Inativar ' : 'Reativar ') + p.nome"
                   >{{p.ativo ? 'Inativar' : 'Reativar'}}</a

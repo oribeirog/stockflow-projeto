@@ -1,5 +1,4 @@
 <div class="stack reports">
-  <p>Escolha um modelo, revise os critérios e salve um arquivo Excel ou PDF. Funciona offline.</p>
   @if (contexto()) {
   <p class="notice">{{contexto()}}</p>
   }
@@ -60,7 +59,7 @@
             >Mais clientes</mnr-button
           >} } @if(produtoPermitido()) {
           <div>
-            <label for="export-product">Produto ID (opcional)</label
+            <label for="export-product">Número do produto (opcional)</label
             ><input
               id="export-product"
               type="text"
@@ -71,7 +70,7 @@
           </div>
           } @if(modelo()==='MOVIMENTOS') {
           <div>
-            <label for="export-method">Forma de pagamento ID (opcional)</label
+            <label for="export-method">Número da forma de pagamento (opcional)</label
             ><input
               id="export-method"
               type="text"
@@ -96,7 +95,7 @@
           </div>
           } @if(modelo()==='CONTAS'||modelo()==='REEMBOLSOS') {
           <div>
-            <label for="export-sale">Venda ID (opcional)</label
+            <label for="export-sale">Número da venda (opcional)</label
             ><input
               id="export-sale"
               type="text"
@@ -165,12 +164,15 @@
           </div>
           }
         </div>
-        <p class="hint">
-          Deixe os filtros opcionais em branco para incluir todos. Clientes e produtos inativos
-          continuam consultáveis. Intervalos comerciais: até 366 dias. Máximo de {{limite}}
-          registros por arquivo.
-        </p>
-        <mnr-button type="submit" [disabled]="service.busy()">Revisar relatório</mnr-button>
+        <div class="report-actions">
+          <mnr-button type="submit" [disabled]="service.busy()">Revisar relatório</mnr-button
+          ><mnr-help label="Regras e limites dos relatórios"
+            ><p>
+              Filtros em branco incluem todos os registros, inclusive clientes e produtos inativos.
+              Escolha até 366 dias. Cada arquivo aceita até {{limite}} registros.
+            </p></mnr-help
+          >
+        </div>
       </fieldset></mnr-panel
     >
   </form>
@@ -183,8 +185,8 @@
       }
     </ul>
     <p>
-      Formato: {{r.formato.toUpperCase()}}. Todos os registros filtrados serão incluídos em uma
-      visão consistente dos dados. Os saldos continuam atuais.
+      Formato: {{r.formato.toUpperCase()}}. O arquivo inclui todos os resultados filtrados. Os
+      saldos continuam atuais.
     </p>
     <p>
       Escolha um nome novo. Arquivos existentes não serão substituídos. O diálogo pode ser cancelado

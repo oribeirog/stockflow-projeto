@@ -41,6 +41,25 @@ test('Períodos inclusivos e estoque consultam dados salvos sem alterar o saldo 
     assert.throws(() => service.listar({ inicio: '2026-11-02', fim: day }));
   }
   assert.equal(catalog.listProducts({ comEstoque: true, busca: 'CICLO' })[0].saldoEstoque, 7);
+  for (const direction of ['asc', 'desc']) {
+    const rows = catalog.listProducts({
+      comEstoque: true,
+      tabela: {
+        sort: { field: 'saldoEstoque', direction },
+        filters: { saldoEstoque: { min: 7, max: 7 } },
+      },
+    });
+    assert.ok(rows.length > 0);
+    assert.ok(rows.every((p) => p.saldoEstoque === 7));
+  }
+  assert.equal(
+    catalog.listProducts({
+      comEstoque: true,
+      busca: 'CICLO',
+      tabela: { filters: { saldoEstoque: { max: 6 } } },
+    }).length,
+    0,
+  );
   const report = coletarDocumento(db, { modelo: 'CONTAS', filtros: {} }, clock);
   const label = 'Saldo exigível atual';
   assert.equal(report.secoes[0].linhas.find((r) => r[0].includes(label))[1].valor, 30000);

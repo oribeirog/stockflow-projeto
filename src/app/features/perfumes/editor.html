@@ -31,28 +31,34 @@
       <legend>{{group.title}}</legend>
       <div class="form-grid" [class.product-values]="group.title==='Cadastro comercial'">
         @for (field of group.fields; track field.key) {
-        <mnr-field
-          [class.wide]="field.multiline || field.key === 'nome'"
-          [controlId]="'produto-'+field.key"
-          [label]="field.label"
-          [mask]="field.key==='preco'?'money':''"
-          [value]="form()[field.key]"
-          [required]="!!field.required"
-          [readonly]="field.key === 'sku' && !!product()"
-          [maxLength]="field.max"
-          [hint]="field.hint || ''"
-          [inputMode]="field.mode || 'text'"
-          [multiline]="!!field.multiline"
-          [error]="errors()[field.key] || ''"
-          (valueChanged)="update(field.key,$event)"
-        />
-        @if(field.key==='sku'&&!product()){<mnr-button
-          class="auto-sku"
-          variant="secondary"
-          [disabled]="locked"
-          (pressed)="generateSku()"
-          >Gerar automático</mnr-button
-        >} } @if (group.title === 'Cadastro comercial') {
+        <div
+          [class.wide]="field.multiline || field.key==='nome'"
+          [class.sku-group]="field.key==='sku'&&!product()"
+        >
+          <mnr-field
+            [hideLabel]="field.key==='descricao'"
+            [controlId]="'produto-'+field.key"
+            [label]="field.label"
+            [mask]="field.key==='preco'?'money':''"
+            [value]="form()[field.key]"
+            [required]="!!field.required"
+            [readonly]="field.key === 'sku' && !!product()"
+            [maxLength]="field.max"
+            [hint]="field.hint || ''"
+            [inputMode]="field.mode || 'text'"
+            [multiline]="!!field.multiline"
+            [error]="errors()[field.key] || ''"
+            (valueChanged)="update(field.key,$event)"
+          />
+          @if(field.key==='sku'&&!product()){<mnr-button
+            class="auto-sku"
+            variant="secondary"
+            [disabled]="locked"
+            (pressed)="generateSku()"
+            >Gerar automático</mnr-button
+          >}
+        </div>
+        } @if (group.title === 'Cadastro comercial') {
         <div>
           <label for="produto-unidade">Unidade de comercialização *</label>
           <select
@@ -96,7 +102,7 @@
     </fieldset>
     } @if (product()) {
     <fieldset [disabled]="locked">
-      <legend>Justificativa</legend>
+      <legend>Alteração do cadastro</legend>
       <mnr-field
         class="wide"
         controlId="produto-motivo"
@@ -128,7 +134,7 @@
       >
       @if (product()) {
       <mnr-button
-        variant="secondary"
+        [variant]="product()!.ativo?'danger':'secondary'"
         [disabled]="locked || referencePending() || dirty() || photoDirty() || photoPending()"
         (pressed)="confirmation.set('status')"
         >{{product()!.ativo ? 'Inativar produto' : 'Reativar produto'}}</mnr-button

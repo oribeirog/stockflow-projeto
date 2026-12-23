@@ -50,7 +50,7 @@
         hint="Soma dos produtos filtrados"
         icon="stock"
       />
-      <p>Saldo e custo na unidade de cada produto, sem conversões.</p>
+
       }
     </aside>
   </div>
@@ -77,13 +77,7 @@
       [query]="table.query"
       (changed)="load(0)"
     />
-    @if (!d.itens.length) {
-    <mnr-content-state
-      kind="empty"
-      title="Nenhum produto encontrado"
-      description="Ajuste os filtros ou cadastre um produto."
-    />
-    } @else {
+
     <div class="table-wrap" role="region" aria-label="Saldos de estoque" tabindex="0">
       <table class="defined-columns stock-balances">
         <colgroup>
@@ -134,7 +128,17 @@
           </tr>
         </thead>
         <tbody>
-          @for(p of d.itens; track p.produtoId) {
+          @if(!d.itens.length){
+          <tr>
+            <td colspan="5">
+              <mnr-content-state
+                kind="empty"
+                title="Nenhum produto encontrado"
+                description="Ajuste os filtros ou cadastre um produto."
+              />
+            </td>
+          </tr>
+          } @for(p of d.itens; track p.produtoId) {
           <tr>
             <td data-label="Produto" class="col-text">
               <strong>{{p.nome}}</strong
@@ -144,8 +148,8 @@
             </td>
             <td class="numeric col-count" data-label="Quantidade">
               <div>
-                <span class="stock-quantity" [class.stock-warning]="p.baixo"
-                  >@if(p.baixo){<mnr-icon name="warning" />}{{p.quantidade}} /
+                <span class="stock-quantity" [class.stock-warning]="p.baixo || p.quantidade===0"
+                  >@if(p.baixo||p.quantidade===0){<mnr-icon name="warning" />}{{p.quantidade}} /
                   {{p.estoqueMinimo}}</span
                 >
                 @if (p.quantidade === 0) {
@@ -180,9 +184,8 @@
       ><mnr-button variant="secondary" [disabled]="!d.temMais" (pressed)="load(page()+1)"
         >Próxima</mnr-button
       >
-    </nav>
-    }
-  </mnr-panel>
-  <p>* Média arredondada para consulta. Os movimentos utilizam o custeio exato do aplicativo.</p>
+    </nav></mnr-panel
+  >
+
   }
 </section>

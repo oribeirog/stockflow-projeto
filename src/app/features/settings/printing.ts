@@ -76,7 +76,14 @@ export class PrintingSettings implements OnInit {
   ngOnInit() {
     void this.refresh();
   }
+  get modified() {
+    const saved = this.state()?.preferencias ?? PADRAO_IMPRESSAO;
+    return (Object.keys(this.draft) as (keyof PreferenciasImpressao)[]).some(
+      (k) => this.draft[k] !== saved[k],
+    );
+  }
   async refresh() {
+    const preserve = this.modified;
     if (this.busy()) return;
     this.busy.set(true);
     const r = await this.service.run((a) => a.estado());
@@ -84,7 +91,7 @@ export class PrintingSettings implements OnInit {
     if (r.ok) {
       this.state.set(r.data);
       this.attempts.set(r.data.tentativas);
-      this.draft = { ...r.data.preferencias };
+      if (!preserve) this.draft = { ...r.data.preferencias };
       this.message.set(r.data.aviso);
     } else this.message.set(r.error.message);
   }
@@ -109,6 +116,7 @@ export class PrintingSettings implements OnInit {
       this.message.set(saved.error.message);
       return;
     }
+    this.draft = { ...saved.data };
     const r = await this.service.run((a) => a.testar({ requisicaoId: crypto.randomUUID() }));
     this.state.update((s) => (s ? { ...s, preferencias: saved.data, avisoEstrategia: '' } : s));
     this.busy.set(false);

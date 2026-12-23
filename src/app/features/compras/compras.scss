@@ -21,3 +21,13 @@
     width: 14%;
   }
 }
+.purchase-payment {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.purchase-payment mnr-field {
+  flex: 1 1 200px;
+  max-width: 320px;
+}

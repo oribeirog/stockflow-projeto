@@ -373,3 +373,40 @@ main {
     flex-basis: 32px;
   }
 }
+
+@media (min-width: 900px) and (max-height: 800px) {
+  .sidebar {
+    padding-block: 14px 10px;
+  }
+  .brand {
+    margin-bottom: 16px;
+  }
+  .brand-logo {
+    max-width: 166px;
+  }
+  .sidebar-footer {
+    padding-top: 12px;
+  }
+  nav a {
+    min-height: 44px;
+    padding-block: 8px;
+  }
+}
+@media (min-width: 900px) and (max-height: 675px) {
+  .brand {
+    margin-bottom: 10px;
+  }
+  .brand-logo {
+    max-width: 134px;
+  }
+  .nav-caption {
+    display: none;
+  }
+  nav a {
+    min-height: 40px;
+    padding-block: 6px;
+  }
+  nav {
+    gap: 3px;
+  }
+}

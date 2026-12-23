@@ -26,7 +26,7 @@ export class Pessoas implements OnDestroy {
   readonly first = signal(false);
   readonly search = signal('');
   readonly active = signal('true');
-  private timer?: ReturnType<typeof setTimeout>;
+  private appliedSearch = '';
   private generation = 0;
   constructor() {
     void this.load();
@@ -35,7 +35,7 @@ export class Pessoas implements OnDestroy {
     const generation = ++this.generation;
     this.page.set(page);
     await this.consulta.carregar({
-      busca: this.search(),
+      busca: this.appliedSearch,
       ativo: this.active() === 'all' ? undefined : this.active() === 'true',
       limite: 26,
       deslocamento: page * 25,
@@ -48,7 +48,7 @@ export class Pessoas implements OnDestroy {
       return;
     }
     this.first.set(false);
-    if (!state.dados.length && !this.search().trim() && this.active() !== 'false') {
+    if (!state.dados.length && !this.appliedSearch.trim() && this.active() !== 'false') {
       const any = await this.contexto.service.listar({ limite: 1 });
       if (generation !== this.generation) return;
       this.first.set(any.ok && !any.data.length);
@@ -57,18 +57,10 @@ export class Pessoas implements OnDestroy {
     this.next.set(state.dados.length > 25);
   }
   filter() {
-    clearTimeout(this.timer);
+    this.appliedSearch = this.search();
     void this.load(0);
   }
-  searching(value: string) {
-    this.search.set(value);
-    // Immediately invalidate the in-flight result, including during the debounce window.
-    ++this.generation;
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.filter(), 300);
-  }
   ngOnDestroy() {
-    clearTimeout(this.timer);
     ++this.generation;
   }
 }

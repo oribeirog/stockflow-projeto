@@ -4,7 +4,7 @@
     d) {
     <div class="document-heading">
       <h2>{{d.numero}}</h2>
-      <mnr-status-badge [status]="d.estado" /><small>Versão {{d.versao}}</small>
+      <mnr-status-badge [status]="d.estado" />@if(d.versao>1){<small>Versão {{d.versao}}</small>}
     </div>
     @if(d.estado==='CONFIRMADO'||d.estado==='ESTORNADO'){<mnr-button
       id="sale-reprint"
@@ -182,24 +182,20 @@
       [value]="observacoes"
       (valueChanged)="observacoes=$event; touch()"
     />
-    @if(doc()){
+    @if(doc() && dirty()){
     <mnr-field
       controlId="venda-motivo"
-      label="Motivo da alteração ou do descarte"
+      label="Justificativa da alteração"
       [required]="dirty()"
       [maxLength]="4000"
       [value]="motivo"
       (valueChanged)="motivo=$event; invalidate()"
     />
-    } @if (doc() && !dirty()) {
-    <p>
-      Dados comerciais salvos. Configure o pagamento e revise sem repetir a justificativa comercial.
-    </p>
     }
   </fieldset>
   <fieldset [disabled]="locked || !!readError()" class="stack">
-    <legend>Pagamentos na confirmação e parcelas</legend>
-    <p>Os pagamentos são preparados nesta sessão e só são gravados ao confirmar a venda.</p>
+    <legend>Pagamento e parcelas</legend>
+
     <label
       >Modalidade<select
         id="venda-modalidade"
@@ -270,7 +266,7 @@
       <p [id]="'pagamento-forma-error-'+n" role="alert">{{error}}</p>
       } }
       <div class="payment-tools">
-        <mnr-button (pressed)="addPayment()">Adicionar pagamento</mnr-button>
+        <mnr-button variant="outline" (pressed)="addPayment()">Adicionar pagamento</mnr-button>
         @if (formMore()) {
         <mnr-button variant="secondary" (pressed)="options('form',true)">Mais formas</mnr-button>
         }<mnr-button id="gerenciar-formas" variant="secondary" (pressed)="openForms()"
@@ -355,7 +351,7 @@
       {{reais(d.descontoItensCentavos)}} · Desconto global: {{reais(d.descontoGlobalCentavos)}}
     </p>
     <strong>Total: {{reais(d.totalCentavos)}}</strong>
-    <mnr-panel title="Itens e valores do documento" icon="reports" kind="results"
+    <mnr-panel title="Itens da venda" icon="reports" kind="results"
       ><div class="table-wrap">
         <table>
           <thead>
@@ -365,9 +361,9 @@
               <th scope="col" class="col-money">Unitário</th>
               <th scope="col" class="col-money">Bruto</th>
               <th scope="col" class="col-money">Desconto item</th>
-              <th scope="col" class="col-money">Global rateado</th>
+              <th scope="col" class="col-money">Desc. global</th>
               <th scope="col" class="col-money">Líquido</th>
-              <th scope="col" class="col-money">Custo histórico do estoque</th>
+              <th scope="col" class="col-money">Custo</th>
             </tr>
           </thead>
           <tbody>
@@ -455,24 +451,18 @@
   [title]="confirmation() === 'leave' ? 'Sair da venda' : confirmation() === 'discard' ? 'Descartar rascunho' : 'Confirmar venda'"
   [description]="description()"
   [focusReview]="true"
-  (confirmed)="confirm()"
+  [reasonRequired]="confirmation()==='discard'"
+  (confirmed)="confirm($event)"
   (cancelled)="cancelConfirmation()"
 />
 } @if (managing()) {
-<dialog
-  #manageDialog
-  aria-label="Gerenciar formas de pagamento"
-  (cancel)="$event.preventDefault(); closeForms()"
->
-  <div class="stack">
-    <mnr-formas-pagamento (pending)="formPending.set($event)" (changed)="invalidate()" /><mnr-button
-      variant="secondary"
-      [disabled]="formPending()"
-      (pressed)="closeForms()"
-      >Voltar à venda</mnr-button
-    >
-  </div>
-</dialog>
+<mnr-modal
+  title="Gerenciar formas de pagamento"
+  closeLabel="Voltar à venda"
+  [busy]="formPending()"
+  (dismissed)="closeForms()"
+  ><mnr-formas-pagamento (pending)="formPending.set($event)" (changed)="invalidate()"
+/></mnr-modal>
 } @if (paymentTransition()) {
 <mnr-confirm
   title="Alterar configuração de pagamento?"

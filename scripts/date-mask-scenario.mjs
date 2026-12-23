@@ -135,12 +135,12 @@ export async function dateFieldConsumersScenario(ctx) {
   ]) {
     await select(ctx, id);
     await type(ctx, '01012000');
-    await expect(ctx, id, '01012000'); // Opt-in mask must not change the financial filters.
+    await expect(ctx, id, '01/01/2000'); // Typed separators and digits use the same display mask.
     await select(ctx, id);
     await type(ctx, date);
     await expect(ctx, id, date);
   }
-  await ctx.click('Consultar financeiro');
+  await ctx.click('Filtrar');
   await ctx.until(`document.activeElement.id==='financeiro-resultados'`);
   assert.equal(
     await ctx.e(`!!document.querySelector('mnr-financeiro-lista .feedback[role="alert"]')`),

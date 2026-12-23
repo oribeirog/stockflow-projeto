@@ -80,6 +80,7 @@ export const PRODUCT_COLUMNS: readonly ColumnDefinition[] = [
     options: choices(['UN', 'CX', 'PCT', 'KIT', 'PAR', 'FR'].map((s) => [s, s])),
   },
   { key: 'preco', label: 'Preço', type: 'money' },
+  { key: 'saldoEstoque', label: 'Estoque', type: 'quantity' },
   {
     key: 'ativo',
     label: 'Situação',
@@ -93,7 +94,7 @@ export const PRODUCT_COLUMNS: readonly ColumnDefinition[] = [
 export const STOCK_COLUMNS: readonly ColumnDefinition[] = [
   { key: 'nome', label: 'Produto', type: 'text' },
   { key: 'quantidade', label: 'Disponível / mínimo', type: 'quantity' },
-  { key: 'custo', label: 'Custo médio unitário*', type: 'money' },
+  { key: 'custo', label: 'Custo médio', type: 'money' },
   { key: 'valor', label: 'Valor do saldo', type: 'money' },
 ];
 export const STOCK_CONDITION: ColumnDefinition = {
@@ -143,7 +144,7 @@ export const INSTALLMENT_COLUMNS: readonly ColumnDefinition[] = [
   },
   ...[
     ['original', 'Original'],
-    ['recebido', 'Valor recebido (líquido)'],
+    ['recebido', 'Valor recebido'],
     ['abatido', 'Descontos / Abat.'],
     ['saldo', 'Em aberto'],
   ].map(([key, label]) => ({ key, label, type: 'money' as const })),

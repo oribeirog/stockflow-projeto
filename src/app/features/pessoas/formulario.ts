@@ -1,3 +1,4 @@
+import { documentKind } from '../../shared/ui/input-masks';
 import type { EntradaPessoa, Pessoa } from '../../../../shared/catalogos';
 import { dataNascimentoCivil, documentoCanonico } from '../../../../shared/pessoa-values';
 
@@ -27,7 +28,7 @@ export function formularioPessoa(p?: Pessoa): FormularioPessoa {
   return {
     nome: p?.nome ?? '',
     dataNascimento: p?.dataNascimento ?? '',
-    tipoPessoa: p?.tipoPessoa ?? '',
+    tipoPessoa: (p?.documento ? documentKind(p.documento) : p?.tipoPessoa) ?? '',
     documento: p?.documento ?? '',
     telefone: p?.telefone ?? '',
     email: p?.email ?? '',
@@ -61,19 +62,18 @@ export function validarPessoa(f: FormularioPessoa, pessoa: Pessoa | null) {
         `Confira este campo (até ${field.max.toLocaleString('pt-BR')} caracteres).`;
   }
   if (!f.nome.normalize('NFD').replace(/\p{M}/gu, '').trim()) errors['nome'] = 'Informe um nome.';
-  const tipoPessoa = f.tipoPessoa === '' ? null : f.tipoPessoa;
-  if (tipoPessoa !== null && tipoPessoa !== 'PF' && tipoPessoa !== 'PJ')
-    errors['tipoPessoa'] = 'Selecione PF, PJ ou não informado.';
   const optional = (key: CampoPessoa) => f[key].trim().normalize('NFC') || null;
   let documento = optional('documento');
-  if (!errors['documento'] && !errors['tipoPessoa']) {
+  const tipoPessoa = documento
+    ? documentKind(documento)
+    : pessoa && !pessoa.documento
+      ? pessoa.tipoPessoa
+      : null;
+  if (!errors['documento']) {
     try {
-      documento = documentoCanonico(documento, tipoPessoa as 'PF' | 'PJ' | null);
+      documento = documentoCanonico(documento, tipoPessoa);
     } catch {
-      if (!tipoPessoa) errors['tipoPessoa'] = 'Selecione PF ou PJ para informar um documento.';
-      else
-        errors['documento'] =
-          `Informe um ${tipoPessoa === 'PF' ? 'CPF' : 'CNPJ'} válido ou deixe vazio.`;
+      errors['documento'] = 'Informe um CPF ou CNPJ válido ou deixe vazio.';
     }
   }
   const email = optional('email');
@@ -92,7 +92,7 @@ export function validarPessoa(f: FormularioPessoa, pessoa: Pessoa | null) {
     id: pessoa?.id,
     nome: f.nome.trim().normalize('NFC'),
     dataNascimento,
-    tipoPessoa: tipoPessoa as 'PF' | 'PJ' | null,
+    tipoPessoa,
     documento,
     telefone: optional('telefone'),
     email,

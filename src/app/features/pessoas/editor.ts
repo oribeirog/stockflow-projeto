@@ -3,7 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import type { EntradaPessoa, Pessoa } from '../../../../shared/catalogos';
 import { GravacaoEstado } from '../../core/cadastros/estado';
 import { Button } from '../../shared/ui/button';
-import { personType } from '../../shared/ui/input-masks';
+import { documentKind } from '../../shared/ui/input-masks';
 import { Field } from '../../shared/ui/field';
 import { DateField } from '../../shared/ui/date-field';
 import { ContentState } from '../../shared/ui/content-state';
@@ -49,8 +49,7 @@ export class PessoaEditor implements OnDestroy {
   readonly address = signal(false);
   readonly groups = [
     { title: 'Identificação', keys: ['nome', 'documento'] },
-    { title: 'Contato', keys: ['telefone', 'email'] },
-    { title: 'Endereço', keys: ['endereco'] },
+    { title: 'Informações adicionais', keys: ['telefone', 'email', 'endereco'] },
     { title: 'Observações', keys: ['observacoes'] },
   ].map((group) => ({ ...group, fields: camposPessoa.filter((f) => group.keys.includes(f.key)) }));
   private intention?: GravacaoEstado<Pessoa, EntradaPessoa>;
@@ -75,10 +74,11 @@ export class PessoaEditor implements OnDestroy {
   }
   update(key: keyof FormularioPessoa, value: string) {
     if (this.locked) return;
+    if (this.errors()[key]) this.errors.update((errors) => ({ ...errors, [key]: '' }));
     this.form.update((f) => ({
       ...f,
       [key]: value,
-      ...(key === 'documento' ? { tipoPessoa: personType(value) ?? f.tipoPessoa } : {}),
+      ...(key === 'documento' ? { tipoPessoa: documentKind(value) ?? '' } : {}),
     }));
     this.dirty.set(true);
     this.success.set(false);

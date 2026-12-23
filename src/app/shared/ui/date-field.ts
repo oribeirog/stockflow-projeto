@@ -1,7 +1,9 @@
+import { Icon } from './icon';
 import { Component, input, output } from '@angular/core';
 import { dateForDisplay, dateFromDisplay } from './date-presentation';
 import { editDateMask, normalizeDateMask, type DateMaskValue } from './date-mask';
 @Component({
+  imports: [Icon],
   selector: 'mnr-date-field',
   template: `
     <label [for]="controlId()">{{ label() }}</label>
@@ -25,7 +27,19 @@ import { editDateMask, normalizeDateMask, type DateMaskValue } from './date-mask
       <label class="sr-only" [for]="controlId() + '-calendar'"
         >Escolher {{ label() }} no calendário</label
       >
+      <button
+        type="button"
+        class="picker"
+        [disabled]="disabled()"
+        [attr.aria-label]="'Escolher ' + label() + ' no calendário'"
+        (click)="calendar.showPicker()"
+      >
+        <mnr-icon name="calendar" />
+      </button>
       <input
+        #calendar
+        tabindex="-1"
+        aria-hidden="true"
         class="calendar"
         [id]="controlId() + '-calendar'"
         type="date"
@@ -54,6 +68,7 @@ import { editDateMask, normalizeDateMask, type DateMaskValue } from './date-mask
       line-height: 21px;
     }
     .date-control {
+      position: relative;
       display: grid;
       grid-template-columns: minmax(0, 1fr) 44px;
     }
@@ -69,20 +84,28 @@ import { editDateMask, normalizeDateMask, type DateMaskValue } from './date-mask
       padding: 8px 12px;
       border-radius: var(--radius-control) 0 0 var(--radius-control);
     }
-    .calendar {
-      padding: 8px;
+
+    .picker {
+      display: grid;
+      place-items: center;
+      background: var(--control-background);
+      border: 1px solid var(--control-border);
       border-left: 0;
       border-radius: 0 var(--radius-control) var(--radius-control) 0;
+      color: var(--focus);
       cursor: pointer;
     }
-    .calendar::-webkit-datetime-edit {
-      display: none;
+    .picker:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
-    .calendar::-webkit-calendar-picker-indicator {
-      width: 22px;
-      height: 22px;
-      margin: 0;
-      cursor: pointer;
+    .calendar {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 44px;
+      opacity: 0;
+      pointer-events: none;
     }
     .sr-only {
       position: absolute;

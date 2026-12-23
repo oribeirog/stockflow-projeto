@@ -12,6 +12,12 @@ export function personType(text: string) {
     return null;
   }
 }
+// Only a valid CPF or an unambiguous CNPJ prefix identifies the person while typing.
+export function documentKind(text: string) {
+  const v = raw(text);
+  if (!/^[A-Z0-9]{0,12}\d{0,2}$/.test(v)) return null;
+  return /[A-Z]/.test(v) || v.length > 11 ? 'PJ' : personType(text);
+}
 export function documentText(text: string, pj = false) {
   const v = raw(text);
   if (!/^[A-Z0-9]{0,12}\d{0,2}$/.test(v)) return text;

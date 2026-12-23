@@ -47,7 +47,7 @@ import { Button } from './button';
         >
       }
       <details>
-        <summary>Cadastrar {{ label() }}</summary>
+        <summary>+ Nova {{ kind() }}</summary>
         <div class="quick">
           <mnr-field
             [controlId]="kind() + '-new'"
@@ -69,6 +69,13 @@ import { Button } from './button';
   </section>`,
   styleUrl: '../../../styles/_inline-controls.scss',
   styles: [
+    `
+      summary {
+        list-style: none;
+        color: var(--focus);
+        border-color: var(--focus);
+      }
+    `,
     `
       :host {
         display: block;

@@ -5,6 +5,7 @@ import { Icon, IconName } from './icon';
   imports: [Icon],
   template: `<button
     [type]="type()"
+    [class.outline]="variant() === 'outline'"
     [class.secondary]="variant() === 'secondary'"
     [class.tertiary]="variant() === 'tertiary'"
     [class.danger]="variant() === 'danger'"
@@ -20,7 +21,7 @@ import { Icon, IconName } from './icon';
 })
 export class Button {
   readonly icon = input<IconName | null>(null);
-  readonly variant = input<'primary' | 'secondary' | 'tertiary' | 'danger'>('primary');
+  readonly variant = input<'primary' | 'outline' | 'secondary' | 'tertiary' | 'danger'>('primary');
   readonly type = input<'button' | 'submit'>('button');
   readonly disabled = input(false);
   readonly pressed = output<void>();

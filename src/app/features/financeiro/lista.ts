@@ -98,11 +98,39 @@ export class FinanceiroLista implements OnInit, OnDestroy {
     this.clientOptions.set([...(more ? this.clientOptions() : []), ...r.data.slice(0, 25)]);
     this.clientMore.set(r.data.length > 25);
   }
+  private applied = false;
+  get filtersActive() {
+    return !!(this.applied || this.search() || this.hasCriteria());
+  }
+  private hasCriteria() {
+    return !!(
+      this.state() !== (this.reembolsos ? 'ATIVAS' : 'EM_ABERTO') ||
+      this.de() ||
+      this.ate() ||
+      this.client() ||
+      this.venda() ||
+      Object.keys(this.table.query.filters ?? {}).length
+    );
+  }
+  clearFilters() {
+    this.state.set(this.reembolsos ? 'ATIVAS' : 'EM_ABERTO');
+    this.de.set('');
+    this.ate.set('');
+    this.client.set('');
+    this.venda.set('');
+    this.search.set('');
+    this.clientOptions.set([]);
+    this.clientMore.set(false);
+    this.table.clearFilters();
+    void this.findClients();
+    void this.load();
+  }
   async load(page = 0, focus = false) {
     const seq = ++this.sequence;
     this.loading.set(true);
     this.loaded.set(false);
     this.error.set('');
+    this.applied = this.hasCriteria();
     const common = {
       tabela: this.table.query,
       clienteId: this.client() ? Number(this.client()) : undefined,

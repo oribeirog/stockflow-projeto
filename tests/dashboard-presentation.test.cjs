@@ -36,7 +36,7 @@ test('Dashboard presets use local calendar with inclusive 30/90-day intervals', 
   }
 });
 test('Dashboard formats official basis points and calendar strings without KPI arithmetic', () => {
-  assert.equal(percentLabel(null), 'Não aplicável');
+  assert.equal(percentLabel(null), '—');
   assert.equal(percentLabel(0), '0,00%');
   assert.equal(percentLabel(-1234), '−12,34%');
   assert.equal(percentLabel(1), '0,01%');

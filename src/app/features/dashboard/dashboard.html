@@ -1,16 +1,18 @@
 <div class="dashboard stack">
   <header class="page-toolbar intro">
     <h2>Visão geral do negócio</h2>
-    <mnr-button (pressed)="load()" [disabled]="loading()">Atualizar</mnr-button>
-    <a
-      class="nav-action"
-      routerLink="/relatorios"
-      [queryParams]="data() ? {de: data()!.period.dataInicio, ate: data()!.period.dataFim, cliente: client() || null} : {}"
-      >Relatórios e exportações</a
-    >
+    <div class="row">
+      <mnr-button (pressed)="load()" [disabled]="loading()">Atualizar</mnr-button>
+      <a
+        class="nav-action outline-link"
+        routerLink="/relatorios"
+        [queryParams]="data() ? {de: data()!.period.dataInicio, ate: data()!.period.dataFim, cliente: client() || null} : {}"
+        >Relatórios e exportações</a
+      >
+    </div>
   </header>
   <form class="dashboard-filter-form" (submit)="$event.preventDefault(); load()" novalidate>
-    <mnr-panel title="Filtros do Dashboard" icon="filter" kind="filters"
+    <mnr-panel title="Período e filtros" icon="filter" kind="filters"
       ><div class="dashboard-filter-grid">
         <div>
           <label for="dashboard-preset">Período comercial</label>
@@ -25,22 +27,24 @@
             <option value="custom">Período personalizado</option>
           </select>
         </div>
-        <mnr-date-field
+        @if(preset()==='custom'){<mnr-date-field
           controlId="dashboard-start"
           label="Data inicial"
-          [disabled]="preset()!=='custom'"
           [value]="start()"
           (valueChanged)="start.set($event);invalidate()"
         />
         <mnr-date-field
           controlId="dashboard-end"
           label="Data final"
-          [disabled]="preset()!=='custom'"
           [value]="end()"
           (valueChanged)="end.set($event);invalidate()"
-        />
+        />}@else{
+        <div class="preset-range">
+          <span>Intervalo</span><strong>{{date(start())}} a {{date(end())}}</strong>
+        </div>
+        }
         <div>
-          <label for="dashboard-grouping">Séries por</label
+          <label for="dashboard-grouping">Agrupar por</label
           ><select
             id="dashboard-grouping"
             [value]="grouping()"
@@ -58,25 +62,27 @@
           [query]="search()"
           (queried)="options.set([]);search.set($event);findClients()"
           (picked)="client.set($event);load()"
-        /><mnr-button type="submit" icon="filter" [disabled]="loading()"
-          >Aplicar filtros</mnr-button
-        >
-        @if (clientMore()) {
-        <mnr-button variant="secondary" [disabled]="clientLoading()" (pressed)="findClients(true)"
-          >Mais clientes</mnr-button
-        >
-        }
-        <details class="full filter-help">
-          <summary>Entenda o período e os filtros</summary>
-          <p id="dashboard-period-help" class="full">
-            Intervalos inclusivos: hoje e os 29 ou 89 dias anteriores. Máximo de 366 dias. Mês
-            atual: dia 1 até hoje, no calendário local.
-          </p>
-          <p id="dashboard-client-help" class="full">
-            O cliente filtra os dados comerciais, as vendas do período e o Financeiro. Estoque
-            sempre considera todos os produtos, inclusive inativos.
-          </p>
-        </details>
+        />
+        <div class="row full dashboard-actions">
+          <mnr-button type="submit" icon="filter" [disabled]="loading()"
+            >Aplicar filtros</mnr-button
+          >
+          @if (clientMore()) {
+          <mnr-button variant="secondary" [disabled]="clientLoading()" (pressed)="findClients(true)"
+            >Mais clientes</mnr-button
+          >
+          }
+          <mnr-help label="Sobre os filtros">
+            <p id="dashboard-period-help" class="full">
+              O mês começa no dia 1 e vai até hoje. Os últimos 30 ou 90 dias incluem hoje. O período
+              personalizado aceita até 366 dias.
+            </p>
+            <p id="dashboard-client-help" class="full">
+              O cliente filtra os dados comerciais, as vendas do período e o Financeiro. Estoque
+              sempre considera todos os produtos, inclusive inativos.
+            </p>
+          </mnr-help>
+        </div>
         <p
           id="dashboard-filter-error"
           class="full error"
@@ -99,7 +105,7 @@
   <mnr-content-state
     kind="loading"
     title="Atualizando Dashboard"
-    description="Consultando indicadores oficiais. Aguarde a conclusão deste conjunto de filtros."
+    description="Consultando os indicadores…"
   />
   } @else if (error()) {
   <mnr-content-state kind="error" title="Falha ao consultar Dashboard" [description]="error()"
@@ -112,16 +118,9 @@
       {{d.clientLabel}}
     </p>
     <p>
-      Posições financeiras em {{date(d.summary.dataReferencia)}} · resumo atualizado em
+      Saldos em {{date(d.summary.dataReferencia)}} · Última atualização em
       {{instant(d.summary.consultadoEm)}}.
     </p>
-    <details class="snapshot-help">
-      <summary>Sobre a atualização dos indicadores</summary>
-      <p>
-        Consultas independentes, cada uma com seu instante de leitura. Atualize após movimentações
-        em outras telas.
-      </p>
-    </details>
   </div>
   @if (!d.products.itens.length && !d.clients.itens.length &&
   d.summary.fluxoFinanceiro.recebimentosBrutosCentavos === 0 &&
@@ -136,12 +135,20 @@
   }
   <section class="stack section" aria-labelledby="dashboard-commercial-title">
     <div>
-      <span class="eyebrow">Fluxo do período e vendas</span>
-      <h2 id="dashboard-commercial-title">Desempenho comercial</h2>
-      <p>
-        Faturamento acompanha a data comercial das vendas e correções. O ticket usa a posição atual
-        das vendas do período.
-      </p>
+      <div class="section-title">
+        <h2 id="dashboard-commercial-title">Desempenho comercial</h2>
+        <mnr-help label="Sobre os indicadores comerciais"
+          ><p>
+            O faturamento considera vendas e correções nas respectivas datas. O ticket usa o valor
+            atual das vendas do período. A margem exige faturamento líquido positivo. O travessão
+            indica que o cálculo não se aplica.
+          </p>
+          <p>
+            O resultado bruto inclui o custo histórico das mercadorias vendidas e as perdas em
+            devoluções. Impostos, salários e outras despesas podem ficar de fora.
+          </p></mnr-help
+        ><a class="nav-action outline-link" routerLink="/vendas">Ver vendas</a>
+      </div>
     </div>
     <div class="metrics commercial">
       @for (c of commercialCards(); track c.id) {
@@ -151,24 +158,19 @@
         [hint]="c.hint"
         [metricId]="c.id"
         [icon]="c.id === 'margin' ? 'reports' : c.id === 'sales' ? 'sales' : 'finance'"
-        ><a [routerLink]="c.link">Consultar vendas</a></mnr-metric-card
-      >
+      />
       }
     </div>
-    <p class="note">
-      Resultado bruto estimado considera CMV histórico e perdas de devoluções impróprias. Impostos,
-      salários e despesas operacionais não estão completos. Ticket sem vendas elegíveis e margem sem
-      faturamento positivo são “Não aplicável”.
-    </p>
   </section>
   <section class="stack section" aria-labelledby="dashboard-financial-title">
     <div>
-      <span class="eyebrow">Fluxo do período · posição atual</span>
-      <h2 id="dashboard-financial-title">Financeiro</h2>
-      <p>
-        Recebimentos são dinheiro efetivo de clientes. Saldos atuais consideram todo o histórico e
-        não são uma posição no fim do período selecionado.
-      </p>
+      <div class="section-title">
+        <h2 id="dashboard-financial-title">Financeiro</h2>
+        <a class="nav-action outline-link" routerLink="/financeiro/parcelas"
+          >Ver contas a receber</a
+        >
+      </div>
+      <p>Os saldos de hoje incluem todo o histórico.</p>
     </div>
     <div class="metrics">
       @for (c of financialCards(); track c.id) {
@@ -179,10 +181,7 @@
         [metricId]="c.id"
         [icon]="c.id === 'receipts' ? 'check' : c.id === 'overdue' ? 'warning' : 'finance'"
         [tone]="c.id === 'overdue' && d.summary.posicaoAtual.contas.vencidoCentavos > 0 ? 'error' : c.id === 'refund' && d.summary.posicaoAtual.reembolsos.pendenteCentavos > 0 ? 'warning' : c.id === 'receipts' ? 'success' : 'info'"
-        ><a [routerLink]="c.link"
-          >{{c.id === 'refund' ? 'Consultar reembolsos' : 'Consultar contas a receber'}}</a
-        ></mnr-metric-card
-      >
+      />
       }
     </div>
   </section>
@@ -190,24 +189,22 @@
     <div>
       <span class="eyebrow">Evolução no período</span>
       <h2 id="dashboard-series-title">Vendas e recebimentos</h2>
-      <p>Métricas de naturezas diferentes. A diferença entre elas não determina inadimplência.</p>
+      <p>A data de uma venda pode ser diferente da data do recebimento.</p>
     </div>
     <div class="charts">
       <mnr-card
         ><mnr-dashboard-chart
           title="Faturamento comercial líquido"
-          description="Fluxo comercial na data das vendas e correções."
+          description="Por data da venda ou correção."
           [points]="salesPoints()"
           [grouping]="d.sales.agrupamento"
-          [consultedAt]="d.sales.consultadoEm"
       /></mnr-card>
       <mnr-card
         ><mnr-dashboard-chart
           title="Recebimentos líquidos"
-          description="Fluxo financeiro na data efetiva dos recebimentos e estornos."
+          description="Por data do recebimento ou estorno."
           [points]="receiptPoints()"
           [grouping]="d.receipts.agrupamento"
-          [consultedAt]="d.receipts.consultadoEm"
       /></mnr-card>
     </div>
   </section>
@@ -216,16 +213,10 @@
       ><section class="stack section" aria-labelledby="dashboard-products-title">
         <div>
           <h2 id="dashboard-products-title">Produtos mais vendidos</h2>
-          <p>
-            Fluxo de {{date(d.period.dataInicio)}} a {{date(d.period.dataFim)}} · até 5, por
-            unidades líquidas decrescentes, ID como desempate. Identificação histórica. Quantidades
-            na unidade de cada produto, sem conversões.
-          </p>
+          <p>Até 5 produtos por quantidade líquida vendida, na unidade de cada produto.</p>
         </div>
-        @if (!d.products.itens.length) {
-        <p>Nenhum produto com movimento neste filtro.</p>
-        } @else {
-        <mnr-panel title="Produtos · fluxo comercial líquido" icon="reports" kind="results"
+
+        <mnr-panel title="Vendas líquidas" icon="reports" kind="results"
           ><div class="table-wrap" tabindex="0" role="region" aria-label="Ranking de produtos">
             <table>
               <caption class="sr-only">
@@ -233,13 +224,17 @@
               </caption>
               <thead>
                 <tr>
-                  <th scope="col" class="col-text">Produto / SKU histórico</th>
+                  <th scope="col" class="col-text">Produto / SKU</th>
                   <th scope="col" class="col-count">Unidades líquidas</th>
                   <th scope="col" class="col-money">Valor líquido</th>
                 </tr>
               </thead>
               <tbody>
-                @for (p of d.products.itens; track p.produtoId) {
+                @if(!d.products.itens.length){
+                <tr>
+                  <td colspan="3">Nenhum produto com movimento no período.</td>
+                </tr>
+                } @for (p of d.products.itens; track p.produtoId) {
                 <tr>
                   <th scope="row" class="col-text">
                     {{p.nomeHistorico}}<small class="historical-sku">SKU {{p.skuHistorico}}</small>
@@ -252,11 +247,6 @@
             </table>
           </div></mnr-panel
         >
-        }
-        <small
-          >Consulta: {{instant(d.products.consultadoEm)}}{{d.products.temMais ? ' · Existem outros
-          produtos além destes 5.' : ''}}</small
-        ><a routerLink="/vendas">Consultar vendas</a>
       </section></mnr-card
     >
     <mnr-card
@@ -264,14 +254,12 @@
         <div>
           <h2 id="dashboard-clients-title">Clientes do período</h2>
           <p>
-            Vendas de {{date(d.period.dataInicio)}} a {{date(d.period.dataFim)}} · valor líquido
-            atual, incluindo correções posteriores. Até 5 por valor decrescente, ID como desempate.
+            Até 5 clientes pelo valor das vendas do período, já consideradas as correções
+            posteriores.
           </p>
         </div>
-        @if (!d.clients.itens.length) {
-        <p>Nenhum cliente identificado no período. Vendas anônimas não entram neste ranking.</p>
-        } @else {
-        <mnr-panel title="Clientes · valor líquido atual do período" icon="reports" kind="results"
+
+        <mnr-panel title="Vendas por cliente" icon="reports" kind="results"
           ><div class="table-wrap" tabindex="0" role="region" aria-label="Ranking de clientes">
             <table>
               <caption class="sr-only">
@@ -279,13 +267,17 @@
               </caption>
               <thead>
                 <tr>
-                  <th scope="col" class="col-text">Nome histórico</th>
+                  <th scope="col" class="col-text">Cliente</th>
                   <th scope="col" class="col-count">Vendas</th>
                   <th scope="col" class="col-money">Valor atual</th>
                 </tr>
               </thead>
               <tbody>
-                @for (c of d.clients.itens; track c.clienteId) {
+                @if(!d.clients.itens.length){
+                <tr>
+                  <td colspan="3">Nenhum cliente identificado no período.</td>
+                </tr>
+                } @for (c of d.clients.itens; track c.clienteId) {
                 <tr>
                   <th scope="row" class="col-text">{{c.nomeHistorico}}</th>
                   <td class="col-count">{{quantity(c.vendas)}}</td>
@@ -296,46 +288,35 @@
             </table>
           </div></mnr-panel
         >
-        }
-        <small
-          >Consulta: {{instant(d.clients.consultadoEm)}}{{d.clients.temMais ? ' · Existem outros
-          clientes além destes 5.' : ''}}</small
-        ><a routerLink="/clientes">Consultar clientes</a>
       </section></mnr-card
     >
   </div>
   <section class="stack section" aria-labelledby="dashboard-stock-title">
     <div>
-      <span class="eyebrow">Posição atual · todos os produtos</span>
-      <h2 id="dashboard-stock-title">Estoque</h2>
-      <p>
-        Referência {{date(d.stock.dataReferencia)}} · consulta {{instant(d.stock.consultadoEm)}}.
-        Não é estoque histórico do período e não recebe filtro de cliente.
-      </p>
+      <div class="section-title">
+        <h2 id="dashboard-stock-title">Estoque</h2>
+        <a class="nav-action outline-link" routerLink="/estoque">Ver estoque</a>
+      </div>
+      <p>Posição atual de todos os produtos, inclusive inativos.</p>
     </div>
     <div class="metrics">
       @for (c of stockCards(); track c.id) {
       <mnr-metric-card
         [label]="c.label"
         [value]="c.value"
-        hint="Posição atual · inclui inativos"
         [metricId]="c.id"
         icon="stock"
         [tone]="(c.id === 'stock-low' && d.stock.posicaoAtual.abaixoMinimo > 0) || (c.id === 'stock-empty' && d.stock.posicaoAtual.semEstoque > 0) ? 'warning' : 'info'"
-        ><a routerLink="/estoque">Consultar estoque</a></mnr-metric-card
-      >
+      />
       }
     </div>
-    <p class="note">
-      Sem estoque: quantidade zero. Abaixo do mínimo: quantidade menor que o mínimo formal
-      cadastrado. Um produto pode pertencer aos dois grupos.
-    </p>
+    <p class="note">Produtos sem estoque também podem aparecer abaixo do mínimo.</p>
     <div class="rankings">
       @for (list of [{title: 'Abaixo do mínimo', result: d.low}, {title: 'Sem estoque', result:
       d.emptyStock}]; track list.title) {
       <mnr-card
         ><h3>{{list.title}}</h3>
-        <p>Até 5 produtos por ID · identificação cadastral atual.</p>
+        <p>Até 5 produtos.</p>
         @if (!list.result.itens.length) {
         <p>Nenhum produto nesta situação.</p>
         }
@@ -350,11 +331,7 @@
           </li>
           }
         </ul>
-        <small
-          >Referência {{date(list.result.dataReferencia)}} ·
-          {{instant(list.result.consultadoEm)}}{{list.result.temMais ? ' · Existem outros produtos.'
-          : ''}}</small
-        >
+        @if(list.result.temMais){<small>Há mais produtos nesta situação.</small>}
       </mnr-card>
       }
     </div>

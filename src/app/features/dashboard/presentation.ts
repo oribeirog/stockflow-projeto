@@ -11,7 +11,7 @@ export function quantityLabel(value: number): string {
   return value.toLocaleString('pt-BR');
 }
 export function percentLabel(value: number | null): string {
-  if (value === null) return 'Não aplicável';
+  if (value === null) return '—';
   const digits = String(Math.abs(value)).padStart(3, '0');
   return `${value < 0 ? '−' : ''}${digits.slice(0, -2)},${digits.slice(-2)}%`;
 }

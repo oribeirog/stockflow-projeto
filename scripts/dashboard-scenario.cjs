@@ -29,15 +29,22 @@ module.exports = async ({ evaluate, ids, advance, reopen, capture, key, faults }
   const ready = () => until('!!document.querySelector("[data-dashboard-ready]")');
   const period = async (start = '2026-11-01', end = '2026-11-30') => {
     await fill('dashboard-preset', 'custom');
+    await until('!!document.getElementById("dashboard-start")');
     await fill('dashboard-start', start);
     await fill('dashboard-end', end);
     await button('Aplicar filtros');
   };
+  let selectedClient;
   const check = async () => {
     await ready();
-    const filter = await evaluate(
-      `({dataInicio:document.getElementById('dashboard-start').value,dataFim:document.getElementById('dashboard-end').value,...(document.getElementById('dashboard-client').value?{clienteId:Number(document.getElementById('dashboard-client').value)}:{})})`,
+    const [dataInicio, dataFim] = await evaluate(
+      `(()=>{const text=document.querySelector('[data-dashboard-ready] strong').innerText;return text.match(/\\d{2}\\/\\d{2}\\/\\d{4}/g).map(s=>s.split('/').reverse().join('-'))})()`,
     );
+    const filter = {
+      dataInicio,
+      dataFim,
+      ...(selectedClient ? { clienteId: selectedClient } : {}),
+    };
     const official = await evaluate(
       `window.mnrApi.relatorios.obterResumoGerencial(${JSON.stringify(filter)})`,
     );
@@ -49,7 +56,7 @@ module.exports = async ({ evaluate, ids, advance, reopen, capture, key, faults }
     };
     const margin = (v) =>
       v === null
-        ? 'Não aplicável'
+        ? '—'
         : `${v < 0 ? '−' : ''}${String(Math.abs(v)).padStart(3, '0').slice(0, -2)},${String(Math.abs(v)).padStart(3, '0').slice(-2)}%`;
     const expected = {
       revenue: money(g.fluxoComercial.faturamentoLiquidoCentavos),
@@ -58,7 +65,7 @@ module.exports = async ({ evaluate, ids, advance, reopen, capture, key, faults }
       margin: margin(g.fluxoComercial.margemBrutaPontosBase),
       ticket:
         g.coorteVendas.ticketMedioCentavos === null
-          ? 'Não aplicável'
+          ? '—'
           : money(g.coorteVendas.ticketMedioCentavos),
       receipts: money(g.fluxoFinanceiro.recebidoLiquidoCentavos),
       debt: money(g.posicaoAtual.contas.exigivelCentavos),
@@ -111,7 +118,7 @@ module.exports = async ({ evaluate, ids, advance, reopen, capture, key, faults }
       assert.equal(ranking.ok, true);
       assert.deepEqual(
         await evaluate(
-          `Array.from(document.getElementById(${JSON.stringify(title)}).closest('section').querySelectorAll('tbody tr')).map(tr=>Array.from(tr.children).map(e=>e.textContent.trim()))`,
+          `Array.from(document.getElementById(${JSON.stringify(title)}).closest('section').querySelectorAll('tbody tr:not(:has(td[colspan]))')).map(tr=>Array.from(tr.children).map(e=>e.textContent.trim()))`,
         ),
         ranking.data.itens.map(cells),
       );
@@ -139,9 +146,17 @@ module.exports = async ({ evaluate, ids, advance, reopen, capture, key, faults }
         r.data.itens.map((x) => money(x[field])),
       );
       const geometry = await evaluate(
-        `document.querySelectorAll('mnr-dashboard-chart polyline')[${index}].getAttribute('points')`,
+        `document.querySelectorAll('mnr-dashboard-chart')[${index}].querySelector('polyline')?.getAttribute('points')??null`,
       );
-      assert.ok(!/NaN|Infinity/.test(geometry));
+      if (geometry === null) {
+        assert.ok(r.data.itens.every((x) => x[field] === 0));
+        assert.equal(
+          await evaluate(
+            `document.querySelectorAll('mnr-dashboard-chart')[${index}].querySelector('.empty-state')?.textContent.trim()`,
+          ),
+          'Sem movimentação no período',
+        );
+      } else assert.ok(!/NaN|Infinity/.test(geometry));
     }
     console.log(
       'DASHBOARD_VALUES_OK',
@@ -155,11 +170,11 @@ module.exports = async ({ evaluate, ids, advance, reopen, capture, key, faults }
   assert.equal(await evaluate('typeof process'), 'undefined');
   await until('!!document.getElementById("dashboard-preset")');
   await ready();
-  const defaultDates = await evaluate(
-    `({from:document.getElementById('dashboard-start').value,to:document.getElementById('dashboard-end').value,local:new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0')+'-'+String(new Date().getDate()).padStart(2,'0')})`,
+  assert.equal(await evaluate('!!document.getElementById("dashboard-start")'), false);
+  const [range, first, today] = await evaluate(
+    `(()=>{const now=new Date(); const label=d=>d.toLocaleDateString('pt-BR');return [document.querySelector('.preset-range strong').innerText,label(new Date(now.getFullYear(),now.getMonth(),1)),label(now)]})()`,
   );
-  assert.equal(defaultDates.from, defaultDates.local.slice(0, 7) + '-01');
-  assert.equal(defaultDates.to, defaultDates.local);
+  assert.equal(range, first + ' a ' + today);
   await period();
   await check();
   if (!reopen) {
@@ -214,16 +229,17 @@ module.exports = async ({ evaluate, ids, advance, reopen, capture, key, faults }
         'Cliente ciclo histórico',
       ),
     );
-    await fill('dashboard-search', 'Cliente atual inativo');
-    await until(
-      'document.querySelector("#dashboard-client").textContent.includes("Cliente atual inativo")',
-    );
-    await fill('dashboard-client', String(ids.clienteId));
+    await fill('dashboard-client', 'Cliente atual inativo');
+    const option = '#dashboard-client-option-' + ids.clienteId;
+    await until(`!!document.querySelector('${option}')`);
+    await evaluate(`document.querySelector('${option}').click()`);
+    selectedClient = ids.clienteId;
     await check();
     assert.equal(
       await evaluate(`document.querySelector('[data-metric="stock-low"]').textContent.trim()`),
       '1',
     );
+    selectedClient = undefined;
     await fill('dashboard-client', '');
     await ready();
     await fill('dashboard-grouping', 'MENSAL');
@@ -293,7 +309,7 @@ module.exports = async ({ evaluate, ids, advance, reopen, capture, key, faults }
     await capture('table');
     await evaluate(`document.getElementById('dashboard-grouping').focus()`);
     await key('Tab');
-    assert.equal(await evaluate('document.activeElement.id'), 'dashboard-search');
+    assert.equal(await evaluate('document.activeElement.id'), 'dashboard-client');
     await key('Tab', 8);
     assert.equal(await evaluate('document.activeElement.id'), 'dashboard-grouping');
     assert.equal(await evaluate('getComputedStyle(document.activeElement).outlineStyle'), 'solid');
@@ -305,13 +321,7 @@ module.exports = async ({ evaluate, ids, advance, reopen, capture, key, faults }
       false,
     );
     // Actual Dashboard links to existing destinations and return with a fresh query.
-    for (const path of [
-      '/vendas',
-      '/financeiro/parcelas',
-      '/financeiro/reembolsos',
-      '/estoque',
-      '/clientes',
-    ]) {
+    for (const path of ['/vendas', '/financeiro/parcelas', '/estoque']) {
       await evaluate(`document.querySelector('mnr-dashboard a[href="#${path}"]').click()`);
       await until(
         `location.hash===${JSON.stringify('#' + path)} && !document.querySelector('mnr-dashboard')`,

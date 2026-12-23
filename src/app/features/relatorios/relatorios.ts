@@ -1,3 +1,4 @@
+import { Help } from '../../shared/ui/help';
 import { DateField } from '../../shared/ui/date-field';
 import { Combo } from '../../shared/ui/combo';
 import { ClientesService } from '../../core/cadastros/clientes.service';
@@ -20,7 +21,7 @@ import { ContentState } from '../../shared/ui/content-state';
 import { presetPeriod, validPeriod } from '../dashboard/presentation';
 @Component({
   selector: 'mnr-relatorios',
-  imports: [DateField, Combo, Panel, Button, Card, ContentState],
+  imports: [Help, DateField, Combo, Panel, Button, Card, ContentState],
   templateUrl: './relatorios.html',
   styleUrl: './relatorios.scss',
 })

@@ -1,3 +1,6 @@
+import { DateField } from './date-field';
+import { validPeriod } from '../../features/dashboard/presentation';
+import { Help } from './help';
 import {
   Component,
   ElementRef,
@@ -11,6 +14,7 @@ import type { ColumnDefinition, ColumnFilter, TableQuery } from '../../../../sha
 import { ColumnState, parseColumnNumber } from '../../../../shared/table-state';
 export { ColumnState } from '../../../../shared/table-state';
 @Component({
+  imports: [Help, DateField],
   selector: 'th[mnrColumn]',
   template: `<span class="column-controls"
       ><button
@@ -41,8 +45,20 @@ export { ColumnState } from '../../../../shared/table-state';
       >
         <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
           <path d="M3 4h18l-7 8v7l-4 2V12Z" fill="none" stroke="currentColor" stroke-width="2" />
-        </svg></button
-    ></span>
+        </svg>
+      </button>
+      @if (definition.key === 'custo') {
+        <mnr-help label="Sobre o custo médio"
+          >Valor por unidade, arredondado para consulta. As movimentações usam o custo
+          exato.</mnr-help
+        >
+      }
+      @if (definition.key === 'recebido') {
+        <mnr-help label="Sobre o valor recebido"
+          >Valor líquido destinado à parcela, já descontados os estornos.</mnr-help
+        >
+      }
+    </span>
     <dialog
       #dialog
       (close)="closed()"
@@ -50,7 +66,12 @@ export { ColumnState } from '../../../../shared/table-state';
       [attr.aria-label]="'Filtrar ' + definition.label"
     >
       <form (submit)="$event.preventDefault(); apply()">
-        <h3>Filtrar {{ definition.label }}</h3>
+        <div class="row">
+          <h3>Filtrar {{ definition.label }}</h3>
+          <button type="button" class="dialog-close" aria-label="Fechar" (click)="dialog.close()">
+            ×
+          </button>
+        </div>
         @if (definition.type === 'text') {
           <label
             >Contém<input
@@ -74,23 +95,35 @@ export { ColumnState } from '../../../../shared/table-state';
           >
         } @else {
           <div class="bounds">
-            <label
-              >{{ definition.type === 'date' ? 'Data inicial' : 'Mínimo'
-              }}<input
-                name="min"
-                [type]="definition.type === 'date' ? 'date' : 'text'"
-                [attr.inputmode]="definition.type === 'date' ? null : 'decimal'"
+            @if (definition.type === 'date') {
+              <mnr-date-field
+                [controlId]="'column-' + definition.key + '-from'"
+                label="Data inicial"
                 [value]="min"
-                (input)="min = $any($event.target).value" /></label
-            ><label
-              >{{ definition.type === 'date' ? 'Data final' : 'Máximo'
-              }}<input
-                name="max"
-                [type]="definition.type === 'date' ? 'date' : 'text'"
-                [attr.inputmode]="definition.type === 'date' ? null : 'decimal'"
+                (valueChanged)="min = $event"
+              /><mnr-date-field
+                [controlId]="'column-' + definition.key + '-to'"
+                label="Data final"
                 [value]="max"
-                (input)="max = $any($event.target).value"
-            /></label>
+                (valueChanged)="max = $event"
+              />
+            } @else {
+              <label
+                >Mínimo<input
+                  name="min"
+                  type="text"
+                  inputmode="decimal"
+                  [value]="min"
+                  (input)="min = $any($event.target).value" /></label
+              ><label
+                >Máximo<input
+                  name="max"
+                  type="text"
+                  inputmode="decimal"
+                  [value]="max"
+                  (input)="max = $any($event.target).value"
+              /></label>
+            }
           </div>
           @if (definition.type === 'money') {
             <p class="hint">Valores em reais. Ex.: 189,90. Sem separador de milhar.</p>
@@ -217,7 +250,8 @@ export { ColumnState } from '../../../../shared/table-state';
         font-size: 14px;
         font-weight: 600;
         margin-bottom: 0;
-        padding: 12px 20px;
+        padding: 0;
+        justify-content: flex-end;
       }
       input,
       select {
@@ -353,6 +387,11 @@ export class ColumnHeader implements AfterViewInit {
   apply() {
     try {
       const type = this.definition.type;
+      if (
+        type === 'date' &&
+        [this.min, this.max].some((d) => d && !validPeriod({ dataInicio: d, dataFim: d }))
+      )
+        throw Error('Informe uma data válida em DD/MM/AAAA.');
       let value: ColumnFilter | undefined;
       if (type === 'text') value = this.text ? { text: this.text } : undefined;
       else if (type === 'option')

@@ -238,3 +238,50 @@ p {
     scroll-behavior: auto !important;
   }
 }
+
+.page-actions .payment-link,
+a.outline-link,
+main a.outline-link {
+  background: var(--surface);
+  color: var(--focus);
+  border: 1px solid var(--focus);
+}
+.page-actions .payment-link:hover,
+a.outline-link:hover,
+main a.outline-link:hover {
+  background: var(--info-soft);
+}
+main .pagination,
+main .page-navigation {
+  justify-content: flex-end;
+}
+dialog:modal {
+  margin: auto;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: var(--backdrop);
+}
+.dialog-close {
+  margin-inline-start: auto;
+  flex: none;
+  cursor: pointer;
+  border-radius: var(--radius-control);
+  color: var(--text);
+  background: var(--surface);
+  font-size: 22px;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--control-border);
+}
+.dialog-close:hover {
+  background: var(--surface-raised);
+}
+main table td a.danger-link {
+  color: var(--error);
+  border-color: var(--error);
+}
+main table td a.danger-link:hover {
+  background: var(--error-soft);
+}

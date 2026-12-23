@@ -29,7 +29,7 @@ export const navigation: readonly {
     path: 'vendas',
     title: 'Vendas',
     icon: 'sales',
-    description: 'Registro, confirmação e histórico de vendas.',
+    description: 'Registre e consulte suas vendas.',
   },
   {
     path: 'financeiro',
@@ -41,7 +41,7 @@ export const navigation: readonly {
     path: 'compras',
     title: 'Compras',
     icon: 'purchases',
-    description: 'Compras, devoluções a fornecedores e cancelamentos elegíveis.',
+    description: 'Compras e devoluções a fornecedores.',
   },
   {
     path: 'clientes',
@@ -59,13 +59,13 @@ export const navigation: readonly {
     path: 'relatorios',
     title: 'Relatórios',
     icon: 'reports',
-    description: 'Relatórios oficiais e exportações Excel/PDF offline.',
+    description: 'Consulte e exporte seus resultados.',
   },
   {
     path: 'configuracoes',
     title: 'Configurações',
     icon: 'settings',
-    description: 'Proteção dos dados, preferências de backup e diagnóstico do ambiente.',
+    description: 'Preferências, formas de pagamento, backup e licença.',
   },
 ];
 export const routes: Routes = [
@@ -214,8 +214,8 @@ export const routes: Routes = [
     .filter((item) => !['financeiro', 'relatorios'].includes(item.path))
     .map((item) => ({
       path: item.path,
-      ...(item.path === 'produtos'
-        ? { canDeactivate: [(c: { canLeave(): boolean }) => c.canLeave()] }
+      ...(['produtos', 'configuracoes'].includes(item.path)
+        ? { canDeactivate: [(c: { canLeave(): boolean | Promise<boolean> }) => c.canLeave()] }
         : {}),
       title: `${item.title} • MENARSS`,
       data: { ...item, pessoa: item.path === 'fornecedores' ? 'fornecedor' : 'cliente' },
