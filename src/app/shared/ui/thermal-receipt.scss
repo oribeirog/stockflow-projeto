@@ -47,3 +47,10 @@ pre {
 p {
   overflow-wrap: anywhere;
 }
+
+.paper-view .paper {
+  padding-top: 12px;
+}
+pre {
+  user-select: text;
+}

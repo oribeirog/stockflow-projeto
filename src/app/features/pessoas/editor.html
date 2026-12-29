@@ -1,10 +1,6 @@
 <section class="stack" [attr.aria-label]="'Editor de ' + contexto.singular">
   <div class="document-toolbar">
-    @if(loading() || (id!==undefined&&!pessoa())){<a
-      [routerLink]="contexto.path"
-      class="back-action"
-      >Voltar à listagem</a
-    >}
+    <a [routerLink]="contexto.path" class="back-action">← Voltar aos {{contexto.plural}}</a>
     <h2>{{pessoa() ? 'Editar ' : 'Cadastrar '}}{{contexto.singular}}</h2>
     @if (pessoa(); as p) {<mnr-badge [tone]="p.ativo ? 'success' : 'neutral'"
       >{{p.ativo ? 'Ativo' : 'Inativo'}}</mnr-badge
@@ -48,7 +44,12 @@
     @for (group of groups; track group.title) {
     <fieldset [disabled]="locked" [class.editor-wide]="group.title === 'Identificação'">
       <legend>{{group.title}}</legend>
-      <div class="form-grid">
+      <div
+        class="form-grid"
+        [class.customer]="contexto.singular==='cliente'"
+        [class.identification]="group.title==='Identificação'"
+        [class.notes]="group.title==='Observações'"
+      >
         @for (field of group.fields; track field.key) { @if(field.key==='endereco'){<label
           class="wide address-toggle"
           ><input
@@ -63,8 +64,17 @@
           [hidden]="field.key==='endereco'&&!address()"
           [class.wide]="field.key==='endereco'||field.key==='observacoes'"
         >
-          <mnr-field
-            [hideLabel]="field.key==='observacoes'"
+          @if(field.key==='documento'){
+          <div class="person-label">
+            <label for="pessoa-documento">CPF ou CNPJ</label
+            ><span role="status"
+              >@if(form().documento&&form().tipoPessoa){<span class="person-type"
+                >{{form().tipoPessoa==='PJ'?'Pessoa jurídica':'Pessoa física'}}</span
+              >}</span
+            >
+          </div>
+          }<mnr-field
+            [hideLabel]="field.key==='observacoes'||field.key==='documento'"
             [controlId]="'pessoa-'+field.key"
             [label]="field.key==='nome' && contexto.singular==='fornecedor'?'Nome / Razão social':field.label"
             [mask]="field.key==='documento'?'document':''"
@@ -75,15 +85,9 @@
             [error]="errors()[field.key] || ''"
             (valueChanged)="update(field.key, $event)"
           />
-          @if(field.key==='documento'){
-          <div role="status">
-            @if(form().documento && form().tipoPessoa){<span class="person-type"
-              >{{form().tipoPessoa==='PJ'?'Pessoa jurídica':'Pessoa física'}}</span
-            >}
-          </div>
-          }
         </div>
-        } @if (group.title === 'Identificação' && contexto.singular==='cliente') {
+        } @if (group.title === 'Identificação' && contexto.singular==='cliente' &&
+        (!form().documento || form().tipoPessoa!=='PJ' || errors()['dataNascimento'])) {
         <mnr-date-field
           controlId="pessoa-dataNascimento"
           label="Data de nascimento"
@@ -118,8 +122,8 @@
           [disabled]="busy() || blocked() || (!!pessoa() && !dirty() && !uncertain())"
           >{{uncertain() ? 'Tentar confirmar novamente' : 'Salvar ' +
           contexto.singular}}</mnr-button
-        ><a [routerLink]="contexto.path" class="back-action">Voltar à listagem</a> @if (pessoa(); as
-        p) {<mnr-button
+        ><a [routerLink]="contexto.path" class="back-action">Cancelar</a> @if (pessoa(); as p)
+        {<mnr-button
           data-status
           [variant]="p.ativo ? 'danger' : 'secondary'"
           [disabled]="locked || dirty()"
@@ -131,12 +135,15 @@
   </form>
   } @if (confirmation() === 'discard') {<mnr-confirm
     title="Descartar alterações?"
+    [danger]="true"
+    cancelText="Continuar editando"
+    confirmText="Descartar"
     description="As alterações não salvas serão descartadas."
     (confirmed)="confirmDiscard()"
     (cancelled)="cancelConfirm()"
   />} @if (confirmation() === 'status') {<mnr-confirm
     [title]="(pessoa()!.ativo ? 'Inativar ' : 'Reativar ') + contexto.singular + '?'"
-    [description]="pessoa()!.nome + ' — ID ' + pessoa()!.id + '. Histórico e vínculos comerciais serão preservados.'"
+    [description]="pessoa()!.nome + '. Histórico e vínculos comerciais serão preservados.'"
     [reasonRequired]="true"
     [reasonError]="statusError()"
     (confirmed)="confirmStatus($event)"

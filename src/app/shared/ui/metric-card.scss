@@ -89,3 +89,24 @@ p {
 :host([data-tone='error']) {
   border-left: 4px solid var(--metric-color);
 }
+
+:host-context(.commercial) {
+  border-color: var(--border);
+  box-shadow: none;
+}
+:host-context(.commercial) .metric-main {
+  background: var(--surface);
+  flex-direction: column;
+  gap: 10px;
+}
+:host-context(.commercial) h3 {
+  min-height: 2.7em;
+}
+:host-context(.commercial) .metric-copy {
+  width: 100%;
+}
+:host-context(.commercial) .metric-icon {
+  height: 38px;
+  width: 38px;
+  flex-basis: 38px;
+}

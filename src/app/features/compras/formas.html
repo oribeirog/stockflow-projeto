@@ -1,7 +1,7 @@
 <section class="stack" aria-labelledby="formas-title">
   <form (submit)="$event.preventDefault();load()">
     <mnr-panel title="Buscar formas de pagamento" icon="filter" kind="filters"
-      ><div class="filter-grid catalog-filter-grid">
+      ><div class="filter-grid catalog-filter-grid payment-filters">
         <mnr-field
           controlId="formas-busca"
           label="Nome"
@@ -19,12 +19,28 @@
             <option value="">Todas</option>
           </select></label
         >
-        <mnr-button type="submit" icon="filter" [disabled]="loading()">Filtrar</mnr-button>
+        <div class="filter-submit">
+          <mnr-button variant="outline" type="submit" icon="filter" [disabled]="loading()"
+            >Filtrar</mnr-button
+          ><mnr-button
+            variant="outline"
+            [disabled]="loading()||!filtersActive"
+            (pressed)="clearFilters()"
+            >Limpar filtros</mnr-button
+          >
+        </div>
       </div></mnr-panel
     >
   </form>
   @if(message()){
-  <p role="status" class="feedback">{{message()}}</p>
+  <p
+    role="status"
+    class="feedback"
+    [class.success]="message()==='Forma de pagamento salva.'"
+    [class.error]="message()!=='Forma de pagamento salva.'"
+  >
+    {{message()}}
+  </p>
   }
   <mnr-panel title="Formas de pagamento" headingId="formas-title" kind="results">
     <mnr-button panel-actions icon="add" [disabled]="locked()||busy()||dirty()" (pressed)="edit()"
@@ -34,9 +50,9 @@
       <table aria-labelledby="formas-title">
         <thead>
           <tr>
-            <th scope="col">Nome</th>
-            <th scope="col">Situação</th>
-            <th scope="col">Ação</th>
+            <th scope="col" class="col-text">Nome</th>
+            <th scope="col" class="col-center">Situação</th>
+            <th scope="col" class="col-actions">Ações</th>
           </tr>
         </thead>
         <tbody>
@@ -53,12 +69,19 @@
               >
             </td>
             <td>
-              <mnr-button
-                variant="secondary"
-                [disabled]="locked()||busy()||dirty()"
-                (pressed)="edit(r.id)"
-                >Editar</mnr-button
-              >
+              <div class="action-group">
+                <mnr-button
+                  variant="secondary"
+                  [disabled]="locked()||busy()||dirty()"
+                  (pressed)="edit(r.id)"
+                  >Editar</mnr-button
+                ><mnr-button
+                  [variant]="r.ativo?'danger':'outline'"
+                  [disabled]="busy()||dirty()||locked()"
+                  (pressed)="changing.set(r)"
+                  >{{r.ativo?'Inativar':'Reativar'}}</mnr-button
+                >
+              </div>
             </td>
           </tr>
           }@empty{
@@ -69,6 +92,7 @@
         </tbody>
       </table>
     </div>
+    @if(page || more()){
     <nav class="pagination" aria-label="Páginas de formas de pagamento">
       <mnr-button
         variant="secondary"
@@ -83,6 +107,7 @@
         >Próxima</mnr-button
       >
     </nav>
+    }
   </mnr-panel>
   @if (editing()) {
   <fieldset [disabled]="locked() || busy()" class="stack">
@@ -96,15 +121,7 @@
       [value]="name()"
       (valueChanged)="name.set($event); change()"
     />
-    <label
-      ><input
-        id="forma-ativa"
-        type="checkbox"
-        [checked]="active()"
-        (change)="active.set($any($event.target).checked); change()"
-      />
-      Ativa</label
-    >
+    @if(id()){
     <mnr-field
       controlId="forma-motivo"
       label="Justificativa da alteração"
@@ -114,18 +131,28 @@
       [value]="reason()"
       (valueChanged)="reason.set($event); change()"
     />
-    <mnr-button (pressed)="prepare()">Salvar forma</mnr-button>
+    }
+    <div class="action-group">
+      <mnr-button (pressed)="prepare()">Salvar forma</mnr-button>
+      <mnr-button variant="secondary" [disabled]="locked() || busy()" (pressed)="cancel()"
+        >Cancelar</mnr-button
+      >
+    </div>
   </fieldset>
-  <mnr-button variant="secondary" [disabled]="locked() || busy()" (pressed)="cancel()"
-    >Cancelar edição da forma</mnr-button
-  >
   } @if (locked()) {
   <mnr-button [disabled]="busy() || message().includes('outro conteúdo')" (pressed)="save()"
     >Repetir o mesmo cadastro</mnr-button
   >
   }
 </section>
-@if (confirmation()) {
+@if(changing();as row){<mnr-confirm
+  [title]="(row.ativo?'Inativar':'Reativar')+' forma de pagamento?'"
+  [description]="row.nome+' · Os pagamentos já registrados serão preservados.'"
+  [reasonRequired]="true"
+  [danger]="row.ativo"
+  (confirmed)="changeStatus($event)"
+  (cancelled)="changing.set(null)"
+/>} @if (confirmation()) {
 <mnr-confirm
   title="Salvar forma de pagamento"
   [description]="name() + ' · ' + (active() ? 'Ativa' : 'Inativa') + '\n' + reason()"

@@ -10,10 +10,10 @@ import {
 } from '@angular/core';
 import { Button } from './button';
 import { Field } from './field';
-import { Icon } from './icon';
+
 @Component({
   selector: 'mnr-confirm',
-  imports: [Button, Field, Icon],
+  imports: [Button, Field],
   template: `<dialog
     #dialog
     aria-labelledby="confirm-title"
@@ -23,7 +23,6 @@ import { Icon } from './icon';
   >
     <div class="stack">
       <header class="dialog-heading">
-        <span [class.danger]="danger()"><mnr-icon [name]="danger() ? 'warning' : 'info'" /></span>
         <h2 id="confirm-title" tabindex="-1">{{ title() }}</h2>
         <button type="button" class="dialog-close" aria-label="Fechar" (click)="cancelled.emit()">
           ×
@@ -44,12 +43,12 @@ import { Icon } from './icon';
       }
       <ng-content />
       <div class="dialog-actions">
-        <mnr-button variant="secondary" (pressed)="cancelled.emit()">Voltar</mnr-button
+        <mnr-button variant="secondary" (pressed)="cancelled.emit()">{{ cancelText() }}</mnr-button
         ><mnr-button
           [variant]="danger() ? 'danger' : 'primary'"
           [disabled]="reasonRequired() && !reason().trim()"
           (pressed)="confirmed.emit(reason())"
-          >Confirmar</mnr-button
+          >{{ confirmText() }}</mnr-button
         >
       </div>
     </div>
@@ -79,20 +78,6 @@ import { Icon } from './icon';
         align-items: center;
         gap: 14px;
       }
-      .dialog-heading > span {
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        flex: 0 0 44px;
-        border-radius: 12px;
-        background: var(--info-soft);
-        color: var(--focus);
-      }
-      .dialog-heading > span.danger {
-        background: var(--error-soft);
-        color: var(--error);
-      }
       .dialog-actions {
         display: flex;
         justify-content: flex-end;
@@ -106,6 +91,8 @@ import { Icon } from './icon';
 })
 export class Confirm implements OnDestroy {
   private readonly origin = document.activeElement;
+  readonly cancelText = input('Voltar');
+  readonly confirmText = input('Confirmar');
   readonly danger = input(false);
   readonly focusReview = input(false);
   readonly title = input.required<string>();
@@ -132,7 +119,7 @@ export class Confirm implements OnDestroy {
         origin.isConnected &&
         !origin.matches(':disabled')
       )
-        origin.focus();
+        origin.focus({ preventScroll: true });
     });
   }
 }

@@ -1,3 +1,4 @@
+import { PaymentPicker } from '../../shared/ui/payment-picker';
 import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
 import { DateField } from '../../shared/ui/date-field';
 import { Panel } from '../../shared/ui/panel';
@@ -22,7 +23,7 @@ import { reais, hojeLocal } from '../estoque/format';
 
 @Component({
   selector: 'mnr-recebimento',
-  imports: [DateField, Panel, RouterLink, Button, Field, Confirm, StatusBadge],
+  imports: [PaymentPicker, DateField, Panel, RouterLink, Button, Field, Confirm, StatusBadge],
   templateUrl: './receber.html',
   styleUrl: './financeiro.scss',
 })
@@ -60,11 +61,15 @@ export class Receber implements OnInit, OnDestroy {
   readonly description = signal('');
   readonly reais = reais;
   private readonly knownForms = new Map<number, string>();
+  choosePayment(n: number, ref?: Referencia) {
+    if (ref) this.knownForms.set(ref.id, ref.nome);
+    this.payment(n, 'id', String(ref?.id ?? 0));
+  }
   formName(id: number) {
     return (
       this.reviewed()?.formas.find((f) => f.id === id)?.nome ??
       this.knownForms.get(id) ??
-      `Forma ${id}`
+      'Forma de pagamento'
     );
   }
   parcelaName(id: number) {

@@ -47,7 +47,9 @@ export class ThermalReceipt implements OnDestroy {
     if (state.ok && state.data.preferencias.aposConfirmacao === 'NAO') return;
     if (state.data.preferencias.aposConfirmacao === 'OFERECER') {
       this.offeredId.set(id);
-      this.notice.set('Venda confirmada. Deseja imprimir o comprovante não fiscal?');
+      this.notice.set(
+        'Venda confirmada. Estoque e pagamentos registrados. Deseja imprimir o comprovante não fiscal?',
+      );
       return;
     }
     await this.open(id, false);
@@ -108,14 +110,12 @@ export class ThermalReceipt implements OnDestroy {
     );
     if (r.data.estrategiaPapel === 'PAPEL_PADRAO_DRIVER' && !r.data.papelDriver) {
       this.missing.set(true);
-      this.message.set(
-        'Confira no Windows o papel padrão correspondente à bobina selecionada. A prévia está disponível, mas o envio foi bloqueado para evitar formato não verificado.',
-      );
+      this.message.set('Impressão bloqueada. Confira o papel padrão da impressora no Windows.');
       return;
     }
     if (this.missing())
       this.message.set(
-        'Configure ou reconecte a impressora em Configurações → Impressão. A venda não foi alterada.',
+        'Impressão bloqueada. Configure ou reconecte a impressora em Configurações.',
       );
   }
   async print() {

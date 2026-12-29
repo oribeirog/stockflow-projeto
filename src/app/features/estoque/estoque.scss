@@ -21,20 +21,6 @@
   .stock-action {
     width: 15%;
   }
-  :is(th, td) {
-    padding-inline: 16px;
-    vertical-align: middle;
-  }
-  :is(th, td):first-child {
-    padding-inline: 22px;
-  }
-  :is(th, td):not(:first-child) {
-    text-align: center;
-  }
-  td.stock-amount {
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-  }
   .stock-quantity {
     display: block;
   }
@@ -75,10 +61,27 @@ p,
 strong {
   overflow-wrap: anywhere;
 }
-.stock-quantity.stock-warning {
-  color: var(--error);
+.stock-balances .stock-quantity.stock-warning {
   font-weight: var(--font-bold);
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  color: var(--warning);
+  background: var(--warning-soft);
+  padding: 5px 8px;
+  border-radius: 8px;
+  justify-content: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  line-height: 1.25;
+}
+.stock-balances .stock-quantity.empty-stock {
+  color: var(--error);
+  background: var(--error-soft);
+}
+.stock-query {
+  align-items: stretch;
+}
+.stock-query-summary mnr-metric-card {
+  height: 100%;
 }

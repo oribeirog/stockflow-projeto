@@ -7,12 +7,14 @@ import {
   viewChild,
   OnDestroy,
 } from '@angular/core';
-import { Button } from './button';
+
 @Component({
   selector: 'mnr-modal',
-  imports: [Button],
+  host: { style: 'display:contents' },
   template: ` <dialog
     #dialog
+    (pointerdown)="outside = onBackdrop($event)"
+    (click)="ifBackdrop($event)"
     [attr.aria-label]="title()"
     (keydown.escape)="$event.preventDefault(); $event.stopPropagation(); close()"
     (cancel)="$event.preventDefault(); close()"
@@ -30,11 +32,6 @@ import { Button } from './button';
       </button>
     </header>
     <ng-content />
-    <footer>
-      <mnr-button variant="secondary" [disabled]="busy()" (pressed)="close()">{{
-        closeLabel()
-      }}</mnr-button>
-    </footer>
   </dialog>`,
   styles: `
     dialog {
@@ -51,8 +48,7 @@ import { Button } from './button';
     :host(.compact) dialog {
       width: min(500px, calc(100vw - 40px));
     }
-    header,
-    footer {
+    header {
       display: flex;
       gap: 14px;
       align-items: center;
@@ -60,16 +56,26 @@ import { Button } from './button';
     header {
       margin-bottom: 18px;
     }
-    footer {
-      justify-content: flex-end;
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      margin-top: 18px;
-    }
   `,
 })
 export class Modal implements OnDestroy {
-  readonly closeLabel = input('Fechar');
+  readonly informative = input(true);
+  outside = false;
+  onBackdrop(event: MouseEvent) {
+    const d = this.ref().nativeElement,
+      r = d.getBoundingClientRect();
+    return (
+      event.target === d &&
+      (event.clientX < r.left ||
+        event.clientX > r.right ||
+        event.clientY < r.top ||
+        event.clientY > r.bottom)
+    );
+  }
+  ifBackdrop(event: MouseEvent) {
+    if (this.informative() && this.outside && this.onBackdrop(event)) this.close();
+    this.outside = false;
+  }
   readonly title = input.required<string>();
   readonly busy = input(false);
   readonly dismissed = output<void>();
@@ -89,7 +95,7 @@ export class Modal implements OnDestroy {
         origin.isConnected &&
         document.activeElement === document.body
       )
-        origin.focus();
+        origin.focus({ preventScroll: true });
     });
   }
 }

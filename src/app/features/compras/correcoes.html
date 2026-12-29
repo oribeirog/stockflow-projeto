@@ -1,5 +1,5 @@
 <section class="stack" aria-label="Histórico de correções da compra">
-  <a [routerLink]="['/compras',id]">Compra original</a
+  <a class="back-action" [routerLink]="['/compras',id]">← Voltar à compra</a
   ><mnr-panel title="Correções da compra" icon="purchases">
     @if(busy()){
     <p role="status">Consultando…</p>
@@ -8,8 +8,8 @@
     <mnr-button [disabled]="busy()" (pressed)="load()">Consultar novamente</mnr-button>}
     @if(contexto();as c){
     <p>
-      {{c.compra.numero}} · {{c.compra.contraparteNome || 'Fornecedor não informado'}} ·
-      {{civil(c.compra.dataComercial)}} · {{c.compra.estado}}
+      {{c.compra.numero}} · {{c.compra.contraparteNome || '—'}} · {{civil(c.compra.dataComercial)}}
+      · {{operationLabel(c.compra.estado)}}
     </p>
     @if(c.compra.estado==='CONFIRMADO'){
     <a class="nav-action" [routerLink]="['/compras',id,'devolver']"
@@ -26,20 +26,20 @@
     </p>
     <h3>Pagamentos originais preservados</h3>
     @for(p of c.compra.pagamentos;track p.id){
-    <p>#{{p.id}} · {{p.nomeHistorico}} · {{reais(p.valorCentavos)}} · {{civil(p.dataEfetiva)}}</p>
+    <p>{{p.nomeHistorico}} · {{reais(p.valorCentavos)}} · {{civil(p.dataEfetiva)}}</p>
     }@empty{
     <p>Sem pagamentos.</p>
     } }
     <h3>Documentos vinculados</h3>
     @for(d of docs();track d.id){
     <article class="history-entry">
-      <h4>{{d.numero}} · {{d.tipo}} · {{d.estado}}</h4>
+      <h4>{{d.numero}} · {{operationLabel(d.tipo)}} · {{operationLabel(d.estado)}}</h4>
       <p>
         {{civil(d.dataEfetiva)}} · registro {{instant(d.registradoEm)}} · {{reais(d.totalCentavos)}}
         · {{d.motivo}}
       </p>
       <mnr-button variant="secondary" [disabled]="busy()" (pressed)="open(d.id)"
-        >Consultar documento #{{d.id}}</mnr-button
+        >Consultar documento</mnr-button
       >
     </article>
     }@empty{
@@ -53,7 +53,7 @@
       tabindex="-1"
       aria-label="Documento corretivo"
     >
-      <h3>{{d.numero}} · {{d.tipo}} · {{d.estado}}</h3>
+      <h3>{{d.numero}} · {{operationLabel(d.tipo)}} · {{operationLabel(d.estado)}}</h3>
       <p>
         Original: {{d.compraNumero}} · {{d.fornecedor}} · Data efetiva: {{civil(d.dataEfetiva)}} ·
         Registro: {{instant(d.registradoEm)}}
@@ -70,23 +70,22 @@
       @for(m of d.movimentosEstoque;track m.id){
       <article>
         <p>
-          #{{m.id}} · {{m.natureza}} · Quantidade {{m.quantidadeDelta}} · Valor
+          {{operationLabel(m.natureza)}} · Quantidade {{m.quantidadeDelta}} · Valor
           {{reais(m.valorDeltaCentavos)}} · Saldo após {{m.quantidadeApos}} /
           {{reais(m.valorAposCentavos)}}
         </p>
-        <p>
-          Origem #{{m.origemId}} · {{civil(m.dataEfetiva)}} · {{instant(m.registradoEm)}} ·
-          {{m.motivo}}
-        </p>
-        <a [routerLink]="['/estoque',m.produtoId]">Histórico do produto #{{m.produtoId}}</a>
+        <p>{{civil(m.dataEfetiva)}} · {{instant(m.registradoEm)}} · {{m.motivo}}</p>
+        <a [routerLink]="['/estoque',m.produtoId]"
+          >{{productNames().get(m.produtoId) || 'Histórico do produto'}}</a
+        >
       </article>
       }
       <h4>Movimentos financeiros vinculados</h4>
       @for(m of d.movimentosFinanceiros;track m.id){
       <p>
-        #{{m.id}} · {{m.natureza}} · {{m.sentido}} · {{m.formaHistorica}} ·
+        {{operationLabel(m.natureza)}} · {{operationLabel(m.sentido)}} · {{m.formaHistorica}} ·
         {{reais(m.valorCentavos)}} · {{civil(m.dataEfetiva)}} · {{instant(m.registradoEm)}}
-        @if(m.estornaMovimentoId){ · Estorna #{{m.estornaMovimentoId}}}
+        @if(m.estornaMovimentoId){ · Estorno}
       </p>
       }@empty{
       <p>Sem movimentos financeiros.</p>

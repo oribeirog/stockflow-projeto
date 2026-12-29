@@ -2,7 +2,9 @@
   <header class="page-toolbar intro">
     <h2>Visão geral do negócio</h2>
     <div class="row">
-      <mnr-button (pressed)="load()" [disabled]="loading()">Atualizar</mnr-button>
+      <mnr-button variant="outline" icon="refresh" (pressed)="load()" [disabled]="loading()"
+        >Atualizar</mnr-button
+      >
       <a
         class="nav-action outline-link"
         routerLink="/relatorios"
@@ -13,7 +15,17 @@
   </header>
   <form class="dashboard-filter-form" (submit)="$event.preventDefault(); load()" novalidate>
     <mnr-panel title="Período e filtros" icon="filter" kind="filters"
-      ><div class="dashboard-filter-grid">
+      ><mnr-help panel-help label="Sobre os filtros">
+        <p id="dashboard-period-help" class="full">
+          O mês começa no dia 1 e vai até hoje. Os últimos 30 ou 90 dias incluem hoje. O período
+          personalizado aceita até 366 dias.
+        </p>
+        <p id="dashboard-client-help" class="full">
+          O cliente filtra os dados comerciais, as vendas do período e o Financeiro. Estoque sempre
+          considera todos os produtos, inclusive inativos.
+        </p>
+      </mnr-help>
+      <div class="dashboard-filter-grid">
         <div>
           <label for="dashboard-preset">Período comercial</label>
           <select
@@ -55,6 +67,8 @@
           </select>
         </div>
         <mnr-combo
+          [more]="clientMore()"
+          (loadMore)="findClients(true)"
           controlId="dashboard-client"
           label="Cliente (inclui inativos)"
           [rows]="options()"
@@ -67,21 +81,6 @@
           <mnr-button type="submit" icon="filter" [disabled]="loading()"
             >Aplicar filtros</mnr-button
           >
-          @if (clientMore()) {
-          <mnr-button variant="secondary" [disabled]="clientLoading()" (pressed)="findClients(true)"
-            >Mais clientes</mnr-button
-          >
-          }
-          <mnr-help label="Sobre os filtros">
-            <p id="dashboard-period-help" class="full">
-              O mês começa no dia 1 e vai até hoje. Os últimos 30 ou 90 dias incluem hoje. O período
-              personalizado aceita até 366 dias.
-            </p>
-            <p id="dashboard-client-help" class="full">
-              O cliente filtra os dados comerciais, as vendas do período e o Financeiro. Estoque
-              sempre considera todos os produtos, inclusive inativos.
-            </p>
-          </mnr-help>
         </div>
         <p
           id="dashboard-filter-error"
@@ -90,9 +89,7 @@
         >
           {{filterError()}}
         </p>
-        @if (clientLoading()) {
-        <p role="status">Consultando clientes…</p>
-        } @if (clientError()) {
+        @if (clientError()) {
         <p role="alert" class="error">{{clientError()}}</p>
         <mnr-button variant="secondary" (pressed)="findClients()"
           >Tentar clientes novamente</mnr-button
@@ -115,10 +112,7 @@
   <div class="reference" role="status" data-dashboard-ready>
     <p>
       <strong>Período: {{date(d.period.dataInicio)}} a {{date(d.period.dataFim)}}</strong> ·
-      {{d.clientLabel}}
-    </p>
-    <p>
-      Saldos em {{date(d.summary.dataReferencia)}} · Última atualização em
+      {{d.clientLabel}} · Saldos em {{date(d.summary.dataReferencia)}} · Última atualização em
       {{instant(d.summary.consultadoEm)}}.
     </p>
   </div>
@@ -130,7 +124,7 @@
   <mnr-content-state
     kind="empty"
     title="Sem movimentos no período"
-    description="Nenhum movimento comercial ou financeiro foi encontrado neste filtro. As posições atuais continuam visíveis e podem ter saldo."
+    description="Os saldos de estoque e financeiro continuam aparecendo normalmente."
   />
   }
   <section class="stack section" aria-labelledby="dashboard-commercial-title">
@@ -138,15 +132,25 @@
       <div class="section-title">
         <h2 id="dashboard-commercial-title">Desempenho comercial</h2>
         <mnr-help label="Sobre os indicadores comerciais"
-          ><p>
-            O faturamento considera vendas e correções nas respectivas datas. O ticket usa o valor
-            atual das vendas do período. A margem exige faturamento líquido positivo. O travessão
-            indica que o cálculo não se aplica.
-          </p>
-          <p>
-            O resultado bruto inclui o custo histórico das mercadorias vendidas e as perdas em
-            devoluções. Impostos, salários e outras despesas podem ficar de fora.
-          </p></mnr-help
+          ><ul class="indicator-help">
+            <li>
+              <strong>Faturamento líquido</strong> soma vendas com descontos e considera devoluções,
+              cancelamentos e estornos na data de cada movimento.
+            </li>
+            <li>
+              <strong>Lucro bruto estimado</strong> desconta o custo histórico líquido dos produtos
+              e perdas em devoluções. Não inclui todas as despesas do negócio.
+            </li>
+            <li>
+              <strong>Margem de lucro estimada</strong> divide o lucro bruto estimado pelo
+              faturamento líquido positivo.
+            </li>
+            <li>
+              <strong>Ticket médio</strong> divide o valor líquido atual das vendas do período pela
+              quantidade delas com valor positivo, mesmo após ajustes posteriores.
+            </li>
+            <li>O travessão (—) indica que o cálculo não se aplica.</li>
+          </ul></mnr-help
         ><a class="nav-action outline-link" routerLink="/vendas">Ver vendas</a>
       </div>
     </div>
@@ -157,7 +161,7 @@
         [value]="c.value"
         [hint]="c.hint"
         [metricId]="c.id"
-        [icon]="c.id === 'margin' ? 'reports' : c.id === 'sales' ? 'sales' : 'finance'"
+        [icon]="c.id === 'margin' ? 'reports' : c.id === 'sales' ? 'sales' : c.id==='ticket'?'ticket':c.id==='result'?'profit':'money'"
       />
       }
     </div>
@@ -194,8 +198,8 @@
     <div class="charts">
       <mnr-card
         ><mnr-dashboard-chart
-          title="Faturamento comercial líquido"
-          description="Por data da venda ou correção."
+          title="Faturamento líquido"
+          description="Por data da venda ou ajuste."
           [points]="salesPoints()"
           [grouping]="d.sales.agrupamento"
       /></mnr-card>
@@ -213,7 +217,7 @@
       ><section class="stack section" aria-labelledby="dashboard-products-title">
         <div>
           <h2 id="dashboard-products-title">Produtos mais vendidos</h2>
-          <p>Até 5 produtos por quantidade líquida vendida, na unidade de cada produto.</p>
+          <p>Top 5 produtos mais vendidos no período.</p>
         </div>
 
         <mnr-panel title="Vendas líquidas" icon="reports" kind="results"
@@ -225,8 +229,8 @@
               <thead>
                 <tr>
                   <th scope="col" class="col-text">Produto / SKU</th>
-                  <th scope="col" class="col-count">Unidades líquidas</th>
-                  <th scope="col" class="col-money">Valor líquido</th>
+                  <th scope="col" class="col-count">Qtd. vendida</th>
+                  <th scope="col" class="col-money">Total vendido</th>
                 </tr>
               </thead>
               <tbody>
@@ -253,10 +257,7 @@
       ><section class="stack section" aria-labelledby="dashboard-clients-title">
         <div>
           <h2 id="dashboard-clients-title">Clientes do período</h2>
-          <p>
-            Até 5 clientes pelo valor das vendas do período, já consideradas as correções
-            posteriores.
-          </p>
+          <p>Top 5 clientes que mais compraram no período.</p>
         </div>
 
         <mnr-panel title="Vendas por cliente" icon="reports" kind="results"
@@ -269,7 +270,7 @@
                 <tr>
                   <th scope="col" class="col-text">Cliente</th>
                   <th scope="col" class="col-count">Vendas</th>
-                  <th scope="col" class="col-money">Valor atual</th>
+                  <th scope="col" class="col-money">Total vendido</th>
                 </tr>
               </thead>
               <tbody>
@@ -295,6 +296,9 @@
     <div>
       <div class="section-title">
         <h2 id="dashboard-stock-title">Estoque</h2>
+        <mnr-help label="Sobre os alertas de estoque"
+          >O mesmo produto pode aparecer sem estoque e abaixo do mínimo.</mnr-help
+        >
         <a class="nav-action outline-link" routerLink="/estoque">Ver estoque</a>
       </div>
       <p>Posição atual de todos os produtos, inclusive inativos.</p>
@@ -305,18 +309,18 @@
         [label]="c.label"
         [value]="c.value"
         [metricId]="c.id"
-        icon="stock"
-        [tone]="(c.id === 'stock-low' && d.stock.posicaoAtual.abaixoMinimo > 0) || (c.id === 'stock-empty' && d.stock.posicaoAtual.semEstoque > 0) ? 'warning' : 'info'"
+        [icon]="c.id==='stock-value'?'money':c.id==='stock-units'?'stock':'warning'"
+        [tone]="c.id==='stock-empty'&&d.stock.posicaoAtual.semEstoque>0?'error':c.id==='stock-low'&&d.stock.posicaoAtual.abaixoMinimo>0?'warning':'info'"
       />
       }
     </div>
-    <p class="note">Produtos sem estoque também podem aparecer abaixo do mínimo.</p>
+
     <div class="rankings">
       @for (list of [{title: 'Abaixo do mínimo', result: d.low}, {title: 'Sem estoque', result:
       d.emptyStock}]; track list.title) {
       <mnr-card
         ><h3>{{list.title}}</h3>
-        <p>Até 5 produtos.</p>
+        <p>Principais alertas (até 5 produtos)</p>
         @if (!list.result.itens.length) {
         <p>Nenhum produto nesta situação.</p>
         }

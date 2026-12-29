@@ -4,20 +4,24 @@
       <mnr-panel title="Consultar estoque" icon="filter" kind="filters"
         ><div class="filter-grid stock-filter-grid">
           <div>
-            <label class="barcode-label" for="estoque-search"
-              >Nome, SKU ou código de barras<span class="barcode-hint" id="estoque-search-hint">
-                | Leitor USB: Enter • Trechos: 4+ dígitos</span
-              ></label
-            ><input
-              id="estoque-search"
-              type="search"
-              maxlength="200"
-              [value]="search()"
-              (input)="search.set($any($event.target).value)"
-              (keydown.enter)="searchEnter($event)"
-              placeholder="Nome, SKU ou código (leitor USB)"
-              aria-describedby="estoque-search-hint"
-            />
+            <div class="action-group">
+              <label for="estoque-search">Nome, SKU ou código de barras</label
+              ><mnr-help label="Busca de produtos"
+                >O leitor USB pesquisa com Enter. Para buscar parte de um código, digite pelo menos
+                quatro dígitos.</mnr-help
+              >
+            </div>
+            <div class="search-line">
+              <mnr-icon name="search" /><input
+                id="estoque-search"
+                type="search"
+                maxlength="200"
+                [value]="search()"
+                (input)="searching($any($event.target).value)"
+                (keydown.enter)="searchEnter($event)"
+                placeholder="Pesquisar produto"
+              />
+            </div>
           </div>
           <div>
             <label for="estoque-active">Situação</label
@@ -31,7 +35,7 @@
               <option value="all">Todos</option>
             </select>
           </div>
-          <mnr-button type="submit" icon="search">Pesquisar</mnr-button>
+
           <label class="check"
             ><input
               type="checkbox"
@@ -48,7 +52,7 @@
         label="Valor do estoque"
         [value]="reais(summary.valorTotalFiltradoCentavos)"
         hint="Soma dos produtos filtrados"
-        icon="stock"
+        icon="money"
       />
 
       }
@@ -148,7 +152,10 @@
             </td>
             <td class="numeric col-count" data-label="Quantidade">
               <div>
-                <span class="stock-quantity" [class.stock-warning]="p.baixo || p.quantidade===0"
+                <span
+                  class="stock-quantity"
+                  [class.empty-stock]="p.quantidade===0"
+                  [class.stock-warning]="p.baixo || p.quantidade===0"
                   >@if(p.baixo||p.quantidade===0){<mnr-icon name="warning" />}{{p.quantidade}} /
                   {{p.estoqueMinimo}}</span
                 >
@@ -177,6 +184,7 @@
         </tbody>
       </table>
     </div>
+    @if(page() || d.temMais){
     <nav class="pagination" aria-label="Páginas de estoque">
       <mnr-button variant="secondary" [disabled]="page()===0" (pressed)="load(page()-1)"
         >Anterior</mnr-button
@@ -184,7 +192,8 @@
       ><mnr-button variant="secondary" [disabled]="!d.temMais" (pressed)="load(page()+1)"
         >Próxima</mnr-button
       >
-    </nav></mnr-panel
+    </nav>
+    }</mnr-panel
   >
 
   }

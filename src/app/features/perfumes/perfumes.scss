@@ -37,24 +37,26 @@
   :is(th, td):first-child {
     padding-inline: 12px;
   }
-  :is(th, td):not(:first-child) {
-    text-align: center;
-  }
   td.product-price {
     white-space: normal;
     overflow-wrap: anywhere;
     font-variant-numeric: tabular-nums;
   }
   td.col-actions .row {
-    flex-wrap: wrap;
     gap: 6px;
-    justify-content: center;
-    align-items: center;
+    a {
+      flex: 0 1 6.25em;
+      min-width: fit-content;
+      padding-inline: 4px;
+    }
   }
 }
 
 .product-list-table .product-info {
   min-width: 0;
+  width: 100%;
+  max-width: 18rem;
+  margin-inline: auto;
   grid-template-columns: 64px minmax(0, 1fr);
   gap: 10px;
   overflow-wrap: anywhere;

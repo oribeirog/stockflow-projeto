@@ -1,6 +1,4 @@
 <ng-template mnrPageActions
-  ><a class="nav-action payment-link" routerLink="/configuracoes/formas-pagamento"
-    >Gerenciar formas de pagamento</a
   ><a class="action-link" routerLink="/vendas/nova"
     ><mnr-icon name="add" />Nova venda</a
   ></ng-template
@@ -24,6 +22,8 @@
         >
         <div class="entity-filter">
           <mnr-combo
+            [more]="clientMore()"
+            (loadMore)="findClients(true)"
             controlId="vendas-cliente"
             label="Cliente"
             [rows]="options()"
@@ -31,8 +31,7 @@
             [selected]="client()"
             (queried)="options.set([]);search.set($event);findClients()"
             (picked)="client.set($event);load()"
-          />@if (clientMore()) {
-          <mnr-button variant="secondary" (pressed)="findClients(true)">Mais clientes</mnr-button> }
+          />
         </div>
         <mnr-date-field
           controlId="vendas-inicio"
@@ -48,13 +47,14 @@
         />
 
         <div class="filter-submit">
-          <mnr-button icon="filter" [disabled]="loading()" (pressed)="load()">Filtrar</mnr-button
-          >@if(filtersActive){<mnr-button
+          <mnr-button variant="outline" icon="filter" [disabled]="loading()" (pressed)="load()"
+            >Filtrar</mnr-button
+          ><mnr-button
             variant="secondary"
-            [disabled]="loading()"
+            [disabled]="loading()||!filtersActive"
             (pressed)="clearFilters()"
             >Limpar filtros</mnr-button
-          >}
+          >
         </div>
       </div></mnr-panel
     >
@@ -144,7 +144,7 @@
             <td colspan="6">
               <div class="empty-state">
                 <strong>Nenhuma venda encontrada</strong>
-                <p>Ajuste os filtros ou registre um novo documento.</p>
+                <p>Ajuste os filtros ou registre uma nova venda.</p>
               </div>
             </td>
           </tr>
@@ -154,7 +154,7 @@
               <a class="document-link" [routerLink]="['/vendas',c.id]">{{c.numero}}</a>
             </td>
             <td class="col-center">{{date(c.dataComercial)}}</td>
-            <td class="entity col-center">{{c.contraparteNome || 'Não informado'}}</td>
+            <td class="entity col-center">{{c.contraparteNome || '—'}}</td>
             <td class="col-center"><mnr-status-badge [status]="c.estado" /></td>
             <td class="col-center">
               {{c.modalidadeVenda === 'A_PRAZO' ? 'A prazo' : c.modalidadeVenda === 'A_VISTA' ? 'À
@@ -166,6 +166,7 @@
         </tbody>
       </table>
     </div>
+    @if(page || r.temMais){
     <div class="page-navigation">
       <mnr-button variant="secondary" [disabled]="page === 0" (pressed)="load(page-1)"
         >Anterior</mnr-button
@@ -174,6 +175,6 @@
         >Próxima</mnr-button
       >
     </div>
-    }
+    } }
   </mnr-panel>
 </section>

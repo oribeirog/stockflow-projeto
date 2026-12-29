@@ -1,3 +1,4 @@
+import { Help } from '../../shared/ui/help';
 import { instantLabel } from '../dashboard/presentation';
 import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
 import { DateField } from '../../shared/ui/date-field';
@@ -51,6 +52,7 @@ const naturezas: Record<NaturezaEstoque, string> = {
 @Component({
   selector: 'mnr-estoque-detalhe',
   imports: [
+    Help,
     DateField,
     ColumnHeader,
     TableTools,
@@ -156,7 +158,7 @@ export class EstoqueDetalhe implements OnInit, OnDestroy {
     this.stale.set(false);
     if (this.acao() && !this.concluido()) {
       this.message.set(
-        'Saldo atualizado. Confira a quantidade, o custo da sobra e a versão antes de confirmar.',
+        'Saldo atualizado. Confira a quantidade e o custo da sobra antes de confirmar.',
       );
       this.success.set(false);
     }
@@ -244,7 +246,7 @@ export class EstoqueDetalhe implements OnInit, OnDestroy {
             ...(cost !== undefined ? { custoTotalCentavos: cost! } : {}),
           };
     this.review.set(
-      `${this.labels[action]} · ${p.nome} · SKU ${p.sku}\n${action === 'contagem' ? `Contagem: ${q} · saldo consultado: ${p.quantidade} · diferença: ${this.diferenca} · versão: ${p.versao}` : `Quantidade: ${q} · saldo consultado: ${p.quantidade}`}\n${cost !== undefined ? 'Custo total da entrada: ' + reais(cost!) : action === 'contagem' && this.diferenca === 0 ? 'Sem diferença: somente auditoria, sem movimentação.' : 'Custo definido pelo aplicativo na gravação.'}\nData efetiva: ${civil(date)}\nJustificativa: ${this.motivo()}\n${action === 'contagem' && this.diferenca === 0 ? 'O saldo não será alterado.' : 'Esta operação altera o estoque e não registra compra ou pagamento.'}`,
+      `${this.labels[action]} · ${p.nome} · SKU ${p.sku}\n${action === 'contagem' ? `Contagem: ${q} · saldo consultado: ${p.quantidade} · diferença: ${this.diferenca}` : `Quantidade: ${q} · saldo consultado: ${p.quantidade}`}\n${cost !== undefined ? 'Custo total da entrada: ' + reais(cost!) : action === 'contagem' && this.diferenca === 0 ? 'Sem diferença: somente auditoria, sem movimentação.' : 'Custo definido pelo aplicativo na gravação.'}\nData efetiva: ${civil(date)}\nJustificativa: ${this.motivo()}\n${action === 'contagem' && this.diferenca === 0 ? 'O saldo não será alterado.' : 'Esta operação altera o estoque e não registra compra ou pagamento.'}`,
     );
     this.confirmation.set('write');
   }
@@ -295,7 +297,7 @@ export class EstoqueDetalhe implements OnInit, OnDestroy {
     this.message.set(
       result.data.movimentacaoId === null
         ? 'Contagem registrada em auditoria, sem diferença e sem movimentação de estoque.'
-        : `Operação concluída. Movimento ${result.data.movimentacaoId}. Saldo resultante: ${result.data.saldo.quantidade}.`,
+        : `Operação concluída. Saldo resultante: ${result.data.saldo.quantidade}.`,
     );
     await this.refresh();
     this.cursors = [0];

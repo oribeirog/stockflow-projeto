@@ -1,10 +1,10 @@
 <section class="stack" aria-label="Compra de fornecedor">
   <div class="document-toolbar">
-    <mnr-button variant="secondary" (pressed)="back()">Voltar às compras</mnr-button>@if (doc(); as
-    d) {
+    <mnr-button variant="secondary" (pressed)="back()">← Voltar às compras</mnr-button>@if (doc();
+    as d) {
     <div class="document-heading">
       <h2>{{d.numero}}</h2>
-      <mnr-status-badge [status]="d.estado" />@if(d.versao>1){<small>Versão {{d.versao}}</small>}
+      <mnr-status-badge [status]="d.estado" />
     </div>
     @if(d.estado==='CONFIRMADO' || d.estado==='ESTORNADO') {<a
       [routerLink]="['/compras',d.id,'correcoes']"
@@ -16,26 +16,35 @@
   @if (loading()) {
   <p role="status">Carregando compra…</p>
   } @if (message()) {
-  <p role="status" tabindex="-1" class="feedback">{{message()}}</p>
+  <p
+    role="status"
+    tabindex="-1"
+    class="feedback"
+    [class.success]="message()==='Rascunho salvo.'||message().startsWith('Compra confirmada.')"
+    [class.warning]="message().startsWith('Inclua')||message().startsWith('Selecione')"
+  >
+    {{message()}}
+  </p>
   } @if (readError()) {
   <p role="alert">{{readError()}}</p>
   <mnr-button [disabled]="locked" (pressed)="load()">Consultar novamente</mnr-button> } @if
-  (operationId()) {
-  <p>Operação: {{operationId()}}</p>
-  } @if (uncertain()) {
+  (uncertain()) {
   <mnr-button [disabled]="busy()" (pressed)="retry()">Repetir o mesmo comando</mnr-button> } @if
   (stale()) {
   <mnr-button [disabled]="locked" (pressed)="load()"
-    >Consultar versão atual preservando preenchimento</mnr-button
+    >Atualizar sem perder o preenchimento</mnr-button
   >
   } @if (editable && !loading() && (!readError() || doc())) {
   <p>Inclua os produtos e informe os custos de aquisição. Salve e revise antes de confirmar.</p>
   <fieldset [disabled]="locked || !!readError()" class="stack">
     <legend>Rascunho de compra</legend>
-    <div class="entry-grid">
+    <div class="entry-grid document-party">
       <mnr-combo
+        [more]="supplierMore()"
+        (loadMore)="options('supplier',true)"
         controlId="compra-fornecedor"
         label="Fornecedor"
+        [invalid]="!fornecedor&&message().startsWith('Inclua')"
         [query]="supplierSearch()"
         [rows]="supplierOptions()"
         [selected]="fornecedor"
@@ -43,20 +52,18 @@
         (queried)="supplierOptions.set([]);supplierSearch.set($event); options('supplier')"
         (picked)="fornecedor=$event; touch()"
       />
-      @if (supplierMore()) {
-      <mnr-button variant="secondary" (pressed)="options('supplier',true)"
-        >Mais fornecedores</mnr-button
-      >
-      }
+
       <mnr-date-field
         controlId="compra-data"
-        label="Data comercial"
+        label="Data da compra"
         [value]="data"
         (valueChanged)="data=$event; touch()"
       />
     </div>
     <div class="entry-grid product-reader-row">
       <mnr-combo
+        [more]="productMore()"
+        (loadMore)="options('product',true)"
         controlId="compra-produto-busca"
         label="Ler código de barras ou pesquisar produto"
         [reader]="true"
@@ -65,9 +72,7 @@
         (queried)="productOptions.set([]);searchProducts($event)"
         (picked)="addProduct($event)"
         (scan)="readProductCode($event)"
-      />@if (productMore()) {
-      <mnr-button variant="secondary" (pressed)="options('product',true)">Mais produtos</mnr-button>
-      }
+      />
     </div>
     @if (scanPending()) {
     <p id="compra-leituras-pendentes" role="status">
@@ -139,7 +144,7 @@
           [value]="i.motivo"
           (valueChanged)="itemChange(n,'motivo',$event)"
         />
-        <mnr-button variant="secondary" (pressed)="remove(n)">Remover produto {{n+1}}</mnr-button>
+        <mnr-button variant="danger" (pressed)="remove(n)">Remover produto {{n+1}}</mnr-button>
       </div>
     </fieldset>
     }
@@ -156,7 +161,7 @@
       ><mnr-field
         [mask]="descontoTipo==='CENTAVOS'?'money':''"
         controlId="compra-desconto"
-        [label]="descontoTipo === 'CENTAVOS' ? 'Desconto global (R$)' : 'Desconto global (%)'"
+        [label]="descontoTipo === 'CENTAVOS' ? 'Valor do desconto (R$)' : 'Percentual (%)'"
         [value]="desconto"
         (valueChanged)="desconto=$event; touch()"
       /><mnr-field
@@ -181,29 +186,22 @@
       [value]="observacoes"
       (valueChanged)="observacoes=$event; touch()"
     />
-    @if(doc() && dirty()){
-    <mnr-field
-      controlId="compra-motivo"
-      label="Justificativa da alteração"
-      [required]="dirty()"
-      [maxLength]="4000"
-      [value]="motivo"
-      (valueChanged)="motivo=$event; invalidate()"
-    />
-    }
   </fieldset>
   <fieldset [disabled]="locked || !!readError()" class="stack">
-    <legend>Pagamento</legend>
-    <p>Os pagamentos só são salvos na confirmação da compra.</p>
+    <legend>
+      Pagamento
+      <mnr-help label="Sobre o pagamento"
+        >Os pagamentos só são salvos na confirmação da compra.</mnr-help
+      >
+    </legend>
     <div class="purchase-payment">
-      <mnr-field
+      @if(!payments().length){<mnr-payment-picker
+        [moreOptions]="formMore()"
+        (nextPage)="options('form',true)"
         controlId="compra-forma-busca"
-        label="Forma de pagamento"
-        [value]="formSearch()"
-        (valueChanged)="formSearch.set($event); options('form')"
-      />@if (formMore()) {
-      <mnr-button variant="secondary" (pressed)="options('form',true)">Mais formas</mnr-button>
-      }
+        [options]="formOptions()"
+        (picked)="pickPayment(0,$event)"
+      />}
       <div class="row">
         <mnr-button variant="outline" (pressed)="addPayment()">Adicionar pagamento</mnr-button
         ><mnr-button id="gerenciar-formas" variant="secondary" (pressed)="openForms()"
@@ -217,29 +215,22 @@
       pagamento”. Compras de total positivo exigem uma forma ativa.
     </p>
     } @for (p of payments(); track $index; let n=$index) {
-    <div class="row">
-      <label
-        >Forma {{n+1}}<select
-          [id]="'pagamento-forma-'+n"
-          [value]="p.id"
-          (change)="paymentChange(n,'id',$any($event.target).value)"
-        >
-          <option value="0" [selected]="!p.id">Selecione uma forma ativa</option>
-          @if (p.id) {
-          <option [value]="p.id" [selected]="true">
-            Selecionada: {{p.id}} — revalidada na revisão
-          </option>
-          }@for (f of formOptions(); track f.id) {
-          <option [value]="f.id" [selected]="p.id === f.id">{{f.nome}}</option>
-          }
-        </select></label
-      ><mnr-field
+    <div class="payment-row">
+      <mnr-payment-picker
+        [moreOptions]="formMore()"
+        (nextPage)="options('form',true)"
+        [controlId]="'pagamento-forma-'+n"
+        [options]="formOptions()"
+        [selected]="p.id||undefined"
+        [fallback]="p.nome||''"
+        (picked)="pickPayment(n,$event)"
+      /><mnr-field
         mask="money"
         [controlId]="'pagamento-valor-'+n"
         label="Valor pago (R$)"
         [value]="p.valor"
         (valueChanged)="paymentChange(n,'valor',$event)"
-      /><mnr-button variant="secondary" (pressed)="removePayment(n)"
+      /><mnr-button variant="danger" (pressed)="removePayment(n)"
         >Remover pagamento {{n+1}}</mnr-button
       >
     </div>
@@ -264,7 +255,7 @@
     @if (doc()) {
     <mnr-button
       class="discard-draft"
-      variant="secondary"
+      variant="danger"
       [disabled]="locked || stale() || !!readError()"
       (pressed)="prepareDiscard()"
       >Descartar rascunho</mnr-button
@@ -275,8 +266,8 @@
   <section class="stack official" aria-labelledby="oficial-title">
     <h3 id="oficial-title">{{editable ? 'Último rascunho salvo' : 'Histórico da compra'}}</h3>
     <p>
-      Fornecedor: {{d.contraparteNome || 'Não informado'}} · {{d.contraparteDocumento || 'Sem
-      documento'}} · Data: {{civil(d.dataComercial)}}
+      Fornecedor: {{d.contraparteNome || '—'}} @if(d.contraparteDocumento){ ·
+      {{d.contraparteDocumento}}} · Data: {{civil(d.dataComercial)}}
     </p>
     <p>
       Subtotal: {{reais(d.subtotalCentavos)}} · Descontos dos itens:
@@ -305,8 +296,8 @@
             @for (i of d.itens; track i.id) {
             <tr>
               <td class="col-text">
-                {{i.descricaoHistorica || i.produtoId}} / {{i.skuHistorico}} · {{i.unidadeHistorica
-                ?? 'UN'}} @if(i.motivo) {
+                {{i.descricaoHistorica || 'Produto'}} / {{i.skuHistorico}} · {{i.unidadeHistorica ??
+                'UN'}} @if(i.motivo) {
                 <p>{{i.motivo}}</p>
                 }
               </td>
@@ -343,14 +334,12 @@
   </section>
   } @if (reviewed(); as r) {
   <section class="official stack" aria-label="Revisão pronta">
-    <h3>Revisão · versão {{r.versao}}</h3>
+    <h3>Revisão da compra</h3>
     <p>
       Total revisado: {{reais(r.totalCentavos)}}. Confira os rateios acima e os pagamentos
       preenchidos. Qualquer alteração invalida esta revisão.
     </p>
-    <mnr-button [disabled]="locked" (pressed)="prepareConfirm()"
-      >Confirmar compra revisada</mnr-button
-    >
+    <mnr-button [disabled]="locked" (pressed)="prepareConfirm()">Confirmar compra</mnr-button>
   </section>
   }
 </section>
@@ -367,7 +356,7 @@
 } @if (managing()) {
 <mnr-modal
   title="Gerenciar formas de pagamento"
-  closeLabel="Voltar à compra"
+  [informative]="false"
   [busy]="formPending()"
   (dismissed)="closeForms()"
   ><mnr-formas-pagamento (pending)="formPending.set($event)" (changed)="invalidate()"

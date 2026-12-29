@@ -8,7 +8,7 @@ import { Photo, fotoUrl } from './photo';
 @Component({
   selector: 'mnr-photo-editor',
   imports: [Panel, Button, Photo],
-  template: `<mnr-panel title="Fotografia do produto" icon="perfumes">
+  template: `<mnr-panel title="Fotografia do produto" icon="photo">
     <p>Até 10 MB (JPG, PNG ou WebP)</p>
     <div class="photo-layout">
       <div class="photo-preview">
@@ -17,7 +17,7 @@ import { Photo, fotoUrl } from './photo';
         } @else if (produtoId() && !removing()) {
           <mnr-photo [produtoId]="produtoId()!" name="produto" [revision]="revision()" />
         } @else {
-          <p>Sem fotografia{{ removing() ? ' após salvar' : '' }}.</p>
+          <p>Sem fotografia{{ removing() ? ' após salvar' : '' }}</p>
         }
       </div>
       <div class="photo-actions">

@@ -1,3 +1,4 @@
+import { plural } from '../../shared/ui/commercial-presentation';
 import { Panel } from '../../shared/ui/panel';
 import { Component, HostListener, OnDestroy, inject, signal } from '@angular/core';
 import { DesktopService } from '../../core/desktop.service';
@@ -34,6 +35,7 @@ export class BackupPage implements OnDestroy {
       this.failed.set(true);
     } else void this.refresh();
   }
+  readonly plural = plural;
   date(v: string) {
     return new Date(v).toLocaleString('pt-BR');
   }

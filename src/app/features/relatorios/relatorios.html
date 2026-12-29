@@ -4,9 +4,16 @@
   }
   <form (submit)="$event.preventDefault(); preparar()" novalidate>
     <mnr-panel title="Modelo e filtros" icon="reports" kind="filters"
-      ><fieldset class="panel-fieldset" [disabled]="service.busy()">
+      ><mnr-help panel-help label="Regras e limites dos relatórios"
+        ><p>Filtros vazios incluem todos os registros aplicáveis, inclusive inativos.</p>
+        <p>
+          Intervalo máximo de 366 dias. Até {{limite.toLocaleString('pt-BR')}} registros por
+          arquivo.
+        </p></mnr-help
+      >
+      <fieldset class="panel-fieldset" [disabled]="service.busy()">
         <legend class="sr-only">Modelo e filtros</legend>
-        <div class="filters">
+        <div class="model-row">
           <div class="wide">
             <label for="export-model">Relatório</label
             ><select
@@ -18,7 +25,6 @@
               <option [value]="m.id">{{m.nome}}</option>
               }
             </select>
-            <p id="export-model-help">{{descricao()}}</p>
           </div>
           <div>
             <label for="export-format">Formato</label
@@ -31,6 +37,9 @@
               <option value="pdf">PDF (.pdf)</option>
             </select>
           </div>
+        </div>
+        <p id="export-model-help">{{descricao()}}</p>
+        <div class="filters">
           @if(periodo()) {
           <mnr-date-field
             controlId="export-start"
@@ -46,6 +55,8 @@
           />
           } @if(clientePermitido()) {
           <mnr-combo
+            [more]="more()"
+            (loadMore)="find(true)"
             controlId="export-client"
             label="Cliente (opcional)"
             [rows]="options()"
@@ -55,28 +66,34 @@
             (queried)="search.set($event);invalidar();find()"
             (picked)="pick($event)"
           />
-          @if(more()){<mnr-button variant="secondary" (pressed)="find(true)"
-            >Mais clientes</mnr-button
-          >} } @if(produtoPermitido()) {
+          } @if(produtoPermitido()) {
           <div>
-            <label for="export-product">Número do produto (opcional)</label
-            ><input
-              id="export-product"
-              type="text"
-              inputmode="numeric"
-              [value]="produto()"
-              (input)="produto.set($any($event.target).value); invalidar()"
+            <mnr-combo
+              [more]="productPicker.more()"
+              (loadMore)="productPicker.find(productPicker.query(),true)"
+              controlId="export-product"
+              label="Produto (opcional)"
+              [selected]="produto()"
+              [fallback]="productPicker.selected()?.nome||''"
+              [query]="productPicker.query()"
+              [rows]="productPicker.rows()"
+              (queried)="invalidar();productPicker.find($event)"
+              (picked)="produto.set($event);productPicker.pick($event)"
             />
           </div>
           } @if(modelo()==='MOVIMENTOS') {
           <div>
-            <label for="export-method">Número da forma de pagamento (opcional)</label
-            ><input
-              id="export-method"
-              type="text"
-              inputmode="numeric"
-              [value]="forma()"
-              (input)="forma.set($any($event.target).value); invalidar()"
+            <mnr-combo
+              [more]="methodPicker.more()"
+              (loadMore)="methodPicker.find(methodPicker.query(),true)"
+              controlId="export-method"
+              label="Forma de pagamento (opcional)"
+              [selected]="forma()"
+              [fallback]="methodPicker.selected()?.nome||''"
+              [query]="methodPicker.query()"
+              [rows]="methodPicker.rows()"
+              (queried)="invalidar();methodPicker.find($event)"
+              (picked)="forma.set($event);methodPicker.pick($event)"
             />
           </div>
           <div>
@@ -127,7 +144,7 @@
             >
               <option value="">Todas</option>
               @for(s of situacoes();track s){
-              <option [value]="s">{{s.replaceAll('_',' ')}}</option>
+              <option [value]="s">{{operation(s)}}</option>
               }
             </select>
           </div>
@@ -152,9 +169,9 @@
               [value]="ordem()"
               (change)="ordem.set($any($event.target).value); invalidar()"
             >
-              <option value="">Padrão oficial</option>
+              <option value="">Padrão</option>
               @if(modelo()==='ESTOQUE'){
-              <option value="ID">ID crescente</option>
+              <option value="ID">Ordem de cadastro</option>
               <option value="QUANTIDADE_DESC">Quantidade decrescente</option>
               }@else{
               <option value="DATA_DESC">Data decrescente</option>
@@ -166,11 +183,11 @@
         </div>
         <div class="report-actions">
           <mnr-button type="submit" [disabled]="service.busy()">Revisar relatório</mnr-button
-          ><mnr-help label="Regras e limites dos relatórios"
-            ><p>
-              Filtros em branco incluem todos os registros, inclusive clientes e produtos inativos.
-              Escolha até 366 dias. Cada arquivo aceita até {{limite}} registros.
-            </p></mnr-help
+          ><mnr-button
+            variant="outline"
+            [disabled]="!changed||service.busy()"
+            (pressed)="clearFilters()"
+            >Limpar filtros</mnr-button
           >
         </div>
       </fieldset></mnr-panel
@@ -178,29 +195,31 @@
   </form>
   @if(revisao();as r) {
   <mnr-panel title="Revisar exportação" headingId="export-review-title" icon="check">
-    <p>{{descricao()}}</p>
+    <p>
+      @if(periodo()){Período: {{date(inicio())}} até {{date(fim())}} · }Formato:
+      {{r.formato.toUpperCase()}}
+    </p>
     <ul>
       @for(c of r.criterios;track c){
       <li>{{c}}</li>
       }
     </ul>
-    <p>
-      Formato: {{r.formato.toUpperCase()}}. O arquivo inclui todos os resultados filtrados. Os
-      saldos continuam atuais.
+    <p>Escolha um nome novo. Arquivos existentes não serão substituídos.</p>
+    <div class="action-group">
+      <mnr-button (pressed)="exportar()" [disabled]="service.busy()"
+        >@if(service.busy()){<span class="spinner" aria-hidden="true"></span> Gerando relatório...}
+        @else{Exportar relatório}</mnr-button
+      >
+      <mnr-button variant="outline" [disabled]="service.busy()" (pressed)="invalidar()"
+        >Cancelar</mnr-button
+      >
+    </div>
+    @if(service.busy()){
+    <p role="status">
+      Escolha onde salvar o arquivo e aguarde a geração. Após iniciar, aguarde a conclusão.
     </p>
-    <p>
-      Escolha um nome novo. Arquivos existentes não serão substituídos. O diálogo pode ser cancelado
-      antes da geração.
-    </p>
-    <mnr-button (pressed)="exportar()" [disabled]="service.busy()"
-      >Gerar relatório e escolher destino</mnr-button
-    ></mnr-panel
-  >
-  } @if(service.busy()) {<mnr-content-state
-    kind="loading"
-    title="Preparando relatório"
-    description="Conclua a escolha do destino e aguarde a geração. Filtros e nova exportação ficam bloqueados até o resultado. Não há cancelamento após iniciar a geração."
-  />}
+    }</mnr-panel
+  >}
   <div id="export-result" tabindex="-1">
     @if(erro()) {<mnr-content-state
       kind="error"
@@ -211,7 +230,7 @@
     } @if(resultado();as r) {<mnr-card
       ><div role="status">
         <h3>Relatório salvo</h3>
-        <p>{{r.nome}} · {{r.registros}} registros · {{r.bytes}} bytes.</p>
+        <p>{{r.nome}} · {{plural(r.registros,'registro')}} · {{plural(r.bytes,'byte')}}.</p>
         <p>
           O arquivo pode ser aberto posteriormente pelo Windows, mesmo com o aplicativo fechado.
         </p>

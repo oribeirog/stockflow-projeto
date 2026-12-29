@@ -1,3 +1,7 @@
+import { operationLabel, plural } from '../../shared/ui/commercial-presentation';
+import { ProdutosService } from '../../core/cadastros/produtos.service';
+import { FormasPagamentoService } from '../../core/cadastros/formas-pagamento.service';
+import type { Referencia } from '../../../../shared/catalogos';
 import { Help } from '../../shared/ui/help';
 import { DateField } from '../../shared/ui/date-field';
 import { Combo } from '../../shared/ui/combo';
@@ -26,12 +30,59 @@ import { presetPeriod, validPeriod } from '../dashboard/presentation';
   styleUrl: './relatorios.scss',
 })
 export class Relatorios {
+  readonly operation = operationLabel;
+  readonly plural = plural;
+  readonly date = dateForDisplay;
+  private readonly initial = presetPeriod('month');
+  readonly productPicker = this.lookup(inject(ProdutosService));
+  readonly methodPicker = this.lookup(inject(FormasPagamentoService));
+  private lookup(service: ProdutosService | FormasPagamentoService) {
+    const rows = signal<Referencia[]>([]),
+      query = signal(''),
+      selected = signal<Referencia | null>(null),
+      more = signal(false);
+    let sequence = 0;
+    const find = async (value: string, append = false) => {
+      const current = ++sequence;
+      query.set(value);
+      if (!append) {
+        rows.set([]);
+        more.set(false);
+      }
+      const r = await service.listar({ busca: value, limite: 26, deslocamento: rows().length });
+      if (current !== sequence) return;
+      if (!r.ok) {
+        this.erro.set(r.error.message);
+        return;
+      }
+      more.set(r.data.length > 25);
+      rows.update((prev) => [...prev, ...r.data.slice(0, 25)]);
+    };
+    return {
+      rows,
+      query,
+      more,
+      selected,
+      find,
+      reset: () => {
+        ++sequence;
+        rows.set([]);
+        selected.set(null);
+        more.set(false);
+        query.set('');
+      },
+      pick: (id: string) => {
+        selected.set(rows().find((row) => String(row.id) === id) ?? null);
+        this.invalidar();
+      },
+    };
+  }
   readonly service = inject(ExportacoesService);
   readonly modelos = MODELOS_RELATORIO;
   readonly modelo = signal<ModeloRelatorio>('GERENCIAL');
   readonly formato = signal<'xlsx' | 'pdf'>('xlsx');
-  readonly inicio = signal(presetPeriod('month').dataInicio);
-  readonly fim = signal(presetPeriod('month').dataFim);
+  readonly inicio = signal(this.initial.dataInicio);
+  readonly fim = signal(this.initial.dataFim);
   private readonly clients = inject(ClientesService);
   readonly search = signal('');
   readonly options = signal<Pessoa[]>([]);
@@ -118,12 +169,35 @@ export class Relatorios {
       );
     }
   }
+  get changed() {
+    return (
+      this.modelo() !== 'GERENCIAL' ||
+      this.formato() !== 'xlsx' ||
+      this.inicio() !== this.initial.dataInicio ||
+      this.fim() !== this.initial.dataFim ||
+      !!(this.search() || this.cliente())
+    );
+  }
+  clearFilters() {
+    this.trocarModelo('GERENCIAL');
+    this.formato.set('xlsx');
+    this.inicio.set(this.initial.dataInicio);
+    this.fim.set(this.initial.dataFim);
+    this.pick('');
+    this.search.set('');
+    this.contexto.set('');
+    void this.find();
+  }
   trocarModelo(value: string) {
     this.modelo.set(value as ModeloRelatorio);
     this.situacao.set('');
     this.ordem.set('');
     this.ativo.set('');
     this.natureza.set('');
+    this.productPicker.reset();
+    this.methodPicker.reset();
+    if (this.produtoPermitido()) void this.productPicker.find('');
+    if (this.modelo() === 'MOVIMENTOS') void this.methodPicker.find('');
     this.produto.set('');
     this.forma.set('');
     this.venda.set('');
@@ -142,6 +216,13 @@ export class Relatorios {
   }
   preparar() {
     this.invalidar();
+    if (
+      (this.productPicker.query().trim() && !this.produto()) ||
+      (this.methodPicker.query().trim() && !this.forma())
+    ) {
+      this.erro.set('Selecione uma opção ou limpe a pesquisa para incluir todos.');
+      return;
+    }
     if (this.clientePermitido() && this.search().trim() && !this.cliente()) {
       this.erro.set('Selecione o cliente na lista ou limpe a pesquisa para incluir todos.');
       return;
@@ -151,7 +232,10 @@ export class Relatorios {
     const add = (key: string, label: string, v: string) => {
       if (v) {
         filtros[key] = v;
-        criterios.push(`${label}: ${dateForDisplay(v)}`);
+        if (key !== 'dataInicio' && key !== 'dataFim')
+          criterios.push(
+            `${label}: ${/^[A-Z_]+$/.test(v) ? this.operation(v) : dateForDisplay(v)}`,
+          );
       }
     };
     if (this.periodo()) {
@@ -164,9 +248,9 @@ export class Relatorios {
     }
     const ids: [string, string, string, boolean][] = [
       ['clienteId', 'Cliente', this.cliente(), this.clientePermitido()],
-      ['produtoId', 'Produto ID', this.produto(), this.produtoPermitido()],
-      ['formaPagamentoId', 'Forma ID', this.forma(), this.modelo() === 'MOVIMENTOS'],
-      ['vendaId', 'Venda ID', this.venda(), ['CONTAS', 'REEMBOLSOS'].includes(this.modelo())],
+      ['produtoId', 'Produto', this.produto(), this.produtoPermitido()],
+      ['formaPagamentoId', 'Forma de pagamento', this.forma(), this.modelo() === 'MOVIMENTOS'],
+      ['vendaId', 'Venda', this.venda(), ['CONTAS', 'REEMBOLSOS'].includes(this.modelo())],
     ];
     for (const [key, label, value, allowed] of ids) {
       if (allowed && value) {
@@ -175,9 +259,15 @@ export class Relatorios {
           return;
         }
         filtros[key] = Number(value);
-        if (key === 'clienteId' && this.selected())
-          criterios.push('Cliente: ' + this.selected()!.nome + ' (#' + value + ')');
-        else criterios.push(`${label}: ${value}`);
+        const display =
+          key === 'clienteId'
+            ? this.selected()?.nome
+            : key === 'produtoId'
+              ? this.productPicker.selected()?.nome
+              : key === 'formaPagamentoId'
+                ? this.methodPicker.selected()?.nome
+                : 'VENDA-' + value;
+        criterios.push(label + ': ' + (display || 'Selecionado'));
       }
     }
     if (this.situacoes().length) add('situacao', 'Situação', this.situacao());
@@ -208,7 +298,7 @@ export class Relatorios {
       filtros['ativo'] = this.ativo() === 'true';
       criterios.push(`Cadastro: ${filtros['ativo'] ? 'Ativos' : 'Inativos'}`);
     }
-    if (!criterios.length)
+    if (!criterios.length && !this.periodo())
       criterios.push('Todos os registros permitidos pelo modelo, inclusive inativos.');
     this.revisao.set({
       pedido: { modelo: this.modelo(), filtros } as PedidoExportacao,

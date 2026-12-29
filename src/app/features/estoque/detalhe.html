@@ -1,5 +1,5 @@
 <section class="stack" aria-label="Estoque do produto">
-  <a routerLink="/estoque" class="back-action">Voltar ao estoque</a>
+  <a routerLink="/estoque" class="back-action">← Voltar ao estoque</a>
   @if(loading()){<mnr-content-state
     kind="loading"
     title="Consultando saldo"
@@ -18,8 +18,7 @@
     [attr.role]="success()?'status':'alert'"
     tabindex="-1"
   >
-    {{message()}} @if(operationId()){<span class="operation">Identificação: {{operationId()}}</span
-    >}
+    {{message()}}
   </p>
   } @if(uncertain()){<mnr-button [disabled]="busy()" (pressed)="retry()"
     >Repetir o mesmo comando</mnr-button
@@ -27,23 +26,25 @@
   <p role="status">Registrando operação…</p>
   } @if(produto(); as p){
   <div class="summary stack summary-panel">
-    <h2>{{p.nome}}</h2>
+    <div class="split-heading">
+      <h2>{{p.nome}}</h2>
+      <mnr-button variant="secondary" [disabled]="locked || loading()" (pressed)="refresh()"
+        >Atualizar saldo</mnr-button
+      >
+    </div>
     <p>
       SKU {{p.sku}} · {{p.unidadeComercial}} · {{p.ativo?'Ativo':'Inativo — ajustes permitidos'}}
     </p>
     <p>
       Disponível: <strong>{{p.quantidade}} {{p.unidadeComercial}}</strong> · Mínimo:
-      {{p.estoqueMinimo}} · Versão: {{p.versao}}
+      {{p.estoqueMinimo}}
     </p>
     <p>
-      Valor do saldo: <strong>{{reais(p.valorTotalCentavos)}}</strong> · Custo médio unitário
-      (arredondado): {{p.custoMedioDecimal===null?'—':'R$ '+p.custoMedioDecimal}}
+      Valor do saldo: <strong>{{reais(p.valorTotalCentavos)}}</strong> · Custo médio unitário:
+      {{p.custoMedioDecimal===null?'—':'R$ '+p.custoMedioDecimal}}
     </p>
-    <mnr-button variant="secondary" [disabled]="locked || loading()" (pressed)="refresh()"
-      >Atualizar saldo</mnr-button
-    >
   </div>
-  <div class="stack">
+  <div class="stack summary-panel">
     <h2>Ajustes manuais</h2>
     <p>
       Entradas, saídas, perdas e contagens não representam compras nem pagamentos. Para mudar o
@@ -51,7 +52,7 @@
     </p>
     <div class="row" data-actions>
       @for(action of actions; track action){<mnr-button
-        variant="secondary"
+        [variant]="acao()===action?'primary':'outline'"
         [disabled]="locked || dirty() || loading() || !!readError()"
         (pressed)="start(action)"
         >{{labels[action]}}</mnr-button
@@ -69,7 +70,7 @@
           [required]="true"
           [value]="quantidade()"
           [error]="errors()['quantidade'] || ''"
-          hint="Quantidades inteiras na unidade do produto; até 1 bilhão."
+          hint="Apenas números inteiros."
           (valueChanged)="changed('quantidade',$event)"
         />
         <mnr-date-field
@@ -82,9 +83,11 @@
         />
         @if(action==='contagem'){
         <p class="wide">
-          Saldo consultado: {{p.quantidade}} · Versão esperada: {{p.versao}} · Diferença em
-          unidades: {{diferenca===null?'—':diferenca}}. Uma contagem sem diferença registra apenas
-          auditoria.
+          Saldo atual: {{p.quantidade}} · Diferença: {{diferenca===null?'—':diferenca}}
+          <mnr-help label="Sobre a contagem"
+            >Sem diferença, a contagem fica registrada apenas na auditoria e não gera movimentação
+            de estoque.</mnr-help
+          >
         </p>
         } @if(requiresCost){<mnr-field
           mask="money"
@@ -93,7 +96,7 @@
           [required]="true"
           [value]="custo()"
           [error]="errors()['custo'] || ''"
-          hint="Informe o total da entrada, não o custo unitário. Até duas casas decimais."
+          hint="Valor total da entrada (não unitário), preenchido da direita para a esquerda."
           (valueChanged)="changed('custo',$event)"
         />}
         <mnr-field
@@ -130,35 +133,29 @@
   </p>
   } }
   <section class="stack history" aria-label="Histórico de movimentações">
-    <mnr-table-tools
-      [columns]="historyColumns"
-      [state]="historyTable"
-      [query]="historyTable.query"
-      (changed)="loadHistory(0)"
-    />
-    <h2>Movimentações de estoque</h2>
-    <p>
-      Ordem de registro, da mais antiga à mais recente. Contagens sem diferença ficam apenas na
-      auditoria, que não possui consulta nesta tela.
-    </p>
-    @if(historyLoading()){<mnr-content-state
-      kind="loading"
-      title="Carregando movimentações"
-      description="Consultando o histórico local."
-    />} @else if(historyError()){<mnr-content-state
-      kind="error"
-      title="Não foi possível consultar o histórico"
-      [description]="historyError()"
-      ><mnr-button (pressed)="loadHistory(cursorPage())"
-        >Consultar histórico novamente</mnr-button
-      ></mnr-content-state
-    >} @else if(history(); as h){ @if(!h.itens.length){<mnr-content-state
-      kind="empty"
-      title="Nenhuma movimentação"
-      description="O produto ainda não possui movimentos de estoque."
-    />} @else {
-    <mnr-panel title="Movimentos registrados" icon="reports" kind="results"
-      ><div class="table-wrap" role="region" aria-label="Histórico de movimentações" tabindex="0">
+    <mnr-panel
+      title="Movimentos registrados"
+      description="Histórico de entradas, saídas, perdas e contagens deste produto."
+      icon="reports"
+      kind="results"
+      ><mnr-table-tools
+        [columns]="historyColumns"
+        [state]="historyTable"
+        [query]="historyTable.query"
+        (changed)="loadHistory(0)"
+      />@if(historyLoading()){<mnr-content-state
+        kind="loading"
+        title="Carregando movimentações"
+        description="Consultando o histórico local."
+      />} @else if(historyError()){<mnr-content-state
+        kind="error"
+        title="Não foi possível consultar o histórico"
+        [description]="historyError()"
+        ><mnr-button (pressed)="loadHistory(cursorPage())"
+          >Consultar histórico novamente</mnr-button
+        ></mnr-content-state
+      >} @else if(history(); as h){
+      <div class="table-wrap" role="region" aria-label="Histórico de movimentações" tabindex="0">
         <table>
           <caption class="sr-only">
             Movimentos registrados
@@ -197,63 +194,64 @@
                 [query]="historyTable.query"
                 (changed)="loadHistory(0)"
               ></th>
+              <th scope="col">Ação</th>
             </tr>
           </thead>
           <tbody>
             @for(m of h.itens;track m.id){
             <tr>
               <td data-label="Identificação" class="col-text">
-                <strong>Movimento {{m.id}} · {{naturezas[m.natureza]}}</strong
-                ><small
-                  >{{m.contagem?'Originado de contagem física':'Operação registrada'}} ·
-                  {{m.operacaoId}}</small
-                >
-                @if(m.ajusteManual) {<a
-                  [routerLink]="['/estoque',produto()!.produtoId,'ajustes',m.id]"
-                  >Consultar ajuste / estorno</a
-                >} @if(m.ajusteOrigemId) {<a
-                  [routerLink]="['/estoque',produto()!.produtoId,'ajustes',m.ajusteOrigemId]"
-                  >Consultar ajuste original #{{m.ajusteOrigemId}}</a
-                >}
+                <strong>{{naturezas[m.natureza]}}</strong>
               </td>
               <td class="numeric col-money" data-label="Movimentado">
                 {{m.quantidadeDelta>0?'+':''}}{{m.quantidadeDelta}} ·
                 {{reais(m.valorDeltaCentavos)}}
               </td>
-              <td class="numeric col-money" data-label="Saldo posterior">
-                {{m.quantidadeApos}} · {{reais(m.valorAposCentavos)}}<small
-                  >Versão {{m.versaoApos}}</small
-                >
+              <td class="numeric col-money" data-label="Saldo final">
+                {{m.quantidadeApos}} · {{reais(m.valorAposCentavos)}}
               </td>
               <td data-label="Registro" class="col-center">
-                <div>
-                  Efetiva: {{civil(m.dataEfetiva)}}<small
-                    >Registrado: {{instant(m.registradoEm)}}</small
-                  >
-                  <p>{{m.motivo}}</p>
-                </div>
+                <details>
+                  <summary>{{civil(m.dataEfetiva)}}</summary>
+                  Registro em {{instant(m.registradoEm)}}
+                </details>
+                <small>{{m.motivo}}</small>
               </td>
+              <td>
+                @if(m.ajusteManual) {<a
+                  [routerLink]="['/estoque',produto()!.produtoId,'ajustes',m.id]"
+                  >Consultar ajuste / estorno</a
+                >} @if(m.ajusteOrigemId) {<a
+                  [routerLink]="['/estoque',produto()!.produtoId,'ajustes',m.ajusteOrigemId]"
+                  >Consultar ajuste original</a
+                >}
+              </td>
+            </tr>
+            }@empty{
+            <tr>
+              <td colspan="5">Nenhuma movimentação encontrada.</td>
             </tr>
             }
           </tbody>
         </table>
-      </div></mnr-panel
+      </div>
+      @if(cursorPage() || h.temMais){
+      <nav class="pagination" aria-label="Páginas de movimentações">
+        <mnr-button
+          variant="secondary"
+          [disabled]="cursorPage()===0"
+          (pressed)="loadHistory(cursorPage()-1)"
+          >Anterior</mnr-button
+        ><span role="status">Página {{cursorPage()+1}}</span
+        ><mnr-button
+          variant="secondary"
+          [disabled]="!h.temMais"
+          (pressed)="loadHistory(cursorPage()+1)"
+          >Próxima</mnr-button
+        >
+      </nav>
+      } }</mnr-panel
     >
-    <nav class="pagination" aria-label="Páginas de movimentações">
-      <mnr-button
-        variant="secondary"
-        [disabled]="cursorPage()===0"
-        (pressed)="loadHistory(cursorPage()-1)"
-        >Anterior</mnr-button
-      ><span role="status">Página {{cursorPage()+1}}</span
-      ><mnr-button
-        variant="secondary"
-        [disabled]="!h.temMais"
-        (pressed)="loadHistory(cursorPage()+1)"
-        >Próxima</mnr-button
-      >
-    </nav>
-    } }
   </section>
   } @if(confirmation(); as kind){<mnr-confirm
     [focusReview]="kind==='write'"

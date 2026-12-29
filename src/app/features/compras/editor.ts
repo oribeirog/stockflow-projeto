@@ -1,3 +1,5 @@
+import { Help } from '../../shared/ui/help';
+import { PaymentPicker } from '../../shared/ui/payment-picker';
 import { Modal } from '../../shared/ui/modal';
 import { instantLabel } from '../dashboard/presentation';
 import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
@@ -39,12 +41,15 @@ interface ItemInput {
   motivo: string;
 }
 interface PaymentInput {
+  nome?: string;
   id: number;
   valor: string;
 }
 @Component({
   selector: 'mnr-compra-editor',
   imports: [
+    Help,
+    PaymentPicker,
     Modal,
     DateField,
     Combo,
@@ -117,7 +122,6 @@ export class CompraEditor implements OnInit, OnDestroy {
   desconto = '0,00';
   descontoTipo: 'CENTAVOS' | 'PONTOS_BASE' = 'CENTAVOS';
   observacoes = '';
-  motivo = '';
   readonly reais = reais;
   private intention?:
     | IntencaoCompra<DadosRascunhoCompra>
@@ -178,10 +182,7 @@ export class CompraEditor implements OnInit, OnDestroy {
     return JSON.stringify(data);
   }
   get confirmationReason() {
-    return (
-      (this.dirty() && this.motivo.trim()) ||
-      `Confirmação da compra ${this.doc()?.numero}, versão ${this.doc()?.versao}, após revisão explícita dos pagamentos.`
-    );
+    return `Confirmação da compra ${this.doc()?.numero}, versão ${this.doc()?.versao}, após revisão explícita dos pagamentos.`;
   }
   invalidate() {
     this.reviewed.set(null);
@@ -197,7 +198,6 @@ export class CompraEditor implements OnInit, OnDestroy {
       desconto: this.desconto,
       descontoTipo: this.descontoTipo,
       observacoes: this.observacoes,
-      motivo: this.motivo,
       items: this.items(),
       payments: this.payments(),
     });
@@ -287,8 +287,7 @@ export class CompraEditor implements OnInit, OnDestroy {
     this.items.set(
       d.itens.map((i) => ({
         produtoId: i.produtoId,
-        nome:
-          (i.descricaoHistorica ?? `Produto ${i.produtoId}`) + ' · ' + (i.unidadeHistorica ?? 'UN'),
+        nome: (i.descricaoHistorica ?? 'Produto') + ' · ' + (i.unidadeHistorica ?? 'UN'),
         quantidade: String(i.quantidade),
         unitario: decimalText(i.valorUnitarioCentavos, 2),
         descontoTipo: 'CENTAVOS',
@@ -502,7 +501,9 @@ export class CompraEditor implements OnInit, OnDestroy {
       this.previewLoading.set(false);
       this.previewError.set('');
       this.preview.set(total.data);
-      this.scanMessage.set(`${p.nome}: ${quantity} unidade(s) no preenchimento.`);
+      this.scanMessage.set(
+        `${p.nome}: ${quantity} ${quantity === 1 ? 'unidade' : 'unidades'} no preenchimento.`,
+      );
       return;
     }
     this.scanFailure(
@@ -545,6 +546,17 @@ export class CompraEditor implements OnInit, OnDestroy {
       this.items.update((items) => items.filter((_, n) => n !== index));
       this.touch();
     }
+  }
+  pickPayment(index: number, ref?: Referencia) {
+    if (this.locked) return;
+    if (index === this.payments().length) {
+      if (!ref) return;
+      this.addPayment();
+    }
+    this.paymentChange(index, 'id', String(ref?.id ?? 0));
+    this.payments.update((rows) =>
+      rows.map((row, i) => (i === index ? { ...row, nome: ref?.nome } : row)),
+    );
   }
   addPayment() {
     if (!this.locked) {
@@ -602,10 +614,7 @@ export class CompraEditor implements OnInit, OnDestroy {
       observacoes: this.observacoes || null,
     };
   }
-  private validReason() {
-    if (!this.motivo.trim() || this.motivo.length > 4000)
-      throw Error('Informe justificativa de até 4.000 caracteres.');
-  }
+
   async save() {
     if (this.supplierSearch().trim() && !this.fornecedor) {
       this.message.set('Selecione o fornecedor na lista ou limpe a pesquisa antes de salvar.');
@@ -625,11 +634,10 @@ export class CompraEditor implements OnInit, OnDestroy {
       return true;
     }
     try {
-      if (this.doc()) this.validReason();
       this.intention = this.service.intencao(
         'salvarRascunho',
         this.draft(),
-        this.doc() ? this.motivo : 'Criação de rascunho de compra',
+        this.doc() ? 'Atualização de rascunho de compra' : 'Criação de rascunho de compra',
       );
     } catch (e) {
       this.message.set((e as Error).message);
@@ -702,7 +710,7 @@ export class CompraEditor implements OnInit, OnDestroy {
       if (this.destroyed) return;
       this.reviewed.set(structuredClone(d));
       this.reviewFingerprint = this.fingerprint();
-      this.message.set('Revisão oficial pronta. Confira os valores e confirme explicitamente.');
+      this.message.set('Confira os valores antes de confirmar a compra.');
     } catch (e) {
       this.message.set((e as Error).message);
     } finally {
@@ -719,14 +727,12 @@ export class CompraEditor implements OnInit, OnDestroy {
       return;
     }
     this.description.set(
-      `Compra ${this.doc()!.numero} · versão ${this.reviewed()!.versao}\nTotal: ${reais(this.reviewed()!.totalCentavos)}\n${this.payments()
+      `Compra ${this.doc()!.numero}\nTotal: ${reais(this.reviewed()!.totalCentavos)}\n${this.payments()
         .map(
           (p) =>
-            `${this.formOptions().find((f) => f.id === p.id)?.nome ?? p.id}: ${reais(this.money(p.valor))}`,
+            `${this.formOptions().find((f) => f.id === p.id)?.nome ?? p.nome ?? 'Forma selecionada'}: ${reais(this.money(p.valor))}`,
         )
-        .join(
-          '\n',
-        )}\nMotivo da confirmação: ${this.confirmationReason}\nA confirmação registra o pagamento integral e a entrada no estoque.`,
+        .join('\n')}\nA confirmação registra o pagamento integral e a entrada no estoque.`,
     );
     this.confirmation.set('confirm');
   }
@@ -812,8 +818,6 @@ export class CompraEditor implements OnInit, OnDestroy {
     this.uncertain.set(false);
     this.intention = undefined;
     this.doc.set(r.data);
-    // A justificativa da edição já foi registrada. Uma nova ação exige seu próprio motivo.
-    this.motivo = '';
     this.dirty.set(false);
     this.invalidate();
     this.message.set(

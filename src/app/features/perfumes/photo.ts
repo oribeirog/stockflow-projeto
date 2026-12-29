@@ -33,7 +33,12 @@ export function fotoUrl(image: ImagemFoto): string {
       >
     }
     <dialog #dialog [attr.aria-label]="'Fotografia de ' + name()" (close)="close()">
-      <button type="button" (click)="dialog.close()">Fechar fotografia</button>
+      <header class="split-heading">
+        <h2>Fotografia de {{ name() }}</h2>
+        <button type="button" aria-label="Fechar" class="dialog-close" (click)="dialog.close()">
+          ×
+        </button>
+      </header>
       @if (large()) {
         <img class="large" [src]="large()" [alt]="'Fotografia de ' + name()" />
       } @else {

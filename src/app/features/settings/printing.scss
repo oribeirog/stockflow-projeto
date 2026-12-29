@@ -89,3 +89,12 @@ summary {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
   }
 }
+
+.divider {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.print-choices.behavior {
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  max-width: 660px;
+}

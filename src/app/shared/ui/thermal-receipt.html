@@ -16,36 +16,57 @@
   (cancel)="$event.preventDefault(); close()"
 >
   <div class="stack">
-    <h2 id="thermal-title" tabindex="-1">Comprovante de venda não fiscal</h2>
-    <p id="thermal-status" role="status">{{message()}}</p>
+    <header class="split-heading">
+      <h2 id="thermal-title" tabindex="-1">Comprovante de venda não fiscal</h2>
+      <button
+        type="button"
+        class="dialog-close"
+        aria-label="Fechar"
+        [disabled]="busy()"
+        (click)="close()"
+      >
+        ×
+      </button>
+    </header>
+    <p
+      id="thermal-status"
+      [class.notice-warning]="missing() || (!preview()&&!busy())"
+      role="status"
+    >
+      {{message()}}
+    </p>
     @if(busy()){
     <p role="status">Preparando ou enviando impressão. Aguarde…</p>
     } @if(preview();as p){
-    <p>
-      Papel de {{p.larguraMm}} mm · área útil {{p.larguraUtilMm}} mm · conteúdo de aproximadamente
-      {{p.alturaConteudoMm}} mm.
-    </p>
-    @if(p.estrategiaPapel==='PAPEL_PADRAO_DRIVER'){
-    <p id="thermal-driver-paper">
-      Papel padrão do driver. @if(p.papelDriver;as d){Perfil Windows: {{d.larguraMm}} ×
-      {{d.alturaMm}} mm.} @else{O formato selecionado ainda não pôde ser verificado. O envio fica
-      bloqueado.}
-    </p>
-    <p>
-      A altura do conteúdo não é o avanço físico da bobina. O driver pode avançar até o fim da
-      página virtual; confira comprimento, margens e largura no teste físico. A prévia não certifica
-      a paginação final do driver.
-    </p>
-    } @else{
-    <p>
-      Papel personalizado: altura solicitada {{p.alturaPapelMm}} mm; {{p.paginasEstimadas}}
-      página(s) estimada(s).
-    </p>
-    } @if(p.paginasEstimadas!==null && p.paginasEstimadas>1){
-    <p>
-      O driver fará a paginação. Confira comprimento, margens e avanço de papel no teste físico.
-    </p>
-    }
+    <details>
+      <summary>Detalhes da impressão</summary>
+      <p>
+        Papel de {{p.larguraMm}} mm · área útil {{p.larguraUtilMm}} mm · conteúdo de aproximadamente
+        {{p.alturaConteudoMm}} mm.
+      </p>
+      @if(p.estrategiaPapel==='PAPEL_PADRAO_DRIVER'){
+      <p id="thermal-driver-paper">
+        Papel padrão do driver. @if(p.papelDriver;as d){Perfil Windows: {{d.larguraMm}} ×
+        {{d.alturaMm}} mm.} @else{O formato selecionado ainda não pôde ser verificado. O envio fica
+        bloqueado.}
+      </p>
+      <p>
+        A altura do conteúdo não é o avanço físico da bobina. O driver pode avançar até o fim da
+        página virtual; confira comprimento, margens e largura no teste físico. A prévia não
+        certifica a paginação final do driver.
+      </p>
+      } @else{
+      <p>
+        Papel personalizado: altura solicitada {{p.alturaPapelMm}} mm;
+        @if(p.paginasEstimadas!==null){ {{p.paginasEstimadas}} {{p.paginasEstimadas===1?'página
+        estimada':'páginas estimadas'}}.}
+      </p>
+      } @if(p.paginasEstimadas!==null && p.paginasEstimadas>1){
+      <p>
+        O driver fará a paginação. Confira comprimento, margens e avanço de papel no teste físico.
+      </p>
+      }
+    </details>
     <div class="paper-view" tabindex="0" aria-label="Pré-visualização térmica rolável">
       <div class="paper" [style.width]="p.larguraMm+'mm'">
         @for(src of images();track src;let n=$index){<img
@@ -60,9 +81,7 @@
     </details>
     }
     <div class="actions">
-      <mnr-button variant="secondary" [disabled]="busy()" (pressed)="close()"
-        >Dispensar / Fechar</mnr-button
-      ><mnr-button variant="secondary" [disabled]="busy()" (pressed)="refresh()"
+      <mnr-button variant="secondary" [disabled]="busy()" (pressed)="refresh()"
         >Atualizar prévia</mnr-button
       ><mnr-button [disabled]="busy() || !preview() || missing() || sent()" (pressed)="print()"
         >Imprimir comprovante</mnr-button

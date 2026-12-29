@@ -1,3 +1,4 @@
+import { operationLabel } from '../../shared/ui/commercial-presentation';
 import { instantLabel } from '../dashboard/presentation';
 import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
 import { DateField } from '../../shared/ui/date-field';
@@ -18,6 +19,7 @@ import { reais, hojeLocal } from './format';
   styleUrl: '../compras/correcao.scss',
 })
 export class EstornoEstoque implements OnInit, OnDestroy {
+  readonly operationLabel = operationLabel;
   readonly instant = instantLabel;
   readonly civil = civil;
   private readonly service = inject(EstornosEstoqueService);
@@ -140,7 +142,7 @@ export class EstornoEstoque implements OnInit, OnDestroy {
     if (this.locked || !this.reviewed()) return;
     const r = this.reviewed()!;
     this.description.set(
-      `Ajuste #${this.movimentoId} · ${r.contexto.produto.nome} / ${r.contexto.produto.sku}\nEstorno integral: ${r.quantidadeDelta} unidades / ${reais(r.valorDeltaCentavos)}\nSaldo previsto: ${r.quantidadeApos} / ${reais(r.valorAposCentavos)}\nData: ${civil(r.dados.dataEfetiva)}\nMotivo: ${r.motivo}\nO original será preservado e o movimento inverso vinculado. Sem movimento financeiro.`,
+      `Ajuste de ${r.contexto.produto.nome} / ${r.contexto.produto.sku}\nEstorno integral: ${r.quantidadeDelta} unidades / ${reais(r.valorDeltaCentavos)}\nSaldo previsto: ${r.quantidadeApos} / ${reais(r.valorAposCentavos)}\nData: ${civil(r.dados.dataEfetiva)}\nMotivo: ${r.motivo}\nO original será preservado e o movimento inverso vinculado. Sem movimento financeiro.`,
     );
     this.dialog.set('confirm');
   }

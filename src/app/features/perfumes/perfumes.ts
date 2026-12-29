@@ -1,3 +1,4 @@
+import { Help } from '../../shared/ui/help';
 import { Modal } from '../../shared/ui/modal';
 import { ColumnHeader, ColumnState, TableTools } from '../../shared/ui/column-header';
 import { PRODUCT_COLUMNS } from '../../../../shared/table-query';
@@ -19,6 +20,7 @@ import { Icon } from '../../shared/ui/icon';
 @Component({
   selector: 'mnr-perfumes',
   imports: [
+    Help,
     Modal,
     ColumnHeader,
     TableTools,

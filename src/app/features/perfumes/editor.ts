@@ -92,7 +92,7 @@ export class PerfumeEditor {
       max: 20,
       mode: 'decimal',
       required: true,
-      hint: 'Digite o valor em centavos.',
+      hint: 'Valor preenchido da direita para a esquerda.',
     },
     {
       key: 'estoque',

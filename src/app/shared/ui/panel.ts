@@ -9,9 +9,13 @@ import { Icon, type IconName } from './icon';
   template: `
     <section class="panel" [class.results]="kind() === 'results'">
       <header class="panel-heading" data-panel-heading>
-        <span class="panel-icon"><mnr-icon [name]="icon()" /></span>
+        @if (icon() !== 'info') {
+          <span class="panel-icon"><mnr-icon [name]="icon()" /></span>
+        }
         <div class="panel-copy">
-          <h2 [attr.id]="headingId() || null" tabindex="-1">{{ title() }}</h2>
+          <h2 [attr.id]="headingId() || null" tabindex="-1">
+            {{ title() }} <ng-content select="[panel-help]" />
+          </h2>
           @if (description()) {
             <p>{{ description() }}</p>
           }

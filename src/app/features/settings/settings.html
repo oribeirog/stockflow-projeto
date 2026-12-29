@@ -47,12 +47,13 @@
       ><mnr-button (pressed)="refresh()">Tentar novamente</mnr-button></mnr-content-state
     >
     } @else {
-    <p role="status">
+    <div role="status" class="row">
+      @if(result.data.database==='ready'){<mnr-badge tone="success">Normal</mnr-badge>}
       {{result.data.database==='ready'?'Sistema funcionando normalmente':'Banco de dados
       indisponível'}}
-    </p>
+    </div>
     }
-    <mnr-button variant="secondary" icon="info" (pressed)="details.set(true)"
+    <mnr-button variant="secondary" (pressed)="details.set(true)"
       >Informações técnicas / Suporte</mnr-button
     >
     @if(details()){
@@ -75,7 +76,7 @@
           </div>
           <div>
             <dt>Banco de dados</dt>
-            <dd>SQLite pronto</dd>
+            <dd>{{result.data.database==='ready'?'SQLite pronto':'SQLite indisponível'}}</dd>
           </div>
           <div>
             <dt>Execução</dt>

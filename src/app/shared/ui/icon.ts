@@ -1,5 +1,10 @@
 import { Component, input } from '@angular/core';
 export type IconName =
+  | 'refresh'
+  | 'profit'
+  | 'money'
+  | 'ticket'
+  | 'photo'
   | 'finance'
   | 'dashboard'
   | 'perfumes'
@@ -25,6 +30,11 @@ export type IconName =
   | 'restore'
   | 'calendar';
 const paths: Record<IconName, string> = {
+  refresh: 'M20 4v6h-6 M4 20v-6h6 M20 10A8 8 0 0 0 5 8 M4 14a8 8 0 0 0 15 2',
+  money: 'M12 2v20 M18 7c0-5-12-5-12 0s12 4 12 10-12 5-12 0',
+  profit: 'M3 19h18 M4 15l6-6 4 4 7-9 M14 4h7v7',
+  ticket: 'M5 3h14v18l-4-2-3 2-3-2-4 2z M9 8h6 M9 13h4',
+  photo: 'M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M16 8h.01',
   add: 'M12 5v14 M5 12h14',
   edit: 'M4 16l-1 5 5-1L21 7l-4-4z M14 6l4 4',
   download: 'M12 3v12 M7 10l5 5 5-5 M4 16v5h16v-5',

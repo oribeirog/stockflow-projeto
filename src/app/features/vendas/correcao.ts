@@ -1,3 +1,6 @@
+import { operationLabel } from '../../shared/ui/commercial-presentation';
+import { StatusBadge } from '../../shared/ui/status-badge';
+import { Help } from '../../shared/ui/help';
 import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
 import { DateField } from '../../shared/ui/date-field';
 import { Panel } from '../../shared/ui/panel';
@@ -17,7 +20,7 @@ import { reais, hojeLocal } from '../estoque/format';
 
 @Component({
   selector: 'mnr-correcao-venda',
-  imports: [DateField, Panel, RouterLink, Button, Field, Confirm],
+  imports: [StatusBadge, Help, DateField, Panel, RouterLink, Button, Field, Confirm],
   templateUrl: './correcao.html',
   styleUrl: './correcao.scss',
 })
@@ -44,6 +47,7 @@ export class CorrecaoVenda implements OnInit, OnDestroy {
   readonly motivo = signal('');
   readonly reviewed = signal<RevisaoCorrecao | null>(null);
   readonly result = signal<ResultadoCorrecao | null>(null);
+  readonly operation = operationLabel;
   readonly dialog = signal<'confirm' | 'leave' | null>(null);
   readonly description = signal('');
   readonly reais = reais;

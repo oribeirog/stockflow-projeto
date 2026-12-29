@@ -1,13 +1,13 @@
 <section class="stack" aria-label="Correção de venda">
   <div class="document-toolbar">
-    <a [routerLink]="['/vendas',id]" class="back-action">Voltar à venda original</a>
+    <a [routerLink]="['/vendas',id]" class="back-action">← Voltar à venda</a>
     <h2>{{cancelamento ? 'Cancelamento integral' : 'Devolução de venda'}}</h2>
+    <mnr-help label="Sobre ajustes da venda"
+      >A devolução pode ser parcial ou integral. O cancelamento devolve todos os itens ao estoque e
+      requer uma venda sem devoluções efetivas.</mnr-help
+    >
   </div>
-  <p>
-    Devolução permite corrigir parte ou todos os itens ainda elegíveis, indicando unidades
-    impróprias. Cancelamento é integral, retorna todas as mercadorias ao estoque e exige ausência de
-    devolução efetiva anterior.
-  </p>
+
   <mnr-button variant="secondary" [disabled]="locked" (pressed)="load()"
     >Consultar dados atuais</mnr-button
   >
@@ -20,7 +20,7 @@
   } @if(uncertain()) {
   <mnr-button (pressed)="retry()" [disabled]="busy()">Repetir mesma correção</mnr-button> }
   @if(contexto(); as c) {
-  <h3>{{c.vendaNumero}} · {{c.vendaEstado}}</h3>
+  <h3>{{c.vendaNumero}} · <mnr-status-badge [status]="c.vendaEstado" /></h3>
   <p>
     Cliente: {{c.clienteNomeHistorico || 'Não informado'}}{{c.clienteAtivo === false ? ' · cadastro
     atualmente inativo' : ''}}. Data comercial: {{civil(c.dataComercial)}}
@@ -33,7 +33,7 @@
   } @if(errors()['correcao-selecao']) {
   <p id="correcao-itens-erro" role="alert">{{errors()['correcao-selecao']}}</p>
   }
-  <mnr-panel title="Itens históricos da venda" icon="reports" kind="results"
+  <mnr-panel title="Itens da venda" icon="reports" kind="results"
     ><div
       class="table-wrap"
       id="correcao-selecao"
@@ -50,13 +50,18 @@
           <tr>
             <th scope="col" class="col-text">Produto / SKU</th>
             <th scope="col" class="col-count">Vendida</th>
-            <th scope="col" class="col-count">Devolvida efetiva</th>
+            <th scope="col" class="col-count">Devolvida</th>
             <th scope="col" class="col-count">Disponível</th>
-            <th scope="col" class="col-money">Líquido original</th>
+            <th scope="col" class="col-money">Valor líquido original</th>
             @if(!cancelamento && !result()) {
             <th scope="col" class="col-count">Devolver</th>
             <th scope="col" class="col-count">Quantidade devolvida</th>
-            <th scope="col" class="col-count">Impróprias</th>
+            <th scope="col" class="col-count">
+              Impróprias
+              <mnr-help label="Sobre unidades impróprias"
+                >São registradas como devolução e perda. Não ficam disponíveis para venda.</mnr-help
+              >
+            </th>
             }
           </tr>
         </thead>
@@ -120,30 +125,32 @@
     (pressed)="integral()"
     >Selecionar todos os itens restantes</mnr-button
   >
-  <p>Unidades impróprias geram retorno e perda vinculados; não ficam disponíveis para venda.</p>
+
   }
-  <mnr-date-field
-    controlId="correcao-data"
-    label="Data efetiva"
-    [value]="data()"
-    [error]="errors()['correcao-data'] || ''"
-    [disabled]="locked || !eligible"
-    (valueChanged)="data.set($event); changed()"
-  />
-  <mnr-field
-    controlId="correcao-motivo"
-    label="Motivo da correção"
-    [multiline]="true"
-    [value]="motivo()"
-    [error]="errors()['correcao-motivo'] || ''"
-    [disabled]="locked || !eligible"
-    (valueChanged)="motivo.set($event); changed()"
-  />
+  <div class="correction-fields">
+    <mnr-date-field
+      controlId="correcao-data"
+      [label]="cancelamento?'Data do cancelamento':'Data da devolução'"
+      [value]="data()"
+      [error]="errors()['correcao-data'] || ''"
+      [disabled]="locked || !eligible"
+      (valueChanged)="data.set($event); changed()"
+    />
+    <mnr-field
+      controlId="correcao-motivo"
+      [label]="cancelamento?'Motivo do cancelamento':'Motivo da devolução'"
+      [multiline]="true"
+      [value]="motivo()"
+      [error]="errors()['correcao-motivo'] || ''"
+      [disabled]="locked || !eligible"
+      (valueChanged)="motivo.set($event); changed()"
+    />
+  </div>
   <mnr-button
     id="correcao-revisar"
     [disabled]="locked || !eligible || stale() || !!readError()"
     (pressed)="review()"
-    >Revisar efeitos oficiais</mnr-button
+    >{{cancelamento?'Revisar cancelamento':'Revisar devolução'}}</mnr-button
   >
   } } @if(reviewed(); as r) {
   <section id="correcao-revisao" tabindex="-1" class="stack" aria-label="Revisão da correção">
@@ -180,14 +187,14 @@
     <h4>Efeitos previstos no estoque</h4>
     @for(m of r.estoque; track $index) {
     <p>
-      {{m.natureza}} · Produto {{m.produtoId}} · Quantidade {{m.quantidadeDelta}} · Valor
+      {{operation(m.natureza)}} · Quantidade {{m.quantidadeDelta}} · Valor
       {{reais(m.valorDeltaCentavos)}}
     </p>
     }
     <h4>Efeitos previstos nas parcelas</h4>
     @for(p of r.parcelas; track p.parcelaId) {
     <p>
-      Parcela {{p.parcelaId}} · Abatimento {{reais(p.abatimentoCentavos)}} · Saldo anterior
+      Abatimento na parcela {{reais(p.abatimentoCentavos)}} · Saldo anterior
       {{reais(p.saldoAnteriorCentavos)}} · Saldo previsto {{reais(p.saldoPrevistoCentavos)}}
     </p>
     } @for(a of r.avisos; track a) {
@@ -203,7 +210,7 @@
     @if(!cancelamento && eligible && !readError()) {<mnr-button (pressed)="another()"
       >Registrar outra devolução</mnr-button
     >}<a [routerLink]="['/vendas/correcoes',r.documentoId]" [queryParams]="{vendaId:id}"
-      >Consultar documento corretivo {{r.documentoId}}</a
+      >Consultar documento corretivo</a
     ><a [routerLink]="['/financeiro/vendas',id]">Consultar financeiro atualizado</a
     ><a routerLink="/financeiro/reembolsos" [queryParams]="{vendaId:id}"
       >Consultar obrigações de reembolso pendentes</a
@@ -214,8 +221,10 @@
     </p>
   </section>
   } @if(dialog()) {<mnr-confirm
-    [danger]="dialog()!=='leave'"
-    [title]="dialog() === 'leave' ? 'Sair da correção' : 'Confirmar correção de venda'"
+    [danger]="true"
+    [cancelText]="dialog()==='leave'?'Continuar editando':'Voltar'"
+    [confirmText]="dialog()==='leave'?'Sair sem salvar':'Confirmar'"
+    [title]="dialog() === 'leave' ? (cancelamento?'Sair do cancelamento':'Sair da devolução') : 'Confirmar correção de venda'"
     [description]="description()"
     [focusReview]="true"
     (cancelled)="cancel()"

@@ -1,3 +1,6 @@
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DestroyRef } from '@angular/core';
+import { FinanceTabs } from './tabs';
 import { Combo } from '../../shared/ui/combo';
 import { ColumnHeader, ColumnState, TableTools } from '../../shared/ui/column-header';
 import { INSTALLMENT_COLUMNS, REFUND_COLUMNS } from '../../../../shared/table-query';
@@ -26,6 +29,7 @@ import { commercialDate } from '../../shared/ui/commercial-presentation';
 @Component({
   selector: 'mnr-financeiro-lista',
   imports: [
+    FinanceTabs,
     Combo,
     ColumnHeader,
     TableTools,
@@ -63,8 +67,10 @@ export class FinanceiroLista implements OnInit, OnDestroy {
   readonly clientError = signal('');
   readonly search = signal('');
   readonly client = signal('');
-  readonly venda = signal(this.route.snapshot.queryParamMap.get('vendaId') ?? '');
-  readonly state = signal(this.reembolsos ? 'ATIVAS' : 'EM_ABERTO');
+  private readonly destroyRef = inject(DestroyRef);
+  originSale = this.route.snapshot.queryParamMap.get('vendaId') ?? '';
+  readonly venda = signal(this.originSale);
+  readonly state = signal(this.originSale ? 'TODAS' : this.reembolsos ? 'ATIVAS' : 'EM_ABERTO');
   readonly de = signal('');
   readonly ate = signal('');
   readonly reais = reais;
@@ -76,6 +82,12 @@ export class FinanceiroLista implements OnInit, OnDestroy {
   private offset = 0;
   private destroyed = false;
   ngOnInit() {
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
+      const sale = params.get('vendaId') ?? '';
+      if (sale === this.originSale) return;
+      this.originSale = sale;
+      this.clearFilters(sale);
+    });
     void this.load();
     void this.findClients();
   }
@@ -112,12 +124,12 @@ export class FinanceiroLista implements OnInit, OnDestroy {
       Object.keys(this.table.query.filters ?? {}).length
     );
   }
-  clearFilters() {
-    this.state.set(this.reembolsos ? 'ATIVAS' : 'EM_ABERTO');
+  clearFilters(sale = '') {
+    this.state.set(sale ? 'TODAS' : this.reembolsos ? 'ATIVAS' : 'EM_ABERTO');
     this.de.set('');
     this.ate.set('');
     this.client.set('');
-    this.venda.set('');
+    this.venda.set(sale);
     this.search.set('');
     this.clientOptions.set([]);
     this.clientMore.set(false);

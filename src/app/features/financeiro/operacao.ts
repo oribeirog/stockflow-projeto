@@ -1,3 +1,5 @@
+import { operationLabel } from '../../shared/ui/commercial-presentation';
+import { PaymentPicker } from '../../shared/ui/payment-picker';
 import { instantLabel } from '../dashboard/presentation';
 import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
 import { DateField } from '../../shared/ui/date-field';
@@ -25,11 +27,21 @@ import { decimalInteger } from '../../../../shared/perfume-values';
 import { reais, hojeLocal } from '../estoque/format';
 @Component({
   selector: 'mnr-operacao-financeira',
-  imports: [DateField, Panel, RouterLink, Button, Field, Confirm, EstornoElegibilidade],
+  imports: [
+    PaymentPicker,
+    DateField,
+    Panel,
+    RouterLink,
+    Button,
+    Field,
+    Confirm,
+    EstornoElegibilidade,
+  ],
   templateUrl: './operacao.html',
   styleUrl: './financeiro.scss',
 })
 export class OperacaoFinanceira implements OnInit, OnDestroy {
+  readonly operationLabel = operationLabel;
   readonly instant = instantLabel;
   readonly civil = civil;
   private readonly service = inject(ReembolsosEstornosService);
@@ -198,8 +210,12 @@ export class OperacaoFinanceira implements OnInit, OnDestroy {
     this.payments.update((p) => p.filter((_, i) => i !== n));
     this.changed();
   }
+  choosePayment(n: number, ref?: Referencia) {
+    if (ref) this.knownForms.set(ref.id, ref.nome);
+    this.payment(n, 'id', String(ref?.id ?? 0));
+  }
   formName(id: number) {
-    return this.knownForms.get(id) ?? `Forma ${id}`;
+    return this.knownForms.get(id) ?? 'Forma de pagamento';
   }
   containsForm(id: number) {
     return this.formas().some((f) => f.id === id);

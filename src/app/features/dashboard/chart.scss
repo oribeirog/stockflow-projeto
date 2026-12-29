@@ -56,23 +56,7 @@ summary {
   cursor: pointer;
 }
 .table-scroll {
-  max-height: 280px;
-  overflow: auto;
   margin-top: var(--space-3);
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-caption {
-  text-align: left;
-  color: var(--text-secondary);
-}
-th,
-td {
-  text-align: left;
-  padding: var(--space-2);
-  border-bottom: 1px solid var(--border);
 }
 .empty-state {
   display: grid;

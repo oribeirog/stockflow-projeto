@@ -8,6 +8,7 @@
 @include primitives.tables;
 .product-info {
   display: grid;
+  text-align: start;
   min-width: 296px;
   grid-template-columns: 64px minmax(220px, 1fr);
   align-items: center;
@@ -27,18 +28,11 @@ table {
   min-width: 760px;
   table-layout: auto;
 }
-th:first-child {
-  width: 30%;
-}
 small {
   display: block;
   color: var(--text-secondary);
   margin-top: 6px;
   font-size: 13px;
-}
-td:last-child .row {
-  gap: 8px;
-  flex-wrap: nowrap;
 }
 .pagination {
   display: flex;

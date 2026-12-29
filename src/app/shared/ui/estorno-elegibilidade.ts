@@ -25,7 +25,7 @@ import type { ElegibilidadeEstorno } from '../../../../shared/financeiro-ipc';
                   ? 'Movimento financeiro'
                   : 'Documento corretivo'
             }}
-            {{ d.id }}</a
+            · Ver detalhes</a
           >
         </p>
       }

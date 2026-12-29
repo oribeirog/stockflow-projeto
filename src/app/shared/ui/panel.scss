@@ -107,3 +107,8 @@ p {
   flex: 1;
   grid-template-rows: 1fr auto;
 }
+
+:host-context(.stock-query) .panel,
+:host-context(.stock-query) {
+  height: 100%;
+}

@@ -1,9 +1,11 @@
+import { operationLabel } from '../../shared/ui/commercial-presentation';
+import { FinanceTabs } from './tabs';
 import { instantLabel } from '../dashboard/presentation';
 import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
 import { ColumnHeader, ColumnState, TableTools } from '../../shared/ui/column-header';
 import { MOVEMENT_COLUMNS } from '../../../../shared/table-query';
 import { Panel } from '../../shared/ui/panel';
-import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
+import { Component, computed, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FinanceiroService } from '../../core/financeiro.service';
 import type {
@@ -22,7 +24,16 @@ import { StatusBadge } from '../../shared/ui/status-badge';
 import { reais } from '../estoque/format';
 @Component({
   selector: 'mnr-financeiro-detalhe',
-  imports: [ColumnHeader, TableTools, Panel, RouterLink, Button, EstornoElegibilidade, StatusBadge],
+  imports: [
+    FinanceTabs,
+    ColumnHeader,
+    TableTools,
+    Panel,
+    RouterLink,
+    Button,
+    EstornoElegibilidade,
+    StatusBadge,
+  ],
   templateUrl: './detalhe.html',
   styleUrl: './financeiro.scss',
 })
@@ -40,6 +51,15 @@ export class FinanceiroDetalhe implements OnInit, OnDestroy {
   readonly reembolso = signal<DetalheReembolso | null>(null);
   readonly movimento = signal<DetalheMovimentoFinanceiro | null>(null);
   readonly correcao = signal<DetalheCorrecao | null>(null);
+  readonly productNames = computed(
+    () =>
+      new Map(
+        this.correcao()?.itens.map((item) => [
+          item.produtoId,
+          item.descricaoHistorica + ' · ' + item.skuHistorico,
+        ]),
+      ),
+  );
   readonly header = signal<VinculoVenda | null>(null);
   readonly movements = signal<MovimentoConsultaFinanceiro[]>([]);
   readonly corrections = signal<DocumentoCorretivo[]>([]);
@@ -51,19 +71,22 @@ export class FinanceiroDetalhe implements OnInit, OnDestroy {
   readonly correctionsMore = signal(false);
   readonly correctionsLoading = signal(false);
   readonly reais = reais;
+  readonly operation = operationLabel;
+  readonly mainLabels = [
+    ['valorOriginalCentavos', 'Total da venda'],
+    ['valorComercialLiquidoCentavos', 'Valor final'],
+    ['recebidoLiquidoCentavos', 'Total recebido (líquido)'],
+    ['saldoReceberCentavos', 'Saldo a receber'],
+  ] as const;
   readonly summaryLabels = [
-    ['valorOriginalCentavos', 'Valor original da venda'],
     ['devolucoesCancelamentosCentavos', 'Devoluções e cancelamentos líquidos'],
-    ['valorComercialLiquidoCentavos', 'Valor comercial líquido'],
-    ['recebimentosEfetivosCentavos', 'Recebimentos registrados (brutos)'],
-    ['estornosRecebimentoCentavos', 'Estornos de recebimento'],
-    ['recebidoLiquidoCentavos', 'Recebido líquido'],
+    ['recebimentosEfetivosCentavos', 'Recebimentos brutos'],
+    ['estornosRecebimentoCentavos', 'Estornos de pagamento'],
     ['abatimentosDividaCentavos', 'Abatimentos líquidos das parcelas'],
-    ['saldoReceberCentavos', 'Saldo em aberto atual'],
-    ['obrigacoesAtivasCentavos', 'Valor original das obrigações ativas'],
+    ['obrigacoesAtivasCentavos', 'Total de reembolsos ativos'],
     ['reembolsosPagosCentavos', 'Reembolsos pagos (brutos)'],
     ['estornosReembolsoCentavos', 'Estornos dos pagamentos de reembolso'],
-    ['reembolsoPagoLiquidoCentavos', 'Reembolsos pagos líquidos'],
+    ['reembolsoPagoLiquidoCentavos', 'Reembolsos efetivados'],
     ['reembolsosPendentesCentavos', 'Reembolsos pendentes'],
   ] as const;
   private sequence = 0;

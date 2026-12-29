@@ -1,6 +1,6 @@
 <section class="stack" aria-labelledby="backup-title" [attr.aria-busy]="busy() || restarting()">
   <h2 class="sr-only" id="backup-title">Backup e Restauração</h2>
-  <p class="notice">
+  <p class="notice-warning">
     O backup não é criptografado. Guarde os dados pessoais e comerciais em local protegido, fora
     deste computador.
   </p>
@@ -73,9 +73,12 @@
       <div>
         <dt>Compatibilidade</dt>
         <dd>
-          Formato {{r.formato}} · versão do banco preparada {{r.schema}} · aplicativo
-          {{r.versaoAplicativo}} @if(r.schemaOrigem){ · banco original {{r.schemaOrigem}},
-          atualizado em uma cópia separada }
+          <details>
+            <summary>Detalhes técnicos</summary>
+            Formato {{r.formato}} · versão do banco preparada {{r.schema}} · aplicativo
+            {{r.versaoAplicativo}} @if(r.schemaOrigem){ · banco original {{r.schemaOrigem}},
+            atualizado em uma cópia separada }
+          </details>
         </dd>
       </div>
       <div>
@@ -126,9 +129,9 @@
   <mnr-card
     ><h3>Proteções pré-restauração</h3>
     <p>
-      {{status()?.protecoes ?? 0}} cópia(s) de proteção. O aplicativo preserva as três proteções
-      recentes e o conjunto legado inicial; não elimina a última cópia recuperável. Arquivos
-      desconhecidos são preservados para verificação.
+      {{plural(status()?.protecoes??0,'cópia')}} de proteção. O sistema mantém as três proteções
+      mais recentes e o conjunto inicial. Preserva a última cópia recuperável e arquivos
+      desconhecidos.
     </p>
     <mnr-button
       variant="secondary"
