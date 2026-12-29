@@ -1,3 +1,4 @@
+import { plural } from '../../shared/ui/commercial-presentation';
 import { Component, inject } from '@angular/core';
 import { BackupPolicyClient } from '../../core/backup-policy-client';
 import { Panel } from '../../shared/ui/panel';
@@ -16,8 +17,9 @@ import { Button } from '../../shared/ui/button';
         desligada.
       </p>
       <p id="recurring-backup-state" role="status">
-        <strong>{{ label(s.estado) }}</strong> · {{ s.dias }} dia(s) desde a última cópia válida ·
-        {{ s.restantes }} dia(s) restantes.
+        <strong>{{ label(s.estado) }}</strong> · {{ plural(s.dias, 'dia') }} desde a última cópia
+        válida · {{ plural(s.restantes, 'dia') }}
+        {{ s.restantes === 1 ? 'restante' : 'restantes' }}.
       </p>
       @if (s.devido) {
         <p class="notice">
@@ -47,37 +49,40 @@ import { Button } from '../../shared/ui/button';
           <dd>
             {{
               s.ultimoBackup
-                ? date(s.ultimoBackup.criadoEm) +
+                ? lastBackup(s.ultimoBackup.criadoEm) +
                   ' · ' +
-                  s.ultimoBackup.nome +
-                  ' · ' +
-                  s.ultimoBackup.tipo
+                  (s.ultimoBackup.tipo === 'manual' ? 'Manual' : 'Automático')
                 : 'Ainda não registrada neste dispositivo'
             }}
           </dd>
         </div>
       </dl>
       <fieldset [disabled]="client.busy() || s.estado === 'executando'">
-        <label
-          ><input
-            id="recurring-backup-enabled"
-            type="checkbox"
-            [checked]="s.habilitado"
-            (change)="configure($event, s.retencao)"
-          />
-          Execução automática habilitada</label
-        >
-        <label for="recurring-backup-retention">Cópias automáticas a manter</label>
-        <select
-          id="recurring-backup-retention"
-          [value]="s.retencao"
-          (change)="retention($event, s.habilitado)"
-        >
-          <option value="3">3</option>
-          <option value="7">7</option>
-          <option value="14">14</option>
-          <option value="30">30</option>
-        </select>
+        <div class="row policy">
+          <label
+            ><input
+              id="recurring-backup-enabled"
+              type="checkbox"
+              [checked]="s.habilitado"
+              (change)="configure($event, s.retencao)"
+            />
+            Execução automática habilitada</label
+          >
+          <div>
+            <label for="recurring-backup-retention">Cópias automáticas a manter</label>
+            <select
+              id="recurring-backup-retention"
+              [disabled]="!s.habilitado"
+              [value]="s.retencao"
+              (change)="retention($event, s.habilitado)"
+            >
+              <option value="3">3</option>
+              <option value="7">7</option>
+              <option value="14">14</option>
+              <option value="30">30</option>
+            </select>
+          </div>
+        </div>
         <div class="row">
           <mnr-button id="recurring-backup-folder" variant="outline" (pressed)="choose()"
             >Selecionar pasta</mnr-button
@@ -122,6 +127,18 @@ import { Button } from '../../shared/ui/button';
     dd,
     li {
       overflow-wrap: anywhere;
+    }
+    .policy {
+      gap: 24px;
+    }
+    .policy > div {
+      display: grid;
+      gap: 6px;
+    }
+    .policy label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
     .recurring-facts {
       display: grid;
@@ -180,6 +197,15 @@ import { Button } from '../../shared/ui/button';
   `,
 })
 export class RecurringBackupSettings {
+  readonly plural = plural;
+  lastBackup(value: string) {
+    const d = new Date(value);
+    return (
+      d.toLocaleDateString('pt-BR') +
+      ' às ' +
+      d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+    );
+  }
   readonly client = inject(BackupPolicyClient);
   label(value: string) {
     return (

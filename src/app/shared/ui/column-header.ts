@@ -1,3 +1,4 @@
+import { editMask } from './input-masks';
 import { DateField } from './date-field';
 import { validPeriod } from '../../features/dashboard/presentation';
 import { Help } from './help';
@@ -24,7 +25,7 @@ export { ColumnState } from '../../../../shared/table-state';
         [attr.aria-label]="'Ordenar ' + definition.label"
         [title]="'Ordenar ' + definition.label"
       >
-        {{ definition.label }}
+        {{ columnName }}
         <span aria-hidden="true">{{
           state.direction(definition.key) === 'asc'
             ? '↑'
@@ -38,7 +39,7 @@ export { ColumnState } from '../../../../shared/table-state';
         class="column-filter"
         [class.active]="active()"
         (click)="open()"
-        [attr.aria-label]="'Filtrar ' + definition.label + (active() ? ' — filtro ativo' : '')"
+        [attr.aria-label]="'Filtrar ' + filterName + (active() ? ' — filtro ativo' : '')"
         [attr.aria-expanded]="opened"
         aria-haspopup="dialog"
         title="Filtrar coluna"
@@ -63,11 +64,11 @@ export { ColumnState } from '../../../../shared/table-state';
       #dialog
       (close)="closed()"
       (cancel)="opened = false"
-      [attr.aria-label]="'Filtrar ' + definition.label"
+      [attr.aria-label]="'Filtrar ' + filterName"
     >
       <form (submit)="$event.preventDefault(); apply()">
-        <div class="row">
-          <h3>Filtrar {{ definition.label }}</h3>
+        <div class="row filter-heading">
+          <h3>Filtrar {{ filterName }}</h3>
           <button type="button" class="dialog-close" aria-label="Fechar" (click)="dialog.close()">
             ×
           </button>
@@ -111,6 +112,9 @@ export { ColumnState } from '../../../../shared/table-state';
               <label
                 >Mínimo<input
                   name="min"
+                  [placeholder]="definition.type === 'money' ? '0,00' : ''"
+                  (beforeinput)="money($event, 'min')"
+                  (paste)="money($event, 'min')"
                   type="text"
                   inputmode="decimal"
                   [value]="min"
@@ -118,6 +122,9 @@ export { ColumnState } from '../../../../shared/table-state';
               ><label
                 >Máximo<input
                   name="max"
+                  [placeholder]="definition.type === 'money' ? '0,00' : ''"
+                  (beforeinput)="money($event, 'max')"
+                  (paste)="money($event, 'max')"
                   type="text"
                   inputmode="decimal"
                   [value]="max"
@@ -126,7 +133,9 @@ export { ColumnState } from '../../../../shared/table-state';
             }
           </div>
           @if (definition.type === 'money') {
-            <p class="hint">Valores em reais. Ex.: 189,90. Sem separador de milhar.</p>
+            <p class="hint">
+              Valor preenchido da direita para a esquerda. Deixe em branco para não limitar.
+            </p>
           }
           @if (definition.key === 'quantidade') {
             <label
@@ -163,7 +172,6 @@ export { ColumnState } from '../../../../shared/table-state';
         }
         <div class="actions">
           <button type="button" (click)="clear()">Limpar esta coluna</button
-          ><button type="button" (click)="dialog.close()">Cancelar</button
           ><button class="apply" type="submit">Aplicar filtro</button>
         </div>
       </form>
@@ -176,7 +184,8 @@ export { ColumnState } from '../../../../shared/table-state';
       .column-controls {
         display: inline-flex;
         align-items: center;
-        justify-content: inherit;
+        justify-content: center;
+        vertical-align: middle;
         max-width: 100%;
         gap: 3px;
       }
@@ -205,7 +214,8 @@ export { ColumnState } from '../../../../shared/table-state';
         white-space: normal;
         overflow-wrap: normal;
         word-break: normal;
-        text-align: inherit;
+        text-align: center;
+        text-wrap: balance;
       }
       .column-filter {
         flex-shrink: 0;
@@ -238,10 +248,10 @@ export { ColumnState } from '../../../../shared/table-state';
         font-weight: 400;
       }
       dialog::backdrop {
-        background: rgb(0 0 0 / 0.35);
+        background: var(--backdrop);
       }
       h3 {
-        margin: 0 0 20px;
+        margin: 0;
         font-size: 19px;
       }
       label {
@@ -251,7 +261,8 @@ export { ColumnState } from '../../../../shared/table-state';
         font-weight: 600;
         margin-bottom: 0;
         padding: 0;
-        justify-content: flex-end;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
       }
       input,
       select {
@@ -266,9 +277,16 @@ export { ColumnState } from '../../../../shared/table-state';
         background: var(--surface);
         color: var(--text);
       }
+      .filter-heading {
+        margin-bottom: 16px;
+      }
+      dialog form {
+        display: grid;
+        gap: 12px;
+      }
       .bounds {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
       }
       .hint {
@@ -276,6 +294,7 @@ export { ColumnState } from '../../../../shared/table-state';
         color: var(--text-secondary);
       }
       .actions {
+        justify-content: space-between;
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
@@ -290,6 +309,10 @@ export { ColumnState } from '../../../../shared/table-state';
         color: var(--text);
         min-height: 40px;
         cursor: pointer;
+      }
+      .actions button:not(.apply) {
+        color: var(--focus);
+        border-color: currentColor;
       }
       .actions .apply {
         background: var(--action);
@@ -326,6 +349,58 @@ export class ColumnHeader implements AfterViewInit {
   stockMax = '';
   error = '';
   opened = false;
+  get columnName() {
+    const labels: Record<string, string> = {
+      Estado: 'Situação',
+      'Disponível / mínimo': 'Disponível / mín.',
+      'Quantidade / valor': 'Qtd. / valor',
+      'Saldo posterior': 'Saldo final',
+      'Datas e justificativa': 'Data / motivo',
+      'Forma histórica': 'Forma de pagamento',
+      'Data efetiva': 'Data',
+      'Pagamentos registrados': 'Valor pago',
+      'Pendente exigível': 'Pendente',
+    };
+    return labels[this.definition.label] ?? this.definition.label;
+  }
+  get filterName() {
+    return this.columnName.charAt(0).toLocaleLowerCase('pt-BR') + this.columnName.slice(1);
+  }
+  money(e: Event, key: 'min' | 'max') {
+    if (this.definition.type !== 'money' || !e.cancelable) return;
+    const el = e.target as HTMLInputElement,
+      paste = e instanceof ClipboardEvent;
+    const op = paste ? 'insertFromPaste' : (e as InputEvent).inputType;
+    if (!op?.startsWith('insert') && !op?.startsWith('delete')) return;
+    e.preventDefault();
+    const data = (paste ? e.clipboardData?.getData('text') : (e as InputEvent).data) ?? '';
+    const from = el.selectionStart ?? 0,
+      to = el.selectionEnd ?? 0;
+    const negative =
+      this.definition.signed &&
+      (data.startsWith('-') ||
+        (el.value.startsWith('-') && from > 0 && !(from === 1 && op === 'deleteContentBackward')));
+    if (op.startsWith('delete') && from === 0 && to === el.value.length) {
+      this[key] = el.value = '';
+      return;
+    }
+    if (data === '-' && negative) {
+      this[key] = el.value = '-' + el.value.replace(/^-/, '');
+      return;
+    }
+    const result = editMask(
+      el.value,
+      'money',
+      from,
+      to,
+      op,
+      negative ? data.replace(/^-/, '') : data,
+    );
+    if (!result) return;
+    this[key] = el.value = (negative ? '-' : '') + result.value;
+    const caret = result.caret + (negative ? 1 : 0);
+    el.setSelectionRange(caret, caret);
+  }
   active() {
     return (
       !!this.state.query.filters?.[this.definition.key] ||
@@ -357,7 +432,7 @@ export class ColumnHeader implements AfterViewInit {
       v === undefined
         ? ''
         : this.definition.type === 'money'
-          ? ((v as number) / 100).toFixed(2)
+          ? ((v as number) / 100).toFixed(2).replace('.', ',')
           : String(v);
     this.text = f?.text ?? '';
     this.option = f?.option ?? '__all';
@@ -436,9 +511,13 @@ export class ColumnHeader implements AfterViewInit {
 @Component({
   selector: 'mnr-table-tools',
   template: `<div class="tools">
-    <button type="button" (click)="state.clearFilters(); changed.emit()">
+    <button type="button" [disabled]="!count()" (click)="state.clearFilters(); changed.emit()">
       Limpar filtros de colunas</button
-    ><button type="button" (click)="state.resetOrder(); changed.emit()">
+    ><button
+      type="button"
+      [disabled]="!state.query.sort"
+      (click)="state.resetOrder(); changed.emit()"
+    >
       Restaurar ordem padrão
     </button>
     @for (key of keys(); track key) {
@@ -450,17 +529,11 @@ export class ColumnHeader implements AfterViewInit {
         {{ label(key) }} ×
       </button>
     }
-    @if (state.query.sort) {
-      <span>Ordem personalizada</span>
-    }
-    @if (count()) {
-      <span role="status">{{ count() }} filtro(s) de coluna ativo(s)</span>
-    }
   </div>`,
   styles: [
     `
       .tools {
-        padding: 12px 20px;
+        justify-content: flex-end;
         display: flex;
         flex-wrap: wrap;
         align-items: center;

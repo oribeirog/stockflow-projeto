@@ -1,7 +1,9 @@
 <section class="stack" aria-label="Correção de compra">
   <div class="document-toolbar">
     <h2>{{cancelamento ? 'Cancelar compra integralmente' : 'Devolver ao fornecedor'}}</h2>
-    <a class="back-action" [routerLink]="['/compras',id,'correcoes']">Compra e histórico</a>
+    <a class="back-action" [routerLink]="['/compras',id,'correcoes']"
+      >← Voltar ao histórico da compra</a
+    >
   </div>
   @if(loading()) {
   <p role="status">Consultando compra…</p>
@@ -15,8 +17,8 @@
     >Consultar novamente preservando campos</mnr-button
   >} @if(contexto(); as c) {
   <p>
-    {{c.compra.numero}} · {{c.compra.contraparteNome || 'Fornecedor não informado'}} ·
-    {{civil(c.compra.dataComercial)}} · {{c.compra.estado}}
+    {{c.compra.numero}} · {{c.compra.contraparteNome || '—'}} · {{civil(c.compra.dataComercial)}} ·
+    {{operationLabel(c.compra.estado)}}
   </p>
   @if(cancelamento && !c.cancelavel) {
   <p role="alert">{{c.impedimentoCancelamento}}</p>
@@ -116,23 +118,15 @@
       sem frete e despesas. Não registra valores pendentes ou créditos. Se ainda não recebeu, não
       confirme esta operação.
     </p>
-    <mnr-field
-      controlId="correcao-forma-busca"
-      label="Pesquisar forma de recebimento ativa"
-      [value]="formSearch()"
-      (valueChanged)="formSearch.set($event);options()"
+    <mnr-combo
+      controlId="correcao-forma"
+      label="Forma do reembolso recebido"
+      placeholder="Selecione uma forma"
+      [query]="formSearch()"
+      [rows]="formOptions()"
+      (queried)="formSearch.set($event);formOptions.set([]);options()"
+      (picked)="addPayment($event)"
     />
-    <label
-      >Adicionar forma do reembolso recebido<select
-        id="correcao-forma"
-        (change)="addPayment($any($event.target).value);$any($event.target).value='' "
-      >
-        <option value="">Selecione</option>
-        @for(f of formOptions();track f.id){
-        <option [value]="f.id">{{f.nome}}</option>
-        }
-      </select></label
-    >
     @if(formMore()){<mnr-button variant="secondary" (pressed)="options(true)"
       >Mais formas</mnr-button
     >} @for(p of payments();track p.id;let n=$index){
@@ -145,9 +139,7 @@
         [value]="p.valor"
         [error]="errors()['correcao-pagamento-'+n] || ''"
         (valueChanged)="payment(n,$event)"
-      /><mnr-button variant="secondary" (pressed)="removePayment(n)"
-        >Remover forma #{{p.id}}</mnr-button
-      >
+      /><mnr-button variant="danger" (pressed)="removePayment(n)">Remover {{p.nome}}</mnr-button>
     </div>
     } }
     <mnr-button id="correcao-revisar" [disabled]="busy()" (pressed)="review()"
@@ -179,7 +171,10 @@
     }
     <h4>Movimentos financeiros previstos</h4>
     @for(f of r.financeiro;track $index){
-    <p>{{f.natureza}} · {{f.sentido}} · {{f.formaHistorica}} · {{reais(f.valorCentavos)}}</p>
+    <p>
+      {{operationLabel(f.natureza)}} · {{operationLabel(f.sentido)}} · {{f.formaHistorica}} ·
+      {{reais(f.valorCentavos)}}
+    </p>
     }@empty{
     <p>Sem movimento financeiro.</p>
     }
@@ -190,7 +185,7 @@
   } @if(result();as r){
   <section class="stack" aria-label="Correção concluída">
     <h3>Correção confirmada</h3>
-    <p>Documento corretivo #{{r.documentoId}} · compra #{{r.origemId}}</p>
+    <p>Documento corretivo registrado.</p>
     <a [routerLink]="['/compras',id,'correcoes']" [queryParams]="{documentoId:r.documentoId}"
       >Consultar documento e movimentos vinculados</a
     >@if(eligible && !readError()){<mnr-button [disabled]="locked" (pressed)="another()"

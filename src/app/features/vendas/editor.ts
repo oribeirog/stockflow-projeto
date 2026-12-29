@@ -1,3 +1,4 @@
+import { PaymentPicker } from '../../shared/ui/payment-picker';
 import { Modal } from '../../shared/ui/modal';
 import { instantLabel } from '../dashboard/presentation';
 import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
@@ -41,6 +42,7 @@ import { BarcodeReadQueue } from '../../shared/barcode-read-queue';
 import type { PreviaRascunhoVenda } from '../../../../shared/vendas-ipc';
 
 interface ItemInput {
+  unidade?: string;
   produtoId: number;
   nome: string;
   quantidade: string;
@@ -50,12 +52,14 @@ interface ItemInput {
   motivo: string;
 }
 interface PaymentInput {
+  nome?: string;
   id: number;
   valor: string;
 }
 @Component({
   selector: 'mnr-venda-editor',
   imports: [
+    PaymentPicker,
     Modal,
     DateField,
     Combo,
@@ -167,7 +171,6 @@ export class VendaEditor implements OnInit, OnDestroy {
   desconto = '0,00';
   descontoTipo: 'CENTAVOS' | 'PONTOS_BASE' = 'CENTAVOS';
   observacoes = '';
-  motivo = '';
   readonly reais = reais;
   private intention?:
     | IntencaoVenda<DadosRascunhoVenda>
@@ -271,10 +274,7 @@ export class VendaEditor implements OnInit, OnDestroy {
     return JSON.stringify(data);
   }
   get confirmationReason() {
-    return (
-      (this.dirty() && this.motivo.trim()) ||
-      `Confirmação da venda ${this.doc()?.numero}, versão ${this.doc()?.versao}, após revisão explícita do plano financeiro.`
-    );
+    return `Confirmação da venda ${this.doc()?.numero}, versão ${this.doc()?.versao}, após revisão explícita do plano financeiro.`;
   }
   invalidate() {
     this.financialErrors.set({});
@@ -292,7 +292,7 @@ export class VendaEditor implements OnInit, OnDestroy {
       desconto: this.desconto,
       descontoTipo: this.descontoTipo,
       observacoes: this.observacoes,
-      motivo: this.doc() ? this.motivo : 'Criação de rascunho de venda',
+      motivo: this.doc() ? 'Atualização de rascunho de venda' : 'Criação de rascunho de venda',
       items: this.items(),
       payments: this.payments(),
     });
@@ -388,8 +388,8 @@ export class VendaEditor implements OnInit, OnDestroy {
     this.items.set(
       d.itens.map((i) => ({
         produtoId: i.produtoId,
-        nome:
-          (i.descricaoHistorica ?? `Produto ${i.produtoId}`) + ' · ' + (i.unidadeHistorica ?? 'UN'),
+        unidade: i.unidadeHistorica ?? 'UN',
+        nome: (i.descricaoHistorica ?? 'Produto') + ' · ' + (i.unidadeHistorica ?? 'UN'),
         quantidade: String(i.quantidade),
         unitario: decimalText(i.valorUnitarioCentavos, 2),
         descontoTipo: 'CENTAVOS',
@@ -457,6 +457,7 @@ export class VendaEditor implements OnInit, OnDestroy {
   private newItem(p: Produto): ItemInput {
     return {
       produtoId: p.id,
+      unidade: p.unidadeComercial,
       nome: `${p.nome} · ${p.sku}`,
       quantidade: '1',
       unitario: decimalText(p.precoVendaCentavos, 2),
@@ -615,7 +616,9 @@ export class VendaEditor implements OnInit, OnDestroy {
       this.previewLoading.set(false);
       this.previewError.set('');
       this.preview.set(total.data);
-      this.scanMessage.set(`${p.nome}: ${quantity} unidade(s) no preenchimento.`);
+      this.scanMessage.set(
+        `${p.nome}: ${quantity} ${quantity === 1 ? 'unidade' : 'unidades'} no preenchimento.`,
+      );
       return;
     }
     this.scanFailure(
@@ -658,6 +661,17 @@ export class VendaEditor implements OnInit, OnDestroy {
       this.items.update((items) => items.filter((_, n) => n !== index));
       this.touch();
     }
+  }
+  pickPayment(index: number, ref?: Referencia) {
+    if (this.locked) return;
+    if (index === this.payments().length) {
+      if (!ref) return;
+      this.addPayment();
+    }
+    this.paymentChange(index, 'id', String(ref?.id ?? 0));
+    this.payments.update((rows) =>
+      rows.map((row, i) => (i === index ? { ...row, nome: ref?.nome } : row)),
+    );
   }
   addPayment() {
     if (!this.locked) {
@@ -714,10 +728,7 @@ export class VendaEditor implements OnInit, OnDestroy {
       observacoes: this.observacoes || null,
     };
   }
-  private validReason() {
-    if (!this.motivo.trim() || this.motivo.length > 4000)
-      throw Error('Informe justificativa de até 4.000 caracteres.');
-  }
+
   async save() {
     if (this.clientSearch().trim() && !this.cliente) {
       this.message.set('Selecione o cliente na lista ou limpe a pesquisa antes de salvar.');
@@ -738,14 +749,14 @@ export class VendaEditor implements OnInit, OnDestroy {
     }
     try {
       const modeOnly = !!this.doc() && !this.dirty();
-      if (this.doc() && !modeOnly) this.validReason();
+
       this.intention = this.service.intencao(
         'salvarRascunho',
         this.draft(),
         modeOnly
           ? `Atualização da modalidade da venda ${this.doc()!.numero} para ${this.modalidade}, preservando os dados comerciais salvos.`
           : this.doc()
-            ? this.motivo
+            ? 'Atualização de rascunho de venda'
             : 'Criação de rascunho de venda',
       );
     } catch (e) {
@@ -917,18 +928,18 @@ export class VendaEditor implements OnInit, OnDestroy {
       return;
     }
     this.description.set(
-      `Venda ${this.doc()!.numero} · versão ${this.reviewed()!.plano.versaoEsperada}\nTotal vendido: ${reais(this.reviewed()!.totalCentavos)}\nRecebido na confirmação: ${reais(this.reviewed()!.recebidoConfirmacaoCentavos)}\nSaldo a receber: ${reais(this.reviewed()!.saldoFuturoCentavos)}\n${this.reviewed()!
+      `${this.doc()!.numero}\nTotal: ${reais(this.reviewed()!.totalCentavos)}\nRecebido: ${reais(this.reviewed()!.recebidoConfirmacaoCentavos)}\nSaldo a receber: ${reais(this.reviewed()!.saldoFuturoCentavos)}\n${this.reviewed()!
         .plano.parcelas!.map(
           (p, n) => `Parcela futura ${n + 1}: ${reais(p.valorCentavos)} · ${civil(p.vencimento)}`,
         )
         .join('\n')}\n${this.payments()
         .map(
           (p) =>
-            `${this.formOptions().find((f) => f.id === p.id)?.nome ?? p.id}: ${reais(this.money(p.valor))}`,
+            `${this.formOptions().find((f) => f.id === p.id)?.nome ?? p.nome ?? 'Forma selecionada'}: ${reais(this.money(p.valor))}`,
         )
         .join(
           '\n',
-        )}\nMotivo da confirmação: ${this.confirmationReason}\nA confirmação registra os pagamentos informados, as parcelas e a baixa do estoque.`,
+        )}\nA confirmação registra os pagamentos informados, as parcelas e a baixa do estoque.`,
     );
     this.confirmation.set('confirm');
   }
@@ -1014,8 +1025,6 @@ export class VendaEditor implements OnInit, OnDestroy {
     this.uncertain.set(false);
     this.intention = undefined;
     this.doc.set(r.data);
-    // A justificativa da edição já foi registrada. Uma nova ação exige seu próprio motivo.
-    this.motivo = '';
     this.dirty.set(false);
     this.invalidate();
     this.message.set(

@@ -1,7 +1,8 @@
 <section class="stack" aria-label="Estorno de ajuste manual">
   <mnr-panel title="Revisão do estorno de estoque" icon="restore">
     <h2>Ajuste de estoque e estorno</h2>
-    <a [routerLink]="['/estoque',produtoId]">Estoque e histórico completo</a> @if(loading()){
+    <a class="back-action" [routerLink]="['/estoque',produtoId]">← Voltar ao estoque e histórico</a>
+    @if(loading()){
     <p role="status">Consultando ajuste…</p>
     } @if(busy()){
     <p role="status">Processando. Aguarde o resultado…</p>
@@ -18,14 +19,14 @@
     >} @if(contexto();as c){
     <h3>{{c.produto.nome}} / {{c.produto.sku}} · {{c.produto.ativo?'Ativo':'Inativo'}}</h3>
     <p>
-      Identificação cadastral atual. Ajustes manuais não guardam snapshot do nome. Quantidades,
+      Identificação cadastral atual. Ajustes manuais não guardam o nome antigo. Quantidades,
       valores, datas e motivos abaixo são os registros originais.
     </p>
     <article class="stack official" aria-label="Ajuste original">
-      <h3>Ajuste original #{{c.original.id}}</h3>
+      <h3>Ajuste original</h3>
       <p>
-        {{c.original.natureza}} · {{c.original.contagem?'Originado de contagem física':'Operação
-        manual'}}
+        {{operationLabel(c.original.natureza)}} · {{c.original.contagem?'Originado de contagem
+        física':'Operação manual'}}
       </p>
       <p>
         Movimentado: {{c.original.quantidadeDelta}} unidades /
@@ -42,16 +43,15 @@
       <p>Motivo original: {{c.original.motivo}}</p>
     </article>
     <p>
-      Saldo atual: {{c.produto.quantidade}} / {{reais(c.produto.valorTotalCentavos)}} · Versão
-      {{c.produto.versao}} · Média de exibição {{c.produto.custoMedioDecimal ?? 'Sem saldo'}} (não é
-      base de cálculo).
+      Saldo atual: {{c.produto.quantidade}} / {{reais(c.produto.valorTotalCentavos)}} · Média de
+      exibição {{c.produto.custoMedioDecimal ?? 'Sem saldo'}} (não é base de cálculo).
     </p>
     @if(c.impedimento){
     <p role="status">{{c.impedimento}}</p>
     } @if(c.estorno;as m){
     <article class="stack official" aria-label="Estorno registrado">
-      <h3>Estornado pelo movimento #{{m.id}}</h3>
-      <p>Vínculo com o original #{{m.origemId}} · {{m.natureza}}</p>
+      <h3>Estorno registrado</h3>
+      <p>Vínculo com o original · {{operationLabel(m.natureza)}}</p>
       <p>
         Movimentado: {{m.quantidadeDelta}} / {{reais(m.valorDeltaCentavos)}} · Saldo após:
         {{m.quantidadeApos}} / {{reais(m.valorAposCentavos)}}
@@ -92,7 +92,7 @@
       <h3>Movimentos posteriores do produto</h3>
       @for(m of c.posteriores;track m.id){
       <p>
-        #{{m.id}} · {{m.natureza}} · {{m.quantidadeDelta}} / {{reais(m.valorDeltaCentavos)}} ·
+        {{operationLabel(m.natureza)}} · {{m.quantidadeDelta}} / {{reais(m.valorDeltaCentavos)}} ·
         {{civil(m.dataEfetiva)}}
       </p>
       }@if(c.temMaisPosteriores){
@@ -106,7 +106,7 @@
       class="stack official"
       aria-label="Revisão do estorno"
     >
-      <h3>Revisão · ajuste #{{r.dados.movimentoId}}</h3>
+      <h3>Revisão do ajuste</h3>
       <p>Data: {{civil(r.dados.dataEfetiva)}} · Motivo: {{r.motivo}}</p>
       <p>
         Movimento inverso previsto: {{r.quantidadeDelta}} unidades / {{reais(r.valorDeltaCentavos)}}
@@ -122,7 +122,7 @@
     </section>
     } @if(result();as r){
     <section aria-label="Estorno concluído" class="stack">
-      <h3>Estorno confirmado #{{r.movimentacaoId}}</h3>
+      <h3>Estorno confirmado</h3>
       <p>
         Saldo retornado pela operação: {{r.saldo.quantidade}} /
         {{reais(r.saldo.valorTotalCentavos)}}

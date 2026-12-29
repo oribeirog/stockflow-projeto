@@ -4,21 +4,17 @@
 @include primitives.operational;
 
 .document-list-table {
-  --columns-min-width: 1100px;
+  --columns-min-width: 800px;
   .column-number {
-    width: 40%;
-  }
-  .column-date {
-    width: 14%;
+    width: 20%;
   }
   .column-person {
-    width: 16%;
+    width: 26%;
   }
-  .column-status {
-    width: 16%;
-  }
+  .column-date,
+  .column-status,
   .column-total {
-    width: 14%;
+    width: 18%;
   }
 }
 .purchase-payment {
@@ -30,4 +26,17 @@
 .purchase-payment mnr-field {
   flex: 1 1 200px;
   max-width: 320px;
+}
+
+.filter-grid.payment-filters {
+  grid-template-columns: minmax(140px, 1fr) minmax(110px, 150px) auto;
+  align-items: end;
+}
+@media (max-width: 980px) {
+  .filter-grid.payment-filters {
+    grid-template-columns: minmax(0, 1fr) 130px;
+  }
+  .payment-filters .filter-submit {
+    grid-column: 1/-1;
+  }
 }

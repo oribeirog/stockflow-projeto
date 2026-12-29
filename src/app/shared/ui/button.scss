@@ -25,38 +25,23 @@ button {
   &:active:not(:disabled) {
     background: var(--action-pressed);
   }
-  &.secondary {
-    background: var(--surface);
-    border-color: var(--control-border);
-    color: var(--text);
-  }
-  &.secondary:hover:not(:disabled) {
-    background: var(--surface-raised);
-  }
-  &.secondary:active:not(:disabled) {
-    background: var(--selection);
-  }
-
-  &.tertiary:hover:not(:disabled) {
-    background: var(--surface-raised);
-    color: var(--text);
-  }
+  &.secondary,
   &.outline,
   &.danger,
   &.tertiary {
     background: var(--surface);
-    border-color: currentColor;
     color: var(--focus);
+    border-color: currentColor;
+    box-shadow: none;
   }
-  &.tertiary {
-    color: var(--text-secondary);
-    border-color: var(--control-border);
-  }
+  &.secondary:hover:not(:disabled),
+  &.tertiary:hover:not(:disabled),
   &.outline:hover:not(:disabled) {
     background: var(--info-soft);
   }
   &.danger {
     color: var(--error);
+    border-color: currentColor;
   }
   &.danger:hover:not(:disabled) {
     background: var(--error-soft);
@@ -67,4 +52,8 @@ button {
     border-color: var(--border);
     cursor: not-allowed;
   }
+}
+
+:host-context(.sheet-block) button {
+  width: 100%;
 }

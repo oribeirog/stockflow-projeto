@@ -1,7 +1,10 @@
-import { Component, computed, input } from '@angular/core';
+import { Modal } from '../../shared/ui/modal';
+import { Button } from '../../shared/ui/button';
+import { Component, signal, computed, input } from '@angular/core';
 import { reais } from '../estoque/format';
 import { dateLabel } from './presentation';
 @Component({
+  imports: [Modal, Button],
   selector: 'mnr-dashboard-chart',
   template: `
     <h3>{{ title() }}</h3>
@@ -11,7 +14,7 @@ import { dateLabel } from './presentation';
     } @else {
       <figure
         tabindex="0"
-        aria-label="Gráfico; role horizontalmente se necessário. Dados completos na tabela abaixo."
+        aria-label="Gráfico; role horizontalmente se necessário. Use Ver tabela para consultar os dados."
       >
         <svg
           viewBox="0 0 600 240"
@@ -45,42 +48,42 @@ import { dateLabel } from './presentation';
         </figcaption>
       </figure>
     }
-    <details>
-      <summary>Ver tabela</summary>
-      <div
-        class="table-scroll"
-        tabindex="0"
-        role="region"
-        [attr.aria-label]="'Tabela de ' + title()"
+    <mnr-button variant="outline" (pressed)="table.set(true)">Ver tabela</mnr-button>
+    @if (table()) {
+      <mnr-modal
+        [title]="title() + (grouping() === 'MENSAL' ? ' por mês' : ' por dia')"
+        (dismissed)="table.set(false)"
       >
-        <table>
-          <caption>
-            {{
-              title()
-            }}
-            · valores líquidos
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col" class="col-text">Competência</th>
-              <th scope="col" class="col-money">Valor (R$)</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (p of points(); track p.label) {
+        <div
+          class="table-scroll"
+          tabindex="0"
+          role="region"
+          [attr.aria-label]="'Tabela de ' + title()"
+        >
+          <table>
+            <thead>
               <tr>
-                <th scope="row" class="col-text">{{ date(p.label) }}</th>
-                <td class="col-money">{{ money(p.value) }}</td>
+                <th scope="col" class="col-text">Data</th>
+                <th scope="col" class="col-money">Valor (R$)</th>
               </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-    </details>
+            </thead>
+            <tbody>
+              @for (p of points(); track p.label) {
+                <tr>
+                  <th scope="row" class="col-text">{{ date(p.label) }}</th>
+                  <td class="col-money">{{ money(p.value) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </mnr-modal>
+    }
   `,
   styleUrl: './chart.scss',
 })
 export class DashboardChart {
+  readonly table = signal(false);
   readonly title = input.required<string>();
   readonly description = input.required<string>();
   readonly points = input.required<{ label: string; value: number; movement: boolean }[]>();

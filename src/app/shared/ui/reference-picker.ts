@@ -13,6 +13,8 @@ import { Button } from './button';
   template: ` <section class="reference-control">
     <div class="stack" style="gap:var(--space-3)">
       <mnr-combo
+        [more]="more() && !loading()"
+        (loadMore)="load(offset + 25)"
         [controlId]="kind() + '-select'"
         [label]="label()"
         [limit]="120"
@@ -27,25 +29,9 @@ import { Button } from './button';
         (queried)="search.set($event); load(0)"
         (picked)="choose($event)"
       />
-      <p [id]="kind() + '-message'" [class.error]="error() || message()">
-        {{
-          error() ||
-            message() ||
-            (loading()
-              ? 'Carregando opções…'
-              : !rows().length
-                ? 'Nenhuma opção ativa. Cadastre uma abaixo.'
-                : '')
-        }}
+      <p [id]="kind() + '-message'" class="error" [hidden]="!error() && !message()">
+        {{ error() || message() }}
       </p>
-      @if (more()) {
-        <mnr-button
-          variant="secondary"
-          [disabled]="disabled() || loading() || locked()"
-          (pressed)="load(offset + 25)"
-          >Carregar mais opções</mnr-button
-        >
-      }
       <details>
         <summary>+ Nova {{ kind() }}</summary>
         <div class="quick">

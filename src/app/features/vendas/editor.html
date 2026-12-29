@@ -1,67 +1,83 @@
 <section class="stack" aria-label="Venda de cliente">
   <div class="document-toolbar">
-    <mnr-button variant="secondary" (pressed)="back()">Voltar às vendas</mnr-button>@if (doc(); as
+    <mnr-button variant="secondary" (pressed)="back()">← Voltar às vendas</mnr-button>@if (doc(); as
     d) {
     <div class="document-heading">
       <h2>{{d.numero}}</h2>
-      <mnr-status-badge [status]="d.estado" />@if(d.versao>1){<small>Versão {{d.versao}}</small>}
+      <mnr-status-badge [status]="d.estado" />
     </div>
-    @if(d.estado==='CONFIRMADO'||d.estado==='ESTORNADO'){<mnr-button
+    @if((d.estado==='CONFIRMADO'||d.estado==='ESTORNADO')&&!printReceipt()?.offeredId()){<mnr-button
       id="sale-reprint"
       variant="secondary"
       (pressed)="printReceipt()?.open(d.id,true)"
       >Reimprimir comprovante</mnr-button
     >} } @else {
     <h2>Nova venda</h2>
+    <p>Inclua os produtos. Salve e revise antes de confirmar.</p>
     }
   </div>
   <mnr-thermal-receipt />
   @if (loading()) {
   <p role="status">Carregando venda…</p>
-  } @if (message()) {
-  <p role="status" tabindex="-1" class="feedback">{{message()}}</p>
+  } @if (message()&&!(printReceipt()?.notice()&&message().startsWith('Venda confirmada.'))) {
+  <p
+    role="status"
+    tabindex="-1"
+    class="feedback"
+    [class.success]="message()==='Rascunho salvo.'||message().startsWith('Venda confirmada.')"
+    [class.warning]="message().startsWith('Inclua')||message().startsWith('Selecione')"
+  >
+    {{message()}}
+  </p>
   } @if (readError()) {
   <p role="alert">{{readError()}}</p>
   <mnr-button [disabled]="locked" (pressed)="load()">Consultar novamente</mnr-button> } @if
-  (operationId()) {
-  <p>Operação: {{operationId()}}</p>
-  } @if (uncertain()) {
+  (uncertain()) {
   <mnr-button [disabled]="busy()" (pressed)="retry()">Repetir o mesmo comando</mnr-button> } @if
   (stale()) {
   <mnr-button [disabled]="locked" (pressed)="load()"
-    >Consultar versão atual preservando preenchimento</mnr-button
+    >Atualizar sem perder o preenchimento</mnr-button
   >
   } @if (editable && !loading() && (!readError() || doc())) {
-  <p>Inclua os produtos. Salve e revise antes de confirmar a venda.</p>
+
   <fieldset [disabled]="locked || !!readError()" class="stack">
     <legend>Rascunho de venda</legend>
-    <div class="entry-grid">
-      <mnr-combo
-        controlId="venda-cliente"
-        label="Cliente"
-        [query]="clientSearch()"
-        [rows]="clientOptions()"
-        [selected]="cliente"
-        [fallback]="doc()?.contraparteNome||''"
-        [invalid]="!!financialErrors()['venda-cliente']"
-        describedBy="venda-cliente-error"
-        (queried)="clientOptions.set([]);clientSearch.set($event); options('client')"
-        (picked)="cliente=$event; touch()"
-      />
-      @if (financialErrors()['venda-cliente']; as error) {
-      <p id="venda-cliente-error" role="alert">{{error}}</p>
-      } @if (clientMore()) {
-      <mnr-button variant="secondary" (pressed)="options('client',true)">Mais clientes</mnr-button>
-      }
+    <div class="entry-grid document-party">
+      <div>
+        <mnr-combo
+          [more]="clientMore()"
+          (loadMore)="options('client',true)"
+          [required]="modalidade==='A_PRAZO'"
+          controlId="venda-cliente"
+          [label]="modalidade==='A_PRAZO'?'Cliente':'Cliente (opcional)'"
+          [query]="clientSearch()"
+          [rows]="clientOptions()"
+          [selected]="cliente"
+          [fallback]="doc()?.contraparteNome||''"
+          [invalid]="!!financialErrors()['venda-cliente']"
+          describedBy="venda-cliente-error"
+          (queried)="clientOptions.set([]);clientSearch.set($event); options('client')"
+          (picked)="cliente=$event; touch()"
+        />
+        @if (financialErrors()['venda-cliente']; as error) {
+        <p class="notice-warning" id="venda-cliente-error" role="alert">{{error}}</p>
+        } @else if(modalidade==='A_PRAZO'&&!cliente){
+        <p class="notice-warning" id="venda-cliente-error">
+          Selecione o cliente para vender a prazo.
+        </p>
+        }
+      </div>
       <mnr-date-field
         controlId="venda-data"
-        label="Data comercial"
+        label="Data da venda"
         [value]="data"
         (valueChanged)="data=$event; touch()"
       />
     </div>
     <div class="entry-grid product-reader-row">
       <mnr-combo
+        [more]="productMore()"
+        (loadMore)="options('product',true)"
         controlId="venda-produto-busca"
         label="Ler código de barras ou pesquisar produto"
         [reader]="true"
@@ -70,9 +86,7 @@
         (queried)="productOptions.set([]);searchProducts($event)"
         (picked)="addProduct($event)"
         (scan)="readProductCode($event)"
-      />@if (productMore()) {
-      <mnr-button variant="secondary" (pressed)="options('product',true)">Mais produtos</mnr-button>
-      }
+      />
     </div>
     @if (scanPending()) {
     <p id="venda-leituras-pendentes" role="status">
@@ -114,8 +128,7 @@
         <h3 [id]="'item-title-'+n">{{i.nome}}</h3>
         @if (saldos()[i.produtoId] !== undefined) {
         <p class="sale-item-availability">
-          Disponível na última consulta: {{saldos()[i.produtoId]}}. A revisão e a confirmação
-          revalidam o estoque.
+          Disponível: {{saldos()[i.produtoId]}} {{i.unidade||'UN'}}
         </p>
         }
       </header>
@@ -169,7 +182,7 @@
       ><mnr-field
         [mask]="descontoTipo==='CENTAVOS'?'money':''"
         controlId="venda-desconto"
-        [label]="descontoTipo === 'CENTAVOS' ? 'Desconto global (R$)' : 'Desconto global (%)'"
+        [label]="descontoTipo === 'CENTAVOS' ? 'Valor (R$)' : 'Percentual (%)'"
         [value]="desconto"
         (valueChanged)="desconto=$event; touch()"
       />
@@ -182,16 +195,6 @@
       [value]="observacoes"
       (valueChanged)="observacoes=$event; touch()"
     />
-    @if(doc() && dirty()){
-    <mnr-field
-      controlId="venda-motivo"
-      label="Justificativa da alteração"
-      [required]="dirty()"
-      [maxLength]="4000"
-      [value]="motivo"
-      (valueChanged)="motivo=$event; invalidate()"
-    />
-    }
   </fieldset>
   <fieldset [disabled]="locked || !!readError()" class="stack">
     <legend>Pagamento e parcelas</legend>
@@ -233,32 +236,25 @@
         exige pagamento inicial.
       </p>
       } @for (p of payments(); track $index; let n=$index) {
-      <div class="row">
-        <label
-          >Forma {{n+1}}<select
-            [id]="'pagamento-forma-'+n"
-            [value]="p.id"
-            [attr.aria-invalid]="financialErrors()['pagamento-forma-'+n] ? 'true' : null"
-            [attr.aria-describedby]="financialErrors()['pagamento-forma-'+n] ? 'pagamento-forma-error-'+n : null"
-            (change)="paymentChange(n,'id',$any($event.target).value)"
-          >
-            <option value="0" [selected]="!p.id">Selecione uma forma ativa</option>
-            @if (p.id) {
-            <option [value]="p.id" [selected]="true">
-              Selecionada: {{p.id}} — revalidada na revisão
-            </option>
-            }@for (f of formOptions(); track f.id) {
-            <option [value]="f.id" [selected]="p.id === f.id">{{f.nome}}</option>
-            }
-          </select></label
-        ><mnr-field
+      <div class="payment-row">
+        <mnr-payment-picker
+          [moreOptions]="formMore()"
+          (nextPage)="options('form',true)"
+          [controlId]="'pagamento-forma-'+n"
+          [options]="formOptions()"
+          [selected]="p.id||undefined"
+          [fallback]="p.nome||''"
+          (picked)="pickPayment(n,$event)"
+          [invalid]="!!financialErrors()['pagamento-forma-'+n]"
+          [describedBy]="financialErrors()['pagamento-forma-'+n]?'pagamento-forma-error-'+n:''"
+        /><mnr-field
           mask="money"
           [controlId]="'pagamento-valor-'+n"
           label="Valor pago (R$)"
           [value]="p.valor"
           [error]="financialErrors()['pagamento-valor-'+n] || ''"
           (valueChanged)="paymentChange(n,'valor',$event)"
-        /><mnr-button variant="secondary" (pressed)="removePayment(n)"
+        /><mnr-button variant="danger" (pressed)="removePayment(n)"
           >Remover pagamento {{n+1}}</mnr-button
         >
       </div>
@@ -267,19 +263,17 @@
       } }
       <div class="payment-tools">
         <mnr-button variant="outline" (pressed)="addPayment()">Adicionar pagamento</mnr-button>
-        @if (formMore()) {
-        <mnr-button variant="secondary" (pressed)="options('form',true)">Mais formas</mnr-button>
-        }<mnr-button id="gerenciar-formas" variant="secondary" (pressed)="openForms()"
+        <mnr-button id="gerenciar-formas" variant="secondary" (pressed)="openForms()"
           >Gerenciar formas de pagamento</mnr-button
         >
       </div>
-      <p>
-        Pagamentos e vencimentos só serão salvos na confirmação. Ao sair, precisarão ser preenchidos
-        novamente.
+      <p class="notice-warning">
+        Pagamentos e vencimentos só são salvos na confirmação. Se sair antes, será necessário
+        preenchê-los novamente.
       </p>
     </section>
     } @if (modalidade === 'A_PRAZO') { @for (p of parcelas(); track $index; let n=$index) {
-    <div class="entry-grid">
+    <div class="payment-row installment">
       <mnr-field
         mask="money"
         [controlId]="'parcela-valor-'+n"
@@ -295,15 +289,15 @@
         [error]="financialErrors()['parcela-data-'+n] || ''"
         (valueChanged)="parcelaChange(n,'vencimento',$event)"
       />
-      <mnr-button variant="secondary" (pressed)="removeParcela(n)"
-        >Remover parcela {{n+1}}</mnr-button
-      >
+      <mnr-button variant="danger" (pressed)="removeParcela(n)">Remover parcela {{n+1}}</mnr-button>
     </div>
     }
-    <mnr-button variant="secondary" (pressed)="addParcela()">Adicionar parcela</mnr-button>
-    <mnr-button variant="secondary" (pressed)="review(true)"
-      >Dividir saldo pelos vencimentos e revisar</mnr-button
-    >
+    <div class="action-group">
+      <mnr-button variant="secondary" (pressed)="addParcela()">Adicionar parcela</mnr-button>
+      <mnr-button variant="secondary" (pressed)="review(true)"
+        >Dividir saldo pelos vencimentos e revisar</mnr-button
+      >
+    </div>
     }
   </fieldset>
   <div class="row">
@@ -320,7 +314,7 @@
     @if (doc()) {
     <mnr-button
       class="discard-draft"
-      variant="secondary"
+      variant="danger"
       [disabled]="locked || stale() || !!readError()"
       (pressed)="prepareDiscard()"
       >Descartar rascunho</mnr-button
@@ -336,15 +330,15 @@
       <a class="nav-action" [routerLink]="['/vendas',d.id,'devolver']">Devolver mercadorias</a> }
       @if(c.cancelavel) {
       <a class="nav-action danger-link" [routerLink]="['/vendas',d.id,'cancelar']"
-        >Cancelar integralmente a venda</a
+        >Cancelar venda</a
       >
       } } }
       <a [routerLink]="['/financeiro/vendas',d.id]">Consultar financeiro e documentos vinculados</a>
     </div>
     }
     <p>
-      Cliente: {{d.contraparteNome || 'Não informado'}} · {{d.contraparteDocumento || 'Sem
-      documento'}} · Data: {{civil(d.dataComercial)}}
+      Cliente: {{d.contraparteNome || '—'}} @if(d.contraparteDocumento){ ·
+      {{d.contraparteDocumento}}} · Data: {{civil(d.dataComercial)}}
     </p>
     <p>
       Subtotal: {{reais(d.subtotalCentavos)}} · Descontos dos itens:
@@ -370,8 +364,8 @@
             @for (i of d.itens; track i.id) {
             <tr>
               <td class="col-text">
-                {{i.descricaoHistorica || i.produtoId}} / {{i.skuHistorico}} · {{i.unidadeHistorica
-                ?? 'UN'}} @if(i.motivo) {
+                {{i.descricaoHistorica || 'Produto'}} / {{i.skuHistorico}} · {{i.unidadeHistorica ??
+                'UN'}} @if(i.motivo) {
                 <p>{{i.motivo}}</p>
                 }
               </td>
@@ -394,24 +388,28 @@
     @if (d.observacoes) {
     <p>Observações: {{d.observacoes}}</p>
     } @if (!editable) {
-    <h3>Recebimentos históricos da confirmação</h3>
+    <h3>Resumo financeiro</h3>
     <p>
-      Total vendido: {{reais(d.totalCentavos)}} · Dinheiro recebido na confirmação:
+      Total: {{reais(d.totalCentavos)}} · Recebido na confirmação:
       {{reais(d.recebidoConfirmacaoCentavos)}}
     </p>
-    @if (d.financeiro; as f) {
+    @if(d.financeiro;as f){
     <p>
-      Valor comercial líquido: {{reais(f.valorComercialLiquidoCentavos)}} · Recebimentos efetivos:
-      {{reais(f.recebimentosEfetivosCentavos)}} · Estornos de recebimento:
-      {{reais(f.estornosRecebimentoCentavos)}} · Abatimentos: {{reais(f.abatimentosDividaCentavos)}}
-      · Saldo em aberto atual: {{reais(f.saldoReceberCentavos)}} · Reembolsos pagos:
-      {{reais(f.reembolsosPagosCentavos)}} · Estornos de reembolso:
-      {{reais(f.estornosReembolsoCentavos)}} · Reembolsos pendentes:
-      {{reais(f.reembolsosPendentesCentavos)}}
+      Valor final: {{reais(f.valorComercialLiquidoCentavos)}} · Recebido bruto:
+      {{reais(f.recebimentosEfetivosCentavos)}} · Saldo em aberto: {{reais(f.saldoReceberCentavos)}}
     </p>
-    }
-    <h3>Parcelas históricas</h3>
-    @for (p of d.parcelasFinanceiras; track p.id) {
+    @if(f.estornosRecebimentoCentavos){
+    <p>Estornos de recebimento: {{reais(f.estornosRecebimentoCentavos)}}</p>
+    } @if(f.abatimentosDividaCentavos){
+    <p>Abatimentos: {{reais(f.abatimentosDividaCentavos)}}</p>
+    } @if(f.reembolsosPagosCentavos||f.estornosReembolsoCentavos||f.reembolsosPendentesCentavos){
+    <p>
+      Reembolsos pagos: {{reais(f.reembolsosPagosCentavos)}} · Estornos:
+      {{reais(f.estornosReembolsoCentavos)}} · Pendentes: {{reais(f.reembolsosPendentesCentavos)}}
+    </p>
+    }} @if(d.parcelasFinanceiras.length){
+    <h3>Parcelas</h3>
+    } @for (p of d.parcelasFinanceiras; track p.id) {
     <p>
       Parcela {{p.numero}} · {{p.tipo === 'ENTRADA' ? 'Entrada quitada na confirmação (já incluída
       no recebido)' : 'Regular'}} · {{civil(p.vencimento)}} · Original:
@@ -429,18 +427,17 @@
   </section>
   } @if (reviewed(); as r) {
   <section class="official stack" aria-label="Revisão pronta">
-    <h3>Revisão · versão {{r.plano.versaoEsperada}}</h3>
+    <h3>Revisão da venda</h3>
     @for (aviso of r.avisos; track $index) {
     <p role="status">{{aviso}}</p>
     }
     <p>
-      Total vendido: {{reais(r.totalCentavos)}} · Recebido na confirmação:
-      {{reais(r.recebidoConfirmacaoCentavos)}} · Saldo a receber: {{reais(r.saldoFuturoCentavos)}}.
-      Confira os rateios acima e os pagamentos preenchidos. Qualquer alteração invalida esta
-      revisão.
+      Total: {{reais(r.totalCentavos)}} · Recebido: {{reais(r.recebidoConfirmacaoCentavos)}} · Saldo
+      a receber: {{reais(r.saldoFuturoCentavos)}}
     </p>
+    <p>Qualquer alteração invalida esta revisão.</p>
     <mnr-button id="confirmar-venda" [disabled]="locked" (pressed)="prepareConfirm()"
-      >Confirmar venda revisada</mnr-button
+      >Confirmar venda</mnr-button
     >
   </section>
   }
@@ -458,7 +455,7 @@
 } @if (managing()) {
 <mnr-modal
   title="Gerenciar formas de pagamento"
-  closeLabel="Voltar à venda"
+  [informative]="false"
   [busy]="formPending()"
   (dismissed)="closeForms()"
   ><mnr-formas-pagamento (pending)="formPending.set($event)" (changed)="invalidate()"

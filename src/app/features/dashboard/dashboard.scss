@@ -194,3 +194,13 @@ li {
 .dashboard-filter-grid:has(#dashboard-start) {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
 }
+
+.indicator-help {
+  display: grid;
+  gap: 12px;
+  padding-left: 18px;
+}
+.rankings mnr-card,
+.charts mnr-card {
+  height: 100%;
+}

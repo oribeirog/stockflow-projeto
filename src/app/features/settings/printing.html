@@ -3,7 +3,7 @@
     @if(message()){
     <p id="printing-message" role="status" class="feedback">{{message()}}</p>
     } @if(state()?.avisoEstrategia){
-    <p id="printing-strategy-warning" role="status" class="feedback">
+    <p id="printing-strategy-warning" role="status" class="notice-warning">
       {{state()?.avisoEstrategia}}
     </p>
     }
@@ -49,30 +49,8 @@
               <option value="80">80 mm</option>
             </select></label
           >
-
-          <label
-            >Envio<select
-              id="printing-delivery"
-              [value]="draft.dialogoWindows?'DIALOGO':'DIRETO'"
-              (change)="draft.dialogoWindows=$any($event.target).value==='DIALOGO'"
-            >
-              <option value="DIALOGO">Abrir diálogo do Windows</option>
-              <option value="DIRETO">Direto à impressora</option>
-            </select></label
-          >
-          <label
-            >Após confirmar uma venda<select
-              id="printing-after"
-              [value]="draft.aposConfirmacao"
-              (change)="draft.aposConfirmacao=$any($event.target).value"
-            >
-              <option value="OFERECER">Oferecer impressão (padrão)</option>
-              <option value="AUTOMATICA">Imprimir automaticamente</option>
-              <option value="NAO">Somente pelo histórico</option>
-            </select></label
-          >
         </div>
-        <h3 id="printing-branding-title">Personalização do comprovante</h3>
+        <h3 class="divider" id="printing-branding-title">Personalização do comprovante</h3>
         <div class="entry-grid">
           <label
             >Nome do estabelecimento<input
@@ -97,7 +75,30 @@
             (change)="draft.exibirLogo=$any($event.target).checked"
           />Exibir logo MENARSS no cabeçalho</label
         >
-        <h3>Comportamento</h3>
+        <h3 class="divider">Comportamento</h3>
+        <div class="print-choices behavior">
+          <label
+            >Envio<select
+              id="printing-delivery"
+              [value]="draft.dialogoWindows?'DIALOGO':'DIRETO'"
+              (change)="draft.dialogoWindows=$any($event.target).value==='DIALOGO'"
+            >
+              <option value="DIALOGO">Abrir diálogo do Windows</option>
+              <option value="DIRETO">Direto à impressora</option>
+            </select></label
+          >
+          <label
+            >Após confirmar uma venda<select
+              id="printing-after"
+              [value]="draft.aposConfirmacao"
+              (change)="draft.aposConfirmacao=$any($event.target).value"
+            >
+              <option value="OFERECER">Oferecer impressão (padrão)</option>
+              <option value="AUTOMATICA">Imprimir automaticamente</option>
+              <option value="NAO">Somente pelo histórico</option>
+            </select></label
+          >
+        </div>
 
         <details class="support">
           <summary>Avançado / Suporte</summary>
@@ -310,6 +311,7 @@ VALOR R$ 15,50</pre
           <mnr-button type="submit">Salvar impressão</mnr-button
           ><mnr-button
             variant="outline"
+            [attr.title]="!draft.dispositivo||unavailable?'Selecione uma impressora disponível para testar.':null"
             [disabled]="!draft.dispositivo || unavailable"
             (pressed)="test()"
             >Imprimir teste</mnr-button
@@ -317,6 +319,7 @@ VALOR R$ 15,50</pre
           <mnr-button
             id="printing-alignment"
             variant="secondary"
+            [attr.title]="!draft.dispositivo||unavailable?'Selecione uma impressora disponível para testar.':null"
             [disabled]="!draft.dispositivo || unavailable"
             (pressed)="testAlignment()"
             >Testar alinhamento</mnr-button

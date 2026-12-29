@@ -1,3 +1,5 @@
+import { operationLabel } from '../../shared/ui/commercial-presentation';
+import { Combo } from '../../shared/ui/combo';
 import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
 import { DateField } from '../../shared/ui/date-field';
 import { Panel } from '../../shared/ui/panel';
@@ -20,11 +22,12 @@ import { reais, hojeLocal } from '../estoque/format';
 
 @Component({
   selector: 'mnr-correcao-compra',
-  imports: [DateField, Panel, RouterLink, Button, Field, Confirm],
+  imports: [Combo, DateField, Panel, RouterLink, Button, Field, Confirm],
   templateUrl: './correcao.html',
   styleUrl: './correcao.scss',
 })
 export class CorrecaoCompra implements OnInit, OnDestroy {
+  readonly operationLabel = operationLabel;
   readonly civil = civil;
   private readonly service = inject(CorrecoesComprasService);
   private readonly forms = inject(FormasPagamentoService);
@@ -61,7 +64,7 @@ export class CorrecaoCompra implements OnInit, OnDestroy {
       {
         id: Number(id),
         valor: '',
-        nome: this.formOptions().find((f) => f.id === Number(id))?.nome ?? `Forma #${id}`,
+        nome: this.formOptions().find((f) => f.id === Number(id))?.nome ?? 'Forma de pagamento',
       },
     ]);
     this.changed();

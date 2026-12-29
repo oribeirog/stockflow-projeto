@@ -30,7 +30,12 @@
             <option value="all">Todos</option>
           </select>
         </div>
-        <mnr-button type="submit" icon="filter">Filtrar</mnr-button>
+        <div class="filter-submit">
+          <mnr-button variant="outline" type="submit" icon="filter">Filtrar</mnr-button
+          ><mnr-button variant="outline" [disabled]="!filtersActive" (pressed)="clearFilters()"
+            >Limpar filtros</mnr-button
+          >
+        </div>
       </div></mnr-panel
     >
   </form>
@@ -87,18 +92,16 @@
           } @for (p of rows(); track p.id) {
           <tr>
             <td data-label="Nome" class="col-text">
-              <strong>{{p.nome}}</strong><small>ID {{p.id}}</small>
+              <strong>{{p.nome}}</strong>
             </td>
             <td data-label="Documento" class="col-text">
-              {{p.documento ? documentText(p.documento) : 'Não informado'}}<small
+              {{p.documento ? documentText(p.documento) : '—'}}@if(p.tipoPessoa){<small
                 >{{p.tipoPessoa === 'PF' ? 'Pessoa física' : p.tipoPessoa === 'PJ' ? 'Pessoa
-                jurídica' : 'Tipo não informado'}}</small
-              >
+                jurídica' : '—'}}</small
+              >}
             </td>
             <td data-label="Contato" class="col-text">
-              {{p.telefone || 'Telefone não informado'}}<small
-                >{{p.email || 'E-mail não informado'}}</small
-              >
+              {{p.telefone||p.email||'—'}}@if(p.telefone&&p.email){<small>{{p.email}}</small>}
             </td>
             <td data-label="Situação" class="col-center">
               <mnr-badge [tone]="p.ativo ? 'success' : 'neutral'"
@@ -125,6 +128,7 @@
         </tbody>
       </table>
     </div>
+    @if(page() || next()){
     <nav class="pagination" [attr.aria-label]="'Páginas de ' + contexto.plural">
       <mnr-button variant="secondary" [disabled]="page() === 0" (pressed)="load(page()-1)"
         >Anterior</mnr-button
@@ -133,6 +137,6 @@
         >Próxima</mnr-button
       >
     </nav>
-    } }
+    } } }
   </mnr-panel>
 </section>

@@ -2,7 +2,7 @@
   <mnr-panel title="Detalhes da operação financeira" icon="finance">
     <div class="document-toolbar">
       <a [routerLink]="['/financeiro/vendas',vendaId]" class="back-action"
-        >Voltar ao resumo da venda</a
+        >← Voltar ao resumo da venda</a
       >
       <h2>{{title}}</h2>
     </div>
@@ -24,11 +24,11 @@
     >} @if(venda();as v){
     <h3>{{v.vendaNumero}} · {{v.vendaEstado}}</h3>
     <p>
-      Cliente: {{v.clienteNomeHistorico||'Não informado'}}{{v.clienteAtivo===false?' · cadastro
-      atualmente inativo':''}}
+      Cliente: {{v.clienteNomeHistorico||'—'}}{{v.clienteAtivo===false?' · cadastro atualmente
+      inativo':''}}
     </p>
     } @if(reembolso();as r){
-    <h3>Obrigação de reembolso {{r.id}} · {{r.ativa?'Ativa':'Anulada'}}</h3>
+    <h3>Obrigação de reembolso · {{r.ativa?'Ativa':'Anulada'}}</h3>
     <a [routerLink]="['/vendas/correcoes',r.correcaoId]" [queryParams]="{vendaId:vendaId}"
       >Correção de origem {{r.correcaoNumero}}</a
     >
@@ -50,33 +50,34 @@
     <p>Esta obrigação está quitada, anulada ou indisponível para pagamento.</p>
     }} @if(movimento();as m){ @if(m.estornadoPorId){<a
       [routerLink]="['/financeiro/vendas',vendaId,'movimentos',m.estornadoPorId]"
-      >Estorno vinculado {{m.estornadoPorId}}</a
+      >Estorno vinculado</a
     >} @if(m.estornaMovimentoId){<a
       [routerLink]="['/financeiro/vendas',vendaId,'movimentos',m.estornaMovimentoId]"
-      >Movimento original {{m.estornaMovimentoId}}</a
+      >Movimento original</a
     >}
     <h3>
-      Movimento {{m.id}} · {{m.natureza}} · {{m.estornadoPorId?'Estornado':'Original preservado'}}
+      Movimento · {{operationLabel(m.natureza)}} · {{m.estornadoPorId?'Estornado':'Original
+      preservado'}}
     </h3>
     <p>
-      Forma histórica: {{m.formaHistorica}} · Valor integral: {{reais(m.valorCentavos)}} · Data
+      Forma de pagamento: {{m.formaHistorica}} · Valor integral: {{reais(m.valorCentavos)}} · Data
       efetiva: {{civil(m.dataEfetiva)}} · Registro: {{instant(m.registradoEm)}}
     </p>
     <a [routerLink]="['/financeiro/vendas',vendaId,'movimentos',m.id]"
       >Consultar movimento e vínculos</a
     >@for(a of m.alocacoes;track a.id){
     <p>
-      {{a.natureza}} · {{reais(a.valorCentavos)}} · @if(a.parcelaId){<a
+      {{operationLabel(a.natureza)}} · {{reais(a.valorCentavos)}} · @if(a.parcelaId){<a
         [routerLink]="['/financeiro/parcelas',a.parcelaId]"
-        >Parcela {{a.parcelaId}}</a
+        >Parcela</a
       >}@if(a.reembolsoId){<a
         [routerLink]="['/financeiro/reembolsos',a.reembolsoId]"
         [queryParams]="{vendaId:vendaId}"
-        >Obrigação {{a.reembolsoId}}</a
+        >Obrigação</a
       >}
     </p>
     }} @if(correcao();as c){
-    <h3>{{c.numero}} · {{c.categoria}} · {{c.estado}}</h3>
+    <h3>{{c.numero}} · {{operationLabel(c.categoria)}} · {{operationLabel(c.estado)}}</h3>
     <p>Data: {{civil(c.dataEfetiva)}} · Valor histórico: {{reais(c.totalCentavos)}}</p>
     <a [routerLink]="['/vendas/correcoes',c.id]" [queryParams]="{vendaId:vendaId}"
       >Consultar devolução, estoque e obrigações vinculados</a
@@ -97,17 +98,7 @@
       <legend>Formas e valores do pagamento</legend>
       @if(errors()['operacao-pagamentos']){
       <p id="operacao-pagamentos-erro" role="alert">{{errors()['operacao-pagamentos']}}</p>
-      }
-      <mnr-field
-        controlId="operacao-busca"
-        label="Pesquisar formas ativas"
-        [value]="busca()"
-        [disabled]="locked||!eligible"
-        (valueChanged)="busca.set($event)"
-      /><mnr-button variant="secondary" [disabled]="locked||!eligible" (pressed)="findForms()"
-        >Buscar formas</mnr-button
-      >
-      @if(formError()){
+      } @if(formError()){
       <p role="alert">{{formError()}}</p>
       }@if(moreForms()){<mnr-button
         variant="secondary"
@@ -115,26 +106,24 @@
         (pressed)="findForms(true)"
         >Mais formas</mnr-button
       >} @for(p of payments();track $index;let n=$index){
-      <div class="row">
-        <label [for]="'operacao-forma-'+n"
-          >Forma de pagamento {{n+1}}<select
-            [id]="'operacao-forma-'+n"
-            [value]="p.id"
+      <div class="payment-row">
+        <div>
+          <mnr-payment-picker
+            [controlId]="'operacao-forma-'+n"
+            [invalid]="!!errors()['operacao-forma-'+n]"
+            [describedBy]="errors()['operacao-forma-'+n]?'operacao-forma-erro-'+n:''"
+            [selected]="p.id||undefined"
+            [fallback]="formName(p.id)"
+            [options]="formas()"
             [disabled]="locked||!eligible"
-            [attr.aria-invalid]="errors()['operacao-forma-'+n]?'true':null"
-            [attr.aria-describedby]="errors()['operacao-forma-'+n]?'operacao-forma-erro-'+n:null"
-            (change)="payment(n,'id',$any($event.target).value)"
-          >
-            <option value="0" [selected]="p.id===0">Selecione</option>
-            @if(p.id&&!containsForm(p.id)){
-            <option [value]="p.id" selected>{{formName(p.id)}}</option>
-            }@for(f of formas();track f.id){
-            <option [value]="f.id" [selected]="p.id===f.id">{{f.nome}}</option>
-            }</select
-          >@if(errors()['operacao-forma-'+n]){<span [id]="'operacao-forma-erro-'+n"
-            >{{errors()['operacao-forma-'+n]}}</span
-          >}</label
-        ><mnr-field
+            (picked)="choosePayment(n,$event)"
+          />@if(errors()['operacao-forma-'+n];as error){<span
+            role="alert"
+            [id]="'operacao-forma-erro-'+n"
+            >{{error}}</span
+          >}
+        </div>
+        <mnr-field
           mask="money"
           [controlId]="'operacao-valor-'+n"
           [label]="'Valor da forma '+(n+1)"
@@ -142,10 +131,7 @@
           [error]="errors()['operacao-valor-'+n]||''"
           [disabled]="locked||!eligible"
           (valueChanged)="payment(n,'valor',$event)"
-        /><mnr-button
-          variant="secondary"
-          [disabled]="locked||!eligible"
-          (pressed)="removePayment(n)"
+        /><mnr-button variant="danger" [disabled]="locked||!eligible" (pressed)="removePayment(n)"
           >Remover forma {{n+1}}</mnr-button
         >
       </div>
@@ -218,9 +204,7 @@
         </div></mnr-panel
       >
       @for(o of r.obrigacoes;track o.id){
-      <h4>
-        Obrigação {{o.id}} · {{o.ativaPrevista?'Ativa após a operação':'Anulada após a operação'}}
-      </h4>
+      <h4>Obrigação · {{o.ativaPrevista?'Ativa após a operação':'Anulada após a operação'}}</h4>
       <p>
         Original: {{reais(o.originalCentavos)}} · Pago líquido antes:
         {{reais(o.pagoAnteriorCentavos)}} · Pago líquido depois: {{reais(o.pagoPrevistoCentavos)}} ·
@@ -231,7 +215,7 @@
       <h4>Parcelas</h4>
       @for(p of r.parcelas;track p.id){
       <p>
-        Parcela {{p.id}} · Saldo antes {{reais(p.saldoAnteriorCentavos)}} · Saldo depois
+        Parcela · Saldo antes {{reais(p.saldoAnteriorCentavos)}} · Saldo depois
         {{reais(p.saldoPrevistoCentavos)}} · Abatimento revertido
         {{reais(p.abatimentoRevertidoCentavos)}}
       </p>
@@ -242,8 +226,8 @@
       </p>
       } @for(m of r.estoque;track m.id){
       <p>
-        {{m.natureza}} · Reverte movimento {{m.id}} · Produto {{m.produtoId}} · Quantidade
-        {{m.quantidadeDelta}} · Valor {{reais(m.valorDeltaCentavos)}}
+        {{operationLabel(m.natureza)}} · Estorno · Quantidade {{m.quantidadeDelta}} · Valor
+        {{reais(m.valorDeltaCentavos)}}
       </p>
       } @for(a of r.avisos;track a){
       <p>{{a}}</p>
@@ -258,19 +242,19 @@
         >Registrar outro pagamento</mnr-button
       >}@for(id of r.movimentos;track id){<a
         [routerLink]="['/financeiro/vendas',vendaId,'movimentos',id]"
-        >Consultar pagamento {{id}}</a
+        >Consultar pagamento</a
       >}@if(r.movimentoId){<a
         [routerLink]="['/financeiro/vendas',vendaId,'movimentos',r.movimentoId]"
-        >Consultar estorno financeiro {{r.movimentoId}}</a
+        >Consultar estorno financeiro</a
       >}@if(r.documentoId){<a
         [routerLink]="['/vendas/correcoes',r.documentoId]"
         [queryParams]="{vendaId:vendaId}"
-        >Consultar documento de estorno {{r.documentoId}}</a
+        >Consultar documento de estorno</a
       >}<a [routerLink]="['/financeiro/vendas',vendaId]">Consultar financeiro atualizado</a
       >@if(reembolso();as o){<a
         [routerLink]="['/financeiro/reembolsos',o.id]"
         [queryParams]="{vendaId:vendaId}"
-        >Consultar obrigação {{o.id}}</a
+        >Consultar obrigação</a
       >}
     </section>
     } @if(dialog()){<mnr-confirm

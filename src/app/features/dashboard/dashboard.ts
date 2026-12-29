@@ -113,9 +113,9 @@ export class Dashboard implements OnInit, OnDestroy {
     return [
       {
         id: 'revenue',
-        label: 'Faturamento comercial líquido',
+        label: 'Faturamento líquido',
         value: reais(c.faturamentoLiquidoCentavos),
-        hint: 'Já descontadas as correções',
+        hint: 'Vendas com descontos e ajustes',
       },
       {
         id: 'sales',
@@ -125,24 +125,24 @@ export class Dashboard implements OnInit, OnDestroy {
       },
       {
         id: 'result',
-        label: 'Resultado bruto comercial estimado',
+        label: 'Lucro bruto estimado',
         value: reais(c.resultadoBrutoEstimadoCentavos),
-        hint: 'Antes das despesas operacionais',
+        hint: 'Após custos e perdas em devoluções',
       },
       {
         id: 'margin',
-        label: 'Margem bruta estimada',
+        label: 'Margem de lucro estimada',
         value: percentLabel(c.margemBrutaPontosBase),
-        hint: 'Sobre o faturamento líquido positivo',
+        hint: '% sobre o faturamento líquido',
       },
       {
         id: 'ticket',
-        label: 'Ticket médio do período',
+        label: 'Ticket médio',
         value:
           d.summary.coorteVendas.ticketMedioCentavos === null
             ? '—'
             : reais(d.summary.coorteVendas.ticketMedioCentavos),
-        hint: 'Média das vendas com valor líquido positivo',
+        hint: 'Média por venda com valor positivo',
       },
     ];
   });
@@ -249,7 +249,7 @@ export class Dashboard implements OnInit, OnDestroy {
     const clientLabel =
       clientId === undefined
         ? 'Todos os clientes (inclui vendas sem identificação)'
-        : (this.options().find((c) => c.id === clientId)?.nome ?? `Cliente ${clientId}`);
+        : (this.options().find((c) => c.id === clientId)?.nome ?? 'Cliente selecionado');
     this.loading.set(true);
     const [summary, sales, receipts, products, clients, stock, low, emptyStock] = await Promise.all(
       [

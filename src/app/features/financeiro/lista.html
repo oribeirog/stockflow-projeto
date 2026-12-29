@@ -1,12 +1,12 @@
 <section class="stack" aria-label="Consultas financeiras">
-  <nav class="section-tabs" aria-label="Consultas do Financeiro">
-    <a routerLink="/financeiro/parcelas" [attr.aria-current]="!reembolsos ? 'page' : null"
-      ><mnr-icon name="finance" />Contas a receber</a
-    >
-    <a routerLink="/financeiro/reembolsos" [attr.aria-current]="reembolsos ? 'page' : null"
-      ><mnr-icon name="arrow" />Obrigações de reembolso</a
-    >
-  </nav>
+  <div class="action-group">
+    @if(originSale){<a [routerLink]="['/financeiro/vendas',originSale]"
+      >← Voltar ao detalhe financeiro</a
+    >}<mnr-finance-tabs
+      [active]="reembolsos?'reembolso':'parcela'"
+      [sale]="originSale&&venda()===originSale?originSale:''"
+    />
+  </div>
   <div class="financial-filter-container" role="group" aria-labelledby="financeiro-filtros-titulo">
     <mnr-panel
       title="Filtros da consulta"
@@ -16,6 +16,8 @@
       ><div class="filter-grid financial-filters">
         <div class="entity-filter">
           <mnr-combo
+            [more]="clientMore()"
+            (loadMore)="findClients(true)"
             controlId="financeiro-cliente"
             label="Cliente (inclui inativos)"
             [rows]="clientOptions()"
@@ -23,8 +25,7 @@
             [query]="search()"
             (queried)="clientOptions.set([]);search.set($event);findClients()"
             (picked)="client.set($event);load()"
-          />@if (clientMore()) {
-          <mnr-button variant="secondary" (pressed)="findClients(true)">Mais clientes</mnr-button> }
+          />
         </div>
         <mnr-field
           controlId="financeiro-venda"
@@ -40,18 +41,22 @@
             (change)="state.set($any($event.target).value); load()"
           >
             @if (reembolsos) {
-            <option value="ATIVAS">Ativas</option>
-            <option value="PENDENTES">Pendentes</option>
-            <option value="QUITADAS">Quitadas</option>
-            <option value="ANULADAS">Anuladas</option>
-            <option value="TODAS">Todas</option>
+            <option value="ATIVAS" [selected]="state()==='ATIVAS'">Ativas</option>
+            <option value="PENDENTES" [selected]="state()==='PENDENTES'">Pendentes</option>
+            <option value="QUITADAS" [selected]="state()==='QUITADAS'">Quitadas</option>
+            <option value="ANULADAS" [selected]="state()==='ANULADAS'">Anuladas</option>
+            <option value="TODAS" [selected]="state()==='TODAS'">Todas</option>
             } @else {
-            <option value="EM_ABERTO">Em aberto</option>
-            <option value="PENDENTE">Pendentes, ainda não vencidas</option>
-            <option value="PARCIALMENTE_PAGO">Parcialmente pagas (inclui vencidas)</option>
-            <option value="QUITADO">Quitadas</option>
-            <option value="VENCIDO">Vencidas</option>
-            <option value="TODAS">Todas</option>
+            <option value="EM_ABERTO" [selected]="state()==='EM_ABERTO'">Em aberto</option>
+            <option value="PENDENTE" [selected]="state()==='PENDENTE'">
+              Pendentes, ainda não vencidas
+            </option>
+            <option value="PARCIALMENTE_PAGO" [selected]="state()==='PARCIALMENTE_PAGO'">
+              Parcialmente pagas (inclui vencidas)
+            </option>
+            <option value="QUITADO" [selected]="state()==='QUITADO'">Quitadas</option>
+            <option value="VENCIDO" [selected]="state()==='VENCIDO'">Vencidas</option>
+            <option value="TODAS" [selected]="state()==='TODAS'">Todas</option>
             }
           </select></label
         >
@@ -70,14 +75,18 @@
         />
         }
         <div class="filter-submit">
-          <mnr-button icon="filter" [disabled]="loading()" (pressed)="load(0,true)"
-            >Filtrar</mnr-button
-          >@if(filtersActive){<mnr-button
-            variant="secondary"
+          <mnr-button
+            variant="outline"
+            icon="filter"
             [disabled]="loading()"
+            (pressed)="load(0,true)"
+            >Filtrar</mnr-button
+          ><mnr-button
+            variant="secondary"
+            [disabled]="loading()||!filtersActive"
             (pressed)="clearFilters()"
             >Limpar filtros</mnr-button
-          >}
+          >
         </div>
       </div></mnr-panel
     >
@@ -109,11 +118,18 @@
       parcelas().length)===1?'registro':'registros'}} · {{date(reference())}}
     </div>
     @if (reembolsos) {
-    <div class="table-wrap">
-      <table>
+    <div class="table-wrap refund-grid">
+      <table class="defined-columns refund-table">
         <caption class="sr-only">
           Obrigações individuais de reembolso
         </caption>
+        <colgroup>
+          <col class="document" />
+          <col class="customer" />
+          <col class="date" />
+          <col class="status" />
+          <col class="amount" span="5" />
+        </colgroup>
         <thead>
           <tr>
             <th
@@ -206,13 +222,13 @@
                 <a
                   [routerLink]="['/financeiro/reembolsos',r.id]"
                   [queryParams]="{vendaId:r.vendaId}"
-                  >Reembolso {{r.id}}</a
+                  >Ver reembolso</a
                 ><a [routerLink]="['/financeiro/vendas',r.vendaId]">{{r.vendaNumero}}</a>
               </div>
             </td>
             <td class="entity col-text">
-              {{r.clienteNomeHistorico || 'Não informado'}}{{r.clienteAtivo === false ? ' (cadastro
-              inativo)' : ''}}
+              {{r.clienteNomeHistorico || '—'}}{{r.clienteAtivo === false ? ' (cadastro inativo)' :
+              ''}}
             </td>
             <td class="col-center">{{date(r.dataEfetiva)}}</td>
             <td class="col-center">
@@ -231,11 +247,21 @@
       </table>
     </div>
     } @else {
-    <div class="table-wrap">
-      <table>
+    <div class="table-wrap receivables-grid">
+      <table class="defined-columns receivables-table">
         <caption class="sr-only">
           Parcelas por vencimento
         </caption>
+        <colgroup>
+          <col class="document" />
+          <col class="customer" />
+          <col class="date" />
+          <col class="kind" />
+          <col class="status" />
+          <col class="receipt" />
+          <col class="amount" span="4" />
+          <col class="action" />
+        </colgroup>
         <thead>
           <tr>
             <th
@@ -339,8 +365,8 @@
               </div>
             </td>
             <td class="entity col-text">
-              {{p.clienteNomeHistorico || 'Não informado'}}{{p.clienteAtivo === false ? ' (cadastro
-              inativo)' : ''}}
+              {{p.clienteNomeHistorico || '—'}}{{p.clienteAtivo === false ? ' (cadastro inativo)' :
+              ''}}
             </td>
             <td class="col-center">{{date(p.vencimento)}}</td>
             <td class="col-center">
@@ -380,7 +406,7 @@
         </tbody>
       </table>
     </div>
-    }
+    } @if(page || more()){
     <div class="page-navigation" panel-footer>
       <mnr-button
         variant="secondary"
@@ -395,6 +421,7 @@
         >Próxima</mnr-button
       >
     </div>
+    }
   </mnr-panel>
   }
 </section>

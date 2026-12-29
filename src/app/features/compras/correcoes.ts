@@ -1,7 +1,8 @@
+import { operationLabel } from '../../shared/ui/commercial-presentation';
 import { instantLabel } from '../dashboard/presentation';
 import { dateForDisplay as civil } from '../../shared/ui/date-presentation';
 import { Panel } from '../../shared/ui/panel';
-import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
+import { Component, computed, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CorrecoesComprasService } from '../../core/correcoes-compras.service';
 import type {
@@ -18,12 +19,19 @@ import { reais } from '../estoque/format';
   styleUrl: './correcao.scss',
 })
 export class CompraCorrecoes implements OnInit, OnDestroy {
+  readonly operationLabel = operationLabel;
   readonly instant = instantLabel;
   readonly civil = civil;
   private readonly service = inject(CorrecoesComprasService);
   private readonly route = inject(ActivatedRoute);
   readonly id = Number(this.route.snapshot.paramMap.get('id'));
   readonly contexto = signal<ContextoCorrecaoCompra | null>(null);
+  readonly productNames = computed(
+    () =>
+      new Map(
+        this.contexto()?.itens.map((item) => [item.produtoId, item.descricao + ' · ' + item.sku]),
+      ),
+  );
   readonly docs = signal<CorrecaoCompraResumo[]>([]);
   readonly detail = signal<DetalheCorrecaoCompra | null>(null);
   readonly more = signal(false);

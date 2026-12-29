@@ -56,6 +56,14 @@ export class Pessoas implements OnDestroy {
     this.rows.set(state.dados.slice(0, 25));
     this.next.set(state.dados.length > 25);
   }
+  get filtersActive() {
+    return !!(this.search() || this.appliedSearch || this.active() !== 'true');
+  }
+  clearFilters() {
+    this.active.set('true');
+    this.search.set('');
+    this.filter();
+  }
   filter() {
     this.appliedSearch = this.search();
     void this.load(0);

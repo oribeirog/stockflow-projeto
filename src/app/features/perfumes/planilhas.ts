@@ -12,7 +12,7 @@ import type { PreviaCatalogo } from '../../../../shared/planilhas-catalogo';
       <h3>Importar</h3>
       <p>
         Preencha a aba Produtos do modelo XLSX e confira a prévia antes de confirmar. Até 5.000
-        produtos e 8 MiB. O estoque, os custos e as fotos não serão alterados.
+        produtos e 8 MB. O estoque, os custos e as fotos não serão alterados.
       </p>
       <div class="actions">
         <mnr-button [disabled]="locked()" variant="secondary" icon="download" (pressed)="model()"
@@ -26,7 +26,7 @@ import type { PreviaCatalogo } from '../../../../shared/planilhas-catalogo';
       <h3>Exportar</h3>
       <div class="actions">
         <label
-          >Formato<select
+          >Formato da exportação<select
             id="catalogo-formato"
             [disabled]="locked()"
             [value]="format()"
@@ -197,6 +197,17 @@ import type { PreviaCatalogo } from '../../../../shared/planilhas-catalogo';
     .sheet-block + .sheet-block {
       border-top: 1px solid var(--border);
     }
+    .sheet-block .actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+      gap: 16px;
+    }
+    @media (max-width: 560px) {
+      .sheet-block .actions {
+        grid-template-columns: 1fr;
+      }
+    }
     .sheet-block label {
       display: grid;
       gap: 6px;
@@ -204,7 +215,7 @@ import type { PreviaCatalogo } from '../../../../shared/planilhas-catalogo';
     }
     .sheet-block select {
       min-height: var(--control-height);
-      width: 170px;
+      width: 100%;
     }
     .preview {
       display: grid;
@@ -234,24 +245,9 @@ import type { PreviaCatalogo } from '../../../../shared/planilhas-catalogo';
     .preview {
       margin: 0;
     }
-    .table-wrap {
-      max-width: 100%;
-      overflow: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    th,
-    td {
-      text-align: left;
-      vertical-align: top;
-      padding: 8px;
-      border-bottom: 1px solid var(--control-border);
-      overflow-wrap: anywhere;
-    }
     td:last-child {
       min-width: 200px;
+      text-align: start;
     }
     p {
       overflow-wrap: anywhere;

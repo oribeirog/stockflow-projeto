@@ -2,6 +2,7 @@
   <div class="document-toolbar">
     <a routerLink="/produtos" class="back-action">← Voltar ao catálogo</a>
     <h2>{{product() ? 'Editar produto' : 'Cadastrar produto'}}</h2>
+    <small style="margin-inline-start: auto">Campos com * são obrigatórios.</small>
   </div>
   @if (loading()) {
   <mnr-content-state
@@ -25,7 +26,6 @@
   </p>
   }
   <form novalidate (submit)="$event.preventDefault(); save()" class="editor-layout">
-    <p class="editor-wide">Campos com * são obrigatórios.</p>
     @for (group of groups; track group.title) {
     <fieldset [disabled]="locked" class="editor-wide">
       <legend>{{group.title}}</legend>

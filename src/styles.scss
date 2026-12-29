@@ -285,3 +285,189 @@ main table td a.danger-link {
 main table td a.danger-link:hover {
   background: var(--error-soft);
 }
+
+mnr-confirm,
+mnr-help:has(dialog:modal) mnr-modal {
+  display: contents;
+}
+dialog:modal {
+  position: fixed;
+  inset: 0;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+dialog .dialog-close,
+main a:not(.action-link, .danger-link, [aria-current='page']),
+main details > summary,
+main mnr-table-tools button:enabled {
+  color: var(--focus);
+  border-color: currentColor;
+}
+main mnr-table-tools button:disabled {
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  border-color: var(--border);
+  cursor: not-allowed;
+}
+main .document-link {
+  white-space: nowrap;
+}
+main .feedback:not(:empty),
+main .notice-info,
+main .notice-warning:not(:empty) {
+  background: var(--info-soft);
+  color: var(--focus);
+  border: 1px solid currentColor;
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  overflow-wrap: anywhere;
+}
+main .feedback[role='alert']:not(.success),
+main .feedback.error {
+  background: var(--error-soft);
+  color: var(--error);
+}
+main .notice-warning:not(:empty),
+main .feedback.warning:not(:empty) {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+main .feedback.success:not(:empty) {
+  background: var(--success-soft);
+  color: var(--success);
+}
+main .feedback.success:not(:empty)::before {
+  content: '✓ ';
+  font-weight: 700;
+}
+main .feedback p {
+  color: inherit;
+}
+main .filter-submit,
+.action-group,
+.split-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.split-heading {
+  justify-content: space-between;
+}
+main .filter-grid > * {
+  min-width: 0;
+}
+main mnr-date-field {
+  width: 100%;
+  max-width: 230px;
+  min-width: 0;
+}
+main .search-line {
+  position: relative;
+  min-width: 0;
+}
+main .search-line > mnr-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-secondary);
+}
+main .search-line > :is(#produto-search, #estoque-search) {
+  padding-left: 40px;
+  width: 100%;
+}
+main .catalog .filter-grid:has(.search-line) {
+  grid-template-columns: minmax(0, 1fr) minmax(110px, 160px);
+}
+main .catalog .filter-grid:has(.filter-submit) {
+  grid-template-columns: minmax(0, 1fr) minmax(110px, 160px) auto;
+}
+@media (max-width: 950px) {
+  main .catalog .filter-grid:has(.filter-submit, .search-line) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+main .page-navigation,
+main .pagination {
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+}
+main .page-navigation > span,
+main .pagination > span {
+  background: transparent;
+  color: var(--text);
+}
+
+main .notes textarea {
+  min-height: 128px;
+  resize: vertical;
+}
+main #produto-descricao {
+  min-height: 110px;
+  resize: vertical;
+}
+main .payment-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(135px, 205px) auto;
+  gap: 12px;
+  align-items: end;
+}
+main .payment-row.installment {
+  grid-template-columns: minmax(160px, 210px) minmax(165px, 210px) auto;
+  justify-content: start;
+}
+main .payment-row > *,
+main .document-party > * {
+  min-width: 0;
+}
+main .entry-grid.document-party {
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 224px);
+  align-items: start;
+}
+main .purchase-payment mnr-payment-picker {
+  flex: 1 1 230px;
+  max-width: 370px;
+}
+main .document-filter-grid {
+  grid-template-columns: 128px minmax(155px, 1fr) repeat(2, minmax(165px, 190px)) auto;
+  align-items: end;
+}
+@media (max-width: 1310px) {
+  main .document-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 890px) {
+  main .payment-row,
+  main .payment-row.installment,
+  main .entry-grid.document-party,
+  main .document-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+main .filter-grid .filter-submit {
+  align-self: end;
+}
+main .document-filter-grid .filter-submit {
+  padding: 0;
+}
+main .filter-grid:has(.filter-submit) .filter-submit {
+  gap: 8px;
+}
+main .filter-submit button {
+  white-space: nowrap;
+}
+main .document-party > div {
+  min-width: 0;
+}
+main .document-toolbar {
+  align-items: center;
+}
+main .sheet-block .actions label {
+  max-width: none;
+}

@@ -107,23 +107,17 @@
 }
 
 .document-list-table {
-  --columns-min-width: 1200px;
+  --columns-min-width: 940px;
   .column-number {
-    width: 22%;
-  }
-  .column-date {
-    width: 14%;
+    width: 18%;
   }
   .column-person {
     width: 22%;
   }
-  .column-status {
-    width: 14%;
-  }
-  .column-mode {
-    width: 14%;
-  }
+  .column-date,
+  .column-status,
+  .column-mode,
   .column-total {
-    width: 14%;
+    width: 15%;
   }
 }

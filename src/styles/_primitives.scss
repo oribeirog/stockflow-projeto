@@ -45,6 +45,7 @@
 @mixin tables {
   .table-wrap,
   .table-scroll {
+    container-type: inline-size;
     min-width: 0;
     max-width: 100%;
     overflow: auto;
@@ -69,29 +70,34 @@
   th,
   td {
     min-width: 100px;
-    padding: var(--table-cell-space);
+    padding: 10px clamp(5px, 0.55cqi, var(--table-cell-space));
     border-bottom: 1px solid var(--border);
-    text-align: left;
+    text-align: center;
     vertical-align: middle;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+  :is(th, td) + :is(th, td) {
+    border-inline-start: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
   }
   thead th {
     overflow-wrap: normal;
+    line-height: var(--line-heading);
+    white-space: normal;
+    text-wrap: balance;
     color: var(--text);
     font-size: var(--text-table-heading);
     font-weight: var(--font-semibold);
     background: var(--surface-raised);
   }
-  td:first-child,
-  th:first-child {
-    padding-left: 22px;
+  td > a,
+  td > :is(mnr-badge, mnr-status-badge) {
+    vertical-align: middle;
   }
-  td:last-child,
-  th:last-child {
-    padding-right: 22px;
+  td > details > summary {
+    margin-inline: auto;
   }
-  td a {
-    white-space: nowrap;
+  td.col-text > p {
+    text-align: start;
   }
   tbody tr:hover {
     background: var(--row-hover);
@@ -105,55 +111,38 @@
   tbody tr:last-child > * {
     border-bottom: 0;
   }
-  .numeric,
-  [data-label='Preço'],
-  [data-label='Quantidade'],
-  [data-label='Saldo'],
-  [data-label='Valor'],
-  [data-label='Estoque mínimo'] {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  // A column has one presentation contract, shared by its th and td.
+  // Natural widths for auto-layout tables. A colgroup takes precedence in fixed layouts.
   :is(th, td).col-text {
-    text-align: left;
     min-width: 160px;
-    overflow-wrap: anywhere;
   }
   :is(th, td).col-money {
-    width: 1%;
     min-width: 132px;
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+    font-variant-numeric: tabular-nums lining-nums;
   }
   :is(th, td).col-count,
   :is(th, td).col-center {
-    width: 1%;
     min-width: 116px;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
     font-weight: var(--font-semibold);
-    white-space: normal;
   }
   :is(th, td).col-actions {
-    width: 1%;
     min-width: 220px;
-    text-align: center;
   }
-  td.col-actions .row {
+  td > :is(.row, .action-group) {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
+    gap: var(--space-2);
+  }
+  td > .row > a {
+    justify-content: center;
+    vertical-align: middle;
   }
   td.col-count mnr-badge {
     display: flex;
     width: fit-content;
     margin: 6px auto 0;
     white-space: nowrap;
-  }
-  td :is(mnr-badge, mnr-status-badge) {
-    vertical-align: middle;
   }
 }
 @mixin feedback {

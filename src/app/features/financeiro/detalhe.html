@@ -1,24 +1,23 @@
 <section class="stack" aria-label="Detalhe financeiro">
-  <nav class="section-tabs" aria-label="Navegação financeira">
-    <a routerLink="/financeiro/parcelas">Contas a receber</a
-    ><a routerLink="/financeiro/reembolsos">Obrigações de reembolso</a>
-  </nav>
-  <mnr-button variant="secondary" [disabled]="loading()" (pressed)="load()"
-    >Atualizar consulta</mnr-button
-  >
+  <div class="split-heading">
+    <mnr-finance-tabs [active]="kind" />
+    <mnr-button variant="secondary" [disabled]="loading()" (pressed)="load()">Atualizar</mnr-button>
+  </div>
   @if (loading()) {
   <p role="status">Carregando detalhe financeiro…</p>
   } @if (error()) {
   <p role="alert" class="feedback" tabindex="-1">{{error()}}</p>
   } @if (!loading() && header(); as h) {
   <h2 id="financeiro-detalhe-titulo" tabindex="-1">
-    {{h.vendaNumero}} · {{h.vendaEstado}} · {{kind === 'correcao' ? 'Documento corretivo' : 'Detalhe
-    financeiro'}}
+    {{h.vendaNumero}} <mnr-status-badge [status]="h.vendaEstado" /> · {{kind === 'correcao' ?
+    'Documento corretivo' : 'Detalhe financeiro'}}
   </h2>
+  @if(h.clienteNomeHistorico){
   <p>
-    Cliente: {{h.clienteNomeHistorico || 'Não informado'}}{{h.clienteAtivo === false ? ' · cadastro
-    atualmente inativo' : ''}}
+    Cliente: {{h.clienteNomeHistorico || '—'}}{{h.clienteAtivo === false ? ' · cadastro atualmente
+    inativo' : ''}}
   </p>
+  }
   <nav class="row" aria-label="Vínculos da venda">
     @if((kind === 'venda' && venda()?.resumo?.saldoReceberCentavos && h.vendaEstado ===
     'CONFIRMADO') || (kind === 'parcela' && parcela()?.saldoCentavos && h.vendaEstado ===
@@ -29,8 +28,10 @@
       >Registrar recebimento</a
     >
     }
-    <a [routerLink]="['/vendas',h.vendaId]">Consultar venda original</a>
-    <a [routerLink]="['/financeiro/vendas',h.vendaId]">Resumo financeiro da venda</a>
+    <a [routerLink]="['/vendas',h.vendaId]">← Voltar à venda</a>
+    @if(kind!=='venda'){<a [routerLink]="['/financeiro/vendas',h.vendaId]"
+      >Resumo financeiro da venda</a
+    >}
     <a routerLink="/financeiro/parcelas" [queryParams]="{vendaId:h.vendaId}"
       >Parcelas desta venda</a
     >
@@ -46,13 +47,21 @@
     Data comercial: {{civil(v.dataComercial)}}. Alocações e abatimentos não são novos recebimentos.
     A entrada já integra os recebimentos registrados.
   </p>
-  <dl>
-    @for (field of summaryLabels; track field[0]) {
+  <dl class="overview">
+    @for(field of mainLabels;track field[0]){
     <div [attr.data-financial]="field[0]">
       <dt>{{field[1]}}</dt>
       <dd>{{reais(v.resumo[field[0]])}}</dd>
     </div>
     }
+  </dl>
+  <dl class="breakdown">
+    @for (field of summaryLabels; track field[0]) { @if(v.resumo[field[0]]!==0){
+    <div [attr.data-financial]="field[0]">
+      <dt>{{field[1]}}</dt>
+      <dd>{{reais(v.resumo[field[0]])}}</dd>
+    </div>
+    } }
   </dl>
   } @if (parcela(); as p) {
   <h3>
@@ -61,9 +70,8 @@
   </h3>
   <p>Vencimento: {{civil(p.vencimento)}} · Data local de referência: {{civil(p.dataReferencia)}}</p>
   <p>
-    {{p.tipo === 'ENTRADA' ? 'Entrada da confirmação' : p.modalidadeVenda === 'A_VISTA' ? 'Parcela
-    técnica à vista' : 'Parcela regular'}}. O saldo atual considera recebimentos, abatimentos e
-    estornos.
+    {{p.tipo === 'ENTRADA' ? 'Entrada da confirmação' : p.modalidadeVenda === 'A_VISTA' ? 'Pagamento
+    à vista' : 'Parcela regular'}}. O saldo atual considera recebimentos, abatimentos e estornos.
   </p>
   <dl>
     <div>
@@ -86,10 +94,10 @@
   <h3>Histórico de abatimentos</h3>
   @for (a of p.abatimentos; track a.id) {
   <p>
-    {{a.natureza}} · {{reais(a.valorCentavos)}} ·
+    {{operation(a.natureza)}} · {{reais(a.valorCentavos)}} ·
     <a [routerLink]="['/vendas/correcoes',a.correcaoId]" [queryParams]="{vendaId:h.vendaId}"
-      >Documento {{a.correcaoId}}</a
-    >@if(a.estornaAbatimentoId) { · Estorna abatimento {{a.estornaAbatimentoId}} }
+      >Documento </a
+    >@if(a.estornaAbatimentoId) { · Estorna abatimento }
   </p>
   } @empty {
   <p>Sem abatimentos.</p>
@@ -98,9 +106,7 @@
     [queryParams]="{vendaId:r.vendaId}"
     >Pagar reembolso</a
   >}
-  <h3>
-    Obrigação de reembolso {{r.id}} · {{r.ativa ? 'Ativa' : 'Anulada por estorno da correção'}}
-  </h3>
+  <h3>Obrigação de reembolso · {{r.ativa ? 'Ativa' : 'Anulada por estorno da correção'}}</h3>
   <p>
     Data de origem: {{civil(r.dataEfetiva)}} ·
     <a [routerLink]="['/vendas/correcoes',r.correcaoId]" [queryParams]="{vendaId:r.vendaId}"
@@ -113,7 +119,7 @@
       <dd>{{reais(r.valorOriginalCentavos)}}</dd>
     </div>
     <div>
-      <dt>Pagamentos registrados</dt>
+      <dt>Valor pago (bruto)</dt>
       <dd>{{reais(r.pagosCentavos)}}</dd>
     </div>
     <div>
@@ -125,7 +131,7 @@
       <dd>{{reais(r.pagoLiquidoCentavos)}}</dd>
     </div>
     <div>
-      <dt>Pendente exigível atual</dt>
+      <dt>Pendente</dt>
       <dd>{{reais(r.saldoExigivelCentavos)}}</dd>
     </div>
   </dl>
@@ -136,11 +142,9 @@
   <h3>Recebimentos que originaram a obrigação</h3>
   @for (o of r.origens; track $index) {
   <p>
-    <a [routerLink]="['/financeiro/vendas',r.vendaId,'movimentos',o.movimentoId]"
-      >Movimento {{o.movimentoId}}</a
-    >
-    · <a [routerLink]="['/financeiro/parcelas',o.parcelaId]">Parcela {{o.parcelaId}}</a> · Valor
-    reservado: {{reais(o.valorCentavos)}}
+    <a [routerLink]="['/financeiro/vendas',r.vendaId,'movimentos',o.movimentoId]">Movimento </a>
+    · <a [routerLink]="['/financeiro/parcelas',o.parcelaId]">Parcela </a> · Valor reservado:
+    {{reais(o.valorCentavos)}}
   </p>
   } } @if (movimento(); as m) {
   <mnr-estorno-elegibilidade [value]="m.elegibilidadeEstorno" />
@@ -149,18 +153,18 @@
     >{{m.natureza==='RECEBIMENTO_CLIENTE'?'Estornar recebimento':'Estornar pagamento de
     reembolso'}}</a
   >}
-  <h3>Movimento {{m.id}} · {{m.natureza}} · {{m.sentido}}</h3>
+  <h3>{{operation(m.natureza)}} · {{operation(m.sentido)}}</h3>
   <dl>
     <div>
       <dt>Valor</dt>
       <dd>{{reais(m.valorCentavos)}}</dd>
     </div>
     <div>
-      <dt>Forma histórica</dt>
+      <dt>Forma de pagamento</dt>
       <dd>{{m.formaHistorica}}</dd>
     </div>
     <div>
-      <dt>Data efetiva</dt>
+      <dt>Data</dt>
       <dd>{{civil(m.dataEfetiva)}}</dd>
     </div>
     <div>
@@ -169,26 +173,25 @@
     </div>
   </dl>
   <p>Motivo: {{m.motivo}}</p>
-  <p>Operação: {{m.operacaoId}}</p>
+
   @if (m.estornaMovimentoId) {
   <a [routerLink]="['/financeiro/vendas',m.vendaId,'movimentos',m.estornaMovimentoId]"
-    >Movimento original {{m.estornaMovimentoId}}</a
-  >
+    >Movimento original
+  </a>
   } @if (m.estornadoPorId) {
   <a [routerLink]="['/financeiro/vendas',m.vendaId,'movimentos',m.estornadoPorId]"
-    >Estornado pelo movimento {{m.estornadoPorId}}</a
-  >
+    >Consultar estorno
+  </a>
   }
   <h3>Alocações históricas (não representam novos recebimentos)</h3>
   @for (a of m.alocacoes; track $index) {
   <p>
-    {{a.natureza}} · {{reais(a.valorCentavos)}} · @if (a.parcelaId) {
-    <a [routerLink]="['/financeiro/parcelas',a.parcelaId]">Parcela {{a.parcelaId}}</a> } @if
-    (a.reembolsoId) {
+    {{operation(a.natureza)}} · {{reais(a.valorCentavos)}} · @if (a.parcelaId) {
+    <a [routerLink]="['/financeiro/parcelas',a.parcelaId]">Parcela </a> } @if (a.reembolsoId) {
     <a [routerLink]="['/financeiro/reembolsos',a.reembolsoId]" [queryParams]="{vendaId:m.vendaId}"
-      >Reembolso {{a.reembolsoId}}</a
-    >
-    } @if(a.estornaAlocacaoId) { · Estorna alocação {{a.estornaAlocacaoId}} }
+      >Reembolso
+    </a>
+    } @if(a.estornaAlocacaoId) { · Estorna alocação }
   </p>
   } @empty {
   <p>Sem alocações.</p>
@@ -199,20 +202,18 @@
     [queryParams]="{vendaId:c.vendaId}"
     >Estornar devolução de venda</a
   >}
-  <h3>{{c.numero}} · {{c.categoria}} · {{c.estado}}</h3>
-  <p>
-    Data efetiva: {{civil(c.dataEfetiva)}} · Valor comercial histórico: {{reais(c.totalCentavos)}}
-  </p>
+  <h3>{{c.numero}} · {{operation(c.categoria)}} · {{operation(c.estado)}}</h3>
+  <p>Data: {{civil(c.dataEfetiva)}} · Valor comercial histórico: {{reais(c.totalCentavos)}}</p>
   <p>Motivo: {{c.motivo}}</p>
   <a
     [routerLink]="c.origemId === h.vendaId ? ['/vendas',c.origemId] : ['/vendas/correcoes',c.origemId]"
     [queryParams]="c.origemId === h.vendaId ? {} : {vendaId:h.vendaId}"
-    >Documento de origem {{c.origemId}}</a
-  >
+    >Documento de origem
+  </a>
   @if (c.estornadoPorId) {
   <a [routerLink]="['/vendas/correcoes',c.estornadoPorId]" [queryParams]="{vendaId:h.vendaId}"
-    >Estorno vinculado {{c.estornadoPorId}}</a
-  >
+    >Estorno vinculado
+  </a>
   }
   <mnr-panel title="Itens históricos do documento corretivo" icon="reports" kind="results"
     ><div class="table-wrap">
@@ -246,37 +247,38 @@
   <h3>Efeitos históricos no estoque</h3>
   @for (e of c.movimentosEstoque; track e.id) {
   <p>
-    <a [routerLink]="['/estoque',e.produtoId]">Produto {{e.produtoId}}</a> · Movimento {{e.id}} ·
-    {{e.natureza}} · Quantidade: {{e.quantidadeDelta}} · Valor: {{reais(e.valorDeltaCentavos)}} ·
-    Origem: {{e.origemId}}
+    <a [routerLink]="['/estoque',e.produtoId]"
+      >{{productNames().get(e.produtoId) || 'Histórico do produto'}}</a
+    >
+    · {{operation(e.natureza)}} · Quantidade: {{e.quantidadeDelta}} · Valor:
+    {{reais(e.valorDeltaCentavos)}}
   </p>
   }
   <h3>Efeitos históricos nas parcelas</h3>
   @for(a of c.abatimentos; track $index) {
   <p>
-    {{a.natureza}} · {{reais(a.valorCentavos)}} ·
-    <a [routerLink]="['/financeiro/parcelas',a.parcelaId]">Parcela {{a.parcelaId}}</a>
+    {{operation(a.natureza)}} · {{reais(a.valorCentavos)}} ·
+    <a [routerLink]="['/financeiro/parcelas',a.parcelaId]">Parcela </a>
   </p>
   } @empty {
   <p>Sem abatimentos neste documento.</p>
   } @for(id of c.reembolsoIds; track id) {
   <a [routerLink]="['/financeiro/reembolsos',id]" [queryParams]="{vendaId:h.vendaId}"
-    >Obrigação de reembolso {{id}}</a
+    >Ver obrigação de reembolso</a
   >
   } } @if (kind !== 'movimento' && kind !== 'correcao') {
   <section class="stack" aria-label="Histórico de movimentos">
-    <mnr-table-tools
-      [columns]="historyColumns"
-      [state]="historyTable"
-      [query]="historyTable.query"
-      (changed)="loadMovements(0)"
-    />
-    <h3>Histórico de movimentos financeiros</h3>
     @if(historyLoading()) {
     <p role="status">Consultando movimentos…</p>
     }
     <mnr-panel title="Histórico de movimentos" icon="reports" kind="results"
-      ><div class="table-wrap">
+      ><mnr-table-tools
+        [columns]="historyColumns"
+        [state]="historyTable"
+        [query]="historyTable.query"
+        (changed)="loadMovements(0)"
+      />
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -327,48 +329,49 @@
             @for(m of movements(); track m.id) {
             <tr>
               <td class="col-text">
-                <a [routerLink]="['/financeiro/vendas',m.vendaId,'movimentos',m.id]"
-                  >Movimento {{m.id}}</a
-                >
+                <a [routerLink]="['/financeiro/vendas',m.vendaId,'movimentos',m.id]">Consultar</a>
               </td>
-              <td class="col-text">{{m.natureza}} · {{m.sentido}}</td>
+              <td class="col-text">{{operation(m.natureza)}} · {{operation(m.sentido)}}</td>
               <td class="col-text">{{m.formaHistorica}}</td>
               <td class="col-center">{{civil(m.dataEfetiva)}}</td>
               <td class="numeric col-money">{{reais(m.valorCentavos)}}</td>
               <td class="col-text">
                 @if(m.estornaMovimentoId) {
                 <a [routerLink]="['/financeiro/vendas',m.vendaId,'movimentos',m.estornaMovimentoId]"
-                  >Original {{m.estornaMovimentoId}}</a
-                >
+                  >Original
+                </a>
                 } @if(m.estornadoPorId) {
                 <a [routerLink]="['/financeiro/vendas',m.vendaId,'movimentos',m.estornadoPorId]"
-                  >Estorno {{m.estornadoPorId}}</a
-                >
+                  >Estorno
+                </a>
                 }
               </td>
+            </tr>
+            } @if(!movements().length && !historyLoading()){
+            <tr>
+              <td colspan="6">Nenhum movimento encontrado.</td>
             </tr>
             }
           </tbody>
         </table>
-      </div></mnr-panel
+      </div>
+      @if(historyPage||historyMore()){
+      <div class="page-navigation">
+        <mnr-button
+          variant="secondary"
+          [disabled]="historyPage === 0 || historyLoading()"
+          (pressed)="loadMovements(historyPage-1)"
+          >Anterior</mnr-button
+        ><span>Página {{historyPage+1}}</span
+        ><mnr-button
+          variant="secondary"
+          [disabled]="!historyMore() || historyLoading()"
+          (pressed)="loadMovements(historyPage+1)"
+          >Próxima</mnr-button
+        >
+      </div>
+      }</mnr-panel
     >
-    @if(!movements().length && !historyLoading()) {
-    <p>Nenhum movimento encontrado.</p>
-    }
-    <div class="row">
-      <mnr-button
-        variant="secondary"
-        [disabled]="historyPage === 0 || historyLoading()"
-        (pressed)="loadMovements(historyPage-1)"
-        >Movimentos anteriores</mnr-button
-      ><span>Página {{historyPage+1}}</span
-      ><mnr-button
-        variant="secondary"
-        [disabled]="!historyMore() || historyLoading()"
-        (pressed)="loadMovements(historyPage+1)"
-        >Próximos movimentos</mnr-button
-      >
-    </div>
   </section>
   } @if(kind === 'venda') {
   <section class="stack" aria-label="Documentos corretivos">
@@ -380,25 +383,26 @@
       <a [routerLink]="['/vendas/correcoes',c.id]" [queryParams]="{vendaId:h.vendaId}"
         >{{c.numero}}</a
       >
-      · {{c.categoria}} · {{c.estado}} · {{reais(c.totalCentavos)}}
+      · {{operation(c.categoria)}} · {{operation(c.estado)}} · {{reais(c.totalCentavos)}}
     </p>
     } @empty {
     <p>Nenhum documento corretivo encontrado.</p>
-    }
-    <div class="row">
+    } @if(correctionPage||correctionsMore()){
+    <div class="page-navigation">
       <mnr-button
         variant="secondary"
         [disabled]="correctionPage === 0 || correctionsLoading()"
         (pressed)="loadCorrections(correctionPage-1)"
-        >Documentos anteriores</mnr-button
+        >Anterior</mnr-button
       ><span>Página {{correctionPage+1}}</span
       ><mnr-button
         variant="secondary"
         [disabled]="!correctionsMore() || correctionsLoading()"
         (pressed)="loadCorrections(correctionPage+1)"
-        >Próximos documentos</mnr-button
+        >Próxima</mnr-button
       >
     </div>
+    }
   </section>
   } @if(historyError()) {
   <p role="alert">{{historyError()}}</p>

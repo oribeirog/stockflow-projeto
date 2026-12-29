@@ -34,6 +34,25 @@ export class FormasPagamento implements OnInit, OnDestroy {
   readonly name = signal('');
   readonly active = signal(true);
   readonly reason = signal('');
+  readonly changing = signal<Referencia | null>(null);
+  get filtersActive() {
+    return !!(this.appliedSearch || this.search() || this.status() !== 'true');
+  }
+  clearFilters() {
+    this.status.set('true');
+    this.search.set('');
+    void this.load();
+  }
+  async changeStatus(reason: string) {
+    const row = this.changing();
+    if (!row || !reason.trim() || this.busy() || this.dirty() || this.locked()) return;
+    this.changing.set(null);
+    this.intention = this.service.novaGravacao(
+      { id: row.id, nome: row.nome, ativo: !row.ativo },
+      reason,
+    );
+    await this.save();
+  }
   readonly confirmation = signal(false);
   readonly discarding = signal(false);
   page = 0;
@@ -62,6 +81,10 @@ export class FormasPagamento implements OnInit, OnDestroy {
     this.loading.set(false);
     if (!r.ok) {
       this.message.set(r.error.message);
+      return;
+    }
+    if (page && !r.data.length) {
+      await this.load(page - 1, false);
       return;
     }
     this.page = page;
@@ -106,19 +129,16 @@ export class FormasPagamento implements OnInit, OnDestroy {
         : '',
     );
     this.reasonError.set(
-      !this.reason().trim() || this.reason().length > 4000
+      this.id() && (!this.reason().trim() || this.reason().length > 4000)
         ? 'Informe uma justificativa de até 4.000 caracteres.'
         : '',
     );
     if (
       !this.name().trim() ||
       this.name().length > 120 ||
-      !this.reason().trim() ||
-      this.reason().length > 4000
+      (this.id() && (!this.reason().trim() || this.reason().length > 4000))
     ) {
-      this.message.set(
-        'Informe nome de até 120 caracteres e justificativa de até 4.000 caracteres.',
-      );
+      this.message.set(this.nameError() || this.reasonError());
       setTimeout(
         () =>
           document
@@ -128,14 +148,15 @@ export class FormasPagamento implements OnInit, OnDestroy {
       );
       return;
     }
-    this.confirmation.set(true);
+    if (this.id()) this.confirmation.set(true);
+    else void this.save();
   }
   async save() {
     if (this.busy()) return;
     this.confirmation.set(false);
     this.intention ??= this.service.novaGravacao(
-      { id: this.id(), nome: this.name(), ativo: this.active() },
-      this.reason(),
+      this.id() ? { id: this.id(), nome: this.name() } : { nome: this.name(), ativo: true },
+      this.id() ? this.reason() : 'Cadastro de forma de pagamento',
     );
     this.busy.set(true);
     this.pending.emit(true);
@@ -149,7 +170,10 @@ export class FormasPagamento implements OnInit, OnDestroy {
           r.error.code,
         ),
       );
-      if (!this.locked()) this.intention = undefined;
+      if (!this.locked()) {
+        this.intention = undefined;
+        this.pending.emit(this.dirty());
+      }
       return;
     }
     this.intention = undefined;
@@ -159,7 +183,7 @@ export class FormasPagamento implements OnInit, OnDestroy {
     this.pending.emit(false);
     this.changed.emit();
     this.message.set('Forma de pagamento salva.');
-    await this.load();
+    await this.load(this.page, false);
   }
   cancel() {
     if (this.dirty() && !this.discarding()) {

@@ -83,23 +83,39 @@ li {
   align-items: center;
   gap: 12px;
 }
+.model-row,
 .filters {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 480px) minmax(160px, 230px);
   align-items: start;
 }
-@media (min-width: 1200px) {
+.model-row .wide {
+  grid-column: auto;
+}
+.filters {
+  grid-template-columns: repeat(2, minmax(165px, 220px)) minmax(220px, 1fr);
+}
+.filters:not(:has(#export-start)) {
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+}
+@media (max-width: 940px) {
+  .model-row,
   .filters {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .filters:has(#export-start) mnr-combo {
-    grid-column: span 2;
-  }
-  .filters:has(#export-start) .wide {
-    grid-column: span 3;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
-@media (max-width: 740px) {
-  .filters {
-    grid-template-columns: 1fr;
+.spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }

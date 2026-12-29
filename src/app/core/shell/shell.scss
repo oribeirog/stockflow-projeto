@@ -410,3 +410,12 @@ main {
     gap: 3px;
   }
 }
+
+header .local-label {
+  min-width: max-content;
+  flex-shrink: 0;
+  margin-inline-end: 2px;
+}
+header .page-heading {
+  overflow-wrap: anywhere;
+}

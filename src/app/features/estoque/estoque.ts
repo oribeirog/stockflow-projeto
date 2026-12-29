@@ -1,3 +1,4 @@
+import { Help } from '../../shared/ui/help';
 import { ColumnHeader, ColumnState, TableTools } from '../../shared/ui/column-header';
 import { STOCK_COLUMNS } from '../../../../shared/table-query';
 import { MetricCard } from '../../shared/ui/metric-card';
@@ -15,6 +16,7 @@ import { Icon } from '../../shared/ui/icon';
 @Component({
   selector: 'mnr-estoque',
   imports: [
+    Help,
     ColumnHeader,
     TableTools,
     Panel,
@@ -47,6 +49,13 @@ export class Estoque implements OnInit, OnDestroy {
   retry() {
     return this.load(this.requestedPage);
   }
+  private timer?: ReturnType<typeof setTimeout>;
+  searching(value: string) {
+    this.search.set(value);
+    ++this.sequence;
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => void this.load(0), 280);
+  }
   searchEnter(event: Event) {
     if (!(event instanceof KeyboardEvent)) return;
     event.preventDefault();
@@ -59,9 +68,11 @@ export class Estoque implements OnInit, OnDestroy {
     void this.load();
   }
   ngOnDestroy() {
+    clearTimeout(this.timer);
     ++this.sequence;
   }
   async load(page = 0) {
+    clearTimeout(this.timer);
     const key = JSON.stringify([this.search(), this.active(), this.low()]);
     if (key !== this.filterKey) page = 0;
     this.filterKey = key;

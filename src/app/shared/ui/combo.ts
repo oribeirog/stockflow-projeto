@@ -1,4 +1,12 @@
-import { Component, input, output, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  afterRenderEffect,
+  viewChild,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { documentText } from './input-masks';
 interface Option {
   id: number;
@@ -33,7 +41,9 @@ interface Option {
         [disabled]="disabled()"
         [value]="selected() ? selection() : query()"
         [maxLength]="limit()"
-        [placeholder]="reader() ? 'Código de barras ou nome' : 'Digite para pesquisar'"
+        [placeholder]="
+          placeholder() || (reader() ? 'Código de barras ou nome' : 'Digite para pesquisar')
+        "
         (focus)="show(field)"
         (click)="open.set(true)"
         (blur)="close()"
@@ -49,13 +59,18 @@ interface Option {
         >
           ×
         </button>
+      } @else if (!reader()) {
+        <span aria-hidden="true" class="chevron">⌄</span>
       }
     </div>
-    @if (!open() && !reader() && query().trim() && !selected()) {
-      <small role="status">Selecione uma opção ou limpe a pesquisa.</small>
-    }
     @if (open()) {
-      <div [id]="controlId() + '-list'" role="listbox" [attr.aria-label]="label()">
+      <div
+        #list
+        popover="manual"
+        [id]="controlId() + '-list'"
+        role="listbox"
+        [attr.aria-label]="label()"
+      >
         @for (row of rows(); track row.id) {
           <div
             role="option"
@@ -68,7 +83,17 @@ interface Option {
             {{ describe(row) }}
           </div>
         } @empty {
-          <small role="status">Nenhum resultado disponível</small>
+          <small role="status">{{ emptyText() }}</small>
+        }
+        @if (more() && rows().length) {
+          <div
+            role="option"
+            aria-selected="false"
+            (mousedown)="$event.preventDefault()"
+            (click)="loadMore.emit()"
+          >
+            Carregar mais opções ↓
+          </div>
         }
       </div>
     }
@@ -115,7 +140,22 @@ interface Option {
       color: var(--text);
       font-size: 20px;
     }
+    .chevron {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-60%);
+      pointer-events: none;
+      color: var(--focus);
+    }
     [role='listbox'] {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      padding: 4px;
+      color: var(--text);
+      box-shadow: var(--shadow-dialog);
+      overscroll-behavior: contain;
       max-height: 12rem;
       overflow: auto;
       border: 1px solid var(--border);
@@ -155,20 +195,75 @@ export class Combo {
   readonly queried = output<string>();
   readonly picked = output<string>();
   readonly scan = output<KeyboardEvent>();
+  readonly more = input(false);
+  readonly loadMore = output<void>();
   readonly open = signal(false);
   readonly current = signal<Option | null>(null);
+  readonly placeholder = input('');
+  private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');
+  private readonly list = viewChild<ElementRef<HTMLElement>>('list');
   private last?: Option;
+  constructor() {
+    afterRenderEffect((cleanup) => {
+      const list = this.list()?.nativeElement;
+      if (!list) return;
+      const input = this.field().nativeElement;
+      const position = () => {
+        const rect = input.getBoundingClientRect();
+        const below = window.innerHeight - rect.bottom - 10;
+        const up = below < 190 && rect.top > below;
+        Object.assign(list.style, {
+          left: rect.left + 'px',
+          width: rect.width + 'px',
+          top: up ? 'auto' : rect.bottom + 4 + 'px',
+          bottom: up ? window.innerHeight - rect.top + 4 + 'px' : 'auto',
+          maxHeight: Math.max(0, Math.min(224, up ? rect.top - 10 : below)) + 'px',
+        });
+      };
+      position();
+      list.showPopover();
+      const observer = new ResizeObserver(position);
+      observer.observe(input);
+      document.addEventListener('scroll', position, true);
+      window.addEventListener('resize', position);
+      cleanup(() => {
+        observer.disconnect();
+        document.removeEventListener('scroll', position, true);
+        window.removeEventListener('resize', position);
+      });
+    });
+  }
+  emptyText() {
+    if (/cliente/i.test(this.label())) return 'Nenhum cliente encontrado';
+    if (/fornecedor/i.test(this.label())) return 'Nenhum fornecedor encontrado';
+    return 'Nenhum resultado disponível';
+  }
   describe(row: Option) {
     const info = row.sku
       ? [row.sku, row.unidadeComercial ?? 'UN', row.codigoBarras]
-      : [documentText(row.documento ?? ''), row.telefone, '#' + row.id];
-    return [row.nome, ...info, row.ativo ? '' : 'Inativo'].filter(Boolean).join(' · ');
+      : [documentText(row.documento ?? ''), row.telefone];
+    const matches = this.rows().filter(
+      (o) =>
+        o.nome === row.nome &&
+        o.documento === row.documento &&
+        o.telefone === row.telefone &&
+        o.sku === row.sku &&
+        o.ativo === row.ativo,
+    );
+    return [
+      row.nome,
+      ...info,
+      matches.length > 1 ? 'Opção ' + (matches.indexOf(row) + 1) : '',
+      row.ativo ? '' : 'Inativo',
+    ]
+      .filter(Boolean)
+      .join(' · ');
   }
   selection() {
     const option =
       this.rows().find((o) => String(o.id) === this.selected()) ??
       (String(this.last?.id) === this.selected() ? this.last : null);
-    return option ? this.describe(option) : this.fallback() || '#' + this.selected();
+    return option ? this.describe(option) : this.fallback() || 'Registro selecionado';
   }
   show(field: HTMLInputElement) {
     this.open.set(true);
@@ -234,6 +329,8 @@ export class Combo {
             : Math.max(0, index - 1)
       ];
     this.current.set(row ?? null);
+    if (e.key === 'ArrowDown' && row && row === rows.at(-1) && this.more() && !e.repeat)
+      this.loadMore.emit();
     if (row)
       setTimeout(() =>
         document
